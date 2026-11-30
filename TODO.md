@@ -54,3 +54,4 @@
 - [ ] Use ungrading, and have assignments expire early, with a limited-use alternative: an oral defense in place of an expired assignment. (added 2026-11-29)
 - [ ] Use ungrading. (added 2026-11-29)
 - [ ] Have teams establish themselves up front, and write a script that forms those groups. (added 2026-11-29)
+- [ ] Increase the lecture material on NFA epsilon closure and state sets (computing the epsilon closure of a set of states, and tracking the set of current states as the NFA reads input), in support of the Finite Automata Simulators lab. (added 2026-11-29)
