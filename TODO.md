@@ -50,3 +50,7 @@
 - [ ] Consider making the number of on-time submissions and attendance graded Gradebook elements (for example, Canvas assignment groups or columns that count toward the final grade), and update the syllabus grading section and the code/ scripts that build the Gradebook to match.
 - [ ] Break up assignment and project deliverables into smaller pieces, each with its own deadline, so students submit and get feedback on each piece in turn. (added 2026-11-29)
 - [ ] Add an interactive shell tutorial. (added 2026-11-25)
+
+- [ ] Use ungrading, and have assignments expire early, with a limited-use alternative: an oral defense in place of an expired assignment. (added 2026-11-29)
+- [ ] Use ungrading. (added 2026-11-29)
+- [ ] Have teams establish themselves up front, and write a script that forms those groups. (added 2026-11-29)
