@@ -518,11 +518,6 @@ schedule:
   title: "From Calculator to Scheme"
   link: "Activities/liascript-calculator-to-scheme.md"
   liapage: true
-  deliverables:
-  - dtitle: "Lab: Lambda Calculus Handed Out"
-    dlink: "Assignments/LambdaCalculusLab"
-    points: "15"
-    rubricpath: "_pages/Assignments/lab-lambdacalculus.md"
   readings:
   - rtitle: "Build an Interpreter"
     rlink: "Tutorials/BuildAnInterpreter"
@@ -538,6 +533,10 @@ schedule:
   link: "Activities/liascript-bindingscope.md"
   liapage: true
   deliverables:
+  - dtitle: "Lab: Lambda Calculus Handed Out"
+    dlink: "Assignments/LambdaCalculusLab"
+    points: "15"
+    rubricpath: "_pages/Assignments/lab-lambdacalculus.md"
   - dtitle: "Programming Assignment: Parser Due"
     dlink: "Assignments/Parser"
     points: "100"
