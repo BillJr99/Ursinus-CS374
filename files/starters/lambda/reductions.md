@@ -49,7 +49,7 @@ ADD
 
 6. Would ADD ONE TWO give the same numeral?  Explain why, from what each numeral does to f.
 
-# Part 4: Multiplication
+# Part 4: Multiplication (optional challenge, no points)
 
 Step 1.  Write the function that applies f a total of n times:  ______
 

@@ -7,38 +7,31 @@ info:
   coursenum: CS374
   purpose: "To see that functions alone can compute, individually or with a partner, by working out how Church booleans make decisions and how Church numerals count, which is the theory floor beneath functional programming."
   tilt:
-    task: "Individually or with a partner, fill in tables for AND and OR, build XOR from its truth table, answer questions on the SUCC ONE and ADD walkthroughs, and write the formula for multiplication in steps."
-    criteria: "I assess your work on correct tables, a correct XOR, answers that point to the reductions, and a multiplication formula you can explain.  Please read the rubric below for the details."
+    task: "Individually or with a partner, fill in tables for AND and OR, build XOR from its truth table, answer questions on the SUCC ONE and ADD walkthroughs, and and, if you like, try multiplication as an optional challenge."
+    criteria: "I assess your work on correct tables, a correct XOR, and answers that point to the reductions.  The optional multiplication challenge is not graded.  Please read the rubric below for the details."
   points: 15
   goals:
     - To show how Church booleans implement AND, OR, and XOR by selecting between their arguments
     - To follow reductions of SUCC and ADD on Church numerals and explain why they count correctly
-    - To derive multiplication on Church numerals from the idea of repeated application
   rubric:
-    - weight: 25
+    - weight: 30
       description: "AND and OR (Goal 1)"
-      preemerging: The tables are missing
-      beginning: One table is filled in, or several rows name the wrong result
-      progressing: Both tables are filled in with at most one wrong row, or the picks column is left out
-      proficient: Every row of both tables shows the term, which argument it picks, and the correct result
-    - weight: 25
+      preemerging: Neither table is filled in
+      beginning: One table is filled in, or several rows name the wrong result or the wrong argument picked
+      progressing: Both tables are filled in, with at most one wrong row, or the column showing which argument is picked is left out
+      proficient: Every row of both tables shows the term after substitution, which argument the first boolean picks, and the correct result
+    - weight: 30
       description: "XOR (Goal 1)"
       preemerging: No formula is written
       beginning: A formula is written, but it fails more than one row of the truth table
-      progressing: The formula is correct, but the table is not filled in, or one row is wrong
+      progressing: The formula is correct, but the four rows are not all checked, or one checked row is wrong
       proficient: The formula is correct, and all four rows are checked against the given truth table
-    - weight: 25
+    - weight: 40
       description: "SUCC and ADD (Goal 2)"
       preemerging: The questions are unanswered
       beginning: The questions are answered without reference to the reductions
-      progressing: Most answers are correct and point to a line of the walkthrough, with one error
+      progressing: Most answers are correct and point to a line of the walkthrough, with at most one error
       proficient: Every answer is correct and points to a line of the walkthrough, and SUCC ZERO and ADD TWO ONE are worked out to their numerals
-    - weight: 25
-      description: "Multiplication (Goal 3)"
-      preemerging: The steps are blank
-      beginning: Some steps are filled in, but the formula does not multiply
-      progressing: The formula is correct, but the check on MULT TWO TWO is missing or wrong
-      proficient: Each step is filled in, the formula is correct, and the check on MULT TWO TWO counts four applications of f
   readings:
     - rtitle: "Lambda Calculus I Activity"
       rlink: "Activities/liascript-lambdacalculus1.md"
@@ -142,16 +135,18 @@ ADD ONE ONE
 
 **Do this.**  Answer the questions in `reductions.md`, pointing to a line of the walkthrough in each answer.
 
-## Part 4: Multiplication
+## Part 4: Multiplication (optional challenge, no points)
+
+This part is not graded and does not count toward the 15 points.  Try it if you want to push further, and skip it if you are short on time.
 
 Multiplying is repeated repeating.  `m` times `n` means: do "apply `f`, `n` times" a total of `m` times.  You already have both pieces.  `n f` is a function that applies `f` a total of `n` times, and a numeral `m` repeats any function you hand it `m` times.
 
-**Do this.**  Fill in the steps in `reductions.md`, which build the formula from the inside out, and then check it on `MULT TWO TWO`.
+**Challenge.**  Fill in the steps in `reductions.md`, which build the formula from the inside out, and then check it on `MULT TWO TWO`.
 
 ## Deliverables
 
-Submit `reductions.md`, or a PDF of your paper copy, with your name (and your partner's, if you worked in a pair) at the top.
+Submit `reductions.md`, or a PDF of your paper copy, with your name (and your partner's, if you worked in a pair) at the top.  Parts 1 through 3 are graded.  Part 4 is optional and earns no points, whether or not you include it.
 
 ## Reflection Prompt
 
-In one or two sentences: which of these surprised you most, that a boolean can be a function or that a number can be?  What AI tools, if any, did you use, and how?
+In one or two sentences: which of Parts 1 through 3 surprised you most, that a boolean can be a function or that a number can be?  What AI tools, if any, did you use, and how?
