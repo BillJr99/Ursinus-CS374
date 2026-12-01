@@ -41,6 +41,12 @@ jobs:
       - name: Audit pages
         run: python3 .github/scripts/audit_pages.py
 
+      # Every one-redex-per-line derivation in the lambda decks (the ```text blocks
+      # with a redex marked ⟦ ⟧) is re-reduced: each ->β line must be the
+      # contraction of the marked redex, and each block must end at its normal form.
+      - name: Check the lambda calculus derivations
+        run: python3 .github/scripts/check_lambda_derivations.py _pages/Activities/liascript-lambdacalculus1.md _pages/Activities/liascript-lambdacalculus2.md
+
       # The BNF/EBNF Tester's engine is plain JavaScript with no dependencies,
       # so the runner's preinstalled Node runs its tests directly.
       - name: Test the BNF/EBNF Tester engine

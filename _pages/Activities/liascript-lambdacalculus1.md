@@ -276,6 +276,85 @@ The reduction $(\lambda x. \lambda y.\, x\, y)\; y \rightarrow \lambda y.\, y\, 
 
 ---
 
+## Worked Reductions, One Redex per Line
+
+How to read these.  `=` means the same term written differently (a name such as `TRUE` unfolded into its definition); `=α` means the same term with a bound name renamed; `->β` is exactly one beta step, and the redex it fires is marked ⟦ ⟧ on the line above it.  The substitution is written on the right, and "thrown away" means the parameter does not occur in the body, so the argument disappears without being reduced.  Every block was checked by a reducer, and the site checks re-check them on every push.
+
+**Free variables, by the rules.**  The three rules below compute the free variables of any term.  The second term shows why you look at each occurrence and not at the letter: the far-right `x` sits inside `λy`, but `λy` binds only `y`.
+
+```text
+FV(x)       = {x}
+FV(λx. M)   = FV(M) minus {x}
+FV(M N)     = FV(M) ∪ FV(N)
+
+FV(λx. x y)  = FV(x y) minus {x} = {x, y} minus {x} = {y}
+
+FV(λx. (x (λy. y x)) z)
+  the body runs right, so this is  λx. ((x (λy. y x)) z)
+  FV(λy. y x)            = {y, x} minus {y}      = {x}
+  FV(x (λy. y x))        = {x} ∪ {x}             = {x}
+  FV((x (λy. y x)) z)    = {x} ∪ {z}             = {x, z}
+  FV(λx. ...)            = {x, z} minus {x}      = {z}
+```
+
+**One term, two roads.**  `(λx.λy.x y) (λz.z) w` has two redexes at its second line.  Normal order fires the outer one:
+
+```text
+    ⟦(λx.λy.x y) (λz.z)⟧ w
+->β ⟦(λy.(λz.z) y) w⟧        x := (λz.z)
+->β ⟦(λz.z) w⟧               y := w
+->β w                        z := w
+```
+
+Fire the inner redex `(λz.z) y` first instead, and the middle line changes but the answer does not:
+
+```text
+    ⟦(λx.λy.x y) (λz.z)⟧ w
+->β (λy.⟦(λz.z) y⟧) w        x := (λz.z)
+->β ⟦(λy.y) w⟧               z := y
+->β w                        y := w
+```
+
+That is the Church-Rosser theorem in one example: when two orders of reduction both finish, they finish at the same normal form.
+
+**I applied to I, and K I.**  `K I` takes two arguments and returns the second, which is why it is called the Kite in *Lambda Calculus II*:
+
+```text
+    ⟦(λx.x) (λx.x)⟧
+->β λx.x              x := (λx.x)
+```
+
+```text
+    K I a b
+=   ⟦(λx.λy.x) I⟧ a b   unfold K
+->β ⟦(λy.I) a⟧ b        x := I
+->β I b                 y := a, thrown away
+=   ⟦(λx.x) b⟧          unfold I
+->β b                   x := b
+```
+
+**When the order decides whether you finish.**  `K I Ω` gives its second argument, `Ω`, to a function that throws it away.  Normal order, leftmost-outermost, makes the calls first:
+
+```text
+    ⟦(λx.λy.x) (λz.z)⟧ ((λw.w w) (λw.w w))
+->β ⟦(λy.λz.z) ((λw.w w) (λw.w w))⟧          x := (λz.z)
+->β λz.z                                     y := ((λw.w w) (λw.w w)), thrown away
+```
+
+Applicative order, leftmost-innermost, which is what Python and Scheme do, must reduce the argument `Ω` before the second call, and `Ω` reduces to itself forever:
+
+```text
+    ⟦(λx.λy.x) (λz.z)⟧ ((λw.w w) (λw.w w))
+->β (λy.λz.z) ⟦(λw.w w) (λw.w w)⟧            x := (λz.z)
+->β (λy.λz.z) ⟦(λw.w w) (λw.w w)⟧            w := (λw.w w)
+->β (λy.λz.z) ⟦(λw.w w) (λw.w w)⟧            w := (λw.w w)
+->β (λy.λz.z) ((λw.w w) (λw.w w))            w := (λw.w w)
+```
+
+The order never changed the answer.  It changed whether there was one.
+
+---
+
 # Part III: Runnable Models
 
 ## Model 3: Beta Reduction Step Tracer

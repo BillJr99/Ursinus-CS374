@@ -283,6 +283,91 @@ for p in (FALSE, TRUE):
 
 These definitions follow Kate Morley's [Boolean logic in the lambda calculus](https://web.archive.org/web/20210302223731/https://code.iamkate.com/lambda-calculus/boolean-logic/).
 
+### Worked: IF and NOT, One Redex per Line
+
+How to read these.  `=` means the same term written differently (a name such as `TRUE` unfolded into its definition); `=α` means the same term with a bound name renamed; `->β` is exactly one beta step, and the redex it fires is marked ⟦ ⟧ on the line above it.  The substitution is written on the right, and "thrown away" means the parameter does not occur in the body, so the argument disappears without being reduced.  Every block was checked by a reducer, and the site checks re-check them on every push.  These blocks write TRUE as `λa.λb.a` and FALSE as `λa.λb.b`, the lab's names; they are the same terms as `λx.λy.x` and `λx.λy.y` above, and `IF = λb.λt.λe. b t e`.
+
+`IF` does nothing but hand the two branches to the boolean:
+
+```text
+    IF TRUE u v
+=   ⟦(λb.λt.λe.b t e) TRUE⟧ u v   unfold IF
+->β ⟦(λt.λe.TRUE t e) u⟧ v        b := TRUE
+->β ⟦(λe.TRUE u e) v⟧             t := u
+->β TRUE u v                      e := v
+=   ⟦(λa.λb.a) u⟧ v               unfold TRUE
+->β ⟦(λb.u) v⟧                    a := u
+->β u                             b := v, thrown away
+```
+
+```text
+    IF FALSE u v
+=   ⟦(λb.λt.λe.b t e) FALSE⟧ u v   unfold IF
+->β ⟦(λt.λe.FALSE t e) u⟧ v        b := FALSE
+->β ⟦(λe.FALSE u e) v⟧             t := u
+->β FALSE u v                      e := v
+=   ⟦(λa.λb.b) u⟧ v                unfold FALSE
+->β ⟦(λb.b) v⟧                     a := u, thrown away
+->β v                              b := v
+```
+
+`NOT FALSE`, every step.  Substituting `FALSE` for `b` in `b FALSE TRUE` gives `FALSE FALSE TRUE`, and the leftmost `FALSE` picks its second argument:
+
+```text
+    NOT FALSE
+=   ⟦(λb.b FALSE TRUE) FALSE⟧   unfold NOT
+->β FALSE FALSE TRUE            b := FALSE
+=   ⟦(λa.λb.b) FALSE⟧ TRUE      unfold FALSE
+->β ⟦(λb.b) TRUE⟧               a := FALSE, thrown away
+->β TRUE                        b := TRUE
+```
+
+**The branch that must not run.**  Here the else branch is `Ω`, which never stops.  In normal order the call is made first, `TRUE` throws `Ω` away, and `Ω` never takes a step:
+
+```text
+    IF TRUE a Ω
+=   ⟦(λb.λt.λe.b t e) TRUE⟧ a Ω   unfold IF
+->β ⟦(λt.λe.TRUE t e) a⟧ Ω        b := TRUE
+->β ⟦(λe.TRUE a e) Ω⟧             t := a
+->β TRUE a Ω                      e := Ω
+=   ⟦(λc.λb.c) a⟧ Ω               unfold TRUE (bound names written c)
+->β ⟦(λb.a) Ω⟧                    c := a
+->β a                             b := Ω, thrown away
+```
+
+Scheme and Python evaluate every argument before the call, so a Church `TRUE` in Scheme runs both branches.  That is why `if` in Scheme is a special form and not a function (CTQ 4.2 of *Calculator with Variables*).  The two `display` calls in the first line may print in either order, since Scheme leaves the order of argument evaluation unspecified:
+
+```scheme
+(define TRUE (lambda (a) (lambda (b) a)))
+(display ((TRUE (begin (display "then ") 1)) (begin (display "else ") 2)))   ; then else 1
+(display (if #t (begin (display "then ") 1) (begin (display "else ") 2)))    ; then 1
+```
+
+The same encodings in Scheme, one argument per call as in the calculus:
+
+```scheme
+(define TRUE  (lambda (a) (lambda (b) a)))
+(define FALSE (lambda (a) (lambda (b) b)))
+(define NOT   (lambda (b) ((b FALSE) TRUE)))
+(define AND   (lambda (p) (lambda (q) ((p q) p))))
+(define OR    (lambda (p) (lambda (q) ((p p) q))))
+(define (show-bool b) ((b 'TRUE) 'FALSE))
+
+(display (show-bool ((AND TRUE) FALSE))) (newline)   ; FALSE
+(display (show-bool ((OR FALSE) TRUE)))  (newline)   ; TRUE
+(display (show-bool (NOT TRUE)))         (newline)   ; FALSE
+
+(define ZERO (lambda (f) (lambda (x) x)))
+(define SUCC (lambda (n) (lambda (f) (lambda (x) (f ((n f) x))))))
+(define PLUS (lambda (m) (lambda (n) (lambda (f) (lambda (x) ((m f) ((n f) x)))))))
+(define ONE (SUCC ZERO))
+(define TWO (SUCC ONE))
+(define (to-int n) ((n (lambda (k) (+ k 1))) 0))
+
+(display (to-int (SUCC ONE)))       (newline)   ; 2
+(display (to-int ((PLUS ONE) TWO))) (newline)   ; 3
+```
+
 ## Model 2: Prove the Logic
 
 ### Critical Thinking Questions
@@ -372,6 +457,75 @@ PLUS TWO THREE
 Count the `f`s at each stage: `THREE f x` contributes three, and `TWO f` wraps two more around them.  Addition of Church numerals is function composition, counted.  You get `m + n` applications of `f` because you applied `f` `n` times and then `m` more times to the result.  Nothing was added; things were nested.
 
 Try `MULT THREE TWO = THREE (PLUS TWO) ZERO` on your own with the same method, and watch why it gives six.  `PLUS TWO` is "add two" treated as a single function, and `THREE` applies that function three times, starting from zero.
+
+### Worked: PLUS, ISZERO and MULT, One Redex per Line
+
+How to read these.  `=` means the same term written differently (a name such as `TRUE` unfolded into its definition); `=α` means the same term with a bound name renamed; `->β` is exactly one beta step, and the redex it fires is marked ⟦ ⟧ on the line above it.  The substitution is written on the right, and "thrown away" means the parameter does not occur in the body, so the argument disappears without being reduced.  Every block was checked by a reducer, and the site checks re-check them on every push.  When a numeral is unfolded inside a term that already uses `f` and `x`, its own bound names are written `g` and `y`, so nothing looks captured.
+
+`PLUS ONE TWO`, one f from ONE wrapped around two from TWO:
+
+```text
+    PLUS ONE TWO
+=   ⟦(λm.λn.λf.λx.m f (n f x)) ONE⟧ TWO   unfold PLUS
+->β ⟦(λn.λf.λx.ONE f (n f x)) TWO⟧        m := ONE
+->β λf.λx.ONE f (TWO f x)                 n := TWO
+=   λf.λx.⟦(λg.λy.g y) f⟧ (TWO f x)       unfold ONE (bound names written g, y)
+->β λf.λx.⟦(λy.f y) (TWO f x)⟧            g := f
+->β λf.λx.f (TWO f x)                     y := (TWO f x)
+=   λf.λx.f (⟦(λg.λy.g (g y)) f⟧ x)       unfold TWO (bound names written g, y)
+->β λf.λx.f ⟦(λy.f (f y)) x⟧              g := f
+->β λf.λx.f (f (f x))                     y := x
+```
+
+`ISZERO` hands the numeral a function that always answers FALSE, and TRUE to start from.  Zero applications leave TRUE; one or more replace it:
+
+```text
+    ISZERO ZERO
+=   ⟦(λn.n (λz.FALSE) TRUE) ZERO⟧   unfold ISZERO
+->β ZERO (λz.FALSE) TRUE            n := ZERO
+=   ⟦(λf.λx.x) (λz.FALSE)⟧ TRUE     unfold ZERO
+->β ⟦(λx.x) TRUE⟧                   f := (λz.FALSE), thrown away
+->β TRUE                            x := TRUE
+```
+
+```text
+    ISZERO ONE
+=   ⟦(λn.n (λz.FALSE) TRUE) ONE⟧    unfold ISZERO
+->β ONE (λz.FALSE) TRUE             n := ONE
+=   ⟦(λf.λx.f x) (λz.FALSE)⟧ TRUE   unfold ONE
+->β ⟦(λx.(λz.FALSE) x) TRUE⟧        f := (λz.FALSE)
+->β ⟦(λz.FALSE) TRUE⟧               x := TRUE
+->β FALSE                           z := TRUE, thrown away
+```
+
+`MULT TWO THREE` with this section's `MULT = λm.λn. m (PLUS n) ZERO`: `TWO` applies `(PLUS THREE)` twice to `ZERO`, and each `PLUS THREE` puts three more f's on top.  Sixteen steps, ending at SIX:
+
+```text
+    MULT TWO THREE
+=   ⟦(λm.λn.m (PLUS n) ZERO) TWO⟧ THREE                            unfold MULT
+->β ⟦(λn.TWO (PLUS n) ZERO) THREE⟧                                 m := TWO
+->β TWO (PLUS THREE) ZERO                                          n := THREE
+=   ⟦(λf.λx.f (f x)) (PLUS THREE)⟧ ZERO                            unfold TWO
+->β ⟦(λx.PLUS THREE (PLUS THREE x)) ZERO⟧                          f := (PLUS THREE)
+->β PLUS THREE (PLUS THREE ZERO)                                   x := ZERO
+=   ⟦(λm.λn.λf.λx.m f (n f x)) THREE⟧ (PLUS THREE ZERO)            unfold PLUS
+->β ⟦(λn.λf.λx.THREE f (n f x)) (PLUS THREE ZERO)⟧                 m := THREE
+->β λf.λx.THREE f (PLUS THREE ZERO f x)                            n := (PLUS THREE ZERO)
+=   λf.λx.⟦(λg.λy.g (g (g y))) f⟧ (PLUS THREE ZERO f x)            unfold THREE (bound names written g, y)
+->β λf.λx.⟦(λy.f (f (f y))) (PLUS THREE ZERO f x)⟧                 g := f
+->β λf.λx.f (f (f (PLUS THREE ZERO f x)))                          y := (PLUS THREE ZERO f x)
+=   λf.λx.f (f (f (⟦(λm.λn.λg.λy.m g (n g y)) THREE⟧ ZERO f x)))   unfold PLUS (bound names written g, y)
+->β λf.λx.f (f (f (⟦(λn.λg.λy.THREE g (n g y)) ZERO⟧ f x)))        m := THREE
+->β λf.λx.f (f (f (⟦(λg.λy.THREE g (ZERO g y)) f⟧ x)))             n := ZERO
+->β λf.λx.f (f (f ⟦(λy.THREE f (ZERO f y)) x⟧))                    g := f
+->β λf.λx.f (f (f (THREE f (ZERO f x))))                           y := x
+=   λf.λx.f (f (f (⟦(λg.λy.g (g (g y))) f⟧ (ZERO f x))))           unfold THREE (bound names written g, y)
+->β λf.λx.f (f (f ⟦(λy.f (f (f y))) (ZERO f x)⟧))                  g := f
+->β λf.λx.f (f (f (f (f (f (ZERO f x))))))                         y := (ZERO f x)
+=   λf.λx.f (f (f (f (f (f (⟦(λg.λy.y) f⟧ x))))))                  unfold ZERO (bound names written g, y)
+->β λf.λx.f (f (f (f (f (f ⟦(λy.y) x⟧)))))                         g := f, thrown away
+->β λf.λx.f (f (f (f (f (f x)))))                                  y := x
+```
 
 **Decode helper, "peek inside" a Church numeral:**
 
@@ -901,6 +1055,114 @@ print(f"3 - 4 = {church_to_int(MINUS(THREE)(FOUR))}")   # 0 (floored)
 
 > **CTQ 8.3** You now have booleans, conditionals, numerals, arithmetic, and pairs.  What other data structures (lists, trees) could you build from Church pairs?  Sketch the encoding for a two-element list [a, b].
 
+### Worked: FST, SND and PRED, One Redex per Line
+
+How to read these.  `=` means the same term written differently (a name such as `TRUE` unfolded into its definition); `=α` means the same term with a bound name renamed; `->β` is exactly one beta step, and the redex it fires is marked ⟦ ⟧ on the line above it.  The substitution is written on the right, and "thrown away" means the parameter does not occur in the body, so the argument disappears without being reduced.  Every block was checked by a reducer, and the site checks re-check them on every push.  These blocks write the pair as `PAIR = λx.λy.λs. s x y` (exercise 1's `λa.λb.λf. f a b` with other names), `FST = λp. p TRUE`, `SND = λp. p FALSE`, and, from the cell above, `SHIFT = λp. PAIR (SUCC (FST p)) (FST p)` and `PRED = λn. SND (n SHIFT (PAIR ZERO ZERO))`.
+
+```text
+    FST (PAIR u v)
+=   ⟦(λp.p TRUE) (PAIR u v)⟧      unfold FST
+->β PAIR u v TRUE                 p := (PAIR u v)
+=   ⟦(λx.λy.λs.s x y) u⟧ v TRUE   unfold PAIR
+->β ⟦(λy.λs.s u y) v⟧ TRUE        x := u
+->β ⟦(λs.s u v) TRUE⟧             y := v
+->β TRUE u v                      s := TRUE
+=   ⟦(λa.λb.a) u⟧ v               unfold TRUE
+->β ⟦(λb.u) v⟧                    a := u
+->β u                             b := v, thrown away
+```
+
+```text
+    SND (PAIR u v)
+=   ⟦(λp.p FALSE) (PAIR u v)⟧      unfold SND
+->β PAIR u v FALSE                 p := (PAIR u v)
+=   ⟦(λx.λy.λs.s x y) u⟧ v FALSE   unfold PAIR
+->β ⟦(λy.λs.s u y) v⟧ FALSE        x := u
+->β ⟦(λs.s u v) FALSE⟧             y := v
+->β FALSE u v                      s := FALSE
+=   ⟦(λa.λb.b) u⟧ v                unfold FALSE
+->β ⟦(λb.b) v⟧                     a := u, thrown away
+->β v                              b := v
+```
+
+`PRED ONE`.  One shift turns `(0, 0)` into `(1, 0)`, and `SND` keeps the 0.  Normal order never computes the first half of that pair, because `SND` throws it away:
+
+```text
+    PRED ONE
+=   ⟦(λn.SND (n SHIFT (PAIR ZERO ZERO))) ONE⟧                                 unfold PRED
+->β SND (ONE SHIFT (PAIR ZERO ZERO))                                          n := ONE
+=   ⟦(λp.p FALSE) (ONE SHIFT (PAIR ZERO ZERO))⟧                               unfold SND
+->β ONE SHIFT (PAIR ZERO ZERO) FALSE                                          p := (ONE SHIFT (PAIR ZERO ZERO))
+=   ⟦(λf.λx.f x) SHIFT⟧ (PAIR ZERO ZERO) FALSE                                unfold ONE
+->β ⟦(λx.SHIFT x) (PAIR ZERO ZERO)⟧ FALSE                                     f := SHIFT
+->β SHIFT (PAIR ZERO ZERO) FALSE                                              x := (PAIR ZERO ZERO)
+=   ⟦(λp.PAIR (SUCC (FST p)) (FST p)) (PAIR ZERO ZERO)⟧ FALSE                 unfold SHIFT
+->β PAIR (SUCC (FST (PAIR ZERO ZERO))) (FST (PAIR ZERO ZERO)) FALSE           p := (PAIR ZERO ZERO)
+=   ⟦(λx.λy.λs.s x y) (SUCC (FST (PAIR ZERO ZERO)))⟧ (FST (PAIR ZERO ZERO)) FALSE   unfold PAIR
+->β ⟦(λy.λs.s (SUCC (FST (PAIR ZERO ZERO))) y) (FST (PAIR ZERO ZERO))⟧ FALSE   x := (SUCC (FST (PAIR ZERO ZERO)))
+->β ⟦(λs.s (SUCC (FST (PAIR ZERO ZERO))) (FST (PAIR ZERO ZERO))) FALSE⟧       y := (FST (PAIR ZERO ZERO))
+->β FALSE (SUCC (FST (PAIR ZERO ZERO))) (FST (PAIR ZERO ZERO))                s := FALSE
+=   ⟦(λa.λb.b) (SUCC (FST (PAIR ZERO ZERO)))⟧ (FST (PAIR ZERO ZERO))          unfold FALSE
+->β ⟦(λb.b) (FST (PAIR ZERO ZERO))⟧                                           a := (SUCC (FST (PAIR ZERO ZERO))), thrown away
+->β FST (PAIR ZERO ZERO)                                                      b := (FST (PAIR ZERO ZERO))
+=   ⟦(λp.p TRUE) (PAIR ZERO ZERO)⟧                                            unfold FST
+->β PAIR ZERO ZERO TRUE                                                       p := (PAIR ZERO ZERO)
+=   ⟦(λx.λy.λs.s x y) ZERO⟧ ZERO TRUE                                         unfold PAIR
+->β ⟦(λy.λs.s ZERO y) ZERO⟧ TRUE                                              x := ZERO
+->β ⟦(λs.s ZERO ZERO) TRUE⟧                                                   y := ZERO
+->β TRUE ZERO ZERO                                                            s := TRUE
+=   ⟦(λa.λb.a) ZERO⟧ ZERO                                                     unfold TRUE
+->β ⟦(λb.ZERO) ZERO⟧                                                          a := ZERO
+->β ZERO                                                                      b := ZERO, thrown away
+```
+
+`PRED TWO`.  Two shifts give `(2, 1)`; only the half that `SND` keeps is ever computed, and it ends at ONE:
+
+```text
+    PRED TWO
+=   ⟦(λn.SND (n SHIFT (PAIR ZERO ZERO))) TWO⟧                                 unfold PRED
+->β SND (TWO SHIFT (PAIR ZERO ZERO))                                          n := TWO
+=   ⟦(λp.p FALSE) (TWO SHIFT (PAIR ZERO ZERO))⟧                               unfold SND
+->β TWO SHIFT (PAIR ZERO ZERO) FALSE                                          p := (TWO SHIFT (PAIR ZERO ZERO))
+=   ⟦(λf.λx.f (f x)) SHIFT⟧ (PAIR ZERO ZERO) FALSE                            unfold TWO
+->β ⟦(λx.SHIFT (SHIFT x)) (PAIR ZERO ZERO)⟧ FALSE                             f := SHIFT
+->β SHIFT (SHIFT (PAIR ZERO ZERO)) FALSE                                      x := (PAIR ZERO ZERO)
+=   ⟦(λp.PAIR (SUCC (FST p)) (FST p)) (SHIFT (PAIR ZERO ZERO))⟧ FALSE         unfold SHIFT
+->β PAIR (SUCC (FST (SHIFT (PAIR ZERO ZERO)))) (FST (SHIFT (PAIR ZERO ZERO))) FALSE   p := (SHIFT (PAIR ZERO ZERO))
+=   ⟦(λx.λy.λs.s x y) (SUCC (FST (SHIFT (PAIR ZERO ZERO))))⟧ (FST (SHIFT (PAIR ZERO ZERO))) FALSE   unfold PAIR
+->β ⟦(λy.λs.s (SUCC (FST (SHIFT (PAIR ZERO ZERO)))) y) (FST (SHIFT (PAIR ZERO ZERO)))⟧ FALSE   x := (SUCC (FST (SHIFT (PAIR ZERO ZERO))))
+->β ⟦(λs.s (SUCC (FST (SHIFT (PAIR ZERO ZERO)))) (FST (SHIFT (PAIR ZERO ZERO)))) FALSE⟧   y := (FST (SHIFT (PAIR ZERO ZERO)))
+->β FALSE (SUCC (FST (SHIFT (PAIR ZERO ZERO)))) (FST (SHIFT (PAIR ZERO ZERO)))   s := FALSE
+=   ⟦(λa.λb.b) (SUCC (FST (SHIFT (PAIR ZERO ZERO))))⟧ (FST (SHIFT (PAIR ZERO ZERO)))   unfold FALSE
+->β ⟦(λb.b) (FST (SHIFT (PAIR ZERO ZERO)))⟧                                   a := (SUCC (FST (SHIFT (PAIR ZERO ZERO)))), thrown away
+->β FST (SHIFT (PAIR ZERO ZERO))                                              b := (FST (SHIFT (PAIR ZERO ZERO)))
+=   ⟦(λp.p TRUE) (SHIFT (PAIR ZERO ZERO))⟧                                    unfold FST
+->β SHIFT (PAIR ZERO ZERO) TRUE                                               p := (SHIFT (PAIR ZERO ZERO))
+=   ⟦(λp.PAIR (SUCC (FST p)) (FST p)) (PAIR ZERO ZERO)⟧ TRUE                  unfold SHIFT
+->β PAIR (SUCC (FST (PAIR ZERO ZERO))) (FST (PAIR ZERO ZERO)) TRUE            p := (PAIR ZERO ZERO)
+=   ⟦(λx.λy.λs.s x y) (SUCC (FST (PAIR ZERO ZERO)))⟧ (FST (PAIR ZERO ZERO)) TRUE   unfold PAIR
+->β ⟦(λy.λs.s (SUCC (FST (PAIR ZERO ZERO))) y) (FST (PAIR ZERO ZERO))⟧ TRUE   x := (SUCC (FST (PAIR ZERO ZERO)))
+->β ⟦(λs.s (SUCC (FST (PAIR ZERO ZERO))) (FST (PAIR ZERO ZERO))) TRUE⟧        y := (FST (PAIR ZERO ZERO))
+->β TRUE (SUCC (FST (PAIR ZERO ZERO))) (FST (PAIR ZERO ZERO))                 s := TRUE
+=   ⟦(λa.λb.a) (SUCC (FST (PAIR ZERO ZERO)))⟧ (FST (PAIR ZERO ZERO))          unfold TRUE
+->β ⟦(λb.SUCC (FST (PAIR ZERO ZERO))) (FST (PAIR ZERO ZERO))⟧                 a := (SUCC (FST (PAIR ZERO ZERO)))
+->β SUCC (FST (PAIR ZERO ZERO))                                               b := (FST (PAIR ZERO ZERO)), thrown away
+=   ⟦(λn.λf.λx.f (n f x)) (FST (PAIR ZERO ZERO))⟧                             unfold SUCC
+->β λf.λx.f (FST (PAIR ZERO ZERO) f x)                                        n := (FST (PAIR ZERO ZERO))
+=   λf.λx.f (⟦(λp.p TRUE) (PAIR ZERO ZERO)⟧ f x)                              unfold FST
+->β λf.λx.f (PAIR ZERO ZERO TRUE f x)                                         p := (PAIR ZERO ZERO)
+=   λf.λx.f (⟦(λz.λy.λs.s z y) ZERO⟧ ZERO TRUE f x)                           unfold PAIR (bound names written z)
+->β λf.λx.f (⟦(λy.λs.s ZERO y) ZERO⟧ TRUE f x)                                z := ZERO
+->β λf.λx.f (⟦(λs.s ZERO ZERO) TRUE⟧ f x)                                     y := ZERO
+->β λf.λx.f (TRUE ZERO ZERO f x)                                              s := TRUE
+=   λf.λx.f (⟦(λa.λb.a) ZERO⟧ ZERO f x)                                       unfold TRUE
+->β λf.λx.f (⟦(λb.ZERO) ZERO⟧ f x)                                            a := ZERO
+->β λf.λx.f (ZERO f x)                                                        b := ZERO, thrown away
+=   λf.λx.f (⟦(λg.λy.y) f⟧ x)                                                 unfold ZERO (bound names written g, y)
+->β λf.λx.f ⟦(λy.y) x⟧                                                        g := f, thrown away
+->β λf.λx.f x                                                                 y := x
+```
+
 Recap: a pair is a function holding two values and waiting for a selector, and the selectors are the booleans you already built.  The predecessor works by shifting a pair `n` times from `(0,0)` and keeping the second element, which lags one step behind.
 
 ---
@@ -960,6 +1222,113 @@ Y f  ->β* f (W W)
 Each arrow wraps one more $f$ around the same self-applying core.  Nothing decides to stop, and nothing ever will: the term has no normal form.  What stops is the computation, when some $f$ finally ignores the argument it was handed because `ISZERO n` selected the base case.  That distinction is real and useful: a divergent term can compute a terminating function, as long as evaluation never demands the divergent part.
 
 > **Watch out!**  "$\textbf{Y}$ has no normal form" and "$\textbf{Y}\, f$ never terminates" are different claims, and only the first is true.  Under normal-order reduction, `Y fact-gen 3` gets to 6 in finitely many steps, because the base case discards the unexpanded remainder before it is ever needed.
+
+### Worked: Recursion That Stops, One Redex per Line
+
+How to read these.  `=` means the same term written differently (a name such as `TRUE` unfolded into its definition); `=α` means the same term with a bound name renamed; `->β` is exactly one beta step, and the redex it fires is marked ⟦ ⟧ on the line above it.  The substitution is written on the right, and "thrown away" means the parameter does not occur in the body, so the argument disappears without being reduced.  Every block was checked by a reducer, and the site checks re-check them on every push.
+
+The smallest generator that stops is one that ignores its argument.  `K a` throws away whatever it is handed, so the self-application is built once and then discarded:
+
+```text
+    Y (K a)
+=   ⟦(λf.(λx.f (x x)) (λx.f (x x))) (K a)⟧          unfold Y
+->β ⟦(λx.K a (x x)) (λx.K a (x x))⟧                 f := (K a)
+->β K a ((λx.K a (x x)) (λx.K a (x x)))             x := (λx.K a (x x))
+=   ⟦(λz.λy.z) a⟧ ((λx.K a (x x)) (λx.K a (x x)))   unfold K (bound names written z)
+->β ⟦(λy.a) ((λx.K a (x x)) (λx.K a (x x)))⟧        z := a
+->β a                                               y := ((λx.K a (x x)) (λx.K a (x x))), thrown away
+```
+
+Now the factorial from Part IV, in the calculus, with `Y` in place of `Z` (in normal order `Y` works):
+
+```text
+G    = λr.λn. IF (ISZERO n) ONE (MULT n (r (PRED n)))
+FACT = Y G
+W    = λx. G (x x)            so  Y G  ->β  W W
+```
+
+`FACT ZERO`.  `ISZERO ZERO` is TRUE, TRUE picks ONE, and the whole recursive call is thrown away without one step of its own:
+
+```text
+    FACT ZERO
+=   Y G ZERO                                                             unfold FACT
+=   ⟦(λf.(λx.f (x x)) (λx.f (x x))) G⟧ ZERO                              unfold Y
+->β W W ZERO                                                             f := G; write W for λx.G (x x)
+=   ⟦(λx.G (x x)) W⟧ ZERO                                                unfold W
+->β G (W W) ZERO                                                         x := W
+=   ⟦(λr.λn.IF (ISZERO n) ONE (MULT n (r (PRED n)))) (W W)⟧ ZERO         unfold G
+->β ⟦(λn.IF (ISZERO n) ONE (MULT n (W W (PRED n)))) ZERO⟧                r := (W W)
+->β IF (ISZERO ZERO) ONE (MULT ZERO (W W (PRED ZERO)))                   n := ZERO
+=   ⟦(λb.λt.λe.b t e) (ISZERO ZERO)⟧ ONE (MULT ZERO (W W (PRED ZERO)))   unfold IF
+->β ⟦(λt.λe.ISZERO ZERO t e) ONE⟧ (MULT ZERO (W W (PRED ZERO)))          b := (ISZERO ZERO)
+->β ⟦(λe.ISZERO ZERO ONE e) (MULT ZERO (W W (PRED ZERO)))⟧               t := ONE
+->β ISZERO ZERO ONE (MULT ZERO (W W (PRED ZERO)))                        e := (MULT ZERO (W W (PRED ZERO)))
+=   ⟦(λn.n (λz.FALSE) TRUE) ZERO⟧ ONE (MULT ZERO (W W (PRED ZERO)))      unfold ISZERO
+->β ZERO (λz.FALSE) TRUE ONE (MULT ZERO (W W (PRED ZERO)))               n := ZERO
+=   ⟦(λf.λx.x) (λz.FALSE)⟧ TRUE ONE (MULT ZERO (W W (PRED ZERO)))        unfold ZERO
+->β ⟦(λx.x) TRUE⟧ ONE (MULT ZERO (W W (PRED ZERO)))                      f := (λz.FALSE), thrown away
+->β TRUE ONE (MULT ZERO (W W (PRED ZERO)))                               x := TRUE
+=   ⟦(λa.λb.a) ONE⟧ (MULT ZERO (W W (PRED ZERO)))                        unfold TRUE
+->β ⟦(λb.ONE) (MULT ZERO (W W (PRED ZERO)))⟧                             a := ONE
+->β ONE                                                                  b := (MULT ZERO (W W (PRED ZERO))), thrown away
+```
+
+`FACT ONE`.  The recursion unfolds exactly once: the `W W` that appears inside `λf.λx.` is the recursive call on `PRED ONE`, and its own `IF` finds `ISZERO (PRED ONE)` true, so it gives ONE and throws its own recursive call away.  The two `->>` lines each stand for a reduction worked in full earlier on this page (`ISZERO ONE` in Part III, `PRED ONE` in the pairs extension):
+
+```text
+    FACT ONE
+=   Y G ONE                                                                   unfold FACT
+=   ⟦(λf.(λx.f (x x)) (λx.f (x x))) G⟧ ONE                                    unfold Y
+->β W W ONE                                                                   f := G; write W for λx.G (x x)
+=   ⟦(λx.G (x x)) W⟧ ONE                                                      unfold W
+->β G (W W) ONE                                                               x := W
+=   ⟦(λr.λn.IF (ISZERO n) ONE (MULT n (r (PRED n)))) (W W)⟧ ONE               unfold G
+->β ⟦(λn.IF (ISZERO n) ONE (MULT n (W W (PRED n)))) ONE⟧                      r := (W W)
+->β IF (ISZERO ONE) ONE (MULT ONE (W W (PRED ONE)))                           n := ONE
+=   ⟦(λb.λt.λe.b t e) (ISZERO ONE)⟧ ONE (MULT ONE (W W (PRED ONE)))           unfold IF
+->β ⟦(λt.λe.ISZERO ONE t e) ONE⟧ (MULT ONE (W W (PRED ONE)))                  b := (ISZERO ONE)
+->β ⟦(λe.ISZERO ONE ONE e) (MULT ONE (W W (PRED ONE)))⟧                       t := ONE
+->β ⟦ISZERO ONE⟧ ONE (MULT ONE (W W (PRED ONE)))                              e := (MULT ONE (W W (PRED ONE)))
+->> FALSE ONE (MULT ONE (W W (PRED ONE)))                                     ISZERO ONE ->> FALSE, worked in full in Part III
+=   ⟦(λa.λb.b) ONE⟧ (MULT ONE (W W (PRED ONE)))                               unfold FALSE
+->β ⟦(λb.b) (MULT ONE (W W (PRED ONE)))⟧                                      a := ONE, thrown away
+->β MULT ONE (W W (PRED ONE))                                                 b := (MULT ONE (W W (PRED ONE)))
+=   ⟦(λm.λn.m (PLUS n) ZERO) ONE⟧ (W W (PRED ONE))                            unfold MULT
+->β ⟦(λn.ONE (PLUS n) ZERO) (W W (PRED ONE))⟧                                 m := ONE
+->β ONE (PLUS (W W (PRED ONE))) ZERO                                          n := (W W (PRED ONE))
+=   ⟦(λf.λx.f x) (PLUS (W W (PRED ONE)))⟧ ZERO                                unfold ONE
+->β ⟦(λx.PLUS (W W (PRED ONE)) x) ZERO⟧                                       f := (PLUS (W W (PRED ONE)))
+->β PLUS (W W (PRED ONE)) ZERO                                                x := ZERO
+=   ⟦(λm.λn.λf.λx.m f (n f x)) (W W (PRED ONE))⟧ ZERO                         unfold PLUS
+->β ⟦(λn.λf.λx.W W (PRED ONE) f (n f x)) ZERO⟧                                m := (W W (PRED ONE))
+->β λf.λx.W W (PRED ONE) f (ZERO f x)                                         n := ZERO
+=   λf.λx.⟦(λy.G (y y)) W⟧ (PRED ONE) f (ZERO f x)                            unfold W (bound names written y)
+->β λf.λx.G (W W) (PRED ONE) f (ZERO f x)                                     y := W
+=   λf.λx.⟦(λr.λn.IF (ISZERO n) ONE (MULT n (r (PRED n)))) (W W)⟧ (PRED ONE) f (ZERO f x)   unfold G
+->β λf.λx.⟦(λn.IF (ISZERO n) ONE (MULT n (W W (PRED n)))) (PRED ONE)⟧ f (ZERO f x)   r := (W W)
+->β λf.λx.IF (ISZERO (PRED ONE)) ONE (MULT (PRED ONE) (W W (PRED (PRED ONE)))) f (ZERO f x)   n := (PRED ONE)
+=   λf.λx.⟦(λb.λt.λe.b t e) (ISZERO (PRED ONE))⟧ ONE (MULT (PRED ONE) (W W (PRED (PRED ONE)))) f (ZERO f x)   unfold IF
+->β λf.λx.⟦(λt.λe.ISZERO (PRED ONE) t e) ONE⟧ (MULT (PRED ONE) (W W (PRED (PRED ONE)))) f (ZERO f x)   b := (ISZERO (PRED ONE))
+->β λf.λx.⟦(λe.ISZERO (PRED ONE) ONE e) (MULT (PRED ONE) (W W (PRED (PRED ONE))))⟧ f (ZERO f x)   t := ONE
+->β λf.λx.ISZERO (PRED ONE) ONE (MULT (PRED ONE) (W W (PRED (PRED ONE)))) f (ZERO f x)   e := (MULT (PRED ONE) (W W (PRED (PRED ONE))))
+=   λf.λx.⟦(λn.n (λz.FALSE) TRUE) (PRED ONE)⟧ ONE (MULT (PRED ONE) (W W (PRED (PRED ONE)))) f (ZERO f x)   unfold ISZERO
+->β λf.λx.⟦PRED ONE⟧ (λz.FALSE) TRUE ONE (MULT (PRED ONE) (W W (PRED (PRED ONE)))) f (ZERO f x)   n := (PRED ONE)
+->> λf.λx.ZERO (λz.FALSE) TRUE ONE (MULT (PRED ONE) (W W (PRED (PRED ONE)))) f (ZERO f x)   PRED ONE ->> ZERO, worked in full in the pairs extension
+=   λf.λx.⟦(λg.λy.y) (λz.FALSE)⟧ TRUE ONE (MULT (PRED ONE) (W W (PRED (PRED ONE)))) f (ZERO f x)   unfold ZERO (bound names written g, y)
+->β λf.λx.⟦(λy.y) TRUE⟧ ONE (MULT (PRED ONE) (W W (PRED (PRED ONE)))) f (ZERO f x)   g := (λz.FALSE), thrown away
+->β λf.λx.TRUE ONE (MULT (PRED ONE) (W W (PRED (PRED ONE)))) f (ZERO f x)     y := TRUE
+=   λf.λx.⟦(λa.λb.a) ONE⟧ (MULT (PRED ONE) (W W (PRED (PRED ONE)))) f (ZERO f x)   unfold TRUE
+->β λf.λx.⟦(λb.ONE) (MULT (PRED ONE) (W W (PRED (PRED ONE))))⟧ f (ZERO f x)   a := ONE
+->β λf.λx.ONE f (ZERO f x)                                                    b := (MULT (PRED ONE) (W W (PRED (PRED ONE)))), thrown away
+=   λf.λx.⟦(λg.λy.g y) f⟧ (ZERO f x)                                          unfold ONE (bound names written g, y)
+->β λf.λx.⟦(λy.f y) (ZERO f x)⟧                                               g := f
+->β λf.λx.f (ZERO f x)                                                        y := (ZERO f x)
+=   λf.λx.f (⟦(λg.λy.y) f⟧ x)                                                 unfold ZERO (bound names written g, y)
+->β λf.λx.f ⟦(λy.y) x⟧                                                        g := f, thrown away
+->β λf.λx.f x                                                                 y := x
+```
+
+The answer is ONE, one f in front of x.  Count what was never computed: `PRED (PRED ONE)` and every `MULT` past the first were thrown away before normal order reached them.
 
 ---
 
