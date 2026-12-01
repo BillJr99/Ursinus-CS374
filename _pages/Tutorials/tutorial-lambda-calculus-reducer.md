@@ -1867,3 +1867,101 @@ For each Python expression below, identify which bird (I, K, S, B, C, W, M, KI) 
 - Hindley, J. Roger and Jonathan P. Seldin.  *Lambda-Calculus and Combinators: An Introduction* (Cambridge UP, 2008).  Modern, rigorous, and accessible.
 - Turner, David.  "Another Algorithm for Bracket Abstraction."  *Journal of Symbolic Logic* 44(2), 1979.  The optimized bracket abstraction that compilers actually use, avoiding the SKI expansion explosion.
 - Tromp, John.  "Binary Lambda Calculus and Combinatory Logic."  *Randomness and Complexity* (World Scientific, 2007).  SK programs as bit strings; the smallest known universal computer.
+
+
+---
+
+### 15.  Running the Flock: JavaScript and Python Examples
+
+Section 11 showed the birds in Python.  The files below run the whole story in both languages, so that you can check every reduction in this tutorial against a program: the birds (I, K, KI, M, B, C, T, V, S), composition, Church booleans, Church numerals, pairs, and factorial through the Z combinator.  Run them with `python3 lambda.py` and `node lambda.js`: [`lambda.py`]({{ site.baseurl }}/files/examples/lambda/lambda.py), [`lambda.js`]({{ site.baseurl }}/files/examples/lambda/lambda.js).  For everyday lambdas (comprehensions, `map`, `filter`, `reduce`, `sorted` with a key, and the JavaScript array methods) see [`pythonic.py`]({{ site.baseurl }}/files/examples/lambda/pythonic.py) and [`arrays.js`]({{ site.baseurl }}/files/examples/lambda/arrays.js).
+
+The first lines of the JavaScript program are the birds as arrow functions, and the first lines of its output are the check that `S K K` acts as `I` and that `B = S (K S) K`:
+
+```javascript
+// lambda.js: the lambda calculus in JavaScript.  Run: node lambda.js
+// Every function takes exactly one argument (curried), as in the calculus.
+const log = (...a) => console.log(...a.map(x => (Array.isArray(x) ? "[" + x.join(", ") + "]" : x)));  // print arrays like Python lists
+
+log("=== Birds (combinators) ===");
+const I  = x => x;                          // Idiot:       I x = x
+const K  = x => y => x;                     // Kestrel:     K x y = x
+const KI = x => y => y;                     // Kite:        KI x y = y
+const M  = f => f(f);                       // Mockingbird: M f = f f
+const B  = f => g => x => f(g(x));          // Bluebird:    B f g x = f (g x)  (composition)
+const C  = f => a => b => f(b)(a);          // Cardinal:    C f a b = f b a   (flip)
+const T  = x => f => f(x);                  // Thrush:      T x f = f x
+const V  = a => b => f => f(a)(b);          // Vireo:       V a b f = f a b   (pair)
+const S  = f => g => x => f(x)(g(x));       // Starling:    S f g x = f x (g x)
+
+const inc = n => n + 1;
+const dbl = n => n * 2;
+const sub = a => b => a - b;
+
+log("I 7            =", I(7));
+log("K 1 2          =", K(1)(2));
+log("KI 1 2         =", KI(1)(2));
+```
+
+Expected output of the full program:
+
+```text
+=== Birds (combinators) ===
+I 7            = 7
+K 1 2          = 1
+KI 1 2         = 2
+M (f => 'f applied to itself') = f applied to itself
+B inc dbl 5    = 11   (inc (dbl 5))
+B dbl inc 5    = 12   (dbl (inc 5)), order matters
+C sub 1 10     = 9   (sub 10 1)
+T 5 inc        = 6
+V 1 2 K        = 1   (first of the pair)
+V 1 2 KI       = 2   (second of the pair)
+S K K 9        = 9   (S K K behaves as I)
+C K 1 2        = 2   (C K behaves as KI)
+B = S (K S) K  : true
+
+=== Composition ===
+compose(inc, dbl, inc)(5) = 13   (inc (dbl (inc 5)))
+twice(dbl)(3)             = 12
+M(twice)(dbl)(1)          = 16   (four doublings of 1)
+
+=== Church booleans ===
+NOT TRUE  = false
+NOT FALSE = true
+true  AND true  = true    true  OR true  = true
+true  AND false = false   true  OR false = true
+false AND true  = false   false OR true  = true
+false AND false = false   false OR false = false
+IF TRUE  'yes' 'no'  = yes
+IF FALSE 'yes' 'no'  = no
+lazy IF, the dead branch never runs: safe
+
+=== Church numerals ===
+ZERO..THREE      = [0, 1, 2, 3]
+ADD TWO THREE    = 5
+EXP TWO THREE    = 8   (2 to the 3)
+ISZERO ZERO      = true
+ISZERO THREE     = false
+fromInt(5)       = 5
+THREE as a string of f's: fff
+
+=== Pairs (the Vireo) and PRED ===
+FST (PAIR 'left' 'right') = left
+SND (PAIR 'left' 'right') = right
+PRED THREE       = 2
+PRED ZERO        = 0   (floors at zero)
+SUB (fromInt 5) THREE = 2
+
+=== Fixed points: Y loops in an eager language, Z works ===
+Y(factGen) -> RangeError: x(x) is evaluated before f is ever called
+factorial via Z, 0..6 = [1, 1, 2, 6, 24, 120, 720]
+factorial via Z, 10   = 3628800
+fib via Z, 0..10      = [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55]
+
+=== Counting with numerals ===
+count up to 5   = [0, 1, 2, 3, 4, 5]
+count down from 5 = [5, 4, 3, 2, 1, 0]
+count down with Z, no loop = [4, 3, 2, 1, 0]
+```
+
+Two traps to watch for.  First, `IF` built from Church booleans runs both branches in an eager language unless each branch is wrapped in a function.  Second, plain `Y` overflows the stack in JavaScript and Python (`x(x)` runs before `f` is ever called); `Z`, which wraps the self-application in `v => x(x)(v)`, does not.
