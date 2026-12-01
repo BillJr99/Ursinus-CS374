@@ -957,3 +957,323 @@ In your notebook: Church built this system in 1936 to study what "computable" me
 ---
 
 Up next: *Lambda Calculus II* builds booleans, numbers, and arithmetic from nothing but these functions.  Those Church encodings are the ones the Lambda Calculus lab asks you to reduce by hand.
+
+
+---
+
+# Part IV: Practical Lambdas in Python and JavaScript
+
+The `lambda` in the calculus and the `lambda` in Python are the same idea: an anonymous function.  This part shows what that is good for outside the theory: transforming, filtering and combining lists with a short function written right where it is needed.  The programs are in the course repository as [`pythonic.py`](https://www.billmongan.com/Ursinus-CS374-Fall2026/files/examples/lambda/pythonic.py) and [`arrays.js`](https://www.billmongan.com/Ursinus-CS374-Fall2026/files/examples/lambda/arrays.js).
+
+## Pythonic Lambdas
+
+List comprehensions, `map`, `filter`, `reduce`, `sorted` with `key=lambda`, `any` and `all`, and dictionary and set comprehensions.  Each comprehension is shown next to the `map` or `filter` form that means the same thing.  Watch the **Gotchas** section at the end: a lambda created in a loop captures the *variable*, not its value.
+
+```python
+# pythonic.py: practical lambdas, comprehensions and friends.  Run: python3 pythonic.py
+from functools import reduce
+
+nums  = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+words = ["pear", "fig", "banana", "kiwi", "apple", "plum"]
+
+print("=== Lambdas are anonymous functions ===")
+square = lambda x: x * x
+add    = lambda a, b: a + b
+print("square(7)    =", square(7))
+print("add(2, 3)    =", add(2, 3))
+print("(lambda x: x + 1)(41) =", (lambda x: x + 1)(41), " (call it on the spot)")
+print("curried add  =", (lambda a: lambda b: a + b)(2)(3), " (the calculus way: one argument at a time)")
+
+print()
+print("=== List comprehensions ===")
+print("squares          =", [n * n for n in nums])
+print("evens            =", [n for n in nums if n % 2 == 0])
+print("odd squares      =", [n * n for n in nums if n % 2 == 1])
+print("lengths          =", [len(w) for w in words])
+print("upper, long only =", [w.upper() for w in words if len(w) > 4])
+print("pairs (nested)   =", [(a, b) for a in (1, 2, 3) for b in "ab"])
+print("flatten          =", [x for row in [[1, 2], [3], [4, 5]] for x in row])
+print("if/else in expr  =", ["even" if n % 2 == 0 else "odd" for n in nums[:4]])
+
+print()
+print("=== map, filter, reduce with lambdas ===")
+print("map     =", list(map(lambda n: n * n, nums)))
+print("filter  =", list(filter(lambda n: n % 2 == 0, nums)))
+print("reduce sum     =", reduce(lambda acc, n: acc + n, nums))
+print("reduce product =", reduce(lambda acc, n: acc * n, nums[:5]))
+print("reduce max     =", reduce(lambda a, b: a if a > b else b, nums))
+print("map two lists  =", list(map(lambda a, b: a + b, [1, 2, 3], [10, 20, 30])))
+print("pipeline       =", reduce(lambda acc, n: acc + n,
+                                  map(lambda n: n * n, filter(lambda n: n % 2 == 0, nums))))
+print("same, as a generator expression =", sum(n * n for n in nums if n % 2 == 0))
+
+print()
+print("=== sorted, min, max with key=lambda ===")
+print("by length         =", sorted(words, key=lambda w: len(w)))
+print("by length, then a-z =", sorted(words, key=lambda w: (len(w), w)))
+print("longest first     =", sorted(words, key=lambda w: -len(w)))
+print("reverse=True      =", sorted(words, key=lambda w: w[-1], reverse=True), " (by last letter)")
+people = [("Ada", 36), ("Grace", 45), ("Alan", 41)]
+print("people by age     =", sorted(people, key=lambda p: p[1]))
+print("youngest          =", min(people, key=lambda p: p[1]))
+print("longest word      =", max(words, key=lambda w: len(w)))
+
+print()
+print("=== any, all ===")
+print("any even?         =", any(n % 2 == 0 for n in nums))
+print("all positive?     =", all(n > 0 for n in nums))
+print("all even?         =", all(n % 2 == 0 for n in nums))
+print("any word has 'z'? =", any("z" in w for w in words))
+print("empty any / all   =", any([]), all([]), " (all of nothing is True)")
+
+print()
+print("=== Dict and set comprehensions ===")
+print("word -> length    =", {w: len(w) for w in words})
+print("n -> n squared    =", {n: n * n for n in range(1, 6)})
+print("swap keys/values  =", {v: k for k, v in {"a": 1, "b": 2}.items()})
+print("set of lengths    =", sorted({len(w) for w in words}))
+print("first letters     =", sorted({w[0] for w in words}))
+print("group by length   =", {k: [w for w in words if len(w) == k] for k in sorted({len(w) for w in words})})
+print("dict from zip     =", dict(zip(["x", "y", "z"], [1, 2, 3])))
+print("enumerate         =", [(i, w) for i, w in enumerate(words[:3])])
+
+print()
+print("=== Gotchas ===")
+fs = [lambda: i for i in range(3)]
+print("late binding      =", [f() for f in fs], " (every lambda sees the final i)")
+fs = [lambda i=i: i for i in range(3)]
+print("default arg fixes =", [f() for f in fs], " (bind i at definition time)")
+make_adder = lambda n: lambda x: x + n
+add5 = make_adder(5)
+print("closure adder     =", add5(10), " (make_adder returns a function: a closure)")
+print("dispatch table    =", {op: f(6, 3) for op, f in {"+": lambda a, b: a + b, "-": lambda a, b: a - b,
+                                                      "*": lambda a, b: a * b, "/": lambda a, b: a / b}.items()})
+```
+@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
+
+Expected output:
+
+```text
+=== Lambdas are anonymous functions ===
+square(7)    = 49
+add(2, 3)    = 5
+(lambda x: x + 1)(41) = 42  (call it on the spot)
+curried add  = 5  (the calculus way: one argument at a time)
+
+=== List comprehensions ===
+squares          = [1, 4, 9, 16, 25, 36, 49, 64, 81, 100]
+evens            = [2, 4, 6, 8, 10]
+odd squares      = [1, 9, 25, 49, 81]
+lengths          = [4, 3, 6, 4, 5, 4]
+upper, long only = ['BANANA', 'APPLE']
+pairs (nested)   = [(1, 'a'), (1, 'b'), (2, 'a'), (2, 'b'), (3, 'a'), (3, 'b')]
+flatten          = [1, 2, 3, 4, 5]
+if/else in expr  = ['odd', 'even', 'odd', 'even']
+
+=== map, filter, reduce with lambdas ===
+map     = [1, 4, 9, 16, 25, 36, 49, 64, 81, 100]
+filter  = [2, 4, 6, 8, 10]
+reduce sum     = 55
+reduce product = 120
+reduce max     = 10
+map two lists  = [11, 22, 33]
+pipeline       = 220
+same, as a generator expression = 220
+
+=== sorted, min, max with key=lambda ===
+by length         = ['fig', 'pear', 'kiwi', 'plum', 'apple', 'banana']
+by length, then a-z = ['fig', 'kiwi', 'pear', 'plum', 'apple', 'banana']
+longest first     = ['banana', 'apple', 'pear', 'kiwi', 'plum', 'fig']
+reverse=True      = ['pear', 'plum', 'kiwi', 'fig', 'apple', 'banana']  (by last letter)
+people by age     = [('Ada', 36), ('Alan', 41), ('Grace', 45)]
+youngest          = ('Ada', 36)
+longest word      = banana
+
+=== any, all ===
+any even?         = True
+all positive?     = True
+all even?         = False
+any word has 'z'? = False
+empty any / all   = False True  (all of nothing is True)
+
+=== Dict and set comprehensions ===
+word -> length    = {'pear': 4, 'fig': 3, 'banana': 6, 'kiwi': 4, 'apple': 5, 'plum': 4}
+n -> n squared    = {1: 1, 2: 4, 3: 9, 4: 16, 5: 25}
+swap keys/values  = {1: 'a', 2: 'b'}
+set of lengths    = [3, 4, 5, 6]
+first letters     = ['a', 'b', 'f', 'k', 'p']
+group by length   = {3: ['fig'], 4: ['pear', 'kiwi', 'plum'], 5: ['apple'], 6: ['banana']}
+dict from zip     = {'x': 1, 'y': 2, 'z': 3}
+enumerate         = [(0, 'pear'), (1, 'fig'), (2, 'banana')]
+
+=== Gotchas ===
+late binding      = [2, 2, 2]  (every lambda sees the final i)
+default arg fixes = [0, 1, 2]  (bind i at definition time)
+closure adder     = 15  (make_adder returns a function: a closure)
+dispatch table    = {'+': 9, '-': 3, '*': 18, '/': 2.0}
+```
+
+## Arrow Functions and Array Iteration in JavaScript
+
+The same ideas with JavaScript's arrow functions and the array methods `map`, `filter`, `reduce`, `sort`, `some`, `every`, `find`, `forEach`, and `flatMap`.  Notice two traps in the output: the default `sort()` compares numbers as strings, and `["1", "2", "3"].map(parseInt)` does not give `[1, 2, 3]`, because `parseInt` also receives the index.
+
+```javascript
+// arrays.js: arrow functions and array iteration.  Run: node arrays.js
+const show = (label, v) => console.log(label.padEnd(20) + "= " + JSON.stringify(v));
+
+const nums  = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+const words = ["pear", "fig", "banana", "kiwi", "apple", "plum"];
+
+console.log("=== Arrow functions are anonymous functions ===");
+const square = x => x * x;
+const add    = (a, b) => a + b;
+show("square(7)", square(7));
+show("add(2, 3)", add(2, 3));
+show("(x => x + 1)(41)", (x => x + 1)(41));
+show("curried add", (a => b => a + b)(2)(3));
+
+console.log("");
+console.log("=== map, filter, reduce ===");
+show("map squares", nums.map(n => n * n));
+show("filter evens", nums.filter(n => n % 2 === 0));
+show("map lengths", words.map(w => w.length));
+show("upper, long only", words.filter(w => w.length > 4).map(w => w.toUpperCase()));
+show("reduce sum", nums.reduce((acc, n) => acc + n, 0));
+show("reduce product", nums.slice(0, 5).reduce((acc, n) => acc * n, 1));
+show("reduce max", nums.reduce((a, b) => (a > b ? a : b)));
+show("pipeline", nums.filter(n => n % 2 === 0).map(n => n * n).reduce((a, b) => a + b, 0));
+show("map with index", words.slice(0, 3).map((w, i) => [i, w]));
+show("flatMap", [[1, 2], [3], [4, 5]].flatMap(row => row));
+show("pairs (nested)", [1, 2, 3].flatMap(a => ["a", "b"].map(b => [a, b])));
+show("group by length", words.reduce((acc, w) => ({ ...acc, [w.length]: [...(acc[w.length] || []), w] }), {}));
+
+console.log("");
+console.log("=== some, every, find, includes ===");
+show("some even?", nums.some(n => n % 2 === 0));
+show("every positive?", nums.every(n => n > 0));
+show("every even?", nums.every(n => n % 2 === 0));
+show("some word has z?", words.some(w => w.includes("z")));
+show("find first > 4", nums.find(n => n > 4));
+show("findIndex 'kiwi'", words.findIndex(w => w === "kiwi"));
+show("empty some/every", [[].some(x => x), [].every(x => x)]);
+
+console.log("");
+console.log("=== sort with a comparator ===");
+show("default sort", [10, 9, 1, 100].sort());                 // compares as strings!
+show("numeric sort", [10, 9, 1, 100].sort((a, b) => a - b));
+show("by length", [...words].sort((a, b) => a.length - b.length));
+show("length, then a-z", [...words].sort((a, b) => a.length - b.length || a.localeCompare(b)));
+show("longest first", [...words].sort((a, b) => b.length - a.length));
+const people = [{ name: "Ada", age: 36 }, { name: "Grace", age: 45 }, { name: "Alan", age: 41 }];
+show("people by age", [...people].sort((a, b) => a.age - b.age).map(p => p.name));
+show("youngest", people.reduce((a, b) => (a.age < b.age ? a : b)).name);
+
+console.log("");
+console.log("=== forEach, objects, Map and Set ===");
+const seen = [];
+words.slice(0, 3).forEach((w, i) => seen.push(`${i}:${w}`));
+show("forEach pushes", seen);
+show("word -> length", Object.fromEntries(words.map(w => [w, w.length])));
+show("swap keys/values", Object.fromEntries(Object.entries({ a: 1, b: 2 }).map(([k, v]) => [v, k])));
+show("set of lengths", [...new Set(words.map(w => w.length))].sort((a, b) => a - b));
+show("first letters", [...new Set(words.map(w => w[0]))].sort());
+show("zip into object", Object.fromEntries(["x", "y", "z"].map((k, i) => [k, [1, 2, 3][i]])));
+show("Map entries", [...new Map(words.slice(0, 2).map(w => [w, w.length]))]);
+
+console.log("");
+console.log("=== Gotchas ===");
+const bad = [];
+for (var i = 0; i < 3; i++) bad.push(() => i);
+show("var late binding", bad.map(f => f()));          // every closure shares one i
+const good = [];
+for (let j = 0; j < 3; j++) good.push(() => j);
+show("let fixes it", good.map(f => f()));               // a fresh j per iteration
+const makeAdder = n => x => x + n;
+show("closure adder", makeAdder(5)(10));
+show("dispatch table", Object.fromEntries(Object.entries({
+  "+": (a, b) => a + b, "-": (a, b) => a - b, "*": (a, b) => a * b, "/": (a, b) => a / b,
+}).map(([op, f]) => [op, f(6, 3)])));
+show("map(parseInt) trap", ["1", "2", "3"].map(parseInt).map(String));  // parseInt gets (value, index)
+show("map(Number) fine", ["1", "2", "3"].map(Number));
+```
+<script>
+@input
+</script>
+
+Expected output:
+
+```text
+=== Arrow functions are anonymous functions ===
+square(7)           = 49
+add(2, 3)           = 5
+(x => x + 1)(41)    = 42
+curried add         = 5
+
+=== map, filter, reduce ===
+map squares         = [1,4,9,16,25,36,49,64,81,100]
+filter evens        = [2,4,6,8,10]
+map lengths         = [4,3,6,4,5,4]
+upper, long only    = ["BANANA","APPLE"]
+reduce sum          = 55
+reduce product      = 120
+reduce max          = 10
+pipeline            = 220
+map with index      = [[0,"pear"],[1,"fig"],[2,"banana"]]
+flatMap             = [1,2,3,4,5]
+pairs (nested)      = [[1,"a"],[1,"b"],[2,"a"],[2,"b"],[3,"a"],[3,"b"]]
+group by length     = {"3":["fig"],"4":["pear","kiwi","plum"],"5":["apple"],"6":["banana"]}
+
+=== some, every, find, includes ===
+some even?          = true
+every positive?     = true
+every even?         = false
+some word has z?    = false
+find first > 4      = 5
+findIndex 'kiwi'    = 3
+empty some/every    = [false,true]
+
+=== sort with a comparator ===
+default sort        = [1,10,100,9]
+numeric sort        = [1,9,10,100]
+by length           = ["fig","pear","kiwi","plum","apple","banana"]
+length, then a-z    = ["fig","kiwi","pear","plum","apple","banana"]
+longest first       = ["banana","apple","pear","kiwi","plum","fig"]
+people by age       = ["Ada","Alan","Grace"]
+youngest            = "Ada"
+
+=== forEach, objects, Map and Set ===
+forEach pushes      = ["0:pear","1:fig","2:banana"]
+word -> length      = {"pear":4,"fig":3,"banana":6,"kiwi":4,"apple":5,"plum":4}
+swap keys/values    = {"1":"a","2":"b"}
+set of lengths      = [3,4,5,6]
+first letters       = ["a","b","f","k","p"]
+zip into object     = {"x":1,"y":2,"z":3}
+Map entries         = [["pear",4],["fig",3]]
+
+=== Gotchas ===
+var late binding    = [3,3,3]
+let fixes it        = [0,1,2]
+closure adder       = 15
+dispatch table      = {"+":9,"-":3,"*":18,"/":2}
+map(parseInt) trap  = ["1","NaN","NaN"]
+map(Number) fine    = [1,2,3]
+```
+
+### Critical Thinking Questions
+
+> **CTQ 4.1** `[n * n for n in nums if n % 2 == 0]` and `list(map(lambda n: n * n, filter(lambda n: n % 2 == 0, nums)))` give the same list.  Which reads better, and which one would you write in a code review?
+
+> **CTQ 4.2** `sorted(words, key=lambda w: (len(w), w))` sorts by length and then alphabetically.  How does a tuple key do that, and what is the equivalent comparator in JavaScript?
+
+> **CTQ 4.3** Predict `[f() for f in [lambda: i for i in range(3)]]`, then run it.  Why is the answer not `[0, 1, 2]`, and what does `lambda i=i: i` change?
+
+### Try It Yourself
+
+```python
+words = ["pear", "fig", "banana", "kiwi", "apple", "plum"]
+
+# TODO 1: using only a comprehension, build a dictionary from each word to its first letter.
+# TODO 2: using filter and a lambda, keep the words that contain the letter 'p'.
+# TODO 3: using reduce and a lambda, find the longest word.  Check it against max(words, key=len).
+```
+@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)

@@ -1505,3 +1505,424 @@ Recap: a recursive function becomes a generator when it takes the rest of the re
 ---
 
 Up next: the Lambda Calculus lab puts today's ideas to work, and *From Calculator to Scheme* builds a language that can use all of this.
+
+
+---
+
+# Part V: The Same Ideas, Running in JavaScript and Python
+
+Everything in this deck so far has run in Python.  Here is the same material twice over, in Python and in JavaScript: the combinator birds, composition, Church booleans, Church numerals with counting, pairs, and factorial through the Z combinator.  Each program is curried (every function takes one argument), exactly as the calculus insists, and each one prints its results so that you can check it against the expected output.  The files are in the course repository as [`lambda.py`](https://www.billmongan.com/Ursinus-CS374-Fall2026/files/examples/lambda/lambda.py) and [`lambda.js`](https://www.billmongan.com/Ursinus-CS374-Fall2026/files/examples/lambda/lambda.js).
+
+## Birds, Booleans, Numerals, Pairs, and Z in Python
+
+Run it, then change something and predict the output before you run it again.  Notice three things: `S K K` behaves like `I`; an `IF` built from Church booleans needs thunks (`lambda: ...`) to keep the dead branch from running, because Python evaluates both arguments before a call; and plain `Y` overflows the stack in an eager language while `Z` does not.
+
+```python
+# lambda.py: the lambda calculus in Python.  Run: python3 lambda.py
+# Every function takes exactly one argument (curried), as in the calculus.
+from functools import reduce
+
+print("=== Birds (combinators) ===")
+I  = lambda x: x                                    # Idiot:       I x = x
+K  = lambda x: lambda y: x                          # Kestrel:     K x y = x
+KI = lambda x: lambda y: y                          # Kite:        KI x y = y
+M  = lambda f: f(f)                                 # Mockingbird: M f = f f
+B  = lambda f: lambda g: lambda x: f(g(x))          # Bluebird:    B f g x = f (g x)  (composition)
+C  = lambda f: lambda a: lambda b: f(b)(a)          # Cardinal:    C f a b = f b a   (flip)
+T  = lambda x: lambda f: f(x)                       # Thrush:      T x f = f x
+V  = lambda a: lambda b: lambda f: f(a)(b)          # Vireo:       V a b f = f a b   (pair)
+S  = lambda f: lambda g: lambda x: f(x)(g(x))       # Starling:    S f g x = f x (g x)
+
+inc = lambda n: n + 1
+dbl = lambda n: n * 2
+sub = lambda a: lambda b: a - b
+
+print("I 7            =", I(7))
+print("K 1 2          =", K(1)(2))
+print("KI 1 2         =", KI(1)(2))
+print("M (lambda f: 'f applied to itself') =", M(lambda f: "f applied to itself"))
+print("B inc dbl 5    =", B(inc)(dbl)(5), "  (inc (dbl 5))")
+print("B dbl inc 5    =", B(dbl)(inc)(5), "  (dbl (inc 5)), order matters")
+print("C sub 1 10     =", C(sub)(1)(10), "  (sub 10 1)")
+print("T 5 inc        =", T(5)(inc))
+print("V 1 2 K        =", V(1)(2)(K), "  (first of the pair)")
+print("V 1 2 KI       =", V(1)(2)(KI), "  (second of the pair)")
+print("S K K 9        =", S(K)(K)(9), "  (S K K behaves as I)")
+print("C K 1 2        =", C(K)(1)(2), "  (C K behaves as KI)")
+print("B = S (K S) K  :", S(K(S))(K)(inc)(dbl)(5) == B(inc)(dbl)(5))
+
+print()
+print("=== Composition ===")
+compose = lambda *fs: reduce(lambda a, b: B(a)(b), fs)        # compose(f, g, h)(x) = f(g(h(x)))
+print("compose(inc, dbl, inc)(5) =", compose(inc, dbl, inc)(5), "  (inc (dbl (inc 5)))")
+twice = lambda f: B(f)(f)
+print("twice(dbl)(3)             =", twice(dbl)(3))
+print("M(twice)(dbl)(1)          =", M(twice)(dbl)(1), "  (four doublings of 1)")
+
+print()
+print("=== Church booleans ===")
+TRUE  = K
+FALSE = KI
+NOT = lambda b: b(FALSE)(TRUE)
+AND = lambda p: lambda q: p(q)(p)
+OR  = lambda p: lambda q: p(p)(q)
+IF  = lambda b: lambda t: lambda e: b(t)(e)
+to_bool = lambda b: b(True)(False)
+for name, b in (("TRUE", TRUE), ("FALSE", FALSE)):
+    print(f"NOT {name:5} =", to_bool(NOT(b)))
+for p in (TRUE, FALSE):
+    for q in (TRUE, FALSE):
+        print(f"{to_bool(p)!s:5} AND {to_bool(q)!s:5} = {to_bool(AND(p)(q))!s:5}   "
+              f"{to_bool(p)!s:5} OR {to_bool(q)!s:5} = {to_bool(OR(p)(q))}")
+print("IF TRUE  'yes' 'no'  =", IF(TRUE)("yes")("no"))
+print("IF FALSE 'yes' 'no'  =", IF(FALSE)("yes")("no"))
+# Python evaluates both arguments before the call, so IF needs thunks (lambda: ...) to be lazy.
+print("lazy IF, the dead branch never runs:", IF(TRUE)(lambda: "safe")(lambda: 1 / 0)())
+
+print()
+print("=== Church numerals ===")
+ZERO  = lambda f: lambda x: x
+SUCC  = lambda n: lambda f: lambda x: f(n(f)(x))
+ONE   = SUCC(ZERO)
+TWO   = SUCC(ONE)
+THREE = SUCC(TWO)
+ADD   = lambda m: lambda n: lambda f: lambda x: m(f)(n(f)(x))
+EXP   = lambda m: lambda n: n(m)
+ISZERO = lambda n: n(lambda _: FALSE)(TRUE)
+to_int   = lambda n: n(lambda k: k + 1)(0)
+from_int = lambda k: ZERO if k == 0 else SUCC(from_int(k - 1))
+print("ZERO..THREE      =", [to_int(n) for n in (ZERO, ONE, TWO, THREE)])
+print("ADD TWO THREE    =", to_int(ADD(TWO)(THREE)))
+print("EXP TWO THREE    =", to_int(EXP(TWO)(THREE)), "  (2 to the 3)")
+print("ISZERO ZERO      =", to_bool(ISZERO(ZERO)))
+print("ISZERO THREE     =", to_bool(ISZERO(THREE)))
+print("from_int(5)      =", to_int(from_int(5)))
+print("THREE as a string of f's:", THREE(lambda s: s + "f")(""))
+
+print()
+print("=== Pairs (the Vireo) and PRED ===")
+PAIR = V
+FST  = lambda p: p(TRUE)
+SND  = lambda p: p(FALSE)
+p = PAIR("left")("right")
+print("FST (PAIR 'left' 'right') =", FST(p))
+print("SND (PAIR 'left' 'right') =", SND(p))
+SHIFT = lambda p: PAIR(SUCC(FST(p)))(FST(p))        # (a, b) -> (a + 1, a)
+PRED  = lambda n: SND(n(SHIFT)(PAIR(ZERO)(ZERO)))
+SUB   = lambda m: lambda n: n(PRED)(m)
+print("PRED THREE       =", to_int(PRED(THREE)))
+print("PRED ZERO        =", to_int(PRED(ZERO)), "  (floors at zero)")
+print("SUB (from_int 5) THREE =", to_int(SUB(from_int(5))(THREE)))
+
+print()
+print("=== Fixed points: Y loops in an eager language, Z works ===")
+Y = lambda f: (lambda x: f(x(x)))(lambda x: f(x(x)))
+Z = lambda f: (lambda x: f(lambda v: x(x)(v)))(lambda x: f(lambda v: x(x)(v)))
+try:
+    Y(lambda r: lambda n: 1 if n == 0 else n * r(n - 1))
+    print("Y returned (unexpected)")
+except RecursionError:
+    print("Y(fact_gen) -> RecursionError: x(x) is evaluated before f is ever called")
+fact = Z(lambda r: lambda n: 1 if n == 0 else n * r(n - 1))
+print("factorial via Z, 0..6 =", [fact(n) for n in range(7)])
+print("factorial via Z, 10   =", fact(10))
+print("fib via Z, 0..10      =", [Z(lambda r: lambda n: n if n < 2 else r(n - 1) + r(n - 2))(n) for n in range(11)])
+
+print()
+print("=== Counting with numerals ===")
+count_up = lambda n: [to_int(from_int(k)) for k in range(n + 1)]
+print("count up to 5   =", count_up(5))
+ns, cur = [], from_int(5)
+while not to_bool(ISZERO(cur)):          # a Python loop driven by Church ISZERO and PRED
+    ns.append(to_int(cur))
+    cur = PRED(cur)
+print("count down from 5 =", ns + [to_int(cur)])
+COUNTDOWN = Z(lambda r: lambda n: IF(ISZERO(n))(lambda: [0])(lambda: [to_int(n)] + r(PRED(n)))())
+print("count down with Z, no loop =", COUNTDOWN(from_int(4)))
+```
+@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
+
+Expected output:
+
+```text
+=== Birds (combinators) ===
+I 7            = 7
+K 1 2          = 1
+KI 1 2         = 2
+M (lambda f: 'f applied to itself') = f applied to itself
+B inc dbl 5    = 11   (inc (dbl 5))
+B dbl inc 5    = 12   (dbl (inc 5)), order matters
+C sub 1 10     = 9   (sub 10 1)
+T 5 inc        = 6
+V 1 2 K        = 1   (first of the pair)
+V 1 2 KI       = 2   (second of the pair)
+S K K 9        = 9   (S K K behaves as I)
+C K 1 2        = 2   (C K behaves as KI)
+B = S (K S) K  : True
+
+=== Composition ===
+compose(inc, dbl, inc)(5) = 13   (inc (dbl (inc 5)))
+twice(dbl)(3)             = 12
+M(twice)(dbl)(1)          = 16   (four doublings of 1)
+
+=== Church booleans ===
+NOT TRUE  = False
+NOT FALSE = True
+True  AND True  = True    True  OR True  = True
+True  AND False = False   True  OR False = True
+False AND True  = False   False OR True  = True
+False AND False = False   False OR False = False
+IF TRUE  'yes' 'no'  = yes
+IF FALSE 'yes' 'no'  = no
+lazy IF, the dead branch never runs: safe
+
+=== Church numerals ===
+ZERO..THREE      = [0, 1, 2, 3]
+ADD TWO THREE    = 5
+EXP TWO THREE    = 8   (2 to the 3)
+ISZERO ZERO      = True
+ISZERO THREE     = False
+from_int(5)      = 5
+THREE as a string of f's: fff
+
+=== Pairs (the Vireo) and PRED ===
+FST (PAIR 'left' 'right') = left
+SND (PAIR 'left' 'right') = right
+PRED THREE       = 2
+PRED ZERO        = 0   (floors at zero)
+SUB (from_int 5) THREE = 2
+
+=== Fixed points: Y loops in an eager language, Z works ===
+Y(fact_gen) -> RecursionError: x(x) is evaluated before f is ever called
+factorial via Z, 0..6 = [1, 1, 2, 6, 24, 120, 720]
+factorial via Z, 10   = 3628800
+fib via Z, 0..10      = [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55]
+
+=== Counting with numerals ===
+count up to 5   = [0, 1, 2, 3, 4, 5]
+count down from 5 = [5, 4, 3, 2, 1, 0]
+count down with Z, no loop = [4, 3, 2, 1, 0]
+```
+
+## The Same Program in JavaScript
+
+Line for line the same program, with arrow functions.  `x => y => x` is `K`.  The output is the same except for the names (`fromInt`) and the kind of error that plain `Y` raises (`RangeError`, a stack overflow).
+
+```javascript
+// lambda.js: the lambda calculus in JavaScript.  Run: node lambda.js
+// Every function takes exactly one argument (curried), as in the calculus.
+const log = (...a) => console.log(...a.map(x => (Array.isArray(x) ? "[" + x.join(", ") + "]" : x)));  // print arrays like Python lists
+
+log("=== Birds (combinators) ===");
+const I  = x => x;                          // Idiot:       I x = x
+const K  = x => y => x;                     // Kestrel:     K x y = x
+const KI = x => y => y;                     // Kite:        KI x y = y
+const M  = f => f(f);                       // Mockingbird: M f = f f
+const B  = f => g => x => f(g(x));          // Bluebird:    B f g x = f (g x)  (composition)
+const C  = f => a => b => f(b)(a);          // Cardinal:    C f a b = f b a   (flip)
+const T  = x => f => f(x);                  // Thrush:      T x f = f x
+const V  = a => b => f => f(a)(b);          // Vireo:       V a b f = f a b   (pair)
+const S  = f => g => x => f(x)(g(x));       // Starling:    S f g x = f x (g x)
+
+const inc = n => n + 1;
+const dbl = n => n * 2;
+const sub = a => b => a - b;
+
+log("I 7            =", I(7));
+log("K 1 2          =", K(1)(2));
+log("KI 1 2         =", KI(1)(2));
+log("M (f => 'f applied to itself') =", M(f => "f applied to itself"));
+log("B inc dbl 5    =", B(inc)(dbl)(5), "  (inc (dbl 5))");
+log("B dbl inc 5    =", B(dbl)(inc)(5), "  (dbl (inc 5)), order matters");
+log("C sub 1 10     =", C(sub)(1)(10), "  (sub 10 1)");
+log("T 5 inc        =", T(5)(inc));
+log("V 1 2 K        =", V(1)(2)(K), "  (first of the pair)");
+log("V 1 2 KI       =", V(1)(2)(KI), "  (second of the pair)");
+log("S K K 9        =", S(K)(K)(9), "  (S K K behaves as I)");
+log("C K 1 2        =", C(K)(1)(2), "  (C K behaves as KI)");
+log("B = S (K S) K  :", S(K(S))(K)(inc)(dbl)(5) === B(inc)(dbl)(5));
+
+log("");
+log("=== Composition ===");
+const compose = (...fs) => fs.reduce((a, b) => B(a)(b));   // compose(f, g, h)(x) = f(g(h(x)))
+log("compose(inc, dbl, inc)(5) =", compose(inc, dbl, inc)(5), "  (inc (dbl (inc 5)))");
+const twice = f => B(f)(f);
+log("twice(dbl)(3)             =", twice(dbl)(3));
+log("M(twice)(dbl)(1)          =", M(twice)(dbl)(1), "  (four doublings of 1)");
+
+log("");
+log("=== Church booleans ===");
+const TRUE  = K;
+const FALSE = KI;
+const NOT = b => b(FALSE)(TRUE);
+const AND = p => q => p(q)(p);
+const OR  = p => q => p(p)(q);
+const IF  = b => t => e => b(t)(e);
+const toBool = b => b(true)(false);
+for (const [name, b] of [["TRUE", TRUE], ["FALSE", FALSE]])
+  log(`NOT ${name.padEnd(5)} =`, toBool(NOT(b)));
+for (const p of [TRUE, FALSE])
+  for (const q of [TRUE, FALSE])
+    log(`${String(toBool(p)).padEnd(5)} AND ${String(toBool(q)).padEnd(5)} = ${String(toBool(AND(p)(q))).padEnd(5)}   ` +
+        `${String(toBool(p)).padEnd(5)} OR ${String(toBool(q)).padEnd(5)} = ${toBool(OR(p)(q))}`);
+log("IF TRUE  'yes' 'no'  =", IF(TRUE)("yes")("no"));
+log("IF FALSE 'yes' 'no'  =", IF(FALSE)("yes")("no"));
+// JavaScript evaluates both arguments before the call, so IF needs thunks (() => ...) to be lazy.
+log("lazy IF, the dead branch never runs:", IF(TRUE)(() => "safe")(() => { throw new Error("boom"); })());
+
+log("");
+log("=== Church numerals ===");
+const ZERO  = f => x => x;
+const SUCC  = n => f => x => f(n(f)(x));
+const ONE   = SUCC(ZERO);
+const TWO   = SUCC(ONE);
+const THREE = SUCC(TWO);
+const ADD   = m => n => f => x => m(f)(n(f)(x));
+const EXP   = m => n => n(m);
+const ISZERO = n => n(_ => FALSE)(TRUE);
+const toInt   = n => n(k => k + 1)(0);
+const fromInt = k => (k === 0 ? ZERO : SUCC(fromInt(k - 1)));
+log("ZERO..THREE      =", [ZERO, ONE, TWO, THREE].map(toInt));
+log("ADD TWO THREE    =", toInt(ADD(TWO)(THREE)));
+log("EXP TWO THREE    =", toInt(EXP(TWO)(THREE)), "  (2 to the 3)");
+log("ISZERO ZERO      =", toBool(ISZERO(ZERO)));
+log("ISZERO THREE     =", toBool(ISZERO(THREE)));
+log("fromInt(5)       =", toInt(fromInt(5)));
+log("THREE as a string of f's:", THREE(s => s + "f")(""));
+
+log("");
+log("=== Pairs (the Vireo) and PRED ===");
+const PAIR = V;
+const FST  = p => p(TRUE);
+const SND  = p => p(FALSE);
+const p = PAIR("left")("right");
+log("FST (PAIR 'left' 'right') =", FST(p));
+log("SND (PAIR 'left' 'right') =", SND(p));
+const SHIFT = p => PAIR(SUCC(FST(p)))(FST(p));      // (a, b) -> (a + 1, a)
+const PRED  = n => SND(n(SHIFT)(PAIR(ZERO)(ZERO)));
+const SUB   = m => n => n(PRED)(m);
+log("PRED THREE       =", toInt(PRED(THREE)));
+log("PRED ZERO        =", toInt(PRED(ZERO)), "  (floors at zero)");
+log("SUB (fromInt 5) THREE =", toInt(SUB(fromInt(5))(THREE)));
+
+log("");
+log("=== Fixed points: Y loops in an eager language, Z works ===");
+const Y = f => (x => f(x(x)))(x => f(x(x)));
+const Z = f => (x => f(v => x(x)(v)))(x => f(v => x(x)(v)));
+try {
+  Y(r => n => (n === 0 ? 1 : n * r(n - 1)));
+  log("Y returned (unexpected)");
+} catch (e) {
+  log(`Y(factGen) -> ${e.name}: x(x) is evaluated before f is ever called`);
+}
+const fact = Z(r => n => (n === 0 ? 1 : n * r(n - 1)));
+log("factorial via Z, 0..6 =", [0, 1, 2, 3, 4, 5, 6].map(fact));
+log("factorial via Z, 10   =", fact(10));
+const fib = Z(r => n => (n < 2 ? n : r(n - 1) + r(n - 2)));
+log("fib via Z, 0..10      =", [...Array(11).keys()].map(fib));
+
+log("");
+log("=== Counting with numerals ===");
+const countUp = n => [...Array(n + 1).keys()].map(k => toInt(fromInt(k)));
+log("count up to 5   =", countUp(5));
+const ns = [];
+let cur = fromInt(5);
+while (!toBool(ISZERO(cur))) {          // a JS loop driven by Church ISZERO and PRED
+  ns.push(toInt(cur));
+  cur = PRED(cur);
+}
+log("count down from 5 =", [...ns, toInt(cur)]);
+const COUNTDOWN = Z(r => n => IF(ISZERO(n))(() => [0])(() => [toInt(n), ...r(PRED(n))])());
+log("count down with Z, no loop =", COUNTDOWN(fromInt(4)));
+```
+<script>
+@input
+</script>
+
+Expected output:
+
+```text
+=== Birds (combinators) ===
+I 7            = 7
+K 1 2          = 1
+KI 1 2         = 2
+M (f => 'f applied to itself') = f applied to itself
+B inc dbl 5    = 11   (inc (dbl 5))
+B dbl inc 5    = 12   (dbl (inc 5)), order matters
+C sub 1 10     = 9   (sub 10 1)
+T 5 inc        = 6
+V 1 2 K        = 1   (first of the pair)
+V 1 2 KI       = 2   (second of the pair)
+S K K 9        = 9   (S K K behaves as I)
+C K 1 2        = 2   (C K behaves as KI)
+B = S (K S) K  : true
+
+=== Composition ===
+compose(inc, dbl, inc)(5) = 13   (inc (dbl (inc 5)))
+twice(dbl)(3)             = 12
+M(twice)(dbl)(1)          = 16   (four doublings of 1)
+
+=== Church booleans ===
+NOT TRUE  = false
+NOT FALSE = true
+true  AND true  = true    true  OR true  = true
+true  AND false = false   true  OR false = true
+false AND true  = false   false OR true  = true
+false AND false = false   false OR false = false
+IF TRUE  'yes' 'no'  = yes
+IF FALSE 'yes' 'no'  = no
+lazy IF, the dead branch never runs: safe
+
+=== Church numerals ===
+ZERO..THREE      = [0, 1, 2, 3]
+ADD TWO THREE    = 5
+EXP TWO THREE    = 8   (2 to the 3)
+ISZERO ZERO      = true
+ISZERO THREE     = false
+fromInt(5)       = 5
+THREE as a string of f's: fff
+
+=== Pairs (the Vireo) and PRED ===
+FST (PAIR 'left' 'right') = left
+SND (PAIR 'left' 'right') = right
+PRED THREE       = 2
+PRED ZERO        = 0   (floors at zero)
+SUB (fromInt 5) THREE = 2
+
+=== Fixed points: Y loops in an eager language, Z works ===
+Y(factGen) -> RangeError: x(x) is evaluated before f is ever called
+factorial via Z, 0..6 = [1, 1, 2, 6, 24, 120, 720]
+factorial via Z, 10   = 3628800
+fib via Z, 0..10      = [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55]
+
+=== Counting with numerals ===
+count up to 5   = [0, 1, 2, 3, 4, 5]
+count down from 5 = [5, 4, 3, 2, 1, 0]
+count down with Z, no loop = [4, 3, 2, 1, 0]
+```
+
+### Reading the Code
+
+- A bird is a one-line function.  `B = f => g => x => f(g(x))` is composition, `C` flips the order of two arguments, `T` hands a value to a function, and `V` stores two values until it is told what to do with them (`FST` and `SND` are `V` handed `TRUE` or `FALSE`).
+- A numeral is a repeat count.  `THREE(s => s + "f")("")` prints `fff` because `THREE` applies its first argument three times.  `EXP` is just `n(m)`: apply a numeral to a numeral.
+- `PRED` uses a pair that lags one step behind: `SHIFT` turns `(a, b)` into `(a + 1, a)`.  Applying it `n` times to `(0, 0)` and taking the second half gives `n - 1`.
+- `Y` calls `x(x)` before `f` ever runs, so it never gets to the base case.  `Z` wraps the self-application in `v => x(x)(v)`, which waits until the function is actually called.
+
+### Critical Thinking Questions
+
+> **CTQ 10.1** `IF(TRUE)("yes")("no")` works, but `IF(TRUE)(f())(g())` runs both `f` and `g`.  Why, and what does wrapping each branch in a function change?
+
+> **CTQ 10.2** `S(K)(K)(9)` returns `9`.  Reduce `S K K x` by hand, one step per line, and say which bird it equals.
+
+> **CTQ 10.3** In the counting-down example, `PRED` of `ZERO` returns `ZERO`.  Why does the pair trick floor at zero instead of failing?
+
+### Try It Yourself
+
+```python
+# Start from the Python program above.
+
+# TODO 1: write DOUBLE using only SUCC and a numeral (hint: DOUBLE n applies SUCC twice per step, or use ADD n n).
+# TODO 2: print the numeral for 2 to the 4th power, and check it against 16.
+# TODO 3: write COUNTDOWN for a numeral without a Python loop, using Z and PRED, that returns a list.
+```
+@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
