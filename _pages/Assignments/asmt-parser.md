@@ -86,8 +86,10 @@ Make a folder named `cs374-parser`, and copy the `python` and `flexbison` folder
 
 ## Part 1: An LR(1) Calculator in Python
 
-**You write:** every `TODO` in `python/calculator.py`, plus a hand trace in `notes.md`.
+**You write:** the Part 1 TODOs in `python/calculator.py`, plus a hand trace in `notes.md`.
 **You run:** the check after each step, from inside `python`.  `lexer.py` is complete.
+
+Leave the TODOs marked Part 3 for the variable extension, so the checks in this part still use the arithmetic grammar.
 
 Here is the grammar.  It is small enough that you can look at every state.
 
@@ -128,18 +130,22 @@ The closure rule says that if an item has the dot before a non-terminal `B`, as 
 > 2. Write one sentence saying why a second pass was needed.
 > 3. Trace the shift-reduce parse of `n + n $` with three columns: the stack, the remaining input, and the action.  It takes five moves before `accept`.
 
+The starter kit has an [optional `notes.md` template]({{ site.baseurl }}/files/starters/parser/notes.md) for this same hand trace. You can use it or write the trace in your own `notes.md`.
+
 ### Step 1.2: Items
 
 An item is a tuple `(production_index, dot, lookahead)`.  So `(1, 1, "+")` is `[E -> E . + T, +]`, because `PRODUCTIONS[1]` is `E -> E + T` and the dot sits before position 1.  Tuples work well here, because a state will be a `frozenset` of items, and a `frozenset` can be a dictionary key.  That is how you will recognize a state you have already built.  [Python for Language Work]({{ site.baseurl }}/Tutorials/PythonForLanguageWork#sets-and-frozensets) covers tuples and frozensets.
+
+The dot index is the number of **grammar symbols** already recognized in this production. It is not a column in the input. In `E -> E + T`, dot `0` is before `E`, dot `1` is before `+`, dot `2` is before `T`, and dot `3` is at the end. If `dot == len(rhs)`, the item is complete and there is no `rhs[dot]`. The lookahead is separate: in `[E -> E . + T, $]`, the next symbol to recognize is `+`, but `$` is the token this item allows after the whole right-hand side is complete.
 
 Fill in `show_item`, so that every later check is something you can read:
 
 ```python
 def show_item(item):
     """Render (1, 1, "+") as "[E -> E . + T, +]"."""
-    # TODO: unpack the tuple, and look up the production's left-hand side and right-hand side.
-    # TODO: copy the right-hand side into a new list, and insert "." at the dot position.
-    # TODO: return the brackets, the left-hand side, " -> ", the symbols joined by spaces, ", ", and the lookahead.
+    # TODO 1.2: Unpack the tuple and look up the production.
+    # Copy the right-hand side and insert "." at the dot index.
+    # Format the left side, dotted right side, and lookahead as shown above.
 ```
 
 ```bash
@@ -175,15 +181,19 @@ python3 -c "from calculator import first_sets; f = first_sets(); print(sorted(f[
 
 ### Step 1.4: Closure
 
-Write the lookahead piece first.  Given an item `[A -> x . B y, a]`, `lookaheads(y, a, first)` returns the tokens that can follow `B`:
+Write the lookahead piece first. In `[A -> x . B beta, a]`, `beta` is the sequence of grammar symbols **after** `B`, and `a` is the item's lookahead. `FIRST(beta a)` means the set of terminals that can start that sequence with `a` appended. These are the tokens that can immediately follow `B` in this item. Since this grammar has no empty productions, `lookaheads(beta, a, first)` has three cases:
 
 ```text
-if y is empty:                  {a}          what follows this production also follows B
-if y starts with a terminal t:  {t}
-otherwise:                      first[y[0]]
+if beta is empty:                  {a}
+if beta starts with a terminal t:  {t}
+otherwise:                         first[beta[0]]
 ```
 
-Now closure.  **One pass is not enough.**  Adding `[E -> . T, $]` puts a dot before `T`, which pulls in new productions.  Adding `[E -> . E + T, $]` then gives `E` a new lookahead, `+`, so every `E` item has to be added again with that lookahead.  So it is a fixed point again:
+For example, `[S' -> . E, $]` has an empty `beta`, so the `E` items it adds inherit `$`. In `[E -> . E + T, $]`, `beta` is `+ T`. The next token after that first `E` must be `+`, so the new `E` items carry `+` even though the parent item carries `$`. After shifting `(`, `[F -> ( . E ), $]` adds `E` items with lookahead `)` because `beta` starts with `)`.
+
+If `beta` starts with a non-terminal, use its FIRST set. For example, `FIRST(T $)` is `{'(', 'num'}` because `T` must produce something before `$`. This illustrates the helper's third case; in the arithmetic grammar, the suffix after a non-terminal at the dot always starts with a terminal or is empty.
+
+Now use those lookaheads in closure. Closure adds possibilities to the same state without moving a dot or consuming input. Each pass can introduce an item whose dot is before another non-terminal, so repeat until a pass adds nothing:
 
 ```text
 closure(items):
@@ -201,6 +211,19 @@ closure(items):
 
 Compute `first_sets()` once, because it never changes.  Do not add to `result` inside the loop that walks it, because Python raises a `RuntimeError` if a set changes size during iteration.  That is why the pseudocode collects into `new`.
 
+Here is the round-by-round count for the calculator's start state. Each row counts only items that were absent at the start of that pass. The trace uses the calculator grammar above, not the tiny grammar in your hand trace.
+
+| Pass | Items added | Total |
+| --- | --- | ---: |
+| Seed | `[S' -> . E, $]` | 1 |
+| 1 | Three `E` productions on `$` | 4 |
+| 2 | Three `E` productions on each of `+` and `-`, and three `T` productions on `$` | 13 |
+| 3 | Three `T` productions on each of `+`, `-`, `*`, and `/`, and two `F` productions on `$` | 27 |
+| 4 | Two `F` productions on each of `+`, `-`, `*`, and `/` | 35 |
+| 5 | No new items | 35 |
+
+Follow `[E -> . T, +]`, which first appears in pass 2. Its empty suffix after `T` passes `+` to `[T -> . F, +]` in pass 3, which passes `+` to `[F -> . num, +]` in pass 4. `[F -> . num, $]` was already there. Keep both: the production and dot match, but the lookahead is part of the item.
+
 ```bash
 python3 -c "from calculator import closure; print(len(closure({(0, 0, '\$')})))"
 ```
@@ -213,13 +236,15 @@ python3 -c "from calculator import closure; print(len(closure({(0, 0, '\$')})))"
 
 `goto(state, X)` answers: "if the parser is in this state and sees `X`, where does it go?"  Every item with the dot before `X` moves its dot past `X`, and the lookahead stays the same.  Any other item drops out.  Then close the result, since the dot may now sit before a non-terminal.  If no item can move, the result is an empty `frozenset`, which means there is no edge.
 
+The same `goto` function builds two kinds of edges. From state 0, `goto(i0, 'num')` advances `[F -> . num, $]` to `[F -> num ., $]`. The driver uses that terminal edge when it **shifts** a `num` token and advances the input. `goto(i0, 'F')` advances `[T -> . F, $]` to `[T -> F ., $]`. The driver uses that non-terminal edge after a reduction produces an `F` above state 0. It pushes the destination state without advancing the input. The lexer never returns an `F` token.
+
 ```text
 goto(state, X):
     moved = { (p, dot + 1, a) for each (p, dot, a) in state whose symbol after the dot is X }
     return closure(moved)
 ```
 
-**Why lookaheads matter.**  Follow `num` from two places, the top level and inside parentheses.  The production is the same, but the machine keeps two states, because it remembers the context.  In the first state below a `)` has no action, so an extra `)` fails right where the mistake is.
+**Why lookaheads matter.** Follow `num` from two places, the top level and immediately after `(`. At the top level, the start item supplies `$`. After `(`, the item `[F -> ( . E ), $]` supplies `)` to the inner `E`. In both cases the recursive expression and term rules supply the operator lookaheads. The two `num` states have the same completed production and dot, but their item sets differ on `$` and `)`. The top-level state has no action on `)`, so an extra `)` fails there. The inner state can reduce on `)` before the driver eventually shifts the closing token.
 
 ```bash
 python3 -c "from calculator import *; i0 = closure({(0, 0, '\$')}); print(*sorted(show_item(i) for i in goto(i0, 'num'))); print(*sorted(show_item(i) for i in goto(goto(i0, '('), 'num'))); print(len(goto(i0, '+')))"
@@ -259,6 +284,8 @@ python3 -c "from calculator import *; s, t = build_states(); print(len(s), t[(0,
 
 > **You should see.** `30 1 4 5`
 
+Read the last three numbers as edges from state 0: `E` goes to 1, `num` to 4, and `(` to 5. The state dictionary uses the full `frozenset`, including lookaheads, so the two completed `num` states from Step 1.5 receive different numbers.
+
 ### Step 1.7: Build the tables
 
 Read the tables straight off the states.  `action[i][terminal]` is `("s", j)` to shift and go to state `j`, `("r", p)` to reduce by production `p`, or `("acc",)` to accept.  `goto_table[i][nonterminal]` is a state number.  For every item `(p, dot, a)` in state `i`:
@@ -282,6 +309,8 @@ python3 -c "from calculator import *; s, t = build_states(); a, g, c = build_tab
 > [('$', ('r', 8)), ('*', ('r', 8)), ('+', ('r', 8)), ('-', ('r', 8)), ('/', ('r', 8))]
 > ```
 
+The state 0 edge on `num` becomes `ACTION[0, num] = shift 4`, while the edge on `E` becomes `GOTO[0, E] = 1`. The row for state 4 comes from its completed items rather than outgoing edges: it reduces `F -> num` on `$` and the four operators. The corresponding row after `(` and `num` reduces on `)` instead of `$`.
+
 ### Step 1.8: Run the table, and compute as you reduce
 
 The driver is short, because the table holds all the knowledge.  It keeps a stack of state numbers, which starts as `[0]`, and a stack of values, which starts empty.  A value stack is what lets it calculate: a token's value goes on when it is shifted, and a reduction replaces the values of its right-hand side with one answer.
@@ -298,6 +327,8 @@ loop:
 ```
 
 Look up the GOTO from the state the pops *exposed*, not the state you were in.  That state remembers what the parser was doing before this right-hand side began.
+
+Follow the first token of `1 + 2 * 3` through both tables. `ACTION` shifts `num` from state 0 to state 4, leaving `+` as the current token. On `+`, state 4 reduces by `F -> num`. Pop the state and value for `num`, use `GOTO[0, F]` from the exposed state 0, and push the new state and the numeric value `1`. The input is still at `+`. The next two reductions produce `T`, then `E` without consuming it; only then does the driver shift `+`.
 
 `reduce_value` has productions 1, 3, and 8 done for you.  Fill in 2, 4, 5, 6, and 7 the same way.  Think about what `v` holds for each one: for `F -> ( E )`, `v` has three values, and the answer is the middle one.
 
@@ -321,7 +352,7 @@ python3 calculator.py "8 / 2 / 2"
 python3 calculator.py "1 + ) 2"
 ```
 
-> **You should see.** `7`, `9`, `3`, and `2.0`.  The last command ends in `calculator.ParseError: ParseError at col 5: unexpected )`.
+> **You should see.** `7`, `9`, `3`, and `2.0`.  The last command raises `ParseError` with the message `ParseError at col 5: unexpected )`.
 
 > **If it fails.**
 > - A `KeyError` from `goto_table`: you read the top state before you popped.
@@ -332,8 +363,10 @@ python3 calculator.py "1 + ) 2"
 
 ## Part 2: The Same Calculator in Flex and Bison
 
-**You write:** the three `TODO`s in `flexbison/calc.y`.
+**You write:** the three Part 2 TODOs in `flexbison/calc.y`.
 **You run:** `make`, then the calculator, from inside `flexbison`.
+
+The starter grammar builds before you edit it and can add numbers, but the four-input check below needs the missing rules. Leave the Part 3 TODOs for later; `calc.l` is complete for Part 2.
 
 You just built what Bison builds.  Bison reads a grammar like the one in Part 1 and writes the tables and driver as C, and Flex writes the lexer.  You only write the grammar and what to do on each reduction.
 
@@ -348,7 +381,7 @@ expr '+' term     { $$ = $1 + $3; }
 The braces hold what to do on this reduction, which is your `reduce_value`.  `$1` and `$3` are the values of the first and third symbols, and `$$` is the value of the left-hand side.  Bison keeps the value stack for you, and the `%union` and `%type` lines tell it that these values are `double`s.
 
 > **Do this.**
-> 1. Replace the three `TODO` comments in `calc.y`: subtraction, multiplication and division, and parentheses.  Each one is a rule in the form above.  Keep `term` and `factor` in their levels, so that precedence comes from the grammar, as in Part 1.
+> 1. Replace the three Part 2 TODO comments in `calc.y`: subtraction, multiplication and division, and parentheses. Add each alternative in the form above. Keep `term` and `factor` in their levels, so that precedence comes from the grammar, as in Part 1.
 > 2. Build it.  `make` runs three commands, which you can also run yourself:
 
 ```bash
@@ -386,7 +419,7 @@ Assignment goes in its own level, `A`, above `E`.  If you put `id = E` directly 
 **You write:** changes to `python/calculator.py`.
 **You run:** the check at the end of this step.
 
-The payoff of Part 1 is here: you change the grammar, and your code rebuilds the tables.  `lexer.py` already returns `id` and `=` tokens.
+Change the grammar and your Part 1 code rebuilds the tables from it. `lexer.py` already returns `id` and `=` tokens. The TODOs marked `3.1` show where the grammar, symbol table, and reduction edits go.
 
 1. Change the grammar.  Production 0 now starts from `A`, and three productions go on the end, so the numbers you already use do not move:
 
@@ -435,6 +468,8 @@ python3 -c "from calculator import *; calculate('z')"
 
 **You write:** changes to `flexbison/calc.l` and `flexbison/calc.y`.
 **You run:** `make`, then the check.
+
+The TODOs marked `3.2` start with the scanner, then point to the symbol table, declarations, and rules in `calc.y`.
 
 [C for Flex and Bison]({{ site.baseurl }}/Tutorials/CForFlexAndBison) covers the linked list, `malloc`, `strdup`, and `strcmp` this step uses, on a different example.
 
@@ -509,6 +544,8 @@ printf 'x = 3\ny = x * 2 + 1\ny\nx = x + 1\nx * y\na = b = 2\na + b\nz\n' | ./ca
 > 4
 > error: undefined name z
 > ```
+
+The values go to standard output and the error goes to standard error. When the two streams are shown together, buffering can put the error before the values.
 
 ---
 
