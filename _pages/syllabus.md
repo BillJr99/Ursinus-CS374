@@ -533,10 +533,6 @@ schedule:
   link: "Activities/liascript-bindingscope.md"
   liapage: true
   deliverables:
-  - dtitle: "Lab: Lambda Calculus Handed Out"
-    dlink: "Assignments/LambdaCalculusLab"
-    points: "15"
-    rubricpath: "_pages/Assignments/lab-lambdacalculus.md"
   - dtitle: "Programming Assignment: Parser Due"
     dlink: "Assignments/Parser"
     points: "100"
@@ -561,10 +557,6 @@ schedule:
     dlink: "Projects/TeamLanguage"
     points: "72"
     rubricpath: "_pages/Projects/proj-teamlanguage.md"
-  - dtitle: "Lab: Lambda Calculus Due"
-    dlink: "Assignments/LambdaCalculusLab"
-    points: "15"
-    rubricpath: "_pages/Assignments/lab-lambdacalculus.md"
   readings:
   - rtitle: "Typing Disciplines"
     rlink: "Tutorials/TypingDisciplines"
@@ -598,7 +590,7 @@ I write every assignment in this course to be transparent about three things, so
 
 When you open an assignment, please read the Purpose first.  It tells you what the assignment is for, and that is the fastest way to make good decisions when the task gets ambiguous.  Every assignment also closes by asking you to reflect on what you did, what fought you, how long it took, and what grade you would give yourself against the criteria.  I count that reflection as part of the work.
 
-A note on grade categories: the **Overview** (100 points) and **Warmup** (10 points) onboarding assignments are assessed within **Class Activities and Participation**; the four programming assignments (Functional Programming with Scheme, Regular Expressions, Lexer, and Parser) make up the **Programming Assignments** category.  The **Labs** category comprises four short labs (BNF Workshop, Grammar and Derivations Workshop, Finite Automata Simulators, and Lambda Calculus), each scoped to roughly two to three hours.  Labs may be completed **in pairs** (both partners submit, naming each other; both earn the same grade); the programming assignments remain individual work.  Every lab feeds the assignment it scaffolds rather than adding to your load.  The Finite Automata Simulators lab, for example, falls mid-assignment and completes a piece of the Lexer in place.  The Grammar and Derivations Workshop stands apart from both patterns: it closes out the grammars and derivations unit while that material is fresh, and the grammar you write there is the one your parser implements later in the term.  **There is no midterm or written final exam**: Demo Day, held during the scheduled final exam period, is the course's terminal event, and no work is accepted after it.  Seven teams present for nine minutes each within that period, and external guests are welcome.
+A note on grade categories: the **Overview** (100 points) and **Warmup** (10 points) onboarding assignments are assessed within **Class Activities and Participation**; the four programming assignments (Functional Programming with Scheme, Regular Expressions, Lexer, and Parser) make up the **Programming Assignments** category.  The **Labs** category comprises three short labs (BNF Workshop, Grammar and Derivations Workshop, and Finite Automata Simulators), each scoped to roughly two to three hours.  Labs may be completed **in pairs** (both partners submit, naming each other; both earn the same grade); the programming assignments remain individual work.  Every lab feeds the assignment it scaffolds rather than adding to your load.  The Finite Automata Simulators lab, for example, falls mid-assignment and completes a piece of the Lexer in place.  The Grammar and Derivations Workshop stands apart from both patterns: it closes out the grammars and derivations unit while that material is fresh, and the grammar you write there is the one your parser implements later in the term.  **There is no midterm or written final exam**: Demo Day, held during the scheduled final exam period, is the course's terminal event, and no work is accepted after it.  Seven teams present for nine minutes each within that period, and external guests are welcome.
 
 ## Generative AI Policy
 
