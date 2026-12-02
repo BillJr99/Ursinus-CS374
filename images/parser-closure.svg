@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 410" role="img" aria-labelledby="title desc">
+  <title id="title">Closure: predictions within calculator state 0</title>
+  <desc id="desc">Two selected paths from the start item reach F to dot num, one on plus and one on end of input. Each arrow predicts an item in the same state and does not shift a token.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8z" fill="#405777"/>
+    </marker>
+  </defs>
+  <rect width="560" height="410" rx="12" fill="#fff"/>
+  <g fill="#182844" font-family="system-ui, sans-serif">
+    <text x="22" y="33" font-size="23" font-weight="700">Closure stays inside state 0</text>
+    <text x="22" y="58" font-size="16">Read each arrow as “predict.” Selected items only.</text>
+  </g>
+  <g stroke="#405777" stroke-width="1.5">
+    <rect x="185" y="76" width="190" height="38" rx="8" fill="#e8effa"/>
+    <g fill="#e4f3e9">
+      <rect x="25" y="139" width="200" height="38" rx="8"/>
+      <rect x="25" y="208" width="200" height="38" rx="8"/>
+      <rect x="25" y="277" width="200" height="38" rx="8"/>
+      <rect x="25" y="346" width="200" height="38" rx="8"/>
+    </g>
+    <g fill="#e8effa">
+      <rect x="335" y="208" width="200" height="38" rx="8"/>
+      <rect x="335" y="277" width="200" height="38" rx="8"/>
+      <rect x="335" y="346" width="200" height="38" rx="8"/>
+    </g>
+    <g fill="none" marker-end="url(#arrow)">
+      <path data-from-item="0,0,$" data-to-item="1,0,$" d="M250 114 V126 H125 V138"/>
+      <path data-from-item="0,0,$" data-to-item="3,0,$" d="M310 114 V126 H435 V207"/>
+      <path data-from-item="1,0,$" data-to-item="3,0,+" d="M125 177 V207"/>
+      <path data-from-item="3,0,+" data-to-item="6,0,+" d="M125 246 V276"/>
+      <path data-from-item="6,0,+" data-to-item="8,0,+" d="M125 315 V345"/>
+      <path data-from-item="3,0,$" data-to-item="6,0,$" d="M435 246 V276"/>
+      <path data-from-item="6,0,$" data-to-item="8,0,$" d="M435 315 V345"/>
+    </g>
+  </g>
+  <g fill="#182844" font-family="monospace" font-size="16" text-anchor="middle">
+    <text x="280" y="101" data-item="0,0,$">[S' → · E, $]</text>
+    <text x="125" y="164" data-item="1,0,$">[E → · E + T, $]</text>
+    <text x="125" y="233" data-item="3,0,+">[E → · T, +]</text>
+    <text x="125" y="302" data-item="6,0,+">[T → · F, +]</text>
+    <text x="125" y="371" data-item="8,0,+">[F → · num, +]</text>
+    <text x="435" y="233" data-item="3,0,$">[E → · T, $]</text>
+    <text x="435" y="302" data-item="6,0,$">[T → · F, $]</text>
+    <text x="435" y="371" data-item="8,0,$">[F → · num, $]</text>
+  </g>
+  <g fill="#253e61" font-family="system-ui, sans-serif" font-size="14">
+    <text x="135" y="197">suffix + T → +</text>
+    <text x="291" y="164">empty suffix → $</text>
+  </g>
+</svg>

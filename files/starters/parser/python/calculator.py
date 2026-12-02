@@ -22,6 +22,9 @@ PRODUCTIONS = [
     ("T",  ["F"]),               # 6
     ("F",  ["(", "E", ")"]),     # 7
     ("F",  ["num"]),             # 8
+    # ("A", ["id", "=", "A"]),   # 9, Part 3 only
+    # ("A", ["E"]),              # 10, Part 3 only
+    # ("F", ["id"]),             # 11, Part 3 only
 ]
 # TODO 3.1.2 (Part 3): Add the new non-terminal to NONTERMINALS and append
 # the symbols from Step 3.1 to SYMBOLS without reordering the old ones.
@@ -98,6 +101,7 @@ def build_tables(states, transitions):
 
 # TODO 3.1.3 (Part 3): Add the symbol table here so names persist across
 # calls to calculate, then use it in the new reduce_value cases below.
+# VARIABLES = {}
 
 def reduce_value(p, v):
     """Return the value of production p's left side, given the values v of its right side."""
@@ -125,7 +129,7 @@ def run(tokens, action, goto_table):
 
 
 def calculate(text):
-    """Build the tables once and run them on text."""
+    """Build the tables for the current grammar and run them on one line."""
     states, transitions = build_states()
     action, goto_table, conflicts = build_tables(states, transitions)
     return run(tokenize(text), action, goto_table)
