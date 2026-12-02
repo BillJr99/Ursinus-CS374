@@ -658,30 +658,6 @@ In [`calc.l`]({{ site.baseurl }}/files/starters/parser/flexbison/calc.l), work i
 - **3.2.1:** Enable `<string.h>` to get the declaration for `strdup` before the scanner uses it. `calc.tab.h` is a different header: Bison generates it and the scanner includes it for token and value declarations.
 - **3.2.2:** Enable the two patterns at the marker, ahead of the catch-all `.` rule. `[a-zA-Z_]` matches the first character; `[a-zA-Z0-9_]*` allows zero or more letters, digits, or underscores afterward. `yytext` is the current matched text, and Flex reuses its storage. Use `strdup` on `yytext` and put the resulting stable pointer in `yylval.name` before returning `T_ID`. Simply pointing into `yytext` could lose `a` while the parser scans `b`. The quoted `"="` matches one equals sign; return `T_ASSIGN` without reading or writing a semantic value for it. The scanner then returns `T_ID`, `T_ASSIGN`, `T_ID`, `T_ASSIGN`, `NUM`, and the newline for this line. The `NUM` value is still in `yylval.number`.
 
-#### Connect the scanner's values to the parser
-
-In [`calc.y`]({{ site.baseurl }}/files/starters/parser/flexbison/calc.y), edit the declarations before the first `%%`:
-
-```yacc
-%union {
-    double number;
-    /* TODO 3.2.6 (Part 3): Enable the identifier's value member.
-    char *name;
-    */
-}
-
-%token <number> NUM
-%type  <number> expr term factor
-/* TODO 3.2.7 (Part 3): Enable these declarations with the new rules.
-%token <name> T_ID
-%token T_ASSIGN
-%type <number> assign
-*/
-```
-
-- **3.2.6:** Enable `char *name;` in `%union`. `number` and `name` are alternatives for a single semantic value; use the one declared for the symbol you are reading.
-- **3.2.7:** Enable the three declarations. `%token <name> T_ID` gives `T_ID` the scanner's string pointer. `%token T_ASSIGN` names the token without a value type; no action should read its value. `%type <number> assign` gives the result of `assign` a numeric value, like `expr`. After `make` regenerates `calc.tab.h`, it supplies these token names and value members to `calc.l`. A build error about `T_ID` or `yylval.name` points to this connection.
-
 #### Keep one binding per name
 
 At the top of [`calc.y`]({{ site.baseurl }}/files/starters/parser/flexbison/calc.y), inside the C prologue, enable the supplied C block. The first binding is at `table`, initially `NULL`. Each `Binding` holds a name, its `double` value, and a `next` pointer to the next binding.
@@ -716,6 +692,30 @@ static void set(char *name, double value) {
 - **3.2.5:** In `set`, search for a match the same way. If you find one, change its `value` and return without inserting another node. If there is no match, `malloc` space for one `Binding`, fill its `name` with the scanner's stable pointer and its `value` with the supplied number, point its `next` at the old head, and make it the new head. The first assignment to `x` inserts; `x = x + 1` updates; `x * y` reads the updated value. The starter uses the bindings for the lifetime of this calculator process.
 
 [C for Flex and Bison]({{ site.baseurl }}/Tutorials/CForFlexAndBison) gives a separate example of using pointers and a linked list.
+
+#### Connect the scanner's values to the parser
+
+In [`calc.y`]({{ site.baseurl }}/files/starters/parser/flexbison/calc.y), edit the declarations before the first `%%`:
+
+```yacc
+%union {
+    double number;
+    /* TODO 3.2.6 (Part 3): Enable the identifier's value member.
+    char *name;
+    */
+}
+
+%token <number> NUM
+%type  <number> expr term factor
+/* TODO 3.2.7 (Part 3): Enable these declarations with the new rules.
+%token <name> T_ID
+%token T_ASSIGN
+%type <number> assign
+*/
+```
+
+- **3.2.6:** Enable `char *name;` in `%union`. `number` and `name` are alternatives for a single semantic value; use the one declared for the symbol you are reading.
+- **3.2.7:** Enable the three declarations. `%token <name> T_ID` gives `T_ID` the scanner's string pointer. `%token T_ASSIGN` names the token without a value type; no action should read its value. `%type <number> assign` gives the result of `assign` a numeric value, like `expr`. After `make` regenerates `calc.tab.h`, it supplies these token names and value members to `calc.l`. A build error about `T_ID` or `yylval.name` points to this connection.
 
 #### Choose which reductions read or write a name
 
