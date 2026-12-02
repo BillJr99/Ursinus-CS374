@@ -59,13 +59,13 @@ tags:
 
 ---
 
-In this assignment you build what a parser generator builds, and then you use one.  Everything you need is in the [starter kit]({{ site.baseurl }}/files/starters/parser/), and nothing depends on any earlier assignment.
+Start with `1 + 2 * 3`. Your calculator should return `7`. What tells the parser to finish the multiplication before it adds?
 
-- **Part 1:** build an LR(1) calculator in Python: your code computes the parse tables from the grammar, and a small driver runs them.
-- **Part 2:** build the same calculator in Flex and Bison, which build those tables for you.
-- **Part 3:** add variable assignment and lookup to both versions.
+1. In Python, build the LR(1) tables that make that decision, then run them with a small parser driver.
+2. Build the same calculator in Flex and Bison. Bison builds the tables from your grammar.
+3. Add variable assignment and lookup to both calculators.
 
-Neither calculator builds a tree.  Each one computes its answer as it parses, because a reduction is the moment a piece of the input is complete.
+The [starter kit]({{ site.baseurl }}/files/starters/parser/) contains the files you need. You can start here without completing an earlier assignment. Both calculators compute values during reductions; neither builds a syntax tree.
 
 ---
 
@@ -81,7 +81,7 @@ gcc --version
 make --version
 ```
 
-Make a folder named `cs374-parser`, and copy the `python` and `flexbison` folders of the [starter kit]({{ site.baseurl }}/files/starters/parser/) into it, keeping the filenames and folder structure. The code excerpts below show where to edit those files. The TODOs are unfinished on purpose; run each checkpoint after its corresponding edit.
+Make a folder named `cs374-parser`. Copy the `python` and `flexbison` folders from the [starter kit]({{ site.baseurl }}/files/starters/parser/) into it, keeping their filenames and layout. You can also copy the complete file blocks on this page. The smaller excerpts show where to edit the full files; do not save them as separate files. Run each check after finishing its TODOs.
 
 ---
 
@@ -94,6 +94,23 @@ Make a folder named `cs374-parser`, and copy the `python` and `flexbison` folder
 The supplied [`lexer.py`]({{ site.baseurl }}/files/starters/parser/python/lexer.py) turns source text into a list of `Token` objects. `tokenize` tries `RULES` at the current position, skips spaces and tabs, classifies numbers and names, and uses the punctuation itself as the type of a punctuation token. `Token.type` is what the grammar sees; `Token.value` is the original text and `Token.col` is the one-based column. For `12 + 3`, the types are `num`, `+`, `num`, `$`, and the first token has value `'12'` at column 1. The lexer adds `$` for end of input; you don't type it. An unrecognized character raises `LexError`. The lexer needs no edits in either Python part.
 
 ```python
+"""CS374 Parser assignment: the lexer for the calculator.
+
+This file is complete.  tokenize(source) returns a list of Tokens that always
+ends with a "$" token.  A token's type is the terminal name the grammar uses.
+"""
+
+import re
+from dataclasses import dataclass
+
+
+class LexError(Exception):
+    """Raised on a character the calculator does not allow."""
+    def __init__(self, char, col):
+        super().__init__(f"LexError at col {col}: unexpected character {char!r}")
+        self.col = col
+
+
 @dataclass
 class Token:
     type: str      # the terminal: num, id, =, +, -, *, /, (, ), or $
@@ -120,6 +137,150 @@ def tokenize(source):
         pos = m.end()
     tokens.append(Token("$", "", pos + 1))
     return tokens
+```
+
+Here is the complete [`calculator.py`]({{ site.baseurl }}/files/starters/parser/python/calculator.py) skeleton. Save it beside `lexer.py`. The walkthrough below explains each Part 1 TODO in order; the Part 3 TODOs stay inactive until you add variables.
+
+```python
+"""CS374 Parser assignment: an LR(1) calculator in Parts 1 and 3.
+
+lexer.py is complete. Work through the Part 1 TODOs and their checks on the
+assignment page before changing the grammar and reductions for Part 3.
+"""
+
+import sys
+
+from lexer import tokenize
+
+
+# Part 1 uses this arithmetic grammar. Production 0 is the augmented start.
+# TODO 3.1.1 (Part 3): Change production 0 to start from A, then append the
+# three variable productions from Step 3.1. Leave production numbers 1-8 alone.
+PRODUCTIONS = [
+    ("S'", ["E"]),               # 0
+    ("E",  ["E", "+", "T"]),     # 1
+    ("E",  ["E", "-", "T"]),     # 2
+    ("E",  ["T"]),               # 3
+    ("T",  ["T", "*", "F"]),     # 4
+    ("T",  ["T", "/", "F"]),     # 5
+    ("T",  ["F"]),               # 6
+    ("F",  ["(", "E", ")"]),     # 7
+    ("F",  ["num"]),             # 8
+    # ("A", ["id", "=", "A"]),   # 9, Part 3 only
+    # ("A", ["E"]),              # 10, Part 3 only
+    # ("F", ["id"]),             # 11, Part 3 only
+]
+# TODO 3.1.2 (Part 3): Add the new non-terminal to NONTERMINALS and append
+# the symbols from Step 3.1 to SYMBOLS without reordering the old ones.
+NONTERMINALS = {"S'", "E", "T", "F"}
+# The order build_states tries symbols, so that everyone gets the same state numbers.
+SYMBOLS = ["E", "T", "F", "num", "+", "-", "*", "/", "(", ")"]
+
+
+class ParseError(Exception):
+    """Raised when the table has no action for a token."""
+    def __init__(self, found, col):
+        super().__init__(f"ParseError at col {col}: unexpected {found}")
+        self.found = found
+        self.col = col
+
+
+# --- Items, FIRST, closure, and goto ----------------------------------------
+
+def show_item(item):
+    """Render (1, 1, "+") as "[E -> E . + T, +]"."""
+    # TODO 1.2: Unpack the tuple and look up the production. Insert the dot
+    # into a copy of its right side so displaying an item leaves the grammar alone.
+    raise NotImplementedError("show_item")
+
+
+def first_sets():
+    """Return a dict from each non-terminal to the set of terminals that can begin it."""
+    # TODO 1.3: Start with an empty set for each non-terminal. Sweep the
+    # productions, adding starters from each right side until no set grows.
+    raise NotImplementedError("first_sets")
+
+
+def lookaheads(beta, a, first):
+    """The terminals that can follow a non-terminal, when beta and then a come after it."""
+    # TODO 1.4.1: Use the three FIRST(beta a) cases from Step 1.4. Check
+    # whether beta is empty before inspecting its first symbol.
+    raise NotImplementedError("lookaheads")
+
+
+def closure(items):
+    """Return a frozenset of the items plus every item the closure rule adds."""
+    # TODO 1.4.2: Compute FIRST before the loop. For each item whose dot is
+    # before a non-terminal, collect its new (production, dot, lookahead) items
+    # separately. Stop when the set gains no items, and return a frozenset.
+    raise NotImplementedError("closure")
+
+
+def goto(state, symbol):
+    """Advance the dot past symbol in every item that allows it, and close the result."""
+    # TODO 1.5: Advance only items whose next symbol matches. Carry their
+    # lookaheads unchanged, then close the set of moved items.
+    raise NotImplementedError("goto")
+
+
+# --- States and tables ------------------------------------------------------
+
+def build_states():
+    """Return (states, transitions): every reachable state, and each edge (i, symbol) -> j."""
+    # TODO 1.6: Explore from the closed start item. Visit states in discovery
+    # order and try SYMBOLS in order. Number each nonempty item set once, and
+    # record every nonempty transition, even if its destination is already known.
+    raise NotImplementedError("build_states")
+
+
+def build_tables(states, transitions):
+    """Return (action, goto_table, conflicts), read straight off the states."""
+    # TODO 1.7: Put terminal shifts and completed-item actions in ACTION;
+    # put non-terminal edges in GOTO. When actions disagree in a cell, record
+    # the conflict and keep the first action. Repeated identical actions are fine.
+    raise NotImplementedError("build_tables")
+
+
+# --- The driver: it computes on each reduction ------------------------------
+
+# TODO 3.1.3 (Part 3): Add the symbol table here so names persist across
+# calls to calculate, then use it in the new reduce_value cases below.
+# VARIABLES = {}
+
+def reduce_value(p, v):
+    """Return the value of production p's left side, given the values v of its right side."""
+    if p == 1:              # E -> E + T
+        return v[0] + v[2]
+    if p == 3:              # E -> T
+        return v[0]
+    if p == 8:              # F -> num
+        return int(v[0])
+    # TODO 1.8.1: Add productions 2, 4, 5, 6, and 7. Use each right side
+    # to identify the operands or the value to pass through.
+    # TODO 3.1.4 (Part 3): Add productions 9, 10, and 11. Store and return
+    # the assignment value, pass through E, and look up a name, respectively.
+    # If lookup fails, raise NameError with the missing name as in Step 3.1.
+    raise NotImplementedError(f"production {p}")
+
+
+def run(tokens, action, goto_table):
+    """Run the shift-reduce parse from the tables, and return the calculator's answer."""
+    # TODO 1.8.2: Start with state stack [0], an empty value stack, and the
+    # first token. Use ACTION to choose a shift, reduction, accept, or ParseError.
+    # Shift consumes a token. Reduce keeps the right-side values in order and
+    # uses GOTO from the state exposed by the pops, without consuming a token.
+    raise NotImplementedError("run")
+
+
+def calculate(text):
+    """Build the tables for the current grammar and run them on one line."""
+    states, transitions = build_states()
+    action, goto_table, conflicts = build_tables(states, transitions)
+    return run(tokenize(text), action, goto_table)
+
+
+if __name__ == "__main__":
+    print(calculate(sys.argv[1]))
 ```
 
 Here is the grammar.  It is small enough that you can look at every state.
@@ -210,7 +371,7 @@ python3 -c "from calculator import first_sets; f = first_sets(); print(sorted(f[
 
 ### Step 1.4: Closure
 
-Open `lookaheads` and `closure` in [`calculator.py`]({{ site.baseurl }}/files/starters/parser/python/calculator.py). Closure answers a question about **one state**: if an item expects a non-terminal next, what productions might the parser be about to recognize there, and what token may immediately follow each one?
+Open `lookaheads` and `closure` in [`calculator.py`]({{ site.baseurl }}/files/starters/parser/python/calculator.py). Work on one state at a time. When the dot is before a nonterminal, closure adds the productions that could match there. The suffix after that nonterminal determines which lookaheads the new items carry.
 
 ```python
 def lookaheads(beta, a, first):
@@ -238,7 +399,12 @@ For **1.4.1**, take `beta`, the suffix *after* the expected non-terminal, the pa
 
 The last case illustrates the helper: the calculator's suffixes at prediction sites are either empty or start with a terminal. Treat `first` as read-only. Because nothing in this grammar can vanish, a nonempty suffix determines the answer without consulting `a`.
 
-For **1.4.2**, compute `first_sets()` before iterating. Copy `items` into a working set. For each `(p, dot, a)` in it, read `lhs, rhs` from `PRODUCTIONS[p]`. Skip complete items (`dot == len(rhs)`) and items with a terminal at `rhs[dot]`. Otherwise `B = rhs[dot]` and `beta = rhs[dot+1:]`. For each production index `q` with left side `B`, put `(q, 0, b)` into a separate pending set for each `b` returned by `lookaheads(beta, a, first)`. The new dot is zero because none of the predicted right side has been recognized. After the pass, compare pending with the working set and add only the items not already present. Once no **full tuple** is new, return the result as a `frozenset`. This is the fixed point. Keeping pending separate also avoids changing the size of a set while Python is iterating over it.
+For **1.4.2**, compute `first_sets()` once and copy `items` into a working set. Then repeat these steps:
+
+1. For each `(p, dot, a)`, read the right-hand side from `PRODUCTIONS[p]`. Skip the item if `dot == len(rhs)` or if `rhs[dot]` is a terminal.
+2. Otherwise, `rhs[dot]` is the nonterminal to predict. Pass `rhs[dot + 1:]`, `a`, and `first` to `lookaheads`. Start the suffix **after** the nonterminal.
+3. For each production index `q` with that nonterminal on its left side, add `(q, 0, b)` to a separate pending set for every lookahead `b`. Use dot `0`: the parser has not recognized any part of the predicted production.
+4. Compare the pending set with the working set. If every full tuple is already present, return the working set as a `frozenset`. Otherwise add the new items and make another pass. Do not modify the set you are iterating over.
 
 #### Work through state 0
 
@@ -263,7 +429,7 @@ python3 -c "from calculator import closure; print(len(closure({(0, 0, '\$')})))"
 
 > **You should see.** `35`.  This is state 0.
 
-> **If it fails.**  A much smaller count, with every lookahead `$`, means your loop makes a single pass, or `lookaheads` always returns `{a}`.  If it never finishes, your loop decides something changed even when `new` added nothing.
+> If every lookahead is `$`, check whether `lookaheads` uses the suffix after the nonterminal. If the loop stops too soon, check that it processes newly added items on the next pass. If it never stops, check that you stop when no new tuples are added.
 
 ### Step 1.5: Goto
 
@@ -297,11 +463,13 @@ python3 -c "from calculator import *; i0 = closure({(0, 0, '\$')}); print(*sorte
 
 Open `build_states` in [`calculator.py`]({{ site.baseurl }}/files/starters/parser/python/calculator.py). A state is a `frozenset` of items, so you can use the *whole state* as a dictionary key. Keep a list that maps number to state and a dictionary that maps state to number.
 
-The `SYMBOLS` list near the top of the file sets the order in which you try the edges:
+Keep the `SYMBOLS` list in its supplied order. That order determines which edge you try first:
 
 ```python
 SYMBOLS = ["E", "T", "F", "num", "+", "-", "*", "/", "(", ")"]
 ```
+
+Now edit `build_states`. Use the list above without changing it.
 
 ```python
 def build_states():
@@ -312,7 +480,7 @@ def build_states():
     raise NotImplementedError("build_states")
 ```
 
-For **1.6**, put the closed start item at index 0. Keep a first-in, first-out worklist of state numbers. Take the front number `i`, and call `goto(states[i], symbol)` in the supplied `SYMBOLS` order. Skip empty results. Give each unseen result the next index and place it at the back of the worklist. Record `transitions[(i, symbol)]` for all nonempty results, even when the destination was already numbered. Return the list and transitions when the worklist empties. If the state count is right but the edge numbers are wrong, check the queue and symbol order before changing closure. The two `num` states must stay separate because their full item sets differ.
+For **1.6**, start with the closed start item at index 0. Put state 0 in a first-in, first-out worklist. For each state `i` you take from the front, call `goto(states[i], symbol)` for each symbol in `SYMBOLS` order. Skip empty results. Give each unseen result the next state number and put it at the back of the worklist. Record every nonempty edge, even if the destination already has a number. Return the states and transitions when the worklist is empty. If you get 30 states but the edge numbers differ, check the worklist and symbol order first.
 
 ```bash
 python3 -c "from calculator import *; s, t = build_states(); print(len(s), t[(0, 'E')], t[(0, 'num')], t[(0, '(')])"
@@ -438,18 +606,7 @@ python3 calculator.py "1 + ) 2"
 
 Flex generates the scanner from [`calc.l`]({{ site.baseurl }}/files/starters/parser/flexbison/calc.l). Between the `%%` lines, each pattern has a C action. For `12 + 3`, `[0-9]+` matches `12`, `atof(yytext)` converts the matched text to a `double`, and the action puts that number in `yylval.number` before returning `NUM`. For `+`, the single-character rule returns `yytext[0]`; Bison's grammar writes that token as `'+'`. The same rule returns `'\n'` at the end of the line. The scanner skips spaces and tabs and reports unrecognized characters. `%option noyywrap noinput nounput` tells Flex not to require an end-of-input callback or generate the unused input and pushback helpers.
 
-Here are the scanner's matching rules as supplied. The commented lines are only for Part 3.
-
-```lex
-[0-9]+      { yylval.number = atof(yytext); return NUM; }
-    /* TODO 3.2.2 (Part 3): Move these two rules out of the comment.
-[a-zA-Z_][a-zA-Z0-9_]*  { ...; return T_ID; }
-"="                    { return T_ASSIGN; }
-       Replace ... with the stable copy into yylval.name. */
-[-+*/()\n]  { return yytext[0]; }
-[ \t]+      { /* skip spaces and tabs */ }
-.           { fprintf(stderr, "unexpected character: %s\n", yytext); exit(1); }
-```
+The [complete `calc.l` skeleton](#scan-the-names-and-the-equals-sign) is shown in one block in Step 3.2. For Part 2, use it as supplied, including both `%%` separators. Don't enable the variable rules yet.
 
 The supplied [`Makefile`]({{ site.baseurl }}/files/starters/parser/flexbison/Makefile) runs the generators before compiling:
 
@@ -476,6 +633,74 @@ For an optional build check before editing, run `make` and `printf '1 + 2\n' | .
 In [`calc.y`]({{ site.baseurl }}/files/starters/parser/flexbison/calc.y), `%%` separates declarations, grammar rules, and trailing C code. The C prologue between `%{` and `%}` contains the declaration of `yylex` and the supplied `yyerror`, which prints syntax errors. The trailing `main` calls Bison's `yyparse`. `input` accepts zero or more `line`s; `line` accepts a blank newline or prints the expression's value when the newline completes the line. The declarations give `NUM` and the non-terminals `expr`, `term`, and `factor` the `number` member of `%union`, a `double`. Those non-terminals are `E`, `T`, and `F` from Part 1.
 
 ```yacc
+%{
+/* CS374 Parser assignment, Part 2: the calculator's grammar.
+   Every action computes its value directly, with no tree. */
+#include <stdio.h>
+#include <stdlib.h>
+
+/* TODO 3.2.3 (Part 3): Remove the #if 0 and its #endif. */
+#if 0
+#include <string.h>
+
+typedef struct Binding {
+    char *name;
+    double value;
+    struct Binding *next;
+} Binding;
+
+static Binding *table = NULL;
+
+static double lookup(const char *name) {
+    /* TODO 3.2.4 (Part 3): Walk the list; return the value on a name match. */
+    fprintf(stderr, "error: undefined name %s\n", name);
+    exit(1);
+}
+
+static void set(char *name, double value) {
+    /* TODO 3.2.5 (Part 3): Update a match or insert a new binding. */
+}
+#endif
+
+int yylex(void);
+void yyerror(const char *message) { fprintf(stderr, "error: %s\n", message); }
+%}
+
+%union {
+    double number;
+    /* TODO 3.2.6 (Part 3): Enable the identifier's value member.
+    char *name;
+    */
+}
+
+%token <number> NUM
+%type  <number> expr term factor
+/* TODO 3.2.7 (Part 3): Enable these declarations with the new rules.
+%token <name> T_ID
+%token T_ASSIGN
+%type <number> assign
+*/
+
+%%
+
+input:
+      /* nothing */
+    | input line
+    ;
+
+line:
+      '\n'
+    | expr '\n'             { printf("%g\n", $1); }
+    /* TODO 3.2.8 (Part 3): Replace expr above with assign. */
+    ;
+
+/* TODO 3.2.9 (Part 3): Enable assign; replace each ... with an action.
+assign:
+      T_ID T_ASSIGN assign   { ... }
+    | expr                   { ... }
+    ;
+*/
+
 expr:
       expr '+' term         { $$ = $1 + $3; }
     /* TODO 2.1 (Part 2): Add the subtraction alternative.
@@ -501,7 +726,15 @@ factor:
     | T_ID                   { ... }
     */
     ;
+
+%%
+
+int main(void) {
+    return yyparse();
+}
 ```
+
+The complete `calc.y` above is the file you edit. Start with the three Part 2 TODOs between the `%%` separators. Leave the Part 3 comments and the disabled C prologue alone until Step 3.2.
 
 A rule's action runs on reduction. In `expr '+' term`, `$1` is the value of `expr`, `$2` corresponds to the `'+'` token (it has no numeric value to read), and `$3` is the value of `term`. `$$` is the value the action sets for the left side. Read the surrounding alternatives before moving each commented rule into the grammar; replace its `...` with the action.
 
@@ -531,7 +764,7 @@ printf '1 + 2 * 3\n(1 + 2) * 3\n8 - 3 - 2\n8 / 2 / 2\n' | ./calc
 
 ## Part 3: Add Variable Assignment and Lookup
 
-A name used as a value and a name used as an assignment target play different roles. In `a = b = 2`, both names are targets. In the next line, `a + b`, both names are looked up. A *symbol table* stores the values between lines. See also [Calculator with Variables](https://liascript.github.io/course/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-calculator-variables.md#7).
+Try reading `a = b = 2` and `a + b` as two lines. The first line stores a value under each name. The second reads both values. The *symbol table* is where the calculator keeps those bindings between lines. [Calculator with Variables](https://liascript.github.io/course/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-calculator-variables.md#7) offers another example; you do not need it to finish this step.
 
 Give assignment its own level above arithmetic: `A` above `E` in Python and `assign` above `expr` in Bison. If `id = E` were an alternative in `E`, then after `x = 1`, a `+` could continue the right side or follow a completed assignment. The separate level keeps those choices apart. The right side of assignment can be another assignment, so the inner `b = 2` finishes first and supplies `2` to the outer `a = ...`.
 
@@ -594,7 +827,7 @@ def reduce_value(p, v):
     raise NotImplementedError(f"production {p}")
 ```
 
-- **3.1.3**, just above `reduce_value`: enable the supplied `VARIABLES` dictionary at module scope. Creating it inside `calculate` or `reduce_value` would lose bindings between lines or reductions.
+- **3.1.3:** In `calculator.py`, find `# VARIABLES = {}` just above `reduce_value`. Remove the leading `#` so the module creates an empty dictionary. If you are working from an older starter without that line, add `VARIABLES = {}` in the same place. Keep it outside both functions so `x = 3` and a later `x + 1` can use the same dictionary in one Python process. The next TODO handles storing and looking up names.
 - **3.1.4**, inside `reduce_value` before `NotImplementedError`: for production 9, the name is `v[0]`, `v[1]` is `'='`, and the value of the right-hand `A` is `v[2]`. Store the value by name (an existing key gets a new value), and return the same value so the next assignment can use it. Production 10 passes through the `E` value. Production 11 reads the name at `v[0]`; check whether it exists before returning its value. On a missing name, raise `NameError` with the message `undefined name <name>`. Don't treat a stored zero as a missing name.
 
 `calculate` rebuilds the tables from the new grammar without changing `first_sets`, `lookaheads`, `closure`, `goto`, `build_states`, `build_tables`, or `run`. The check keeps the calls in one process so `VARIABLES` persists. `x = x + 1` first reads the old `x` and then stores the new one. `a + b` checks that both names from the chain can be read afterward.
@@ -623,11 +856,11 @@ python3 -c "from calculator import *; calculate('z')"
 
 **You run:** `make`, then the check, from inside `flexbison`.
 
-Follow `a = b = 2` through the scanner, declarations, grammar, and symbol table. The excerpts show the templates that are inactive in the starter. Enable the new scanner rules, declarations, and grammar together before building: the scanner needs the header generated from the new grammar declarations.
+For `a = b = 2`, the scanner returns names and tokens, the declarations tell Bison which values those tokens carry, and the grammar actions store the values. Follow TODOs 3.2.1 through 3.2.10 below. Enable the related scanner, declaration, and grammar changes before building: `calc.l` needs the header that Bison generates from `calc.y`.
 
 #### Scan the names and the equals sign
 
-In [`calc.l`]({{ site.baseurl }}/files/starters/parser/flexbison/calc.l), work in the C prologue and at the pattern list between `%%` markers:
+In [`calc.l`]({{ site.baseurl }}/files/starters/parser/flexbison/calc.l), work in the C prologue and at the pattern list between `%%` markers. Copy this entire block as `calc.l`, including both `%%` lines. Then make only the changes described below:
 
 ```lex
 %{
@@ -642,9 +875,9 @@ In [`calc.l`]({{ site.baseurl }}/files/starters/parser/flexbison/calc.l), work i
 %}
 
 %option noyywrap noinput nounput
-```
 
-```lex
+%%
+
 [0-9]+      { yylval.number = atof(yytext); return NUM; }
     /* TODO 3.2.2 (Part 3): Move these two rules out of the comment.
 [a-zA-Z_][a-zA-Z0-9_]*  { ...; return T_ID; }
@@ -653,6 +886,8 @@ In [`calc.l`]({{ site.baseurl }}/files/starters/parser/flexbison/calc.l), work i
 [-+*/()\n]  { return yytext[0]; }
 [ \t]+      { /* skip spaces and tabs */ }
 .           { fprintf(stderr, "unexpected character: %s\n", yytext); exit(1); }
+
+%%
 ```
 
 - **3.2.1:** Enable `<string.h>` to get the declaration for `strdup` before the scanner uses it. `calc.tab.h` is a different header: Bison generates it and the scanner includes it for token and value declarations.
@@ -739,9 +974,23 @@ assign:
     | expr                   { ... }
     ;
 */
-```
 
-```yacc
+expr:
+      expr '+' term         { $$ = $1 + $3; }
+    /* TODO 2.1 (Part 2): Add the subtraction alternative.
+    | expr '-' term          { ... }
+    */
+    | term                  { $$ = $1; }
+    ;
+
+term:
+      factor                { $$ = $1; }
+    /* TODO 2.2 (Part 2): Add multiplication and division alternatives.
+    | term '*' factor        { ... }
+    | term '/' factor        { ... }
+    */
+    ;
+
 factor:
       NUM                   { $$ = $1; }
     /* TODO 2.3 (Part 2): Add the parenthesized expression alternative.
