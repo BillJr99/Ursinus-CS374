@@ -476,11 +476,6 @@ schedule:
 - week: "12"
   date: "0"
   title: "Parsing, Part 2: LR Tables, Conflicts, and Flex and Bison"
-  deliverables:
-  - dtitle: "Programming Assignment: Build a Lexer Due"
-    dlink: "Assignments/Lexer"
-    points: "100"
-    rubricpath: "_pages/Assignments/asmt-lexer.md"
   readings:
   - rtitle: "Tutorial: Flex and Bison from Zero to a Working Language"
     rlink: "Tutorials/FlexAndBison"
@@ -553,6 +548,10 @@ schedule:
   link: "Activities/liascript-types.md"
   liapage: true
   deliverables:
+  - dtitle: "Programming Assignment: Build a Lexer Due"
+    dlink: "Assignments/Lexer"
+    points: "100"
+    rubricpath: "_pages/Assignments/asmt-lexer.md"
   - dtitle: "Team Language Project: Demo Day Presentations Due"
     dlink: "Projects/TeamLanguage"
     points: "72"
