@@ -421,7 +421,17 @@ Start with `(0, 0, '$')`, or `[S' -> . E, $]`. This is the **calculator** gramma
 
 ![Two prediction paths inside calculator state 0, one carrying + and one carrying end of input.]({{ site.baseurl }}/images/parser-closure.svg)
 
-In the figure, each arrow predicts an item in **state 0**. The left path is `[S' -> . E, $]` to `[E -> . E + T, $]` to `[E -> . T, +]` to `[T -> . F, +]` to `[F -> . num, +]`. The right path goes from the start item through `[E -> . T, $]` and `[T -> . F, $]` to `[F -> . num, $]`. Keep both final items: comparing only `p` and `dot` would erase a valid lookahead. No arrow in this figure consumes input.
+Each arrow in the figure adds a prediction **inside state 0**. None moves the dot in an existing item, changes the state, or consumes input. To read an arrow, ask: **When the predicted production finishes, what could come next?** That answer is the new item's lookahead. It is not necessarily the token under the dot now.
+
+- **Left path, `+`:** Start with `[E -> . E + T, $]`. The first `E` must finish before the `+`. If that first `E` uses `E -> T`, then finishing the `T` also finishes that inner `E`. That's why you add `[E -> . T, +]`: after that `T`, you expect `+`. The outer item still has `$` as its lookahead because its entire `E + T` must finish before end of input. In code terms, `beta` is `['+', 'T']`, so `FIRST(beta a)` is `{ '+' }`, even though `a` is `$`.
+- **Right path, `$`:** In `[S' -> . E, $]`, nothing follows `E` in the production. If `E` uses `E -> T`, the end-of-input lookahead passes through: `[E -> . T, $]`. On both paths, `T -> F` and `F -> num` keep the inherited lookahead when the suffix is empty. Keep `[F -> . num, +]` and `[F -> . num, $]`: same rule and dot, different endings.
+
+**Try `5` and `5 + 4`.** Both start by shifting the token `num` for `5`. That shift is a transition *out of* state 0. Now the dot in `F -> num .` is at the end, so look at the next token before deciding whether to reduce. Read the reductions below as rules that rebuild the recognized input, not as extra input tokens:
+
+- `5 $`: On `$`, reduce `F -> num`, then `T -> F`, then `E -> T`. The parser now has a whole `E` with `$` still unread. `[S' -> E ., $]` tells it to accept.
+- `5 + 4 $`: On `+`, make those same three reductions without consuming `+`. This time the state reached on `E` also has `[E -> E . + T, $]`. Shift `+`, then shift `num` for `4`. On `$`, reduce that `num` to `F`, then `F` to `T`, then reduce the whole `E + T` to `E`. Now accept with `$` still unread.
+
+The two inputs do not need different start states. State 0 predicts both ways for the first number to fit. The lookahead tells you when a completed item may reduce; the dot before `+` in the other item is what lets you shift it. This is a reading example for the calculator grammar, not another trace to turn in.
 
 ```bash
 python3 -c "from calculator import closure; print(len(closure({(0, 0, '\$')})))"
