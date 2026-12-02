@@ -4,12 +4,28 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-/* TODO 3.2.3 (Part 3): Include string.h and add the Binding type, table,
-   lookup, and set from Step 3.2 here, before the grammar actions use them. */
-/* TODO 3.2.4 (Part 3): In lookup, walk the list and use strcmp to find the
-   matching name. Return its value or report the missing name as shown. */
-/* TODO 3.2.5 (Part 3): In set, update a matching binding and return. If no
-   name matches, allocate and initialize a Binding and link it at the front. */
+/* TODO 3.2.3 (Part 3): Remove the #if 0 and its #endif. */
+#if 0
+#include <string.h>
+
+typedef struct Binding {
+    char *name;
+    double value;
+    struct Binding *next;
+} Binding;
+
+static Binding *table = NULL;
+
+static double lookup(const char *name) {
+    /* TODO 3.2.4 (Part 3): Walk the list; return the value on a name match. */
+    fprintf(stderr, "error: undefined name %s\n", name);
+    exit(1);
+}
+
+static void set(char *name, double value) {
+    /* TODO 3.2.5 (Part 3): Update a match or insert a new binding. */
+}
+#endif
 
 int yylex(void);
 void yyerror(const char *message) { fprintf(stderr, "error: %s\n", message); }
@@ -17,12 +33,18 @@ void yyerror(const char *message) { fprintf(stderr, "error: %s\n", message); }
 
 %union {
     double number;
-    /* TODO 3.2.6 (Part 3): Add the member for the identifier's name. */
+    /* TODO 3.2.6 (Part 3): Enable the identifier's value member.
+    char *name;
+    */
 }
 
 %token <number> NUM
 %type  <number> expr term factor
-/* TODO 3.2.7 (Part 3): Declare T_ID and T_ASSIGN. Give assign a number type. */
+/* TODO 3.2.7 (Part 3): Enable these declarations with the new rules.
+%token <name> T_ID
+%token T_ASSIGN
+%type <number> assign
+*/
 
 %%
 
@@ -34,30 +56,40 @@ input:
 line:
       '\n'
     | expr '\n'             { printf("%g\n", $1); }
-    /* TODO 3.2.8 (Part 3): Use assign instead of expr for nonblank lines. */
+    /* TODO 3.2.8 (Part 3): Replace expr above with assign. */
     ;
 
-/* TODO 3.2.9 (Part 3): Add the assign level here. One alternative stores
-   and returns the right-hand value; the other passes through expr. */
+/* TODO 3.2.9 (Part 3): Enable assign; replace each ... with an action.
+assign:
+      T_ID T_ASSIGN assign   { ... }
+    | expr                   { ... }
+    ;
+*/
 
 expr:
       expr '+' term         { $$ = $1 + $3; }
-    /* TODO 2.1 (Part 2): Add subtraction at the expr level. Use the addition
-       rule to see where the left and right operand values are. */
+    /* TODO 2.1 (Part 2): Add the subtraction alternative.
+    | expr '-' term          { ... }
+    */
     | term                  { $$ = $1; }
     ;
 
 term:
-      /* TODO 2.2 (Part 2): Add multiplication and division at the term level.
-         Keep factor as an alternative and term on the left of each operator. */
       factor                { $$ = $1; }
+    /* TODO 2.2 (Part 2): Add multiplication and division alternatives.
+    | term '*' factor        { ... }
+    | term '/' factor        { ... }
+    */
     ;
 
 factor:
       NUM                   { $$ = $1; }
-    /* TODO 2.3 (Part 2): Add the parenthesized expression and pass through
-       the value of the expression between the parentheses. */
-    /* TODO 3.2.10 (Part 3): Add T_ID as an alternative and look up its name. */
+    /* TODO 2.3 (Part 2): Add the parenthesized expression alternative.
+    | '(' expr ')'           { ... }
+    */
+    /* TODO 3.2.10 (Part 3): Add the identifier alternative.
+    | T_ID                   { ... }
+    */
     ;
 
 %%

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 286" role="img" aria-labelledby="title desc">
+  <title id="title">Selected calculator LR transitions after num and an opening parenthesis</title>
+  <desc id="desc">State 0 goes to state 4 on num and state 5 on opening parenthesis. State 5 goes to state 13 on num. Both num states reduce F to num on operators. State 4 also reduces at end of input; state 13 also reduces on closing parenthesis.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8z" fill="#405777"/>
+    </marker>
+  </defs>
+  <rect width="560" height="286" rx="12" fill="#fff"/>
+  <g fill="#182844" font-family="system-ui, sans-serif">
+    <text x="22" y="33" font-size="23" font-weight="700">LR transitions: move, then close</text>
+    <text x="22" y="58" font-size="16">The same token can lead to different states.</text>
+  </g>
+  <g stroke="#405777" stroke-width="1.5">
+    <rect x="22" y="84" width="170" height="66" rx="8" fill="#e8effa"/>
+    <rect x="22" y="182" width="170" height="66" rx="8" fill="#e8effa"/>
+    <rect x="280" y="84" width="256" height="66" rx="8" fill="#fff2d7"/>
+    <rect x="280" y="182" width="256" height="66" rx="8" fill="#e4f3e9"/>
+    <g fill="none" marker-end="url(#arrow)">
+      <path data-source="0" data-symbol="num" data-target="4" d="M192 117 H279"/>
+      <path data-source="0" data-symbol="(" data-target="5" d="M107 150 V181"/>
+      <path data-source="5" data-symbol="num" data-target="13" d="M192 215 H279"/>
+    </g>
+  </g>
+  <g fill="#182844" font-family="monospace" font-size="16" text-anchor="middle">
+    <text x="107" y="123">State 0: start</text>
+    <text x="107" y="221">State 5: after (</text>
+    <text x="236" y="107">num</text>
+    <text x="120" y="171">(</text>
+    <text x="236" y="205">num</text>
+    <text x="408" y="109">State 4: F → num ·</text>
+    <text x="408" y="135" data-reduce-state="4" data-lookaheads="$ + - * /">Reduce on $  +  -  *  /</text>
+    <text x="408" y="207">State 13: F → num ·</text>
+    <text x="408" y="233" data-reduce-state="13" data-lookaheads=") + - * /">Reduce on )  +  -  *  /</text>
+  </g>
+  <text x="22" y="272" fill="#182844" font-size="16" font-family="system-ui, sans-serif">Reductions are ACTION entries, not edges.</text>
+</svg>
