@@ -502,7 +502,11 @@ Read the last three numbers as edges from state 0: `E` goes to 1, `num` to 4, an
 
 ![Selected LR transitions: 0 goes to 4 on num and to 5 on an opening parenthesis; 5 goes to 13 on num.]({{ site.baseurl }}/images/parser-lr-transitions.svg)
 
-Text equivalent: `0 --num--> 4`, `0 --(--> 5`, and `5 --num--> 13`. These are selected edges in the 30-state machine; each moves matching items on its label, then closes the result. State 4 has `[F -> num ., a]` for `$`, `+`, `-`, `*`, and `/`. State 13 has `[F -> num ., a]` for `)`, `+`, `-`, `*`, and `/`. Those lookaheads select reductions in ACTION. They are not labels on outgoing edges from states 4 or 13.
+Let's follow the `5` in two inputs: `5` and `(5)`. If the first token is `num`, follow `0 --num--> 4`. If the first token is `(`, follow `0 --(--> 5`; the `num` inside the parentheses then takes you along `5 --num--> 13`. These are three edges in the 30-state machine. To build any one of them, advance the dot in the items that match the edge's label, then take the closure of those advanced items.
+
+In both states 4 and 13, the dot in `[F -> num ., a]` says the number is complete. What can come after it? Outside parentheses, state 4 allows `$`, `+`, `-`, `*`, and `/` as lookaheads for reducing `F -> num`. Inside parentheses, state 13 allows `)` instead of `$`, along with the same four operators. That makes sense for `(5)`: after seeing `5`, the parser still needs the closing parenthesis.
+
+Think of `)` here as permission to **reduce** the number, not as an instruction to shift `)` from state 13. ACTION uses the lookahead to choose the reduction and leaves `)` unread. The parser can shift it later, once it has recognized the expression inside the parentheses.
 
 ### Step 1.7: Build the tables
 
