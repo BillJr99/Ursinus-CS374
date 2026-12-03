@@ -257,7 +257,7 @@ The `=α` line changes the spelling, not the binding. Only `→β` applies a fun
 <!-- run: id=cs374-liascript-lambdacalculus1-9 viz=lambda lang=lambda -->
 ```
 (λx.λy.x) y
-Invalid result: λy.y   # naive [x := y] captures the free y under λy
+# invalid result: λy.y (a naive [x := y] captures the free y under λy)
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus1-9) <!-- code-viz link -->
 `λy.y` returns its own argument. It has no free `y`, so it cannot be the intended constant function.
