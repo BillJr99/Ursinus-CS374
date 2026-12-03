@@ -1150,6 +1150,22 @@ print(sorted(words, key=lambda word: (len(word), word)))
 - `pair[1]` gives the score, so `97` wins. The result still includes the name, `Grace`.
 - `(len(word), word)` gives two keys in order. Python compares the lengths first. When lengths tie, it compares the words, so `kiwi` comes before `pear`.
 
+### Find the student with the highest average
+
+This time, each name maps to a dictionary of test scores. Iterating over `scores` gives the student names. The lambda takes one name, looks up that student's test scores, and returns their average. `max` compares those averages but returns the original name. Charlie's average is 94, so `winner` is `'Charlie'`.
+
+```python
+from statistics import mean
+
+scores = {"Alan": {"test1": 90, "test2": 92}, "Bob": {"test1": 43, "test2": 99}, "Charlie": {"test1": 88, "test2": 100}}
+winner = max(scores, key=lambda name: mean(scores[name].values()))  # 'Charlie'
+print(winner)
+```
+
+```text
+Charlie
+```
+
 ## Arrow Functions and Array Iteration in JavaScript
 
 The same ideas with JavaScript's arrow functions and the array methods `map`, `filter`, `reduce`, `sort`, `some`, `every`, `find`, `forEach`, and `flatMap`.  Notice two traps in the output: the default `sort()` compares numbers as strings, and `["1", "2", "3"].map(parseInt)` does not give `[1, 2, 3]`, because `parseInt` also receives the index.
