@@ -1126,6 +1126,30 @@ closure adder     = 15  (make_adder returns a function: a closure)
 dispatch table    = {'+': 9, '-': 3, '*': 18, '/': 2.0}
 ```
 
+### Use a lambda to choose what to compare
+
+Suppose you want the highest score, but you also want to know who earned it. Give `max` a function that looks only at the score. Python calls the function on each `(name, score)` pair and returns the original pair with the largest key. `sorted` works the same way: it uses the keys to order the original items, not to replace them.
+
+```python
+tasks = [{"name": "Write tests", "priority": 2}, {"name": "Fix login", "priority": 1}]
+scores = {"Ada": 92, "Grace": 97}
+words = ["pear", "fig", "plum", "kiwi"]
+
+print(sorted(tasks, key=lambda task: task["priority"]))
+print(max(scores.items(), key=lambda pair: pair[1]))
+print(sorted(words, key=lambda word: (len(word), word)))
+```
+
+```text
+[{'name': 'Fix login', 'priority': 1}, {'name': 'Write tests', 'priority': 2}]
+('Grace', 97)
+['fig', 'kiwi', 'pear', 'plum']
+```
+
+- `task["priority"]` gives a numeric key, so priority `1` sorts before `2`. The result still contains the full task dictionaries.
+- `pair[1]` gives the score, so `97` wins. The result still includes the name, `Grace`.
+- `(len(word), word)` gives two keys in order. Python compares the lengths first. When lengths tie, it compares the words, so `kiwi` comes before `pear`.
+
 ## Arrow Functions and Array Iteration in JavaScript
 
 The same ideas with JavaScript's arrow functions and the array methods `map`, `filter`, `reduce`, `sort`, `some`, `every`, `find`, `forEach`, and `flatMap`.  Notice two traps in the output: the default `sort()` compares numbers as strings, and `["1", "2", "3"].map(parseInt)` does not give `[1, 2, 3]`, because `parseInt` also receives the index.
