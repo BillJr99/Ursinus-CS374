@@ -49,6 +49,7 @@ DEFS_SRC = {
     'PLUS': 'λm.λn.λf.λx.m f (n f x)',
     'ADD': 'λm.λn.λf.λx.m f (n f x)',
     'MULT': 'λm.λn.m (PLUS n) ZERO',
+    'POW': 'λm.λn.n m',
     'ISZERO': 'λn.n (λz.FALSE) TRUE',
     'PAIR': 'λx.λy.λs.s x y',
     'FST': 'λp.p TRUE',

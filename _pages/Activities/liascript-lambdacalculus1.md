@@ -64,7 +64,19 @@ The Model 3 Try It Yourself block and Models 3b, 4, and 5 are self-paced today. 
 
 ## Notation Bridge: Lambda Calculus vs. Python
 
-Every lambda calculus expression you meet today has a direct Python equivalent.  Keep this table nearby.  When a lambda expression looks unfamiliar, find its Python mirror here.
+Try this in Python first. Before you run it, predict what the first call returns. Does it return `3` yet, or a function you still need to call?
+
+```python
+keep_three = (lambda x: lambda y: x)(3)
+print(callable(keep_three))
+print(keep_three(99))
+print((lambda x: lambda y: x)(3)(99))
+```
+@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
+
+The output is `True`, `3`, then `3`. The first call binds `x` to `3` and returns the inner function. Its body has not run yet. If you enter `keep_three` on its own at the Python prompt, you see a function representation such as `<function <lambda>.<locals>.<lambda> at 0x…>`. The address varies. Now call it: the `99` binds `y`, but the body reads `x`, which the returned function still remembers. The chained call does those same two steps without naming the intermediate function.
+
+In lambda notation, `(λx.λy.x) 3` reduces to `λy.3`. Applying that function to `99` reduces to `3`. The numbers are just convenient names for values in this example. Keep the table nearby as you translate the notation. Python makes the same binding visible, but it does not use the same evaluation order for every example.
 
 | Lambda Calculus | Python | Meaning |
 |---|---|---|
@@ -75,13 +87,13 @@ Every lambda calculus expression you meet today has a direct Python equivalent. 
 
 > **Note for beginners**: In Python, `lambda x: x` is a function with no name.  It takes one argument `x` and returns `x`.  The lambda calculus writes the same function as `λx.x`: a λ symbol in place of the word `lambda`, and a dot in place of the colon.  The table above maps every symbol one-to-one.
 
-The three constructs of the lambda calculus, in both notations:
+Two expression forms and the notation for substitution:
 
 | Lambda Notation | Python Equivalent | Meaning |
 |-----------------|-------------------|---------|
 | `λx.e` | `lambda x: e` | A function taking x, returning e |
 | `(f a)` | `f(a)` | Apply function f to argument a |
-| `[x -> a]e` | (substitution) | Replace x with a in e |
+| `e[x := a]` | (substitution) | Replace free occurrences of x with a in e, avoiding capture |
 
 ---
 
@@ -130,7 +142,7 @@ Three conventions save parentheses:
 
 ## 2.  Beta Reduction
 
-> **Intuition**: Beta reduction is function application.  Find a function `(λx.body)` applied to an argument `a`, then replace every free occurrence of `x` in `body` with `a`.  That is the whole rule.  The name "beta" lets us refer to it precisely.  Each step erases one `λ` and performs one substitution.  When no λ is left applied to an argument, you have reached normal form: the answer.
+To take one beta step, find an application `(λx.body) a`. Remove that application and its binder `λx`, replacing each free occurrence of `x` in `body` with `a`. Leave occurrences under another `λx` alone. The rest of the expression stays in place.
 
 The one rule.  Applying an abstraction to an argument reduces by substitution:
 
@@ -138,9 +150,9 @@ $$
 (\lambda x.\, e)\; a \;\;\rightarrow_\beta\;\; e[x := a]
 $$
 
-Read the right side as "$e$ with every free occurrence of $x$ replaced by $a$."  A **redex** (reducible expression) is any sub-expression of that shape: an abstraction applied to an argument.  An expression with no redexes is in normal form, and normal form is the answer.  Reduce one redex at a time, and draw one arrow per step.
+Read the right side as "$e$ with every free occurrence of $x$ replaced by $a$, without capturing any free variables in $a$." Section 3 shows how to avoid capture. A **redex** is a subexpression of the form `(λx.body) a`. A term is in **beta normal form** when no redex remains anywhere, including inside a lambda body. Draw one `->β` arrow for each redex you reduce; `[x := a]` describes the substitution and is not a separate step.
 
-> **Watch out**: Beta reduction is syntactic substitution and nothing more.  `(λx.x*x) (2+3)` does not compute `2+3` first.  It substitutes the unevaluated `(2+3)` for `x` and gives `(2+3)*(2+3)`.  Whether a language evaluates arguments before substitution (eager) or after (lazy) is the call-by-value versus call-by-name distinction.  Python is call-by-value, so Python computes `5` first and then substitutes.  The pure lambda calculus itself fixes no order: beta reduction may fire any redex, and call-by-value and call-by-name are evaluation strategies layered on top of it.
+> **Watch out**: Beta reduction does not require the argument to be a value. In the arithmetic analogy `(λx.x*x) (2+3)`, one beta step copies `(2+3)` into each `x` position. Python instead computes `5` before calling the function. This is **call-by-value**. Call-by-name passes the argument unevaluated and evaluates it only if needed. The beta rule itself does not choose a reduction order.
 
 ### Worked Example 1: Identity Function
 
@@ -150,11 +162,12 @@ $$
 
 Step by step:
 
+The linked visualization replays for these examples and the capture comparison use older notation. Count the arrows in the deck traces below: the substitution is part of the contraction, not an extra step.
+
 <!-- run: id=cs374-liascript-lambdacalculus1-6 viz=lambda lang=lambda -->
 ```
 (λx.x) z
-->β  [x := z] x      # substitute z for every free x in the body
-->β  z               # the body was just x, now replaced by z
+->β  z               # [x := z]: the body is just x, so replace it with z
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus1-6) <!-- code-viz link -->
 
@@ -173,10 +186,8 @@ Step by step.  Application is left-associative, so this is $(((\lambda x. \lambd
 <!-- run: id=cs374-liascript-lambdacalculus1-7 viz=lambda lang=lambda -->
 ```
 (λx.λy.x) A B
-->β  [x := A] (λy.x)   B    # substitute A for x in body (λy.x)
-->β  (λy.A) B               # after substitution, body is (λy.A)
-->β  [y := B] A             # substitute B for y in body A
-->β  A                      # y never appeared in body, so B is discarded
+->β  (λy.A) B    # [x := A]: replace x in λy.x; leave the application to B in place
+->β  A           # [y := B]: y does not occur in A, so discard B
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus1-7) <!-- code-viz link -->
 
@@ -203,16 +214,14 @@ Step by step:
 <!-- run: id=cs374-liascript-lambdacalculus1-8 viz=lambda lang=lambda -->
 ```
 (λf.λx. f(f x)) g a
-->β  [f := g] (λx. f(f x))   a   # substitute g for f in body
-->β  (λx. g(g x)) a              # body now has g in place of f
-->β  [x := a] g(g x)             # substitute a for x in body
-->β  g(g a)                      # x replaced by a in both places
+->β  (λx. g(g x)) a   # [f := g]: replace both occurrences of f with g
+->β  g(g a)           # [x := a]: replace the single occurrence of x with a
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus1-8) <!-- code-viz link -->
 
 Result: `g(g a)`.  This applies `g` twice to `a`, exactly what `twice(g)(a)` does in Python.
 
-> **Watch out**: The order of reduction can affect whether you finish, but not the answer.  Reduce the same expression two ways, choosing different redexes at each step, and you may take a different number of steps.  One path may even loop forever while the other stops.  But the Church-Rosser theorem guarantees that when both paths reach a normal form, the two normal forms are identical.  So when you work by hand, prefer normal order (reduce the outermost redex first).  Normal order finds a normal form whenever one exists.
+> **Watch out**: One reduction path may loop while another reaches normal form. By the Church-Rosser theorem, if both paths reach normal form, their results agree up to alpha renaming. When you work by hand, try **normal order**: contract the leftmost outermost redex. It reaches a normal form whenever one exists.
 
 ---
 
@@ -231,17 +240,15 @@ Result: `g(g a)`.  This applies `g` twice to `a`, exactly what `twice(g)(a)` doe
 
 ## 3.  Alpha Renaming: When Names Collide
 
-> **Intuition**: Suppose you substitute a free variable `y` into an expression that binds its own `y`.  The substituted `y` would fall under the inner binder and mean something different.  The fix is simple: rename the inner binder to a fresh name before substituting.  This is the same habit as picking a local variable name that does not clash with anything in scope, which is what careful programmers do to avoid shadowing bugs.
+In `(λx.λy.x) y`, the argument `y` is free. If we put it in place of `x` without preparation, the inner `λy` binds it. This change in which binder an occurrence belongs to is **variable capture**.
 
-Substitution has one trap: capture.  Reduce $(\lambda x. \lambda y.\, x)\; y$ without care and the free $y$ we substitute lands inside $\lambda y$.  There it is suddenly, and wrongly, bound, so the meaning changed.  The repair is alpha renaming.  Bound names are arbitrary ($\lambda y. e$ and $\lambda z. e[y := z]$ are the same function), so rename the binder first:
+**Alpha conversion** (alpha renaming) changes a binder and the occurrences it binds together. It leaves free names and occurrences bound by other lambdas alone. Pick a fresh name, such as `z`, that appears neither in the body nor in the argument. Rename the inner `λy` first, then substitute:
 
 $$
 (\lambda x. \lambda y.\, x)\; y \;=_\alpha\; (\lambda x. \lambda z.\, x)\; y \;\rightarrow_\beta\; \lambda z.\, y
 $$
 
-The result correctly returns the free $y$, whatever it refers to outside.  Capture is what we will later call a shadowing bug, in formal dress, and alpha renaming is the formal version of "pick a fresh local name."
-
-> **Watch out**: When you substitute a value that contains a free variable `y` into a body that binds `y`, the `y` in your value would become bound by the inner lambda by accident.  The fix (alpha renaming) matches how Python programmers avoid shadowing bugs: pick a fresh name for the inner binder that does not collide with anything free in the argument.
+The `=α` line changes the spelling, not the binding. Only `→β` applies a function. The result ignores its argument and returns the same free `y` we started with.
 
 ### Step-by-step capture example (WRONG, then RIGHT):
 
@@ -250,20 +257,18 @@ The result correctly returns the free $y$, whatever it refers to outside.  Captu
 <!-- run: id=cs374-liascript-lambdacalculus1-9 viz=lambda lang=lambda -->
 ```
 (λx.λy.x) y
-->β  [x := y] (λy.x)    # naively substitute y for x
-->β  λy.y               # WRONG: the free y is now captured by λy!
+Invalid result: λy.y   # naive [x := y] captures the free y under λy
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus1-9) <!-- code-viz link -->
-This result says "a function that ignores its argument and returns ... its argument."  That is the identity function, not the constant function.  We changed the meaning.
+`λy.y` returns its own argument. It has no free `y`, so it cannot be the intended constant function.
 
 Right (alpha-rename first):
 
 <!-- run: id=cs374-liascript-lambdacalculus1-10 viz=lambda lang=lambda -->
 ```
 (λx.λy.x) y
-=α  (λx.λz.x) y        # rename bound y to fresh z (safe because z is not free in argument)
-->β  [x := y] (λz.x)    # now substitute y for x
-->β  λz.y               # correct: a function that ignores z and returns the free y
+=α   (λx.λz.x) y   # rename the inner binder to fresh z
+->β  λz.y          # [x := y]: the result ignores its argument and returns free y
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus1-10) <!-- code-viz link -->
 
@@ -317,7 +322,15 @@ Fire the inner redex `(λz.z) y` first instead, and the middle line changes but 
 
 That is the Church-Rosser theorem in one example: when two orders of reduction both finish, they finish at the same normal form.
 
-**I applied to I, and K I.**  `K I` takes two arguments and returns the second, which is why it is called the Kite in *Lambda Calculus II*:
+**Renaming a binder and its use.** In `λy.x y`, the last `y` belongs to `λy`, but the `y` outside the parentheses in the term below is free. On the `=α` line, change only the binder and the `y` it binds. The `->β` line then inserts the free `y` for `x`:
+
+```text
+    (λx.λy.x y) y
+=α  ⟦(λx.λz.x z) y⟧   rename the inner y and its bound occurrence to z
+->β λz.y z              x := y
+```
+
+**I applied to I, and K I.** The space in `K I` means application: give the identity function `I` to `K`. The result is a function that ignores its next argument and returns `I`. With two more arguments, it returns the second:
 
 ```text
     ⟦(λx.x) (λx.x)⟧
@@ -333,7 +346,7 @@ That is the Church-Rosser theorem in one example: when two orders of reduction b
 ->β b                   x := b
 ```
 
-**When the order decides whether you finish.**  `K I Ω` gives its second argument, `Ω`, to a function that throws it away.  Normal order, leftmost-outermost, makes the calls first:
+**When the order decides whether you finish.** In `K I Ω`, first apply `K` to `I`. Normal order then applies the resulting function to `Ω` without reducing `Ω`:
 
 ```text
     ⟦(λx.λy.x) (λz.z)⟧ ((λw.w w) (λw.w w))
@@ -341,7 +354,7 @@ That is the Church-Rosser theorem in one example: when two orders of reduction b
 ->β λz.z                                     y := ((λw.w w) (λw.w w)), thrown away
 ```
 
-Applicative order, leftmost-innermost, which is what Python and Scheme do, must reduce the argument `Ω` before the second call, and `Ω` reduces to itself forever:
+Applicative order picks the leftmost innermost redex, so it keeps reducing `Ω` to itself before the second call. Call-by-value in Python or Scheme would also get stuck evaluating that argument, though unlike full applicative-order reduction it does not reduce inside an uncalled lambda:
 
 ```text
     ⟦(λx.λy.x) (λz.z)⟧ ((λw.w w) (λw.w w))
@@ -351,7 +364,7 @@ Applicative order, leftmost-innermost, which is what Python and Scheme do, must 
 ->β (λy.λz.z) ((λw.w w) (λw.w w))            w := (λw.w w)
 ```
 
-The order never changed the answer.  It changed whether there was one.
+The term has normal form `I`. Applicative order never reaches it.
 
 ---
 

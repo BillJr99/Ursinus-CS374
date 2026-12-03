@@ -20,7 +20,7 @@ By the end of this activity, you will be able to:
 
 - Define and reduce the named combinators I, K, KI, C, and S as pure lambda terms, and check their behavior by hand reduction and by running Python
 - Encode booleans as lambda terms (Church booleans) and write `AND`, `OR`, `NOT`, and `IF-THEN-ELSE` using only function application
-- Encode natural numbers as Church numerals and write successor, addition, and multiplication as lambda functions
+- Encode natural numbers as Church numerals and reduce successor, addition, multiplication, and exponentiation
 - Show that every combinator with no free variables can be given a permanent name, and connect this to referential transparency
 - Trace the full reduction of an arithmetic expression written in Church numeral notation to its normal form
 - Derive a fixed-point combinator twice: once by refactoring a self-applying factorial until the machinery separates from the logic, and once algebraically by solving $\textbf{Y}\, f = f\, (\textbf{Y}\, f)$ for a self-application
@@ -77,9 +77,43 @@ $$
 $$
 \textbf{K} = \lambda x. \lambda y.\, x \quad \text{(the Kestrel: constant-maker)}
 $$
-$$
-\textbf{KI} = \lambda x. \lambda y.\, y \quad \text{(Kite: discards the first)}
-$$
+**Build KI (the Kite) by applying K to I.** `K I` means `K` takes `I` as its first argument. On each `->β` line, contract only the application marked `⟦ ⟧` on the line above. The label gives the substitution. `=` unfolds or folds a name; `=α` renames bound variables without changing what they bind.
+
+```text
+    K I
+=   ⟦(λx.λy.x) (λx.x)⟧   unfold K and I
+->β λy.λx.x                x := (λx.x)
+=α  λa.λb.b                rename the outer y to a and the inner x to b
+=   KI                     name the resulting selector
+```
+
+The first remaining lambda ignores its input. It returns the identity function, which takes the second input and returns it:
+
+```text
+    KI a b
+=   ⟦(λx.λy.y) a⟧ b   unfold KI
+->β ⟦(λy.y) b⟧        x := a, thrown away
+->β b                  y := b
+```
+
+In Python, `K(I)` returns a function. Does applying it to `a` give back the very same `I`? Check that before supplying `b`.
+
+```python
+I = lambda x: x
+K = lambda x: lambda y: x
+KI = K(I)
+a, b = "a", "b"
+
+print("K(I)(a) is I:", KI(a) is I)
+print("KI a b:", KI(a)(b))
+```
+@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
+
+```text
+K(I)(a) is I: True
+KI a b: b
+```
+
 $$
 \textbf{C} = \lambda f. \lambda a. \lambda b.\, f\, b\, a \quad \text{(Cardinal: flips arguments)}
 $$
@@ -87,7 +121,7 @@ $$
 \textbf{S} = \lambda f. \lambda g. \lambda x.\, f\, x\, (g\, x) \quad \text{(Starling: hands one argument to two functions)}
 $$
 
-You already reduced **K** $A\, B \rightarrow A$ and **KI** $A\, B \rightarrow B$ in *Lambda Calculus I*, before they had names.  In Part II, these two selectors become TRUE and FALSE.
+`K` selects its first argument; `KI` selects its second. In Part II, we use those selectors as TRUE and FALSE.
 
 **S** is the one that does real work.  It gives the same argument $x$ to both $f$ and $g$, then applies the first result to the second.  **S** and **K** together are *complete*: every closed lambda term can be rewritten using only those two, with no variables at all.  The other birds are conveniences.  Even **I** can be built from the pair, which CTQ 1.4 asks you to check.  The Cardinal is the one you use today, because flipping arguments is exactly how TRUE becomes FALSE.
 
@@ -105,6 +139,26 @@ You already reduced **K** $A\, B \rightarrow A$ and **KI** $A\, B \rightarrow B$
 
 > **CTQ 1.4** Reduce $\textbf{S}\, \textbf{K}\, \textbf{K}\, A$ step by step, and show that it behaves exactly like $\textbf{I}\, A$.  Then add `S` to your CTQ 1.2 lambdas and check it in Python.  What does this say about whether a language needs **I** as a built-in?
 
+After doing the hand reductions, compare the same inputs in Python. The output checks your result, not the steps that got you there.
+
+```python
+I = lambda x: x
+K = lambda x: lambda y: x
+KI = K(I)
+C = lambda f: lambda a: lambda b: f(b)(a)
+S = lambda f: lambda g: lambda x: f(x)(g(x))
+a, b = "A", "B"
+
+print("C K A B:", C(K)(a)(b), "| KI A B:", KI(a)(b))
+print("S K K A:", S(K)(K)(a), "| I A:", I(a))
+```
+@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
+
+```text
+C K A B: B | KI A B: B
+S K K A: A | I A: A
+```
+
 Recap: a combinator is a closed lambda term, and closed terms can be named because they mean the same thing everywhere.  K selects its first argument and KI selects its second, and that pair of selectors is all we need for Part II.  C flips arguments, and S shares one argument between two functions; S and K alone can express every combinator.
 
 ---
@@ -121,7 +175,7 @@ $$
 \textbf{TRUE} = \textbf{K} = \lambda x. \lambda y.\, x \qquad \textbf{FALSE} = \textbf{KI} = \lambda x. \lambda y.\, y
 $$
 
-With this encoding, `if b then t else e` is the application $b\, t\, e$.  No special form is needed, because the boolean itself is the conditional.  Logic follows by function surgery, which means writing each operator by choosing what its arguments select:
+With this encoding, `if b then t else e` is the application $b\, t\, e$. To build a logic operator, decide what the first boolean should select in each case:
 
 $$
 \textbf{NOT} = \lambda b.\, b\, \textbf{FALSE}\, \textbf{TRUE} \qquad
@@ -129,7 +183,10 @@ $$
 \textbf{OR} = \lambda p. \lambda q.\, p\, p\, q
 $$
 
-> **Watch out!**  Church booleans are functions, not values.  `TRUE(a)(b)` returns `a`, and that is the entire definition.  The if-then-else `IF b t f = b(t)(f)` works because TRUE selects its first argument and FALSE selects its second.  There is no conditional syntax; the boolean is the branch selector.
+| Operator | If `p` is TRUE, select the first candidate | If `p` is FALSE, select the second candidate |
+|---|---|---|
+| `AND p q = p q p` | `q` | `p` (FALSE) |
+| `OR p q = p p q` | `p` (TRUE) | `q` |
 
 > **Watch out!**  A Python `lambda` returns a single expression.  For multi-argument Church terms, use curried lambdas: `lambda x: lambda y: x`, not `lambda x,y: x`.  The curried form is what makes `TRUE(a)(b)` work: the first call returns another function, and that function accepts `b`.
 
@@ -158,6 +215,72 @@ AND TRUE FALSE
 ->β FALSE  OK
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus2-12) <!-- code-viz link -->
+
+**What happens when `q` is never needed?** Let `Ω` be the term from Part I that reduces to itself. In normal order, `AND FALSE` and `OR TRUE` both discard it. Follow which candidate each selector keeps:
+
+```text
+    AND FALSE Ω
+=   ⟦(λp.λq.p q p) FALSE⟧ Ω   unfold AND
+->β ⟦(λq.FALSE q FALSE) Ω⟧    p := FALSE
+->β FALSE Ω FALSE              q := Ω
+=   ⟦(λa.λb.b) Ω⟧ FALSE       unfold the first FALSE
+->β ⟦(λb.b) FALSE⟧            a := Ω, thrown away
+->β FALSE                      b := FALSE
+```
+
+```text
+    OR TRUE Ω
+=   ⟦(λp.λq.p p q) TRUE⟧ Ω   unfold OR
+->β ⟦(λq.TRUE TRUE q) Ω⟧     p := TRUE
+->β TRUE TRUE Ω               q := Ω
+=   ⟦(λa.λb.a) TRUE⟧ Ω       unfold the first TRUE
+->β ⟦(λb.TRUE) Ω⟧            a := TRUE
+->β TRUE                      b := Ω, thrown away
+```
+
+**Run the discard cases in Python.** In place of an infinite computation, `omega` raises as soon as it is called. In `AND(FALSE)(omega())` and `OR(TRUE)(omega())`, Python calls `omega()` before the second application can select a result. In the lazy versions, pass `omega` without calling it. The selectors choose between two thunks (zero-argument functions), and only the chosen thunk runs.
+
+```python
+TRUE = lambda x: lambda y: x
+FALSE = lambda x: lambda y: y
+AND = lambda p: lambda q: p(q)(p)
+OR = lambda p: lambda q: p(p)(q)
+AND_LAZY = lambda p: lambda q: p(q)(lambda: p)()
+OR_LAZY = lambda p: lambda q: p(lambda: p)(q)()
+
+class OmegaCalled(Exception):
+    pass
+
+def omega():
+    raise OmegaCalled
+
+def show_bool(b):
+    return b("TRUE")("FALSE")
+
+for label, strict, lazy, p in (
+    ("AND FALSE", AND, AND_LAZY, FALSE),
+    ("OR TRUE", OR, OR_LAZY, TRUE),
+):
+    try:
+        strict(p)(omega())
+    except OmegaCalled:
+        print(label + " strict: omega called")
+    print(label + " lazy:", show_bool(lazy(p)(omega)))
+
+# When the first operand cannot settle the result, the second thunk runs.
+print("AND TRUE lazy:", show_bool(AND_LAZY(TRUE)(lambda: FALSE)))
+print("OR FALSE lazy:", show_bool(OR_LAZY(FALSE)(lambda: TRUE)))
+```
+@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
+
+```text
+AND FALSE strict: omega called
+AND FALSE lazy: FALSE
+OR TRUE strict: omega called
+OR TRUE lazy: TRUE
+AND TRUE lazy: FALSE
+OR FALSE lazy: TRUE
+```
 
 **Decode helper, "peek inside" a Church boolean:**
 
@@ -376,11 +499,11 @@ The same encodings in Scheme, one argument per call as in the calculus:
 
 > **CTQ 2.2** Reduce $\textbf{AND}\, \textbf{TRUE}\, \textbf{FALSE}$, following the trace above.  Explain in one sentence why `p q p` works: when is the answer "whatever q is," and when is it "p itself"?
 
-> **CTQ 2.3** $\textbf{AND}$ never examines $q$ when $p$ is FALSE.  Which behavior of Scheme's `and` did you get for free, and why is it free here?
+> **CTQ 2.3** Under normal order, $\textbf{AND}$ never reduces $q$ when $p$ is FALSE. Which behavior of Scheme's built-in `and` does that match? Would an ordinary Scheme function call skip evaluation of its second argument?
 
 > **CTQ 2.4** Does applying $\textbf{C}$ to a Church boolean flip its selections?  Reduce $\textbf{C}\, \textbf{TRUE}\, A\, B$ and compare the result with $\textbf{FALSE}\, A\, B$.
 
-Recap: a Church boolean is a selector, so if-then-else is plain application and NOT, AND, and OR are built by choosing what the boolean selects.  Because AND returns `q` only when `p` is TRUE, short-circuit evaluation falls out of the encoding without any extra rule.
+In normal order, the selector can discard an argument before it runs. In Python or Scheme, passing both branches as ordinary arguments evaluates both before selection. To delay a branch, wrap it in a zero-argument function and call only the one the boolean returns.
 
 ---
 
@@ -407,9 +530,25 @@ $$
 \textbf{MULT} = \lambda m. \lambda n.\, m\, (\textbf{PLUS}\, n)\, \textbf{0}
 $$
 
-Read PLUS aloud: "apply $f$ $n$ times to $x$, then $m$ more times."  Read MULT: "starting from zero, add $n$, $m$ times."  The Lambda Calculus lab has you build a shorter formula for multiplication.
+`ADD` is another name for `PLUS`: apply `f` `n` times to `x`, then `m` more times. `MULT` starts at `ZERO` and applies `PLUS n` a total of `m` times. The Lambda Calculus lab has you build a shorter formula for multiplication.
 
-> **Watch out!**  Church numerals are iteration counts, not numbers.  `TWO f x = f(f(x))` applies `f` twice to `x`.  The numeral does not contain the digit 2; it is the behavior of applying something twice.  This is why `church_to_int` works: you hand it the successor function on machine integers and the seed 0, and count how many times successor fires.
+Give a numeral a function `g` and a starting value `a`. `ZERO` ignores the function; `TWO` applies it to `a` and then again to the result:
+
+```text
+    ZERO g a
+=   ⟦(λf.λx.x) g⟧ a   unfold ZERO
+->β ⟦(λx.x) a⟧        f := g, thrown away
+->β a                  x := a
+```
+
+```text
+    TWO g a
+=   ⟦(λf.λx.f (f x)) g⟧ a   unfold TWO
+->β ⟦(λx.g (g x)) a⟧        f := g
+->β g (g a)                  x := a
+```
+
+`church_to_int` gives the numeral a function that adds one and a starting value of `0`. The result counts the applications of that function.
 
 **Step-by-step reduction: SUCC TWO reduces to THREE**
 
@@ -424,57 +563,67 @@ SUCC TWO
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus2-13) <!-- code-viz link -->
 
+In the same trace with substitutions labeled, unfold `TWO` with bound names `g` and `y` to distinguish them from the surrounding `f` and `x`. `SUCC` supplies the outermost `f` before we take any steps inside its argument:
+
+```text
+    SUCC TWO
+=   ⟦(λn.λf.λx.f (n f x)) TWO⟧                unfold SUCC
+->β λf.λx.f (TWO f x)                           n := TWO
+=   λf.λx.f (⟦(λg.λy.g (g y)) f⟧ x)           unfold TWO with bound names g and y
+->β λf.λx.f ⟦(λy.f (f y)) x⟧                   g := f
+->β λf.λx.f (f (f x))                           y := x
+=   THREE                                      fold THREE
+```
+
 Some references spell the same term with other letters.  [Cornell's CS 312 notes](http://www.cs.cornell.edu/courses/cs312/2008sp/recitations/rec26.html) write the successor as `λw.λy.λx. y (w y x)`, which is this `SUCC` with `n`, `f`, and `x` renamed, so the reduction is the same.
 
 
-**Step-by-step reduction: PLUS TWO THREE reduces to FIVE**
-
-`SUCC` shows the shape.  Addition shows why the encoding is more than a trick.  Recall `PLUS = λm.λn.λf.λx. m f (n f x)`: "apply `f` `m` times on top of applying it `n` times."
-
-```
-PLUS TWO THREE
-= (λm.λn.λf.λx. m f (n f x)) (λf.λx. f (f x)) (λf.λx. f (f (f x)))
-
-->β  (λn.λf.λx. TWO f (n f x)) THREE            substitute m := TWO
-->β  λf.λx. TWO f (THREE f x)                   substitute n := THREE
-
-    ; expand THREE f x first:
-    THREE f x = (λf.λx. f (f (f x))) f x
-    ->β (λx. f (f (f x))) x
-    ->β f (f (f x))
-
-->   λf.λx. TWO f (f (f (f x)))
-
-    ; now expand TWO f applied to that:
-    TWO f (f (f (f x))) = (λf.λx. f (f x)) f (f (f (f x)))
-    ->β (λx. f (f x)) (f (f (f x)))
-    ->β f (f (f (f (f x))))
-
-->   λf.λx. f (f (f (f (f x))))
-=   FIVE  OK                                    five applications of f
-```
-
-Count the `f`s at each stage: `THREE f x` contributes three, and `TWO f` wraps two more around them.  Addition of Church numerals is function composition, counted.  You get `m + n` applications of `f` because you applied `f` `n` times and then `m` more times to the result.  Nothing was added; things were nested.
-
-Try `MULT THREE TWO = THREE (PLUS TWO) ZERO` on your own with the same method, and watch why it gives six.  `PLUS TWO` is "add two" treated as a single function, and `THREE` applies that function three times, starting from zero.
-
 ### Worked: PLUS, ISZERO and MULT, One Redex per Line
 
-How to read these.  `=` means the same term written differently (a name such as `TRUE` unfolded into its definition); `=α` means the same term with a bound name renamed; `->β` is exactly one beta step, and the redex it fires is marked ⟦ ⟧ on the line above it.  The substitution is written on the right, and "thrown away" means the parameter does not occur in the body, so the argument disappears without being reduced.  Every block was checked by a reducer, and the site checks re-check them on every push.  When a numeral is unfolded inside a term that already uses `f` and `x`, its own bound names are written `g` and `y`, so nothing looks captured.
+**Addition.** In `ADD TWO THREE`, the first two substitutions give `λf.λx.TWO f (THREE f x)`. We reduce the application of `TWO` before reducing its argument. The final term has two `f`s from `TWO` around three from `THREE`:
 
-`PLUS ONE TWO`, one f from ONE wrapped around two from TWO:
+```text
+    ADD TWO THREE
+=   ⟦(λm.λn.λf.λx.m f (n f x)) TWO⟧ THREE   unfold ADD
+->β ⟦(λn.λf.λx.TWO f (n f x)) THREE⟧        m := TWO
+->β λf.λx.TWO f (THREE f x)                  n := THREE
+=   λf.λx.⟦(λg.λy.g (g y)) f⟧ (THREE f x)   unfold TWO
+->β λf.λx.⟦(λy.f (f y)) (THREE f x)⟧        g := f
+->β λf.λx.f (f (THREE f x))                  y := (THREE f x)
+=   λf.λx.f (f (⟦(λg.λy.g (g (g y))) f⟧ x))   unfold THREE
+->β λf.λx.f (f ⟦(λy.f (f (f y))) x⟧)          g := f
+->β λf.λx.f (f (f (f (f x))))                  y := x
+```
+
+**Another order for the same sum.** `PLUS` and `ADD` name the same term. Start from the same `λf.λx.TWO f (THREE f x)`, but reduce `THREE f x` first. Then `TWO f` wraps two more applications around that result. This is a different choice of redex in a full beta reduction, not a second rule for addition.
+
+```text
+    PLUS TWO THREE
+=   ⟦(λm.λn.λf.λx.m f (n f x)) TWO⟧ THREE    unfold PLUS
+->β ⟦(λn.λf.λx.TWO f (n f x)) THREE⟧         m := TWO
+->β λf.λx.TWO f (THREE f x)                     n := THREE
+=   λf.λx.TWO f (⟦(λg.λy.g (g (g y))) f⟧ x)   unfold THREE
+->β λf.λx.TWO f ⟦(λy.f (f (f y))) x⟧          g := f
+->β λf.λx.TWO f (f (f (f x)))                   y := x
+=   λf.λx.⟦(λg.λy.g (g y)) f⟧ (f (f (f x)))   unfold TWO
+->β λf.λx.⟦(λy.f (f y)) (f (f (f x)))⟧        g := f
+->β λf.λx.f (f (f (f (f x))))                   y := (f (f (f x)))
+```
+
+**Smaller drill: `PLUS ONE TWO`.** Before looking at the last line, predict how many `f` applications come from each operand.
 
 ```text
     PLUS ONE TWO
 =   ⟦(λm.λn.λf.λx.m f (n f x)) ONE⟧ TWO   unfold PLUS
 ->β ⟦(λn.λf.λx.ONE f (n f x)) TWO⟧        m := ONE
-->β λf.λx.ONE f (TWO f x)                 n := TWO
-=   λf.λx.⟦(λg.λy.g y) f⟧ (TWO f x)       unfold ONE (bound names written g, y)
+->β λf.λx.ONE f (TWO f x)                   n := TWO
+=   λf.λx.⟦(λg.λy.g y) f⟧ (TWO f x)       unfold ONE
 ->β λf.λx.⟦(λy.f y) (TWO f x)⟧            g := f
-->β λf.λx.f (TWO f x)                     y := (TWO f x)
-=   λf.λx.f (⟦(λg.λy.g (g y)) f⟧ x)       unfold TWO (bound names written g, y)
-->β λf.λx.f ⟦(λy.f (f y)) x⟧              g := f
-->β λf.λx.f (f (f x))                     y := x
+->β λf.λx.f (TWO f x)                       y := (TWO f x)
+=   λf.λx.f (⟦(λg.λy.g (g y)) f⟧ x)       unfold TWO
+->β λf.λx.f ⟦(λy.f (f y)) x⟧               g := f
+->β λf.λx.f (f (f x))                       y := x
+=   THREE                                    fold THREE
 ```
 
 `ISZERO` hands the numeral a function that always answers FALSE, and TRUE to start from.  Zero applications leave TRUE; one or more replace it:
@@ -525,6 +674,59 @@ How to read these.  `=` means the same term written differently (a name such as 
 =   λf.λx.f (f (f (f (f (f (⟦(λg.λy.y) f⟧ x))))))                  unfold ZERO (bound names written g, y)
 ->β λf.λx.f (f (f (f (f (f ⟦(λy.y) x⟧)))))                         g := f, thrown away
 ->β λf.λx.f (f (f (f (f (f x)))))                                  y := x
+```
+
+**Try the operands in the other order.** Reduce `MULT THREE TWO` on your own, one redex per arrow. After unfolding `MULT` and taking its first two beta steps, you get `THREE (PLUS TWO) ZERO`. This time you apply “add two” three times, starting from zero. Can you account for all six applications of `f` in the normal form?
+
+**Exponentiation.** `POW = λm.λn.n m` takes the base `m` first, then the exponent `n`. The exponent repeats the base numeral as a function. For base `TWO`, `TWO g` turns any function `g` into one that applies `g` twice. Doing that twice gives four applications. In the trace, `y` is the function to repeat and `t` is its starting value:
+
+```text
+    POW TWO TWO
+=   ⟦(λm.λn.n m) TWO⟧ TWO                     unfold POW
+->β ⟦(λn.n TWO) TWO⟧                          m := TWO
+->β TWO TWO                                    n := TWO
+=   ⟦(λg.λy.g (g y)) TWO⟧                      unfold the first TWO (the exponent)
+->β λy.TWO (TWO y)                             g := TWO
+=   λy.⟦(λs.λt.s (s t)) (TWO y)⟧              unfold the outer TWO in the body
+->β λy.λt.TWO y (TWO y t)                       s := (TWO y)
+=   λy.λt.⟦(λg.λu.g (g u)) y⟧ (TWO y t)       unfold TWO on the left
+->β λy.λt.⟦(λu.y (y u)) (TWO y t)⟧            g := y
+->β λy.λt.y (y (TWO y t))                       u := (TWO y t)
+=   λy.λt.y (y (⟦(λg.λu.g (g u)) y⟧ t))       unfold the last TWO
+->β λy.λt.y (y ⟦(λu.y (y u)) t⟧)               g := y
+->β λy.λt.y (y (y (y t)))                       u := t
+=   FOUR                                        fold FOUR
+```
+
+With exponent zero, the function you supply is left unchanged. Applied to `f` and `x`, the result gives `f x`, the same behavior as `ONE`. The two terms have different beta normal forms; the eta rule in Step 5 relates them:
+
+```text
+    POW TWO ZERO
+=   ⟦(λm.λn.n m) TWO⟧ ZERO   unfold POW
+->β ⟦(λn.n TWO) ZERO⟧        m := TWO
+->β ZERO TWO                  n := ZERO
+=   ⟦(λf.λx.x) TWO⟧          unfold ZERO
+->β λx.x                      f := TWO, thrown away
+```
+
+Run the same two inputs. To count applications, supply Python's increment function and start at `0`.
+
+```python
+ZERO = lambda f: lambda x: x
+TWO = lambda f: lambda x: f(f(x))
+POW = lambda m: lambda n: n(m)
+
+def church_to_int(n):
+    return n(lambda x: x + 1)(0)
+
+print("POW TWO TWO:", church_to_int(POW(TWO)(TWO)))
+print("POW TWO ZERO:", church_to_int(POW(TWO)(ZERO)))
+```
+@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
+
+```text
+POW TWO TWO: 4
+POW TWO ZERO: 1
 ```
 
 **Decode helper, "peek inside" a Church numeral:**
@@ -685,7 +887,7 @@ Under Church encoding, the expression `b(t)(e)` where b is a Church boolean impl
 [( )] The lambda calculus has a built-in conditional form
 [( )] t and e must be numerals
 
-Recap: a Church numeral is a function that applies `f` to `x` a fixed number of times, so the number is the count of applications.  Addition nests one numeral's applications inside another's, and multiplication treats `n f` as a single function and repeats it `m` times.
+Each operation chooses a different function to repeat. `ADD` repeats `f` in two groups. `MULT` repeats the operation `PLUS n` starting at `ZERO`. `POW` repeats the base numeral itself, so each repetition multiplies the number of applications in the resulting function.
 
 ---
 
