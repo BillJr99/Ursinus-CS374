@@ -171,6 +171,17 @@ The linked visualization replays for these examples and the capture comparison u
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus1-6) <!-- code-viz link -->
 
+These Python blocks build on one another from top to bottom, and the same code is in [`files/examples/lambda/church.py`](https://www.billmongan.com/Ursinus-CS374-Fall2026/files/examples/lambda/church.py).  Each `assert` states the result of the reduction above it, and running the file checks every one.
+
+**In Python:**
+
+<!-- church-py: identity -->
+```python
+# (λx.x) z ->β z
+I = lambda x: x
+assert I("z") == "z"
+```
+
 Result: `z`.  The identity function returns its argument unchanged.
 
 ### Worked Example 2: Constant Function (K Combinator)
@@ -190,6 +201,15 @@ Step by step.  Application is left-associative, so this is $(((\lambda x. \lambd
 ->β  A           # [y := B]: y does not occur in A, so discard B
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus1-7) <!-- code-viz link -->
+
+**In Python:**
+
+<!-- church-py: k -->
+```python
+# (λx.λy.x) A B ->β (λy.A) B ->β A
+K = lambda x: lambda y: x
+assert K("A")("B") == "A"
+```
 
 Result: `A`.  This function selects its first argument and ignores its second.
 
@@ -218,6 +238,16 @@ Step by step:
 ->β  g(g a)           # [x := a]: replace the single occurrence of x with a
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus1-8) <!-- code-viz link -->
+
+**In Python:**
+
+<!-- church-py: apply-twice -->
+```python
+# (λf.λx.f (f x)) g a ->β (λx.g (g x)) a ->β g (g a)
+TWICE = lambda f: lambda x: f(f(x))
+g = lambda s: "g(" + s + ")"     # a stand-in for the free g that shows each call
+assert TWICE(g)("a") == "g(g(a))"
+```
 
 Result: `g(g a)`.  This applies `g` twice to `a`, exactly what `twice(g)(a)` does in Python.
 
@@ -272,6 +302,18 @@ Right (alpha-rename first):
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus1-10) <!-- code-viz link -->
 
+Python never captures a variable.  The closure keeps the outer `y` even though the inner parameter has the same name, so the result is the constant function from the alpha-renamed line.
+
+**In Python:**
+
+<!-- church-py: capture -->
+```python
+# (λx.λy.x) y =α (λx.λz.x) y ->β λz.y
+y = "free y"
+const_y = (lambda x: lambda y: x)(y)
+assert const_y("any argument") == "free y"
+```
+
 The reduction $(\lambda x. \lambda y.\, x\, y)\; y \rightarrow \lambda y.\, y\, y$ is wrong because:
 
 [( )] Application associates left
@@ -320,6 +362,14 @@ Fire the inner redex `(λz.z) y` first instead, and the middle line changes but 
 ->β w                        y := w
 ```
 
+**In Python:**
+
+<!-- church-py: two-roads -->
+```python
+# (λx.λy.x y) (λz.z) w ->> w, whichever redex fires first
+assert (lambda x: lambda y: x(y))(lambda z: z)("w") == "w"
+```
+
 That is the Church-Rosser theorem in one example: when two orders of reduction both finish, they finish at the same normal form.
 
 **Renaming a binder and its use.** In `λy.x y`, the last `y` belongs to `λy`, but the `y` outside the parentheses in the term below is free. On the `=α` line, change only the binder and the `y` it binds. The `->β` line then inserts the free `y` for `x`:
@@ -328,6 +378,16 @@ That is the Church-Rosser theorem in one example: when two orders of reduction b
     (λx.λy.x y) y
 =α  ⟦(λx.λz.x z) y⟧   rename the inner y and its bound occurrence to z
 ->β λz.y z              x := y
+```
+
+**In Python:**
+
+<!-- church-py: rename -->
+```python
+# (λx.λy.x y) y =α (λx.λz.x z) y ->β λz.y z
+y = lambda arg: "y(" + arg + ")"   # the free y, as a function that shows its argument
+result = (lambda x: lambda y: x(y))(y)
+assert result("z") == "y(z)"
 ```
 
 **I applied to I, and K I.** The space in `K I` means application: give the identity function `I` to `K`. The result is a function that ignores its next argument and returns `I`. With two more arguments, it returns the second:
@@ -344,6 +404,17 @@ That is the Church-Rosser theorem in one example: when two orders of reduction b
 ->β I b                 y := a, thrown away
 =   ⟦(λx.x) b⟧          unfold I
 ->β b                   x := b
+```
+
+**In Python:**
+
+<!-- church-py: i-i-and-k-i -->
+```python
+# (λx.x) (λx.x) ->β λx.x, and K I a b ->> b
+I = lambda x: x
+K = lambda x: lambda y: x
+assert I(I) is I
+assert K(I)("a")("b") == "b"
 ```
 
 **When the order decides whether you finish.** In `K I Ω`, first apply `K` to `I`. Normal order then applies the resulting function to `Ω` without reducing `Ω`:
@@ -365,6 +436,23 @@ Applicative order picks the leftmost innermost redex, so it keeps reducing `Ω` 
 ```
 
 The term has normal form `I`. Applicative order never reaches it.
+
+Python reduces in call-by-value order, so `K(I)(OMEGA())` never gets to call `K(I)`.  Passing the thunk `OMEGA` uncalled gives the normal-order result.
+
+**In Python:**
+
+<!-- church-py: k-i-omega -->
+```python
+# K I Ω ->> I in normal order.  Python evaluates Ω first, so pass it as a thunk instead.
+OMEGA = lambda: (lambda w: w(w))(lambda w: w(w))   # calling it recurses until Python stops it
+assert K(I)(OMEGA) is I
+try:
+    K(I)(OMEGA())
+    omega_finished = True
+except RecursionError:
+    omega_finished = False
+assert omega_finished is False
+```
 
 ---
 

@@ -51,7 +51,7 @@ By the end of this activity, you will be able to:
 
 Work in your POGIL team with your rotated roles (**Manager**, **Recorder**, **Presenter**, **Reflector**).  Before you read each output block, predict the output in writing: which lines print, and in what order.  The order of the "drop" and "destroy" lines is where most predictions go wrong, so compare yours carefully.  The Recorder posts your answers to the Class Activity Questions discussion board, and the Presenter reports out wherever your team disagreed.
 
-Every program in this deck is in the course repository under [files/examples/memory/](https://github.com/BillJr99/Ursinus-CS374-Fall2026/tree/gh-pages/files/examples/memory).  Each output shown here is the real output of that file, built with `rustc 1.100.1 (20ddd0171 2026-11-25)` and `g++ (Debian 14.2.0-19) 14.2.0`.
+Every program in this deck is in the course repository under [files/examples/memory/](https://github.com/BillJr99/Ursinus-CS374-Fall2026/tree/gh-pages/files/examples/memory).  Each output shown here is the real output of that file, built with `rustc 1.100.1 (20ddd0171 2026-11-25)` and `g++ (Debian 14.2.0-19) 14.2.0`.  Addresses and process ids change from run to run, and under a UTF-8 locale `g++` prints curly quotes where the outputs here, made in the C locale, show straight ones.
 
 ---
 
@@ -503,6 +503,8 @@ fn main() {
     println!("end of main");
 } // locals dropped in REVERSE declaration order: _p (fields in declaration order), _y, _x
 ```
+
+`rustc` also warns that the fields `first` and `second` are never read.  That is expected: they exist only so that you can watch them drop.
 
 ```text
 consume got z

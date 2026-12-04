@@ -53,6 +53,12 @@ jobs:
       - name: Test the Church encoding results
         run: python3 .github/scripts/test_lambda_results.py
 
+      # Every lambda term and derivation in both decks is followed by an "In Python"
+      # block of asserts.  Run them all, and keep files/examples/lambda/church.py
+      # identical to them, so the decks and the file cannot drift apart.
+      - name: Test the Python lambda equivalents
+        run: python3 .github/scripts/test_python_lambdas.py
+
       # The BNF/EBNF Tester's engine is plain JavaScript with no dependencies,
       # so the runner's preinstalled Node runs its tests directly.
       - name: Test the BNF/EBNF Tester engine
