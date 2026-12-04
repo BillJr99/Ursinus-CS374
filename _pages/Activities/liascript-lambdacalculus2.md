@@ -135,6 +135,20 @@ K(I)(a) is I: True
 KI a b: b
 ```
 
+From here on, each derivation is followed by a Python block whose `assert` states the same result.  The blocks build on one another from top to bottom, and the same code is in [`files/examples/lambda/church.py`](https://www.billmongan.com/Ursinus-CS374-Fall2026/files/examples/lambda/church.py), so running that file checks every one.
+
+**In Python:**
+
+<!-- church-py: k-i -->
+```python
+# K I ->β λy.λx.x =α KI, and KI a b ->> b
+I = lambda x: x
+K = lambda x: lambda y: x
+KI = K(I)
+assert KI("a") is I
+assert KI("a")("b") == "b"
+```
+
 $$
 \textbf{C} = \lambda f. \lambda a. \lambda b.\, f\, b\, a \quad \text{(Cardinal: flips arguments)}
 $$
@@ -180,6 +194,17 @@ C K A B: B | KI A B: B
 S K K A: A | I A: A
 ```
 
+**In Python:**
+
+<!-- church-py: c-and-s -->
+```python
+# C K A B = KI A B, and S K K A = I A
+C = lambda f: lambda a: lambda b: f(b)(a)
+S = lambda f: lambda g: lambda x: f(x)(g(x))
+assert C(K)("A")("B") == KI("A")("B") == "B"
+assert S(K)(K)("A") == I("A") == "A"
+```
+
 Recap: a combinator is a closed lambda term, and closed terms can be named because they mean the same thing everywhere.  K selects its first argument and KI selects its second, and that pair of selectors is all we need for Part II.  C flips arguments, and S shares one argument between two functions; S and K alone can express every combinator.
 
 ---
@@ -209,6 +234,22 @@ $$
 | `AND p q = p q p` | `q` | `p` (FALSE) |
 | `OR p q = p p q` | `p` (TRUE) | `q` |
 
+**In Python:**
+
+<!-- church-py: booleans -->
+```python
+# TRUE = K, FALSE = KI, NOT, AND and OR.  to_bool decodes a Church boolean.
+TRUE  = lambda x: lambda y: x
+FALSE = lambda x: lambda y: y
+NOT = lambda b: b(FALSE)(TRUE)
+AND = lambda p: lambda q: p(q)(p)
+OR  = lambda p: lambda q: p(p)(q)
+to_bool = lambda b: b(True)(False)
+assert (to_bool(TRUE), to_bool(FALSE)) == (True, False)
+assert [to_bool(AND(p)(q)) for p in (TRUE, FALSE) for q in (TRUE, FALSE)] == [True, False, False, False]
+assert [to_bool(OR(p)(q)) for p in (TRUE, FALSE) for q in (TRUE, FALSE)] == [True, True, True, False]
+```
+
 > **Watch out!**  A Python `lambda` returns a single expression.  For multi-argument Church terms, use curried lambdas: `lambda x: lambda y: x`, not `lambda x,y: x`.  The curried form is what makes `TRUE(a)(b)` work: the first call returns another function, and that function accepts `b`.
 
 **Step-by-step reduction: NOT TRUE**
@@ -223,6 +264,14 @@ NOT TRUE
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus2-11) <!-- code-viz link -->
 
+**In Python:**
+
+<!-- church-py: not-true -->
+```python
+# NOT TRUE ->> FALSE
+assert to_bool(NOT(TRUE)) is False
+```
+
 **Step-by-step reduction: AND TRUE FALSE**
 
 <!-- run: id=cs374-liascript-lambdacalculus2-12 viz=lambda lang=lambda -->
@@ -236,6 +285,14 @@ AND TRUE FALSE
 ->β FALSE  OK
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus2-12) <!-- code-viz link -->
+
+**In Python:**
+
+<!-- church-py: and-true-false -->
+```python
+# AND TRUE FALSE ->> FALSE
+assert to_bool(AND(TRUE)(FALSE)) is False
+```
 
 **What happens when `q` is never needed?** Let `Ω` be the term from Part I that reduces to itself. In normal order, `AND FALSE` and `OR TRUE` both discard it. Follow which candidate each selector keeps:
 
@@ -301,6 +358,18 @@ OR TRUE strict: omega called
 OR TRUE lazy: TRUE
 AND TRUE lazy: FALSE
 OR FALSE lazy: TRUE
+```
+
+**In Python:**
+
+<!-- church-py: discard-omega -->
+```python
+# AND FALSE Ω ->> FALSE and OR TRUE Ω ->> TRUE, with Ω passed as a thunk
+OMEGA = lambda: (lambda w: w(w))(lambda w: w(w))   # calling it recurses until Python stops it
+AND_LAZY = lambda p: lambda q: p(q)(lambda: p)()
+OR_LAZY  = lambda p: lambda q: p(lambda: p)(q)()
+assert to_bool(AND_LAZY(FALSE)(OMEGA)) is False
+assert to_bool(OR_LAZY(TRUE)(OMEGA)) is True
 ```
 
 **Decode helper, "peek inside" a Church boolean:**
@@ -425,6 +494,18 @@ for p in (FALSE, TRUE):
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus2-3) <!-- code-viz link -->
 
+**In Python:**
+
+<!-- church-py: not-and-equals -->
+```python
+# NOT TRUE = FALSE, NOT FALSE = TRUE, and both EQUALS definitions give the truth table
+EQ_SELECT   = lambda p: lambda q: p(q)(NOT(q))
+EQ_RULE_OUT = lambda p: lambda q: AND(OR(p)(NOT(q)))(OR(NOT(p))(q))
+assert (to_bool(NOT(TRUE)), to_bool(NOT(FALSE))) == (False, True)
+assert [to_bool(EQ_SELECT(p)(q)) for p in (FALSE, TRUE) for q in (FALSE, TRUE)] == [True, False, False, True]
+assert [to_bool(EQ_RULE_OUT(p)(q)) for p in (FALSE, TRUE) for q in (FALSE, TRUE)] == [True, False, False, True]
+```
+
 These definitions follow Kate Morley's [Boolean logic in the lambda calculus](https://web.archive.org/web/20210302223731/https://code.iamkate.com/lambda-calculus/boolean-logic/).
 
 ### Worked: IF and NOT, One Redex per Line
@@ -455,6 +536,17 @@ How to read these.  `=` means the same term written differently (a name such as 
 ->β v                              b := v
 ```
 
+
+**In Python:**
+
+<!-- church-py: if -->
+```python
+# IF TRUE u v ->> u and IF FALSE u v ->> v
+IF = lambda b: lambda t: lambda e: b(t)(e)
+assert IF(TRUE)("u")("v") == "u"
+assert IF(FALSE)("u")("v") == "v"
+```
+
 `NOT FALSE`, every step.  Substituting `FALSE` for `b` in `b FALSE TRUE` gives `FALSE FALSE TRUE`, and the leftmost `FALSE` picks its second argument:
 
 ```text
@@ -464,6 +556,14 @@ How to read these.  `=` means the same term written differently (a name such as 
 =   ⟦(λa.λb.b) FALSE⟧ TRUE      unfold FALSE
 ->β ⟦(λb.b) TRUE⟧               a := FALSE, thrown away
 ->β TRUE                        b := TRUE
+```
+
+**In Python:**
+
+<!-- church-py: not-false -->
+```python
+# NOT FALSE ->> TRUE
+assert to_bool(NOT(FALSE)) is True
 ```
 
 **The branch that must not run.**  Here the else branch is `Ω`, which never stops.  In normal order the call is made first, `TRUE` throws `Ω` away, and `Ω` never takes a step:
@@ -477,6 +577,16 @@ How to read these.  `=` means the same term written differently (a name such as 
 =   ⟦(λc.λb.c) a⟧ Ω               unfold TRUE (bound names written c)
 ->β ⟦(λb.a) Ω⟧                    c := a
 ->β a                             b := Ω, thrown away
+```
+
+Python evaluates every argument before it makes a call, so each branch goes in as a thunk (`lambda: ...`) and `IF` calls only the branch it selects.
+
+**In Python:**
+
+<!-- church-py: if-omega -->
+```python
+# IF TRUE a Ω ->> a, with both branches passed as thunks
+assert IF(TRUE)(lambda: "a")(OMEGA)() == "a"
 ```
 
 Scheme and Python evaluate every argument before the call, so a Church `TRUE` in Scheme runs both branches.  That is why `if` in Scheme is a special form and not a function (CTQ 4.2 of *Calculator with Variables*).  The two `display` calls in the first line may print in either order, since Scheme leaves the order of argument evaluation unspecified:
@@ -553,6 +663,23 @@ $$
 
 `ADD` is another name for `PLUS`: apply `f` `n` times to `x`, then `m` more times. `MULT` starts at `ZERO` and applies `PLUS n` a total of `m` times. The Lambda Calculus lab has you build a shorter formula for multiplication.
 
+**In Python:**
+
+<!-- church-py: numerals -->
+```python
+# ZERO through THREE, SUCC, PLUS (also called ADD) and MULT.  to_int counts the applications.
+ZERO  = lambda f: lambda x: x
+ONE   = lambda f: lambda x: f(x)
+TWO   = lambda f: lambda x: f(f(x))
+THREE = lambda f: lambda x: f(f(f(x)))
+SUCC  = lambda n: lambda f: lambda x: f(n(f)(x))
+PLUS  = lambda m: lambda n: lambda f: lambda x: m(f)(n(f)(x))
+ADD   = PLUS
+MULT  = lambda m: lambda n: m(PLUS(n))(ZERO)
+to_int = lambda n: n(lambda k: k + 1)(0)
+assert [to_int(n) for n in (ZERO, ONE, TWO, THREE)] == [0, 1, 2, 3]
+```
+
 Give a numeral a function `g` and a starting value `a`. `ZERO` ignores the function; `TWO` applies it to `a` and then again to the result:
 
 ```text
@@ -569,6 +696,16 @@ Give a numeral a function `g` and a starting value `a`. `ZERO` ignores the funct
 ->β g (g a)                  x := a
 ```
 
+**In Python:**
+
+<!-- church-py: zero-and-two-applied -->
+```python
+# ZERO g a ->> a and TWO g a ->> g (g a)
+g = lambda s: "g(" + s + ")"     # a stand-in for the free g that shows each call
+assert ZERO(g)("a") == "a"
+assert TWO(g)("a") == "g(g(a))"
+```
+
 `church_to_int` gives the numeral a function that adds one and a starting value of `0`. The result counts the applications of that function.
 
 **SUCC ONE reduces to TWO.**  `SUCC` takes a numeral `n` and returns a numeral that applies `f` one more time than `n` does.  We unfold `ONE` with bound names `g` and `y`, so that they cannot be confused with `SUCC`'s own `f` and `x`:
@@ -581,6 +718,15 @@ Give a numeral a function `g` and a starting value `a`. `ZERO` ignores the funct
 ->β λf.λx.f ⟦(λy.f y) x⟧          g := f
 ->β λf.λx.f (f x)                 y := x
 =   TWO                           fold TWO
+```
+
+**In Python:**
+
+<!-- church-py: succ-one -->
+```python
+# SUCC ONE ->> TWO
+assert to_int(SUCC(ONE)) == 2
+assert SUCC(ONE)(g)("a") == TWO(g)("a") == "g(g(a))"
 ```
 
 **Step-by-step reduction: SUCC TWO reduces to THREE**
@@ -606,6 +752,14 @@ In the same trace with substitutions labeled, unfold `TWO` with bound names `g` 
 ->β λf.λx.f ⟦(λy.f (f y)) x⟧                   g := f
 ->β λf.λx.f (f (f x))                           y := x
 =   THREE                                      fold THREE
+```
+
+**In Python:**
+
+<!-- church-py: succ-two -->
+```python
+# SUCC TWO ->> THREE
+assert to_int(SUCC(TWO)) == 3
 ```
 
 Some references spell the same term with other letters.  [Cornell's CS 312 notes](http://www.cs.cornell.edu/courses/cs312/2008sp/recitations/rec26.html) write the successor as `λw.λy.λx. y (w y x)`, which is this `SUCC` with `n`, `f`, and `x` renamed, so the reduction is the same.
@@ -643,6 +797,15 @@ Some references spell the same term with other letters.  [Cornell's CS 312 notes
 ->β λf.λx.f (f (f (f (f x))))                   y := (f (f (f x)))
 ```
 
+**In Python:**
+
+<!-- church-py: add-two-three -->
+```python
+# ADD TWO THREE and PLUS TWO THREE ->> λf.λx.f (f (f (f (f x)))), which is FIVE
+assert to_int(ADD(TWO)(THREE)) == 5
+assert PLUS(TWO)(THREE)(g)("x") == "g(g(g(g(g(x)))))"
+```
+
 **Smaller drill: `PLUS ONE TWO`.** Before looking at the last line, predict how many `f` applications come from each operand.
 
 ```text
@@ -657,6 +820,14 @@ Some references spell the same term with other letters.  [Cornell's CS 312 notes
 ->β λf.λx.f ⟦(λy.f (f y)) x⟧               g := f
 ->β λf.λx.f (f (f x))                       y := x
 =   THREE                                    fold THREE
+```
+
+**In Python:**
+
+<!-- church-py: plus-one-two -->
+```python
+# PLUS ONE TWO ->> THREE
+assert to_int(PLUS(ONE)(TWO)) == 3
 ```
 
 `ISZERO` hands the numeral a function that always answers FALSE, and TRUE to start from.  Zero applications leave TRUE; one or more replace it:
@@ -692,6 +863,17 @@ Some references spell the same term with other letters.  [Cornell's CS 312 notes
 ->β FALSE                                       z := ((λz.FALSE) TRUE), thrown away
 ```
 
+**In Python:**
+
+<!-- church-py: iszero -->
+```python
+# ISZERO ZERO ->> TRUE, ISZERO ONE ->> FALSE and ISZERO TWO ->> FALSE
+ISZERO = lambda n: n(lambda z: FALSE)(TRUE)
+assert to_bool(ISZERO(ZERO)) is True
+assert to_bool(ISZERO(ONE)) is False
+assert to_bool(ISZERO(TWO)) is False
+```
+
 `MULT TWO THREE` with this section's `MULT = λm.λn. m (PLUS n) ZERO`: `TWO` applies `(PLUS THREE)` twice to `ZERO`, and each `PLUS THREE` puts three more f's on top.  Sixteen steps, ending at SIX:
 
 ```text
@@ -719,6 +901,15 @@ Some references spell the same term with other letters.  [Cornell's CS 312 notes
 =   λf.λx.f (f (f (f (f (f (⟦(λg.λy.y) f⟧ x))))))                  unfold ZERO (bound names written g, y)
 ->β λf.λx.f (f (f (f (f (f ⟦(λy.y) x⟧)))))                         g := f, thrown away
 ->β λf.λx.f (f (f (f (f (f x)))))                                  y := x
+```
+
+**In Python:**
+
+<!-- church-py: mult-two-three -->
+```python
+# MULT TWO THREE ->> SIX, and MULT THREE TWO reaches the same numeral
+assert to_int(MULT(TWO)(THREE)) == 6
+assert to_int(MULT(THREE)(TWO)) == 6
 ```
 
 **Try the operands in the other order.** Reduce `MULT THREE TWO` on your own, one redex per arrow. After unfolding `MULT` and taking its first two beta steps, you get `THREE (PLUS TWO) ZERO`. This time you apply “add two” three times, starting from zero. Can you account for all six applications of `f` in the normal form?
@@ -772,6 +963,17 @@ print("POW TWO ZERO:", church_to_int(POW(TWO)(ZERO)))
 ```text
 POW TWO TWO: 4
 POW TWO ZERO: 1
+```
+
+**In Python:**
+
+<!-- church-py: pow -->
+```python
+# POW TWO TWO ->> FOUR, and POW TWO ZERO ->> λx.x, which acts like ONE
+POW = lambda m: lambda n: n(m)
+assert to_int(POW(TWO)(TWO)) == 4
+assert POW(TWO)(ZERO)("anything") == "anything"
+assert to_int(POW(TWO)(ZERO)) == 1
 ```
 
 **Decode helper, "peek inside" a Church numeral:**
@@ -996,6 +1198,22 @@ F F 3
 =  6                                                        OK
 ```
 
+Python evaluates every argument before it makes a call, so each branch goes in as a thunk (`lambda: ...`) and `IF` calls only the branch it selects.  Without the thunks, `F(F)(THREE)` would compute the recursive call even at `ZERO` and never stop.
+
+**In Python:**
+
+<!-- church-py: f-f-three -->
+```python
+# F F THREE ->> SIX.  PRED is the predecessor from the pairs extension at the end of this page.
+PAIR  = lambda a: lambda b: lambda s: s(a)(b)
+FST   = lambda p: p(TRUE)
+SND   = lambda p: p(FALSE)
+SHIFT = lambda p: PAIR(SUCC(FST(p)))(FST(p))
+PRED  = lambda n: SND(n(SHIFT)(PAIR(ZERO)(ZERO)))
+F = lambda self: lambda n: IF(ISZERO(n))(lambda: ONE)(lambda: MULT(n)(self(self)(PRED(n))))()
+assert to_int(F(F)(THREE)) == 6
+```
+
 That is a working recursive factorial with no name anywhere in it.  The problem is solved.  Everything after this point is refactoring, not new power; the goal is only to make the term tolerable to read.
 
 ### Step 2: Hide the Self-Application Behind a Name
@@ -1024,6 +1242,16 @@ $$
 
 $G$ is the **generator**: a function that takes "the rest of the recursion" as a parameter and never names itself.  It is not recursive.  It has no name of its own, so it cannot mention one.  It is an ordinary function of one argument that calls whatever it is handed, and every recursive function you will ever write can be put in this shape.
 
+**In Python:**
+
+<!-- church-py: generator -->
+```python
+# G is the generator, and FACT = F F with F = λself. G (λv. (self self) v)
+G = lambda rec: lambda n: IF(ISZERO(n))(lambda: ONE)(lambda: MULT(n)(rec(PRED(n))))()
+F = lambda self: G(lambda v: self(self)(v))
+assert to_int(F(F)(THREE)) == 6
+```
+
 ### Step 4: Abstract Over the Generator
 
 $F$ mentions $G$ only because we typed $G$ there.  Nothing about $F$ is specific to factorial, so make $G$ a parameter and inline $F$ into $F\, F$:
@@ -1033,6 +1261,15 @@ $$
 $$
 
 Now $\text{FACT} = \textbf{Z}\, G$.  This is a combinator: closed, generic, and finished.  Hand it any generator and it hands you back the recursive function that generator describes.  Nothing about factorials survives in it.
+
+**In Python:**
+
+<!-- church-py: z -->
+```python
+# Z = λf. (λx. f (λv. (x x) v)) (λx. f (λv. (x x) v)), and FACT = Z G
+Z = lambda f: (lambda x: f(lambda v: x(x)(v)))(lambda x: f(lambda v: x(x)(v)))
+assert to_int(Z(G)(THREE)) == 6
+```
 
 ### Step 5: Strip the Delay
 
@@ -1045,6 +1282,22 @@ $$
 $$
 
 That is the Y combinator, the classic fixed-point combinator.  Notice how it arrived: nobody invented it, and it was left behind when the last piece of scaffolding was removed.  $\textbf{Y}$ is $\textbf{Z}$ with one eta-expansion undone.  Remember that, because section 12 is about the one situation in which undoing it is a catastrophe.
+
+In Python, `Y` loops forever: call-by-value evaluates `x(x)` before `f` runs, that evaluation needs `x(x)` again, and so on until Python gives up with a `RecursionError`.  Section 12 explains why, and why `Z` does not loop.
+
+**In Python:**
+
+<!-- church-py: y -->
+```python
+# Y = λf. (λx. f (x x)) (λx. f (x x)).  In Python, Y G never returns.
+Y = lambda f: (lambda x: f(x(x)))(lambda x: f(x(x)))
+try:
+    Y(G)
+    y_returned = True
+except RecursionError:
+    y_returned = False
+assert y_returned is False
+```
 
 ---
 
@@ -1332,6 +1585,19 @@ How to read these.  `=` means the same term written differently (a name such as 
 ->β v                              b := v
 ```
 
+
+**In Python:**
+
+<!-- church-py: fst-snd -->
+```python
+# FST (PAIR u v) ->> u and SND (PAIR u v) ->> v
+PAIR = lambda x: lambda y: lambda s: s(x)(y)
+FST  = lambda p: p(TRUE)
+SND  = lambda p: p(FALSE)
+assert FST(PAIR("u")("v")) == "u"
+assert SND(PAIR("u")("v")) == "v"
+```
+
 `PRED ONE`.  One shift turns `(0, 0)` into `(1, 0)`, and `SND` keeps the 0.  Normal order never computes the first half of that pair, because `SND` throws it away:
 
 ```text
@@ -1361,6 +1627,16 @@ How to read these.  `=` means the same term written differently (a name such as 
 =   ⟦(λa.λb.a) ZERO⟧ ZERO                                                     unfold TRUE
 ->β ⟦(λb.ZERO) ZERO⟧                                                          a := ZERO
 ->β ZERO                                                                      b := ZERO, thrown away
+```
+
+**In Python:**
+
+<!-- church-py: pred-one -->
+```python
+# PRED ONE ->> ZERO
+SHIFT = lambda p: PAIR(SUCC(FST(p)))(FST(p))
+PRED  = lambda n: SND(n(SHIFT)(PAIR(ZERO)(ZERO)))
+assert to_int(PRED(ONE)) == 0
 ```
 
 `PRED TWO`.  Two shifts give `(2, 1)`; only the half that `SND` keeps is ever computed, and it ends at ONE:
@@ -1410,6 +1686,16 @@ How to read these.  `=` means the same term written differently (a name such as 
 ->β λf.λx.f x                                                                 y := x
 ```
 
+
+**In Python:**
+
+<!-- church-py: pred-two -->
+```python
+# PRED TWO ->> ONE, and PRED ZERO stays at ZERO
+assert to_int(PRED(TWO)) == 1
+assert to_int(PRED(ZERO)) == 0
+```
+
 **Subtraction.**  `SUB = λm.λn. n PRED m` applies `PRED` to `m`, `n` times.  `SUB TWO ONE` applies it once, and the last step reuses `PRED TWO` from the block above as a lemma:
 
 ```text
@@ -1421,6 +1707,16 @@ How to read these.  `=` means the same term written differently (a name such as 
 ->β ⟦(λx.PRED x) TWO⟧            f := PRED
 ->β ⟦PRED TWO⟧                   x := TWO
 ->> ONE                          PRED TWO ->> ONE, worked in full above
+```
+
+**In Python:**
+
+<!-- church-py: sub -->
+```python
+# SUB TWO ONE ->> ONE, and SUB stops at ZERO instead of going negative
+SUB = lambda m: lambda n: n(PRED)(m)
+assert to_int(SUB(TWO)(ONE)) == 1
+assert to_int(SUB(ONE)(TWO)) == 0
 ```
 
 Recap: a pair is a function holding two values and waiting for a selector, and the selectors are the booleans you already built.  The predecessor works by shifting a pair `n` times from `(0,0)` and keeping the second element, which lags one step behind.
@@ -1487,6 +1783,17 @@ Y f
 
 Both sides reach the same term, `g (W W)` with `W = λx.g (x x)`, so `Y g` and `g (Y g)` are equal by beta conversion: two terms are equal when they reduce to a common term.  Notice the direction.  `Y g` reduces *to* `g (W W)`, which is not literally `g (Y g)`, and `g (Y g)` reduces to `g (W W)` as well.  Neither block ends in a normal form, because `W W` can always take one more step.
 
+Python cannot run `Y g`, which loops forever, but it can check the same equation for `Z`.
+
+**In Python:**
+
+<!-- church-py: fixed-point-equation -->
+```python
+# Y g = g (Y g).  Python cannot evaluate Y g, so check the same equation for Z:
+# Z G n and G (Z G) n give the same numeral.
+assert to_int(Z(G)(TWO)) == to_int(G(Z(G))(TWO)) == 2
+```
+
 Keep going and the pattern is the whole story of recursion:
 
 ```
@@ -1514,6 +1821,22 @@ The smallest generator that stops is one that ignores its argument.  `K a` throw
 =   ⟦(λz.λy.z) a⟧ ((λx.K a (x x)) (λx.K a (x x)))   unfold K (bound names written z)
 ->β ⟦(λy.a) ((λx.K a (x x)) (λx.K a (x x)))⟧        z := a
 ->β a                                               y := ((λx.K a (x x)) (λx.K a (x x))), thrown away
+```
+
+Python builds `x(x)` before `K("a")` can throw it away, so `Y` loops.  `Z` hands `K("a")` an uncalled `lambda v: ...`, which `K` discards.
+
+**In Python:**
+
+<!-- church-py: y-k-a -->
+```python
+# Y (K a) ->> a in normal order.  In Python Y (K a) loops forever, and Z (K a) gives a.
+try:
+    Y(K("a"))
+    y_returned = True
+except RecursionError:
+    y_returned = False
+assert y_returned is False
+assert Z(K("a")) == "a"
 ```
 
 Now the factorial from Part IV, in the calculus, with `Y` in place of `Z` (in normal order `Y` works):
@@ -1655,6 +1978,20 @@ The answer is ONE, one f in front of x.  Count what was never computed: `PRED (P
 =   TWO                                                               fold TWO
 ```
 
+Python needs `Z` here, not `Y`, because it evaluates arguments first.  For the same reason, `G` passes its branches to `IF` as thunks.
+
+**In Python:**
+
+<!-- church-py: fact -->
+```python
+# FACT ZERO ->> ONE, FACT ONE ->> ONE and FACT TWO ->> TWO, with Z in place of Y
+FACT = Z(G)
+assert to_int(FACT(ZERO)) == 1
+assert to_int(FACT(ONE)) == 1
+assert to_int(FACT(TWO)) == 2
+assert to_int(FACT(THREE)) == 6
+```
+
 The result has two applications of `f`, so `FACT TWO = TWO`, as 2! = 2 × 1! says it should.  The recursive call `W W (PRED TWO)` is `FACT` applied to `PRED TWO`, and the self-application built it without a name anywhere.  The test file `.github/scripts/test_lambda_results.py` in the course repository also reduces `FACT THREE` all the way to `SIX`.  In pure normal order, that takes 1,595 beta steps (`FACT TWO` takes 267), which is why we prove each lemma once and reuse it.
 
 ---
@@ -1694,6 +2031,21 @@ The same two steps, checked, with `Z = λf.(λx.f (λv.x x v)) (λx.f (λv.x x v
 =   ⟦(λf.(λx.f (λv.x x v)) (λx.f (λv.x x v))) g⟧   unfold Z
 ->β ⟦(λx.g (λv.x x v)) (λx.g (λv.x x v))⟧          f := g
 ->β g (λv.(λx.g (λv.x x v)) (λx.g (λv.x x v)) v)   x := (λx.g (λv.x x v))
+```
+
+**In Python:**
+
+<!-- church-py: z-g -->
+```python
+# Z g ->> g (λv. V V v).  With g = λr. r, Z g returns that λv wrapper, and Y g loops.
+wrapper = Z(lambda r: r)
+assert callable(wrapper)
+try:
+    Y(lambda r: r)
+    y_returned = True
+except RecursionError:
+    y_returned = False
+assert y_returned is False
 ```
 
 Compare the last line with the last line of `Y g`, which is `g ((λx.g (x x)) (λx.g (x x)))`.  There, the argument to `g` is an application, so call-by-value must reduce it first.  Reducing it produces another `g (W W)`, whose argument must also be reduced first, and so on forever.  Here, the argument to `g` starts with `λv.`, so it is already a value: call-by-value hands it to `g` and stops.  (Normal order would keep reducing inside the `λv.`, which is why this block, like `Y g`, has no normal form.)
