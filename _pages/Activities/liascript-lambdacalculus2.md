@@ -135,7 +135,7 @@ K(I)(a) is I: True
 KI a b: b
 ```
 
-These Python blocks build on one another from top to bottom, and the same code is in [`files/examples/lambda/church.py`](https://www.billmongan.com/Ursinus-CS374-Fall2026/files/examples/lambda/church.py).  Each `assert` states the result of the derivation above it, and running the file checks every one.
+From here on, each derivation is followed by a Python block whose `assert` states the same result.  The blocks build on one another from top to bottom, and the same code is in [`files/examples/lambda/church.py`](https://www.billmongan.com/Ursinus-CS374-Fall2026/files/examples/lambda/church.py), so running that file checks every one.
 
 **In Python:**
 
@@ -1283,7 +1283,7 @@ $$
 
 That is the Y combinator, the classic fixed-point combinator.  Notice how it arrived: nobody invented it, and it was left behind when the last piece of scaffolding was removed.  $\textbf{Y}$ is $\textbf{Z}$ with one eta-expansion undone.  Remember that, because section 12 is about the one situation in which undoing it is a catastrophe.
 
-In Python, `Y` loops forever: call-by-value evaluates `x(x)` before `f` runs, again and again, until Python stops it with a `RecursionError`.  Section 12 explains why, and why `Z` does not loop.
+In Python, `Y` loops forever: call-by-value evaluates `x(x)` before `f` runs, that evaluation needs `x(x)` again, and so on until Python gives up with a `RecursionError`.  Section 12 explains why, and why `Z` does not loop.
 
 **In Python:**
 
@@ -1783,7 +1783,7 @@ Y f
 
 Both sides reach the same term, `g (W W)` with `W = λx.g (x x)`, so `Y g` and `g (Y g)` are equal by beta conversion: two terms are equal when they reduce to a common term.  Notice the direction.  `Y g` reduces *to* `g (W W)`, which is not literally `g (Y g)`, and `g (Y g)` reduces to `g (W W)` as well.  Neither block ends in a normal form, because `W W` can always take one more step.
 
-Python cannot run `Y g` (it loops forever), but `Z` satisfies the same equation, and Python can check that.
+Python cannot run `Y g`, which loops forever, but it can check the same equation for `Z`.
 
 **In Python:**
 
@@ -1978,7 +1978,7 @@ The answer is ONE, one f in front of x.  Count what was never computed: `PRED (P
 =   TWO                                                               fold TWO
 ```
 
-Python needs `Z` here, not `Y`, because it evaluates arguments first, and `G` passes its branches to `IF` as thunks for the same reason.
+Python needs `Z` here, not `Y`, because it evaluates arguments first.  For the same reason, `G` passes its branches to `IF` as thunks.
 
 **In Python:**
 

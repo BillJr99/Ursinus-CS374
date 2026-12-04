@@ -171,7 +171,7 @@ The linked visualization replays for these examples and the capture comparison u
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus1-6) <!-- code-viz link -->
 
-These Python blocks build on one another from top to bottom, and the same code is in [`files/examples/lambda/church.py`](https://www.billmongan.com/Ursinus-CS374-Fall2026/files/examples/lambda/church.py).  Each `assert` states the result of the reduction above it, and running the file checks every one.
+From here on, each reduction is followed by a Python block whose `assert` states the same result.  The blocks build on one another from top to bottom, and the same code is in [`files/examples/lambda/church.py`](https://www.billmongan.com/Ursinus-CS374-Fall2026/files/examples/lambda/church.py), so running that file checks every one.
 
 **In Python:**
 
@@ -302,7 +302,7 @@ Right (alpha-rename first):
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus1-10) <!-- code-viz link -->
 
-Python never captures a variable.  The closure keeps the outer `y` even though the inner parameter has the same name, so the result is the constant function from the alpha-renamed line.
+Python does not substitute text, so capture cannot happen: the closure keeps the outer `y`, even though the inner parameter has the same name.  The result is the constant function from the alpha-renamed line.
 
 **In Python:**
 
@@ -437,7 +437,7 @@ Applicative order picks the leftmost innermost redex, so it keeps reducing `Ω` 
 
 The term has normal form `I`. Applicative order never reaches it.
 
-Python reduces in call-by-value order, so `K(I)(OMEGA())` never gets to call `K(I)`.  Passing the thunk `OMEGA` uncalled gives the normal-order result.
+Python evaluates arguments first (call-by-value), so `K(I)(OMEGA())` runs Ω before `K(I)` is ever applied.  Passing `OMEGA` itself, uncalled, gives the normal-order result.
 
 **In Python:**
 
