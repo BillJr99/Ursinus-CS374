@@ -4,6 +4,9 @@
 # the rust:1 Docker image, which has both):
 #   docker run --rm -v "$PWD":/work -w /work rust:1 bash run.sh
 set -u
+# The C locale keeps compiler messages in plain ASCII, as in expected/.  Under a
+# UTF-8 locale, g++ prints curly quotes around names instead of straight ones.
+export LC_ALL=C
 mkdir -p out build
 { rustc --version; g++ --version | head -1; } > out/versions.txt
 
