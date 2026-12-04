@@ -65,7 +65,7 @@ If the period runs short, the Try It Yourself blocks and CTQs 1.2, 1.4, 2.4, 3.4
 
 ## Finishing on December 8: From Numerals to Factorial, Exactly
 
-We stopped partway through Church numerals.  On December 8 we finish this deck by deriving every result below one beta step at a time, in this order.  Each derivation is in a `text` block with the redex marked ⟦ ⟧ on the line before it fires, and the site checks re-reduce every block on every push.
+We stopped partway through Church numerals.  On December 8, let's finish this deck by deriving each result below one beta step at a time, in this order.  In every derivation, the redex that fires next is marked ⟦ ⟧ on the line above the step, and the site checks re-reduce every block whenever the page changes.
 
 | # | Result | Where it is in this deck |
 |---|--------|--------------------------|
@@ -77,7 +77,12 @@ We stopped partway through Church numerals.  On December 8 we finish this deck b
 | 6 | `Y g = g (Y g)`, and why `Y` loops under call-by-value while `Z` does not | Extension: Y from the Equation, sections 11 and 12 |
 | 7 | `FACT ZERO = ONE`, `FACT ONE = ONE`, `FACT TWO = TWO` | Extension: Y from the Equation, Worked: Recursion That Stops |
 
-How to read the derivations: `=` rewrites a name into its definition (or back); `->β` is exactly one beta step, with the substitution written on the right; "thrown away" means the parameter does not occur in the body, so the argument disappears without being reduced; `->>` replaces a marked subterm by a result derived in full in an earlier block (a lemma).
+How to read the derivations:
+
+- `=` rewrites a name as its definition, or a definition back as its name.
+- `->β` is exactly one beta step, with the substitution written on the right.
+- "thrown away" means the parameter does not occur in the body, so the argument disappears without being reduced.
+- `->>` replaces the marked subterm with a result we derived in full in another block (a lemma).
 
 ---
 
@@ -566,7 +571,7 @@ Give a numeral a function `g` and a starting value `a`. `ZERO` ignores the funct
 
 `church_to_int` gives the numeral a function that adds one and a starting value of `0`. The result counts the applications of that function.
 
-**SUCC ONE reduces to TWO.**  `SUCC` takes a numeral `n` and returns a numeral that applies `f` once more than `n` does.  Unfold `ONE` with bound names `g` and `y` so they cannot be confused with `SUCC`'s own `f` and `x`:
+**SUCC ONE reduces to TWO.**  `SUCC` takes a numeral `n` and returns a numeral that applies `f` one more time than `n` does.  We unfold `ONE` with bound names `g` and `y`, so that they cannot be confused with `SUCC`'s own `f` and `x`:
 
 ```text
     SUCC ONE
@@ -675,7 +680,7 @@ Some references spell the same term with other letters.  [Cornell's CS 312 notes
 ->β FALSE                           z := TRUE, thrown away
 ```
 
-`ISZERO TWO`.  Normal order fires the outer `(λz.FALSE)` first, so the inner one is thrown away without ever running.  `FACT TWO` below uses this result:
+`ISZERO TWO`.  Normal order fires the outer `(λz.FALSE)` first, so the inner one is thrown away before it ever runs.  We will use this result again in `FACT TWO`:
 
 ```text
     ISZERO TWO
@@ -1231,7 +1236,7 @@ The core lesson above stands on its own.  Two self-paced tutorials extend today'
 
 # Extension: Pairs and the Predecessor
 
-> We work the `PRED` and `SUB` derivations here in class on December 8, because Part IV's factorial borrows `PRED` from here.
+> We work through the `PRED` and `SUB` derivations here in class on December 8, because the factorial in Part IV borrows `PRED` from this extension.
 
 > **Intuition before pairs:** A pair stores two values.  The pair itself is a function that waits for a "selector": `lambda sel: sel(a)(b)`.  FST passes `lambda x: lambda y: x` (which is TRUE, or K) to get the first element; SND passes `lambda x: lambda y: y` (which is FALSE, or KI) to get the second.  You built the selectors when you built booleans, so pairs come for free.
 
@@ -1424,7 +1429,7 @@ Recap: a pair is a function holding two values and waiting for a selector, and t
 
 # Extension: Y from the Equation, and Why Strictness Matters
 
-> We finish the course's lambda calculus here on December 8: `Y g = g (Y g)`, why `Y` loops under call-by-value, and `FACT TWO` reduced to a numeral.  Read it again before you choose an evaluation order for your team's language.
+> We finish the lambda calculus here on December 8: `Y g = g (Y g)`, why `Y` loops under call-by-value, and `FACT TWO` reduced to a numeral.  Come back to it before you choose an evaluation order for your team's language.
 
 ## 11.  The Same Term, Derived Backwards from the Equation
 
@@ -1465,7 +1470,7 @@ Y f
 =  f (Y f)                                OK
 ```
 
-**Checked, one redex per line.**  Write `g` for an arbitrary function (a free variable).  Reduce both sides of the equation:
+**Checked, one redex per line.**  Let `g` stand for any function (it is a free variable here).  We reduce each side of the equation separately:
 
 ```text
     Y g
@@ -1480,7 +1485,7 @@ Y f
 ->β g ((λx.g (x x)) (λx.g (x x)))          f := g
 ```
 
-Both sides reach the same term, `g (W W)` with `W = λx.g (x x)`, so `Y g` and `g (Y g)` are equal by beta conversion.  Notice the direction: `Y g` reduces *to* `g (W W)`, which is not literally `g (Y g)`; `g (Y g)` reduces to it too.  That common term is the whole proof.  Neither block ends in a normal form, because `W W` can always take one more step.
+Both sides reach the same term, `g (W W)` with `W = λx.g (x x)`, so `Y g` and `g (Y g)` are equal by beta conversion: two terms are equal when they reduce to a common term.  Notice the direction.  `Y g` reduces *to* `g (W W)`, which is not literally `g (Y g)`, and `g (Y g)` reduces to `g (W W)` as well.  Neither block ends in a normal form, because `W W` can always take one more step.
 
 Keep going and the pattern is the whole story of recursion:
 
@@ -1602,7 +1607,7 @@ W    = λx. G (x x)            so  Y G  ->β  W W
 
 The answer is ONE, one f in front of x.  Count what was never computed: `PRED (PRED ONE)` and every `MULT` past the first were thrown away before normal order reached them.
 
-`FACT TWO`.  The first unfolding is the same as before, with `TWO` for `ONE`, until `IF` picks the `MULT` branch.  Then three subterms we already know are replaced by their results, each by a `->>` lemma: `ISZERO TWO` (Part III), `PRED TWO` (the pairs extension), and `W W ONE`, which is a line of the `FACT ONE` block above, so it reduces to ONE.  Replacing a subterm by its normal form is an ordinary sequence of beta steps in a different order, and the Church-Rosser theorem guarantees that the order cannot change the final numeral.  Everything after the lemmas, `MULT TWO ONE` down to `TWO`, is new and written out in full:
+`FACT TWO`.  The first unfolding is the same as in `FACT ONE`, with `TWO` in place of `ONE`, until `IF` picks the `MULT` branch.  Then we replace three subterms whose results we already know, each with a `->>` lemma: `ISZERO TWO` (Part III), `PRED TWO` (the pairs extension), and `W W ONE`.  `W W ONE` is a line of the `FACT ONE` block above, so it reduces to `ONE`.  Replacing a subterm with its normal form is an ordinary sequence of beta steps taken in a different order, and the Church-Rosser theorem guarantees that the order cannot change the final numeral.  Everything after the lemmas, from `MULT TWO ONE` down to `TWO`, is new, so it is written out in full:
 
 ```text
     FACT TWO
@@ -1650,7 +1655,7 @@ The answer is ONE, one f in front of x.  Count what was never computed: `PRED (P
 =   TWO                                                               fold TWO
 ```
 
-Two applications of `f`: `FACT TWO = TWO`, because 2! = 2 × 1!.  The recursive call `W W (PRED TWO)` is where `Y` paid off: it is `FACT` applied to `PRED TWO`, built by the self-application with no name anywhere.  The test file `.github/scripts/test_lambda_results.py` in the course repository also reduces `FACT THREE` all the way to `SIX` mechanically.  In pure normal order that takes 1,595 beta steps (`FACT TWO` takes 267), which is the reason to prove lemmas once and reuse them.
+The result has two applications of `f`, so `FACT TWO = TWO`, as 2! = 2 × 1! says it should.  The recursive call `W W (PRED TWO)` is `FACT` applied to `PRED TWO`, and the self-application built it without a name anywhere.  The test file `.github/scripts/test_lambda_results.py` in the course repository also reduces `FACT THREE` all the way to `SIX`.  In pure normal order, that takes 1,595 beta steps (`FACT TWO` takes 267), which is why we prove each lemma once and reuse it.
 
 ---
 
@@ -1691,7 +1696,7 @@ The same two steps, checked, with `Z = λf.(λx.f (λv.x x v)) (λx.f (λv.x x v
 ->β g (λv.(λx.g (λv.x x v)) (λx.g (λv.x x v)) v)   x := (λx.g (λv.x x v))
 ```
 
-Compare the last line with `Y g`'s `g ((λx.g (x x)) (λx.g (x x)))`.  There, `g`'s argument is an application, so call-by-value must reduce it first, and reducing it produces another `g (W W)` whose argument must be reduced first, forever.  Here, `g`'s argument starts with `λv.`, so it is already a value: call-by-value hands it to `g` and stops.  (Normal order would keep reducing inside the `λv.`, which is why this block, like `Y g`, has no normal form.)
+Compare the last line with the last line of `Y g`, which is `g ((λx.g (x x)) (λx.g (x x)))`.  There, the argument to `g` is an application, so call-by-value must reduce it first.  Reducing it produces another `g (W W)`, whose argument must also be reduced first, and so on forever.  Here, the argument to `g` starts with `λv.`, so it is already a value: call-by-value hands it to `g` and stops.  (Normal order would keep reducing inside the `λv.`, which is why this block, like `Y g`, has no normal form.)
 
 That is the entire fix.  $\lambda v.\, ((x\, x)\, v)$ computes nothing, but it is a value.  Under call-by-value, the difference between a value and a computation is the difference between stopping and not stopping.  The self-application inside the wrapper happens later, when the recursive call is made on a real argument $v$.
 

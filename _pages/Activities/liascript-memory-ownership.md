@@ -14,7 +14,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # Memory Management: Ownership in Rust and Smart Pointers in C++
 
-Here is a three-line bug.  Take a reference to the first element of a vector, add one more element, then print the reference:
+Let's start with a three-line bug.  Take a reference to the first element of a vector, add one more element, then print the reference:
 
 ```cpp
 int& first = v[0];
@@ -22,7 +22,7 @@ v.push_back(4);
 std::cout << first;
 ```
 
-If the vector's buffer is full, `push_back` moves the elements to a bigger buffer and frees the old one, so `first` now points into freed memory.  C++ compiles this without a warning.  Rust refuses to compile the same program, and the error message names the exact line where the conflict starts.  Today we look at how each language decides when memory is freed, and at which mistakes each one catches before the program runs.
+If the vector's buffer is full, `push_back` moves the elements to a bigger buffer and frees the old one, so `first` now points into freed memory.  C++ compiles this without a warning.  Rust refuses to compile the same program, and its error message points at the line where the conflict starts.  Today we look at how each language decides when to free memory, and at which mistakes each one catches before the program runs.
 
 ## Learning Goals
 
@@ -83,7 +83,7 @@ Every language that allocates on the heap has to decide who frees the memory, an
 | **Garbage collection** | The runtime, by tracing what is still reachable or by counting references | No use-after-free is possible; the cost is pauses and memory overhead | Python, Java, Scheme, JavaScript |
 | **Ownership** | The compiler inserts the free at the end of the owner's scope | At compile time: the program does not build | Rust (and C++ smart pointers, by convention) |
 
-The Garbage Collection tutorial built the second row: a reference-counting heap and a mark-and-sweep collector.  Today is about the third row.  Rust enforces ownership in its type system.  Modern C++ offers the same tools as library types, `unique_ptr` and `shared_ptr`, but nothing stops you from also using a raw pointer.
+The Garbage Collection tutorial built the second row: a reference-counting heap and a mark-and-sweep collector.  Today we work through the third row.  Rust enforces ownership in its type system.  Modern C++ offers the same tools as library types (`unique_ptr` and `shared_ptr`), but nothing stops you from using a raw pointer alongside them.
 
 > **CTQ 1.1** Python uses reference counting plus a cycle detector.  From the tutorial, what kind of garbage does plain reference counting fail to free?  Keep your answer; Sections 6 and 11 come back to it.
 
@@ -151,11 +151,11 @@ x = 5, y = 5 (both still usable: i32 is Copy)
 
 ## 3.  Borrowing and the Borrow Checker
 
-Moving a value into every function that needs to read it would be tedious, so Rust lets you **borrow** it instead.  A borrow is a reference that does not own the value.  The borrow checker enforces one rule:
+Moving a value into every function that only needs to read it would be tedious, so Rust lets you **borrow** it instead.  A borrow is a reference that does not own the value.  The borrow checker enforces one rule:
 
 > At any moment, a value may have **either** any number of shared references (`&T`) **or** exactly one mutable reference (`&mut T`), but not both.
 
-Here is the bug from the top of the deck, in Rust:
+This is the bug from the top of the deck, written in Rust:
 
 ```rust
 // borrow_error.rs: this program does NOT compile.  The borrow checker rejects it.
@@ -187,7 +187,7 @@ error: aborting due to 1 previous error
 For more information about this error, try `rustc --explain E0502`.
 ```
 
-The error names all three lines: where the shared borrow starts (`&v[0]`), where the mutable borrow conflicts with it (`v.push(4)`, because `push` takes `&mut self`), and where the shared borrow is still used (`first`).  The compiler cannot know whether `push` will reallocate, so it rejects every program where it might.
+The error names all three lines: where the shared borrow starts (`&v[0]`), where the mutable borrow conflicts with it (`v.push(4)`, because `push` takes `&mut self`), and where the shared borrow is still in use (`first`).  The compiler cannot know whether `push` will reallocate, so it rejects every program in which it might.
 
 There are two common fixes.  Either finish with the shared borrow before the mutable one starts, or copy the value out so that nothing borrows the vector:
 
@@ -237,7 +237,7 @@ The first fix compiles because a borrow ends at its last use, not at the end of 
 
 ## 4.  Lifetimes
 
-A reference must never outlive the value it points to.  Most of the time the compiler works this out without help:
+A reference must never outlive the value it points to.  Most of the time, the compiler works this out without any help from you:
 
 ```rust
 // lifetime_error.rs: this program does NOT compile.  A reference may not outlive its value.
@@ -271,7 +271,7 @@ error: aborting due to 1 previous error
 For more information about this error, try `rustc --explain E0597`.
 ```
 
-When a function returns a reference, its signature has to say which input the result borrows from.  That is what a **lifetime parameter** does.  In `longest<'a>`, the result is valid only as long as both `x` and `y` are:
+When a function returns a reference, its signature has to say which input the result borrows from, and a **lifetime parameter** says it.  In `longest<'a>`, the result is valid only as long as both `x` and `y` are:
 
 ```rust
 // lifetimes.rs: a lifetime parameter states how long a returned reference is valid.
@@ -304,7 +304,7 @@ a is still owned here: ownership
 
 ## 5.  Box, Rc, and RefCell
 
-One owner is not always enough.  Rust provides three library types for the other cases:
+Sometimes one owner is not enough.  Rust provides three library types for those cases:
 
 - **`Box<T>`**: one owner, with the value on the heap.  A recursive type such as a linked list needs it, because otherwise its size would be infinite.
 - **`Rc<T>`**: several owners that share one value.  `Rc::clone` copies the pointer and increments a **strong count**; the value is dropped when the count reaches zero.  This is the reference counting from the Garbage Collection tutorial, added only where you ask for it.
@@ -387,7 +387,7 @@ after the reader is dropped: try_borrow_mut ok = true
 
 ## 6.  Rc Cycles Leak, and Weak Breaks Them
 
-Reference counting cannot free a cycle: if `a` owns `b` and `b` owns `a`, neither count ever reaches zero.  Rust's type system does not prevent this, so a cycle of `Rc` values is a memory leak in safe Rust.  The fix is to make one direction of the cycle a **`Weak`** pointer.  A `Weak` does not count as an owner, and `upgrade()` returns `None` once the value is gone.
+Reference counting cannot free a cycle: if `a` owns `b` and `b` owns `a`, neither count ever reaches zero.  Rust's type system does not prevent this, so a cycle of `Rc` values leaks memory even in safe Rust.  The fix is to make one direction of the cycle a **`Weak`** pointer.  A `Weak` does not count as an owner, and `upgrade()` returns `None` once the value is gone.
 
 ```rust
 // rc_cycle.rs: two Rc's that point at each other are never freed (a leak),
@@ -464,7 +464,7 @@ In the first scope, both strong counts are 2 (the local variable plus the other 
 
 ## 7.  Drop Order
 
-Rust frees values at points you can predict by reading the code:
+You can predict where Rust frees each value just by reading the code:
 
 - Local variables are dropped at the end of their scope, in **reverse** order of declaration.
 - The fields of a struct are dropped in the order they are **declared**.
@@ -842,7 +842,7 @@ Fewer allocations make `make_shared` faster, and it also cannot leak if an excep
 
 ## 13.  Use-After-Free, Caught by AddressSanitizer
 
-Here is the bug from the top of the deck, in full.  It is the same program as `borrow_error.rs`.  `g++` builds it without an error, and the program then reads freed memory.  This is undefined behavior: it might print `1`, print garbage, or crash.  To find it, build with AddressSanitizer (`-fsanitize=address`), which records every allocation and free and checks every memory access at run time:
+This is the bug from the top of the deck, in full, and it is the same program as `borrow_error.rs`.  `g++` builds it without an error, and the program then reads freed memory.  This is undefined behavior: it might print `1`, print garbage, or crash.  To find it, build with AddressSanitizer (`-fsanitize=address`), which records every allocation and free and checks every memory access at run time:
 
 ```cpp
 // use_after_free.cpp: the SAME bug as rust/borrow_error.rs.  C++ compiles it
@@ -904,7 +904,7 @@ Read it from the top: the kind of error (`heap-use-after-free`), the read and th
 
 ## 14.  Custom Deleters
 
-A smart pointer's job is to run cleanup code when the last owner lets go, and that code does not have to be `delete`.  A **custom deleter** can close a file, release a lock, or return a buffer to a pool.
+A smart pointer runs cleanup code when the last owner lets go, and that code does not have to be `delete`.  A **custom deleter** can close a file, release a lock, or return a buffer to a pool.
 
 ```cpp
 // custom_deleter.cpp: smart pointers can release resources other than memory.
@@ -968,11 +968,11 @@ Rust gets the same effect by implementing `Drop` for a wrapper type.  For exampl
 | Single owner on the heap | `Box<T>` | `std::unique_ptr<T>` |
 | Shared owners | `Rc<T>`, or `Arc<T>` across threads | `std::shared_ptr<T>` (always atomic) |
 | Non-owning back pointer | `Weak<T>`, `upgrade()` | `std::weak_ptr<T>`, `lock()` |
-| Mutation through a shared pointer | Only through `RefCell` (checked at run time) or `Mutex` | Always allowed |
+| Mutation through a shared pointer | Only through interior mutability: `Cell`, `RefCell` (checked at run time), or `Mutex` | Always allowed |
 | Reference cycles | Leak unless you use `Weak` | Leak unless you use `weak_ptr` |
 | Escape hatch | `unsafe` blocks, marked in the source | Raw pointers, anywhere |
 
-Both languages free memory deterministically, with no garbage collector.  C++ gives you the tools and trusts you to use them.  Rust makes the rules part of the type system, so a program that breaks them does not compile.  Neither one frees a reference cycle by itself.  That is the one place where a tracing garbage collector (mark-and-sweep, from the tutorial) still does something that ownership and reference counting cannot.
+Both languages free memory at predictable points, with no garbage collector.  C++ provides the tools and trusts you to use them.  Rust makes the rules part of the type system, so a program that breaks them does not compile.  Neither one frees a reference cycle on its own, and a tracing garbage collector (mark-and-sweep, from the tutorial) can: it frees whatever is unreachable, cycles included.
 
 > **CTQ 15.1** Your team's language has a heap.  Pick one row of the Part I table for it (manual, garbage collected, or owned) and defend the choice in three sentences.  What would your interpreter have to track for each option?
 
