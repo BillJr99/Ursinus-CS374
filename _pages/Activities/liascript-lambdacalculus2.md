@@ -61,7 +61,28 @@ The reductions happen on the whiteboard, and the Python checks stay quick.  Part
 | Part IV: Recursion Without Names | Walk Steps 0 through 5, run Model 4, and answer CTQ 4.1 |
 | Parser check-in | Bring one question about Parts 2 and 3 of the Parser: Bison conflicts, `%left`, and variables |
 
-If the period runs short, the Try It Yourself blocks and CTQs 1.2, 1.4, 2.4, 3.4, and 4.2-4.3 move to homework.  Everything after **In-class work stops here** is self-paced: the exercises and two extensions covering Church pairs and the predecessor, and the backwards derivation of $\textbf{Y}$ and why strictness matters.  The pairs extension supplies the `PRED` that Part IV's factorial uses.
+If the period runs short, the Try It Yourself blocks and CTQs 1.2, 1.4, 2.4, 3.4, and 4.2-4.3 move to homework.  The exercises after **In-class work stops here** are self-paced.  The two extensions after them, Church pairs and the predecessor, and the backwards derivation of $\textbf{Y}$ with why strictness matters, are where we finish the lambda calculus in class on December 8 (see the next slide).  The pairs extension supplies the `PRED` that Part IV's factorial uses.
+
+## Finishing on December 8: From Numerals to Factorial, Exactly
+
+We stopped partway through Church numerals.  On December 8, let's finish this deck by deriving each result below one beta step at a time, in this order.  In every derivation, the redex that fires next is marked ⟦ ⟧ on the line above the step, and the site checks re-reduce every block whenever the page changes.
+
+| # | Result | Where it is in this deck |
+|---|--------|--------------------------|
+| 1 | `ZERO` through `THREE`, and `SUCC ONE = TWO`, `SUCC TWO = THREE` | Part III, section 3 |
+| 2 | `PLUS ONE TWO = THREE` | Part III, Worked: PLUS, ISZERO and MULT |
+| 3 | `ISZERO ZERO = TRUE`, `ISZERO ONE = FALSE`, `ISZERO TWO = FALSE` | Part III, same slide |
+| 4 | `MULT TWO THREE = SIX` | Part III, same slide |
+| 5 | `PRED ONE = ZERO`, `PRED TWO = ONE`, and `SUB TWO ONE = ONE` | Extension: Pairs and the Predecessor |
+| 6 | `Y g = g (Y g)`, and why `Y` loops under call-by-value while `Z` does not | Extension: Y from the Equation, sections 11 and 12 |
+| 7 | `FACT ZERO = ONE`, `FACT ONE = ONE`, `FACT TWO = TWO` | Extension: Y from the Equation, Worked: Recursion That Stops |
+
+How to read the derivations:
+
+- `=` rewrites a name as its definition, or a definition back as its name.
+- `->β` is exactly one beta step, with the substitution written on the right.
+- "thrown away" means the parameter does not occur in the body, so the argument disappears without being reduced.
+- `->>` replaces the marked subterm with a result we derived in full in another block (a lemma).
 
 ---
 
@@ -550,6 +571,18 @@ Give a numeral a function `g` and a starting value `a`. `ZERO` ignores the funct
 
 `church_to_int` gives the numeral a function that adds one and a starting value of `0`. The result counts the applications of that function.
 
+**SUCC ONE reduces to TWO.**  `SUCC` takes a numeral `n` and returns a numeral that applies `f` one more time than `n` does.  We unfold `ONE` with bound names `g` and `y`, so that they cannot be confused with `SUCC`'s own `f` and `x`:
+
+```text
+    SUCC ONE
+=   ⟦(λn.λf.λx.f (n f x)) ONE⟧   unfold SUCC
+->β λf.λx.f (ONE f x)             n := ONE
+=   λf.λx.f (⟦(λg.λy.g y) f⟧ x)   unfold ONE with bound names g and y
+->β λf.λx.f ⟦(λy.f y) x⟧          g := f
+->β λf.λx.f (f x)                 y := x
+=   TWO                           fold TWO
+```
+
 **Step-by-step reduction: SUCC TWO reduces to THREE**
 
 <!-- run: id=cs374-liascript-lambdacalculus2-13 viz=lambda lang=lambda -->
@@ -645,6 +678,18 @@ Some references spell the same term with other letters.  [Cornell's CS 312 notes
 ->β ⟦(λx.(λz.FALSE) x) TRUE⟧        f := (λz.FALSE)
 ->β ⟦(λz.FALSE) TRUE⟧               x := TRUE
 ->β FALSE                           z := TRUE, thrown away
+```
+
+`ISZERO TWO`.  Normal order fires the outer `(λz.FALSE)` first, so the inner one is thrown away before it ever runs.  We will use this result again in `FACT TWO`:
+
+```text
+    ISZERO TWO
+=   ⟦(λn.n (λz.FALSE) TRUE) TWO⟧                unfold ISZERO
+->β TWO (λz.FALSE) TRUE                         n := TWO
+=   ⟦(λf.λx.f (f x)) (λz.FALSE)⟧ TRUE           unfold TWO
+->β ⟦(λx.(λz.FALSE) ((λz.FALSE) x)) TRUE⟧       f := (λz.FALSE)
+->β ⟦(λz.FALSE) ((λz.FALSE) TRUE)⟧              x := TRUE
+->β FALSE                                       z := ((λz.FALSE) TRUE), thrown away
 ```
 
 `MULT TWO THREE` with this section's `MULT = λm.λn. m (PLUS n) ZERO`: `TWO` applies `(PLUS THREE)` twice to `ZERO`, and each `PLUS THREE` puts three more f's on top.  Sixteen steps, ending at SIX:
@@ -1081,7 +1126,7 @@ print("Z(sum_gen)([1, 2, 3, 4]) =", Z(sum_gen)([1, 2, 3, 4]))
 
 ---
 
-**In-class work stops here.**  Everything below is homework and going-deeper material; attempt the exercises as you work on the Lambda Calculus lab.
+**In-class work stops here.**  Everything below is homework and going-deeper material; attempt the exercises as you work on the Lambda Calculus lab.  The exception is the two extensions at the end (pairs and the predecessor, and Y from the equation), which we finish together on December 8.
 
 ---
 
@@ -1189,9 +1234,9 @@ The core lesson above stands on its own.  Two self-paced tutorials extend today'
 
 ---
 
-# Extension: Pairs and the Predecessor (self-paced)
+# Extension: Pairs and the Predecessor
 
-> Nothing in class assumes it, although Part IV's factorial borrows `PRED` from here.
+> We work through the `PRED` and `SUB` derivations here in class on December 8, because the factorial in Part IV borrows `PRED` from this extension.
 
 > **Intuition before pairs:** A pair stores two values.  The pair itself is a function that waits for a "selector": `lambda sel: sel(a)(b)`.  FST passes `lambda x: lambda y: x` (which is TRUE, or K) to get the first element; SND passes `lambda x: lambda y: y` (which is FALSE, or KI) to get the second.  You built the selectors when you built booleans, so pairs come for free.
 
@@ -1365,13 +1410,26 @@ How to read these.  `=` means the same term written differently (a name such as 
 ->β λf.λx.f x                                                                 y := x
 ```
 
+**Subtraction.**  `SUB = λm.λn. n PRED m` applies `PRED` to `m`, `n` times.  `SUB TWO ONE` applies it once, and the last step reuses `PRED TWO` from the block above as a lemma:
+
+```text
+    SUB TWO ONE
+=   ⟦(λm.λn.n PRED m) TWO⟧ ONE   unfold SUB
+->β ⟦(λn.n PRED TWO) ONE⟧        m := TWO
+->β ONE PRED TWO                 n := ONE
+=   ⟦(λf.λx.f x) PRED⟧ TWO       unfold ONE
+->β ⟦(λx.PRED x) TWO⟧            f := PRED
+->β ⟦PRED TWO⟧                   x := TWO
+->> ONE                          PRED TWO ->> ONE, worked in full above
+```
+
 Recap: a pair is a function holding two values and waiting for a selector, and the selectors are the booleans you already built.  The predecessor works by shifting a pair `n` times from `(0,0)` and keeping the second element, which lags one step behind.
 
 ---
 
-# Extension: Y from the Equation, and Why Strictness Matters (self-paced)
+# Extension: Y from the Equation, and Why Strictness Matters
 
-> Nothing in class assumes it.  Read it before you choose an evaluation order for your team's language.
+> We finish the lambda calculus here on December 8: `Y g = g (Y g)`, why `Y` loops under call-by-value, and `FACT TWO` reduced to a numeral.  Come back to it before you choose an evaluation order for your team's language.
 
 ## 11.  The Same Term, Derived Backwards from the Equation
 
@@ -1411,6 +1469,23 @@ Y f
 =  f (W W)
 =  f (Y f)                                OK
 ```
+
+**Checked, one redex per line.**  Let `g` stand for any function (it is a free variable here).  We reduce each side of the equation separately:
+
+```text
+    Y g
+=   ⟦(λf.(λx.f (x x)) (λx.f (x x))) g⟧   unfold Y
+->β ⟦(λx.g (x x)) (λx.g (x x))⟧          f := g
+->β g ((λx.g (x x)) (λx.g (x x)))        x := (λx.g (x x))
+```
+
+```text
+    g (Y g)
+=   g ⟦(λf.(λx.f (x x)) (λx.f (x x))) g⟧   unfold Y
+->β g ((λx.g (x x)) (λx.g (x x)))          f := g
+```
+
+Both sides reach the same term, `g (W W)` with `W = λx.g (x x)`, so `Y g` and `g (Y g)` are equal by beta conversion: two terms are equal when they reduce to a common term.  Notice the direction.  `Y g` reduces *to* `g (W W)`, which is not literally `g (Y g)`, and `g (Y g)` reduces to `g (W W)` as well.  Neither block ends in a normal form, because `W W` can always take one more step.
 
 Keep going and the pattern is the whole story of recursion:
 
@@ -1532,6 +1607,56 @@ W    = λx. G (x x)            so  Y G  ->β  W W
 
 The answer is ONE, one f in front of x.  Count what was never computed: `PRED (PRED ONE)` and every `MULT` past the first were thrown away before normal order reached them.
 
+`FACT TWO`.  The first unfolding is the same as in `FACT ONE`, with `TWO` in place of `ONE`, until `IF` picks the `MULT` branch.  Then we replace three subterms whose results we already know, each with a `->>` lemma: `ISZERO TWO` (Part III), `PRED TWO` (the pairs extension), and `W W ONE`.  `W W ONE` is a line of the `FACT ONE` block above, so it reduces to `ONE`.  Replacing a subterm with its normal form is an ordinary sequence of beta steps taken in a different order, and the Church-Rosser theorem guarantees that the order cannot change the final numeral.  Everything after the lemmas, from `MULT TWO ONE` down to `TWO`, is new, so it is written out in full:
+
+```text
+    FACT TWO
+=   Y G TWO                                                           unfold FACT
+=   ⟦(λf.(λx.f (x x)) (λx.f (x x))) G⟧ TWO                            unfold Y
+->β W W TWO                                                           f := G; write W for λx.G (x x)
+=   ⟦(λx.G (x x)) W⟧ TWO                                              unfold W
+->β G (W W) TWO                                                       x := W
+=   ⟦(λr.λn.IF (ISZERO n) ONE (MULT n (r (PRED n)))) (W W)⟧ TWO       unfold G
+->β ⟦(λn.IF (ISZERO n) ONE (MULT n (W W (PRED n)))) TWO⟧              r := (W W)
+->β IF (ISZERO TWO) ONE (MULT TWO (W W (PRED TWO)))                   n := TWO
+=   ⟦(λb.λt.λe.b t e) (ISZERO TWO)⟧ ONE (MULT TWO (W W (PRED TWO)))   unfold IF
+->β ⟦(λt.λe.ISZERO TWO t e) ONE⟧ (MULT TWO (W W (PRED TWO)))          b := (ISZERO TWO)
+->β ⟦(λe.ISZERO TWO ONE e) (MULT TWO (W W (PRED TWO)))⟧               t := ONE
+->β ⟦ISZERO TWO⟧ ONE (MULT TWO (W W (PRED TWO)))                      e := (MULT TWO (W W (PRED TWO)))
+->> FALSE ONE (MULT TWO (W W (PRED TWO)))                             ISZERO TWO ->> FALSE, worked in full in Part III
+=   ⟦(λa.λb.b) ONE⟧ (MULT TWO (W W (PRED TWO)))                       unfold FALSE
+->β ⟦(λb.b) (MULT TWO (W W (PRED TWO)))⟧                              a := ONE, thrown away
+->β MULT TWO (W W ⟦PRED TWO⟧)                                         b := (MULT TWO (W W (PRED TWO)))
+->> MULT TWO ⟦W W ONE⟧                                                PRED TWO ->> ONE, worked in full in the pairs extension
+->> MULT TWO ONE                                                      W W ONE ->> ONE, a line of the FACT ONE block above
+=   ⟦(λm.λn.m (PLUS n) ZERO) TWO⟧ ONE                                 unfold MULT
+->β ⟦(λn.TWO (PLUS n) ZERO) ONE⟧                                      m := TWO
+->β TWO (PLUS ONE) ZERO                                               n := ONE
+=   ⟦(λf.λx.f (f x)) (PLUS ONE)⟧ ZERO                                 unfold TWO
+->β ⟦(λx.PLUS ONE (PLUS ONE x)) ZERO⟧                                 f := (PLUS ONE)
+->β PLUS ONE (PLUS ONE ZERO)                                          x := ZERO
+=   ⟦(λm.λn.λf.λx.m f (n f x)) ONE⟧ (PLUS ONE ZERO)                   unfold PLUS
+->β ⟦(λn.λf.λx.ONE f (n f x)) (PLUS ONE ZERO)⟧                        m := ONE
+->β λf.λx.ONE f (PLUS ONE ZERO f x)                                   n := (PLUS ONE ZERO)
+=   λf.λx.⟦(λg.λy.g y) f⟧ (PLUS ONE ZERO f x)                         unfold ONE (bound names written g, y)
+->β λf.λx.⟦(λy.f y) (PLUS ONE ZERO f x)⟧                              g := f
+->β λf.λx.f (PLUS ONE ZERO f x)                                       y := (PLUS ONE ZERO f x)
+=   λf.λx.f (⟦(λm.λn.λg.λy.m g (n g y)) ONE⟧ ZERO f x)                unfold PLUS (bound names written g, y)
+->β λf.λx.f (⟦(λn.λg.λy.ONE g (n g y)) ZERO⟧ f x)                     m := ONE
+->β λf.λx.f (⟦(λg.λy.ONE g (ZERO g y)) f⟧ x)                          n := ZERO
+->β λf.λx.f ⟦(λy.ONE f (ZERO f y)) x⟧                                 g := f
+->β λf.λx.f (ONE f (ZERO f x))                                        y := x
+=   λf.λx.f (⟦(λg.λy.g y) f⟧ (ZERO f x))                              unfold ONE (bound names written g, y)
+->β λf.λx.f ⟦(λy.f y) (ZERO f x)⟧                                     g := f
+->β λf.λx.f (f (ZERO f x))                                            y := (ZERO f x)
+=   λf.λx.f (f (⟦(λg.λy.y) f⟧ x))                                     unfold ZERO (bound names written g, y)
+->β λf.λx.f (f ⟦(λy.y) x⟧)                                            g := f, thrown away
+->β λf.λx.f (f x)                                                     y := x
+=   TWO                                                               fold TWO
+```
+
+The result has two applications of `f`, so `FACT TWO = TWO`, as 2! = 2 × 1! says it should.  The recursive call `W W (PRED TWO)` is `FACT` applied to `PRED TWO`, and the self-application built it without a name anywhere.  The test file `.github/scripts/test_lambda_results.py` in the course repository also reduces `FACT THREE` all the way to `SIX`.  In pure normal order, that takes 1,595 beta steps (`FACT TWO` takes 267), which is why we prove each lemma once and reuse it.
+
 ---
 
 ## 12.  Strictness: Why Y Hangs and Z Does Not
@@ -1561,6 +1686,17 @@ Z f
                            already a value, so call-by-value stops right
                            here and hands it to f, which runs.          OK
 ```
+
+The same two steps, checked, with `Z = λf.(λx.f (λv.x x v)) (λx.f (λv.x x v))` and `V = λx.g (λv.x x v)`:
+
+```text
+    Z g
+=   ⟦(λf.(λx.f (λv.x x v)) (λx.f (λv.x x v))) g⟧   unfold Z
+->β ⟦(λx.g (λv.x x v)) (λx.g (λv.x x v))⟧          f := g
+->β g (λv.(λx.g (λv.x x v)) (λx.g (λv.x x v)) v)   x := (λx.g (λv.x x v))
+```
+
+Compare the last line with the last line of `Y g`, which is `g ((λx.g (x x)) (λx.g (x x)))`.  There, the argument to `g` is an application, so call-by-value must reduce it first.  Reducing it produces another `g (W W)`, whose argument must also be reduced first, and so on forever.  Here, the argument to `g` starts with `λv.`, so it is already a value: call-by-value hands it to `g` and stops.  (Normal order would keep reducing inside the `λv.`, which is why this block, like `Y g`, has no normal form.)
 
 That is the entire fix.  $\lambda v.\, ((x\, x)\, v)$ computes nothing, but it is a value.  Under call-by-value, the difference between a value and a computation is the difference between stopping and not stopping.  The self-application inside the wrapper happens later, when the recursive call is made on a real argument $v$.
 

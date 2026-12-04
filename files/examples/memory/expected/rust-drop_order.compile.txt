@@ -1,0 +1,14 @@
+warning: fields `first` and `second` are never read
+  --> rust/drop_order.rs:13:5
+   |
+12 | struct Pair {
+   |        ---- fields in this struct
+13 |     first: Noisy,
+   |     ^^^^^
+14 |     second: Noisy,
+   |     ^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: 1 warning emitted
+

@@ -1,0 +1,15 @@
+error[E0597]: `s` does not live long enough
+  --> rust/lifetime_error.rs:8:13
+   |
+ 7 |         let s = String::from("inner");
+   |             - binding `s` declared here
+ 8 |         r = &s; // r borrows s ...
+   |             ^^ borrowed value does not live long enough
+ 9 |     }           // ... but s is dropped here
+   |     - `s` dropped here while still borrowed
+10 |     println!("r = {}", r); // so r would dangle
+   |                        - borrow later used here
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0597`.

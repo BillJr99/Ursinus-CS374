@@ -1,0 +1,2 @@
+longest = ownership
+a is still owned here: ownership

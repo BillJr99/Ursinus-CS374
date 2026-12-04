@@ -1,0 +1,2 @@
+shared_ptr<Point>(new Point): 2 allocations
+make_shared<Point>(...):      1 allocation

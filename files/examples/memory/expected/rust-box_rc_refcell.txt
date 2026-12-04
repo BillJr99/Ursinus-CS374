@@ -1,0 +1,9 @@
+list = Cons(1, Cons(2, Cons(3, Nil))), sum = 6
+count after new        = 1
+count after clone a    = 2
+count after clone b    = 3 (shared text)
+count after b dropped  = 2
+count after drop(a)    = 1
+counter = 11
+try_borrow_mut while a reader is alive: RefCell already borrowed
+after the reader is dropped: try_borrow_mut ok = true

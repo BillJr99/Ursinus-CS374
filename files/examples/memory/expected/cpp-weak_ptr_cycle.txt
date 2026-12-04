@@ -1,0 +1,11 @@
+1. strong cycle: a -> b -> a
+  use_count: a = 2, b = 2
+  leaving the scope
+  (no destroy lines above: a and b leaked)
+2. a -> b strong, b -> a weak
+  use_count: a = 1, b = 2
+  b->back.lock() = a
+  leaving the scope
+  destroy a
+  destroy b
+  (both destroyed)

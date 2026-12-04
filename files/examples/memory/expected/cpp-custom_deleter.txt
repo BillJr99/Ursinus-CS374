@@ -1,0 +1,6 @@
+  wrote to the file; leaving the scope
+  deleter: fclose
+  two owners; resetting p
+  one owner left; leaving the scope
+  deleter: delete int 7
+end of main
