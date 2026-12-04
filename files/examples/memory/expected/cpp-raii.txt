@@ -1,0 +1,9 @@
+1. normal scope exit
+  acquire a
+  acquire b
+  release b
+  release a
+2. exception leaves the scope
+  acquire in may_throw
+  release in may_throw
+  caught: something went wrong

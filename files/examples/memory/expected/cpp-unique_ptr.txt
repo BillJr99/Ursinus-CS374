@@ -1,0 +1,9 @@
+  construct w1
+after move: a is null, b owns w1
+  sink owns w1
+  destroy w1
+after sink: b is null
+  construct from factory
+main owns from factory
+end of main
+  destroy from factory

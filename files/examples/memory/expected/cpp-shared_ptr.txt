@@ -1,0 +1,9 @@
+  construct report
+after make_shared: use_count = 1
+after copy b:      use_count = 2
+  inside reader: use_count = 3
+after reader:      use_count = 2
+after b's scope:   use_count = 1
+after move to c:   use_count = 1, a is null
+  destroy report
+after c.reset():   c is null

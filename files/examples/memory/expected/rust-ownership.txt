@@ -1,0 +1,5 @@
+b = lambda
+b = lambda, c = lambda
+take(c) returned 6
+d = lambda
+x = 5, y = 5 (both still usable: i32 is Copy)
