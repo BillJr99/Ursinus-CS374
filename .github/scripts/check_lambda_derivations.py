@@ -13,6 +13,8 @@ not checked).  Line forms:
 =α  TERM            LABEL      same term up to renaming bound names
 ->β TERM            LABEL      exactly one beta step: the redex marked ⟦ ⟧ on the line above
 ->> TERM            LABEL      a sub-reduction proven in full in another block of the file
+                               (the marked subterm is any line of a block that reaches its
+                               normal form, and it is replaced by that normal form)
 
 Checks per ->β line: the line above has exactly one ⟦ ⟧ marker, it surrounds a beta
 redex, contracting that redex (capture-avoiding) gives this line, and the label's
@@ -21,7 +23,7 @@ normal form of the first (normal order), or the first term has no normal form an
 step is valid, or the block follows applicative order (each step is the applicative-order
 step) and applicative order never terminates.  Exit status 1 on any failure.
 
-The names a block may use (TRUE, PLUS, PRED, Y, G, W, ...) are defined in DEFS_SRC below.
+The names a block may use (TRUE, PLUS, PRED, SUB, Y, Z, G, W, ...) are defined in DEFS_SRC below.
 Standard library only.
 """
 
@@ -57,7 +59,9 @@ DEFS_SRC = {
     'SHIFT': 'λp.PAIR (SUCC (FST p)) (FST p)',
     'PRED': 'λn.SND (n SHIFT (PAIR ZERO ZERO))',
     'Ω': '(λx.x x) (λx.x x)',
+    'SUB': 'λm.λn.n PRED m',
     'Y': 'λf.(λx.f (x x)) (λx.f (x x))',
+    'Z': 'λf.(λx.f (λv.x x v)) (λx.f (λv.x x v))',
     'G': 'λr.λn.IF (ISZERO n) ONE (MULT n (r (PRED n)))',
     'W': 'λx.G (x x)',
     'FACT': 'Y G',
@@ -493,7 +497,7 @@ def main(path):
                 lhs = expand(msub)
                 if not aeq(expand(replace_mark(prev_t, rhs)), ce):
                     failures.append(where + ': only the marked subterm may change')
-                lemma_uses.append((where, lhs, expand(rhs)))
+                lemma_uses.append((lineno, where, lhs, expand(rhs)))
                 steps_app = False
         if len(failures) > nfail:
             results.append((lineno, 'FAIL', rows[0].strip()))
@@ -502,7 +506,11 @@ def main(path):
         nf, n = normalize(first, limit=3000)
         if nf is not None and aeq(nf, last):
             status = 'NF'
-            proven.append((first, last))
+            # Every line of a block that reaches the normal form is a proven lemma: each
+            # line is beta-equal to the first, so (confluence) its normal form is the last.
+            # A block may not cite itself: lemma uses are matched against OTHER blocks.
+            for _, t_line, _, _ in parsed:
+                proven.append((lineno, expand(t_line), last))
         elif nf is None:
             status = 'NO-NF (every step valid; the term has no normal form)'
         elif steps_app and normalize(first, step=applicative_step, limit=300)[0] is None:
@@ -513,8 +521,8 @@ def main(path):
             continue
         pending_lemmas += lemma_uses
         results.append((lineno, status, rows[0].strip()))
-    for where, lhs, rhs in pending_lemmas:
-        if not any(aeq(a, lhs) and aeq(b, rhs) for a, b in proven):
+    for blk_line, where, lhs, rhs in pending_lemmas:
+        if not any(src != blk_line and aeq(a, lhs) and aeq(b, rhs) for src, a, b in proven):
             failures.append(where + ': the ->> step is not proven in full elsewhere in the file')
     for lineno, status, head in results:
         print('%-6d %-10s %s' % (lineno, status.split(' ')[0], head[:70]))

@@ -1,0 +1,12 @@
+1. strong cycle: a -> b -> a
+  strong counts: a = 2, b = 2
+  leaving the scope
+  (no drop lines above: a and b leaked)
+2. a -> b strong, b -> a weak
+  strong counts: a = 1, b = 2
+  weak count of a = 1
+  b.back.upgrade() = a
+  leaving the scope
+  drop a
+  drop b
+  (both dropped)

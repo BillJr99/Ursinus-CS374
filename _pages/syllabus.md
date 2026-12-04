@@ -557,6 +557,12 @@ schedule:
     points: "72"
     rubricpath: "_pages/Projects/proj-teamlanguage.md"
   readings:
+  - rtitle: "Lambda Calculus II, finished: exact derivations from Church numerals to factorial"
+    rlink: "Activities/liascript-lambdacalculus2.md"
+    liapage: true
+  - rtitle: "Memory Management: Ownership in Rust and Smart Pointers in C++"
+    rlink: "Activities/liascript-memory-ownership.md"
+    liapage: true
   - rtitle: "Tutorial: Typing Disciplines"
     rlink: "Tutorials/TypingDisciplines"
   - rtitle: "The same buggy snippet under mypy and TypeScript"

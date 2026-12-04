@@ -47,6 +47,12 @@ jobs:
       - name: Check the lambda calculus derivations
         run: python3 .github/scripts/check_lambda_derivations.py _pages/Activities/liascript-lambdacalculus1.md _pages/Activities/liascript-lambdacalculus2.md
 
+      # The results those derivations claim (through FACT THREE = SIX), that the short
+      # derivations are exactly the reducer's normal-order steps, and that the checker
+      # above rejects a wrong step and an unproven lemma.
+      - name: Test the Church encoding results
+        run: python3 .github/scripts/test_lambda_results.py
+
       # The BNF/EBNF Tester's engine is plain JavaScript with no dependencies,
       # so the runner's preinstalled Node runs its tests directly.
       - name: Test the BNF/EBNF Tester engine

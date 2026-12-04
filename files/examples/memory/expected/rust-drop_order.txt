@@ -1,0 +1,8 @@
+consume got z
+drop z
+drop early
+end of main
+drop p.first
+drop p.second
+drop y
+drop x
