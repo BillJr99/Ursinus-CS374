@@ -200,7 +200,7 @@ echo $CS374_IMAGE_VERSION
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-dev-environment-1) <!-- code-viz link -->
 
 ```
-2026.09.02
+2026.12.08
 ```
 
 That is the current version as of this writing.  If yours prints an older date, or prints nothing at all, your container files predate a course update.  Refreshing them is Step 3 again: download the three files over the ones in `.devcontainer/`, rebuild, and commit the diff.
@@ -316,7 +316,7 @@ echo $CS374_IMAGE_VERSION
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-dev-environment-4) <!-- code-viz link -->
 
 ```
-2026.09.02
+2026.12.08
 ```
 
 ```bash
@@ -523,7 +523,7 @@ Expected: a pytest version banner and `OK`.  Remember to prefix course commands 
 
 **9.3: flex/bison/gcc/make, only if you take those directions.**  The generator-toolchain directions and the mininote scaffold need the C toolchain; the Python-only pipeline directions do not.  Install only if applicable:
 
-- **Debian/Ubuntu (and Windows via WSL2):** `sudo apt install flex bison gcc make`
+- **Debian/Ubuntu (and Windows via WSL2):** run `sudo apt update`, and then `sudo apt install flex libfl-dev bison gcc make`.  `libfl-dev` is the library that `-lfl` links against.
 - **macOS:** `xcode-select --install` (gcc/make), then `brew install flex bison`
 - **Windows without WSL2:** strongly consider WSL2 (Ubuntu): it is the path the course instructions assume; native MSYS2 works but you are debugging alone.
 

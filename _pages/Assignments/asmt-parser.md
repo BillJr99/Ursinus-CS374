@@ -71,7 +71,7 @@ The [starter kit]({{ site.baseurl }}/files/starters/parser/) contains the files 
 
 ## Before You Start
 
-You need Python 3.10 or newer, `flex`, `bison`, `gcc`, and `make`.  On Ubuntu, `sudo apt install flex bison gcc make` installs the last four.  Check them:
+You need Python 3.10 or newer, `flex`, `bison`, `gcc`, and `make`.  On Ubuntu, run `sudo apt update` and then `sudo apt install flex libfl-dev bison gcc make` to install the last four (`libfl-dev` is the library that `-lfl` links against).  Check them:
 
 ```bash
 python3 --version

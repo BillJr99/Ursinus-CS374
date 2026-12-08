@@ -215,7 +215,7 @@ In this direction, you extend the Interpreter as your final project.  You read a
 
 #### Before You Start
 
-You need `flex`, `bison`, `gcc`, and `make`.  On Ubuntu, `sudo apt install flex bison gcc make` installs them.  Make a folder named `cs374-interpreter`, and copy the starter kit into it.
+You need `flex`, `bison`, `gcc`, and `make`.  On Ubuntu, run `sudo apt update` and then `sudo apt install flex libfl-dev bison gcc make` to install them (`libfl-dev` is the library that `-lfl` links against).  Make a folder named `cs374-interpreter`, and copy the starter kit into it.
 
 ---
 
