@@ -51,7 +51,7 @@ Work in your POGIL team with your rotated roles (**Manager**, **Recorder**, **Pr
 
 ## How Today Runs
 
-The reductions happen on the whiteboard, and the Python checks stay quick.  Parts II and III are the material the Lambda Calculus lab asks you to reduce by hand, so make sure your team finishes them.
+The reductions happen on the whiteboard, and the Python checks stay quick.  You reduce the terms in Parts II and III by hand, so make sure your team finishes them.
 
 | Segment | What your team does |
 |---------|---------------------|
@@ -425,7 +425,7 @@ print("if FALSE then 'yes' else 'no' =", FALSE("yes")("no"))
 
 ---
 
-**How to think about XOR.**  XOR is true when exactly one input is true.  You write it yourself in the Lambda Calculus lab, and you can reason it out the same way as the others:
+**How to think about XOR.**  XOR is true when exactly one input is true.  You can reason it out the same way as the others:
 
 | `p` | `q` | XOR |
 |---|---|---|
@@ -510,7 +510,7 @@ These definitions follow Kate Morley's [Boolean logic in the lambda calculus](ht
 
 ### Worked: IF and NOT, One Redex per Line
 
-How to read these.  `=` means the same term written differently (a name such as `TRUE` unfolded into its definition); `=α` means the same term with a bound name renamed; `->β` is exactly one beta step, and the redex it fires is marked ⟦ ⟧ on the line above it.  The substitution is written on the right, and "thrown away" means the parameter does not occur in the body, so the argument disappears without being reduced.  Every block was checked by a reducer, and the site checks re-check them on every push.  These blocks write TRUE as `λa.λb.a` and FALSE as `λa.λb.b`, the lab's names; they are the same terms as `λx.λy.x` and `λx.λy.y` above, and `IF = λb.λt.λe. b t e`.
+How to read these.  `=` means the same term written differently (a name such as `TRUE` unfolded into its definition); `=α` means the same term with a bound name renamed; `->β` is exactly one beta step, and the redex it fires is marked ⟦ ⟧ on the line above it.  The substitution is written on the right, and "thrown away" means the parameter does not occur in the body, so the argument disappears without being reduced.  Every block was checked by a reducer, and the site checks re-check them on every push.  These blocks write TRUE as `λa.λb.a` and FALSE as `λa.λb.b`; they are the same terms as `λx.λy.x` and `λx.λy.y` above, and `IF = λb.λt.λe. b t e`.
 
 `IF` does nothing but hand the two branches to the boolean:
 
@@ -661,7 +661,7 @@ $$
 \textbf{MULT} = \lambda m. \lambda n.\, m\, (\textbf{PLUS}\, n)\, \textbf{0}
 $$
 
-`ADD` is another name for `PLUS`: apply `f` `n` times to `x`, then `m` more times. `MULT` starts at `ZERO` and applies `PLUS n` a total of `m` times. The Lambda Calculus lab has you build a shorter formula for multiplication.
+`ADD` is another name for `PLUS`: apply `f` `n` times to `x`, then `m` more times. `MULT` starts at `ZERO` and applies `PLUS n` a total of `m` times.
 
 **In Python:**
 
@@ -1741,7 +1741,7 @@ print("Z(sum_gen)([1, 2, 3, 4]) =", Z(sum_gen)([1, 2, 3, 4]))
 
 ---
 
-**In-class work stops here.**  Everything below is homework and going-deeper material; attempt the exercises as you work on the Lambda Calculus lab.  The exception is the two extensions at the end (pairs and the predecessor, and Y from the equation), which we finish together on December 8.
+**In-class work stops here.**  Everything below is homework and going-deeper material; attempt the exercises after class.  The exception is the two extensions at the end (pairs and the predecessor, and Y from the equation), which we finish together on December 8.
 
 ---
 
@@ -2556,7 +2556,7 @@ Recap: a recursive function becomes a generator when it takes the rest of the re
 
 ---
 
-Up next: the Lambda Calculus lab puts today's ideas to work, and *From Calculator to Scheme* builds a language that can use all of this.
+Up next: *From Calculator to Scheme* builds a language that can use all of this.
 
 
 ---
