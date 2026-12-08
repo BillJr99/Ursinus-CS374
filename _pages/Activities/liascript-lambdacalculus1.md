@@ -46,8 +46,6 @@ Work in your POGIL team with your rotated roles (**Manager**, **Recorder**, **Pr
 
 ## How Today Runs
 
-The Lambda Calculus lab uses everything below.
-
 | Segment | What your team does |
 |---------|---------------------|
 | Roles and whiteboard rules | Move to your POGIL team, rotate roles, and agree who checks each substitution before it counts |
@@ -56,7 +54,7 @@ The Lambda Calculus lab uses everything below.
 | Part II: Alpha Renaming | Walk the capture example, wrong and then right, and say aloud which step renames and why |
 | Part III: Model 3 | Run the step tracer, read the code, and answer its questions |
 
-The Model 3 Try It Yourself block and Models 3b, 4, and 5 are self-paced today.  Work them after class, before you start the Lambda Calculus lab.  Everything after **In-class work stops here** is self-paced as well: the Check Your Understanding questions, the exercises, and the further reading.
+The Model 3 Try It Yourself block and Models 3b, 4, and 5 are self-paced today.  Work them after class, before *Lambda Calculus II*.  Everything after **In-class work stops here** is self-paced as well: the Check Your Understanding questions, the exercises, and the further reading.
 
 ---
 
@@ -1057,7 +1055,7 @@ In your notebook: Church built this system in 1936 to study what "computable" me
 
 ---
 
-Up next: *Lambda Calculus II* builds booleans, numbers, and arithmetic from nothing but these functions.  Those Church encodings are the ones the Lambda Calculus lab asks you to reduce by hand.
+Up next: *Lambda Calculus II* builds booleans, numbers, and arithmetic from nothing but these functions.  You will reduce those Church encodings by hand.
 
 
 ---

@@ -338,4 +338,4 @@ A name used in an expression belongs at the `F` level of the grammar because:
 
 ---
 
-**Up next:** *Lambda Calculus I*, and the Lambda Calculus lab soon after.  *From Calculator to Scheme* then answers CTQ 4.2: to run only one branch, the program has to stop computing while it reads.
+**Up next:** *Lambda Calculus I*.  *From Calculator to Scheme* then answers CTQ 4.2: to run only one branch, the program has to stop computing while it reads.
