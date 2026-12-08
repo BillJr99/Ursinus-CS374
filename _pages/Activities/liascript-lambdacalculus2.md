@@ -158,7 +158,11 @@ $$
 
 `K` selects its first argument; `KI` selects its second. In Part II, we use those selectors as TRUE and FALSE.
 
+**Why these shapes.**  A combinator's parameters are the arguments it will receive, and its body says what to do with them.  `K` takes two arguments because it must be ready to receive two, and its body uses only the first.  The second `λy` is present so that `K a` is a function waiting for one more argument, and `y` is absent from the body because that argument is thrown away.  `C = λf.λa.λb. f b a` takes three arguments: the function `f` and the two things to give it.  The body gives them to `f` in the opposite order, which is the whole job.  Each parameter is named in the body exactly as many times as it is used: `f`, `a`, and `b` once each.
+
 **S** is the one that does real work.  It gives the same argument $x$ to both $f$ and $g$, then applies the first result to the second.  **S** and **K** together are *complete*: every closed lambda term can be rewritten using only those two, with no variables at all.  The other birds are conveniences.  Even **I** can be built from the pair, which CTQ 1.4 asks you to check.  The Cardinal is the one you use today, because flipping arguments is exactly how TRUE becomes FALSE.
+
+`S = λf.λg.λx. f x (g x)` is the only one of these where a parameter is used twice.  Read the body from the left: `f x` gives `x` to `f`, and the result is then applied to `g x`, which gives the same `x` to `g`.  So `x` appears twice because the whole point of `S` is to share one argument between two functions.  Application is left-associative, so `f x (g x)` means `(f x) (g x)`, and the parentheses around `g x` are there so that `g x` is a single argument instead of three.
 
 ---
 
@@ -233,6 +237,26 @@ $$
 |---|---|---|
 | `AND p q = p q p` | `q` | `p` (FALSE) |
 | `OR p q = p p q` | `p` (TRUE) | `q` |
+
+**Why these shapes.**  Start from what a boolean must do: choose one of two things.  A function can choose if it receives both candidates and returns one.  So a boolean needs exactly two parameters, one per candidate:
+
+```text
+λx.λy. ?         two parameters, one for each candidate
+λx.λy. x         TRUE: the body is x, so the first candidate is kept and y is never used
+λx.λy. y         FALSE: the body is y, so the second candidate is kept and x is never used
+```
+
+The unused parameter is not a mistake.  It is present so that both booleans accept the same two arguments, and absent from the body because that candidate is the one being discarded.
+
+Every operator below is built the same way: write down the two candidates the first boolean should choose between, then hand them over.
+
+- **NOT** = $\lambda b.\, b\ \textbf{FALSE}\ \textbf{TRUE}$.  The boolean `b` is the chooser, and we give it the two answers in swapped order.  If `b` is TRUE it keeps the first thing we gave it, which is FALSE, and if `b` is FALSE it keeps the second, which is TRUE.  There is no `λx.λy` here because the answer is a boolean that already exists (FALSE or TRUE), so we do not have to build a new chooser.
+- **AND** = $\lambda p. \lambda q.\, p\ q\ p$.  Let `p` choose.  If `p` is TRUE, the answer is whatever `q` is, so `q` is the first candidate.  If `p` is FALSE, the answer is FALSE, and `p` is already FALSE in that case, so we hand back `p` itself as the second candidate.
+- **OR** = $\lambda p. \lambda q.\, p\ p\ q$.  The same idea mirrored.  If `p` is TRUE, the answer is TRUE, which is `p` itself, so `p` is the first candidate.  If `p` is FALSE, the answer is whatever `q` is, so `q` is the second candidate.
+
+**Predict:** in `AND p q = p q p`, which of `p` or `q` is never looked at when `p` is FALSE?
+
+    [[?]] Hint: `q`.  FALSE keeps its second candidate, which is `p`, and throws the first candidate `q` away without using it.
 
 **In Python:**
 
@@ -436,6 +460,33 @@ print("if FALSE then 'yes' else 'no' =", FALSE("yes")("no"))
 
 A Church boolean picks between two things, so let `p` do the picking.  In the rows where `p` is 1, the answer is the opposite of `q`.  In the rows where `p` is 0, the answer is `q`.  Those are the two things to hand to `p`.
 
+Write the answer for the rows where `p` is 1, which is the opposite of `q`, as the first candidate, and the answer for the rows where `p` is 0, which is `q`, as the second:
+
+```text
+XOR = λp.λq. p (NOT q) q
+```
+
+Here `p` is the chooser again, and `NOT q` and `q` are the two candidates in the order the table gives them.  Like AND and OR, it has parameters `p` and `q` only, because the result is one of the booleans we already have.
+
+```python
+TRUE = lambda x: lambda y: x
+FALSE = lambda x: lambda y: y
+NOT = lambda b: b(FALSE)(TRUE)
+XOR = lambda p: lambda q: p(NOT(q))(q)
+show = lambda b: b(1)(0)
+for p in (FALSE, TRUE):
+    for q in (FALSE, TRUE):
+        print(show(p), show(q), show(XOR(p)(q)))
+```
+@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
+
+```text
+0 0 0
+0 1 1
+1 0 1
+1 1 0
+```
+
 ### Worked: NOT, Then EQUALS from Its Truth Table
 
 A Church boolean chooses between two things: TRUE picks the first and FALSE picks the second.  So building a logic operator comes down to deciding what the boolean should choose between.
@@ -511,6 +562,8 @@ These definitions follow Kate Morley's [Boolean logic in the lambda calculus](ht
 ### Worked: IF and NOT, One Redex per Line
 
 How to read these.  `=` means the same term written differently (a name such as `TRUE` unfolded into its definition); `=α` means the same term with a bound name renamed; `->β` is exactly one beta step, and the redex it fires is marked ⟦ ⟧ on the line above it.  The substitution is written on the right, and "thrown away" means the parameter does not occur in the body, so the argument disappears without being reduced.  Every block was checked by a reducer, and the site checks re-check them on every push.  These blocks write TRUE as `λa.λb.a` and FALSE as `λa.λb.b`; they are the same terms as `λx.λy.x` and `λx.λy.y` above, and `IF = λb.λt.λe. b t e`.
+
+**Why `IF = λb.λt.λe. b t e` has three parameters.**  `b` is the chooser, and `t` and `e` are the two candidates, named for their roles as the "then" and the "else" branch.  The body only passes the candidates to the chooser, so `IF` adds no behavior of its own.  `IF b t e` and `b t e` are the same computation, and `IF` exists to make a program read like an `if` statement.
 
 `IF` does nothing but hand the two branches to the boolean:
 
@@ -749,6 +802,72 @@ assert callable(times_three) and to_int(times_three(TWO)) == 6
 
     [[?]] Hint: Both are functions.  `THREE(increment)` still waits for a starting value, and `THREE(increment)(0)` is 3.  `ADD(TWO)` still waits for the second numeral.
 
+**Why a numeral takes `f` and `x`.**  *Idea:* a number is a count, and a function can hold a count by remembering how many times it repeats something.  *The shape we need:* a function that takes the thing to repeat, takes a starting value, and does the repeating.  Build `TWO` one piece at a time:
+
+```text
+x                  the starting value, with nothing applied yet
+f x                apply f once
+f (f x)            apply f twice: the outer f receives the result of the inner f
+λx. f (f x)        x is the starting value, so it becomes a parameter
+λf.λx. f (f x)     f is the thing being repeated, so it becomes the outer parameter
+```
+
+`f` comes first because we want `TWO f` to mean "do `f` twice", a function that is still waiting for a starting value.  That is the intermediate function from the table above.  `x` comes second because it is the end of the chain: every `f` is applied to something, and the innermost one needs a starting value to apply to.  The numerals differ only in how many `f`s sit in the body.  `ZERO = λf.λx. x` applies `f` no times, so `f` is absent from its body but still a parameter, because `ZERO` has to accept the same two arguments as every other numeral.
+
+```python
+f = lambda s: "f(" + s + ")"       # a stand-in for f that shows each call
+ZERO = lambda f: lambda x: x
+ONE = lambda f: lambda x: f(x)
+TWO = lambda f: lambda x: f(f(x))
+THREE = lambda f: lambda x: f(f(f(x)))
+for name, n in (("ZERO", ZERO), ("ONE", ONE), ("TWO", TWO), ("THREE", THREE)):
+    print(name, "f x =", n(f)("x"), "  | n(f) is a function:", callable(n(f)))
+```
+@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
+
+```text
+ZERO f x = x   | n(f) is a function: True
+ONE f x = f(x)   | n(f) is a function: True
+TWO f x = f(f(x))   | n(f) is a function: True
+THREE f x = f(f(f(x)))   | n(f) is a function: True
+```
+
+**Predict:** what is `ZERO(f)`, and what does it return when you give it `"x"`?
+
+    [[?]] Hint: `ZERO(f)` is the function `λx. x`, which is the identity.  Giving it `"x"` returns `"x"` unchanged, because `f` was thrown away.
+
+**Building SUCC.**  *Idea:* the successor of `n` is a numeral with one more `f` in its chain.  *The shape we need:* a numeral, which is `λf.λx. (a chain of f's ending in x)`, and the chain must be the old chain for `n` plus one link.
+
+```text
+n                      the numeral we start from
+n f x                  n given the same f and x: the old chain of n links ending in x
+f (n f x)              one more f wrapped around the outside: n + 1 links
+λx. f (n f x)          x is the starting value of the new chain
+λf.λx. f (n f x)       f is the thing being repeated
+λn.λf.λx. f (n f x)    n is the numeral we are adding one to
+```
+
+Three questions come up here.  *Why does `SUCC` have `f` and `x`?*  Its answer has to be a numeral, and every numeral is `λf.λx. ...`.  Without them, `f` and `x` in the body would be free variables that nobody supplies.  *Why does `n` receive `f` and `x`?*  `n` is a numeral, and a numeral does nothing until it is given a function and a starting value.  We give it the same `f` and `x` that the new numeral received, so the old chain is made of the same links.  *Why is the new `f` on the outside?*  It mirrors $f^{n+1}(x) = f\,(f^{n}(x))$.  Writing `n f (f x)` puts the extra link on the inside instead, and it also gives $n+1$ applications, because every link is the same `f`.  Both are correct successors, and the outside version is the one that reads as "one more than `n f x`".
+
+```python
+f = lambda s: "f(" + s + ")"
+THREE = lambda f: lambda x: f(f(f(x)))
+SUCC = lambda n: lambda f: lambda x: f(n(f)(x))
+old_chain = THREE(f)("x")           # n f x
+print("n f x       =", old_chain)
+print("f (n f x)   =", f(old_chain))
+print("SUCC THREE  =", SUCC(THREE)(f)("x"))
+```
+@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
+
+```text
+n f x       = f(f(f(x)))
+f (n f x)   = f(f(f(f(x))))
+SUCC THREE  = f(f(f(f(x))))
+```
+
+The trace below checks the same result one beta step at a time.
+
 **SUCC ONE reduces to TWO.**  `SUCC` takes a numeral `n` and returns a numeral that applies `f` one more time than `n` does.  We unfold `ONE` with bound names `g` and `y`, so that they cannot be confused with `SUCC`'s own `f` and `x`:
 
 ```text
@@ -837,6 +956,38 @@ assert to_int(SUCC(ZERO)) == 1 and SUCC(ZERO)(mark)("x") == "f(x)"
 
 ### Worked: PLUS, ISZERO and MULT, One Redex per Line
 
+**Building ADD.**  *Idea:* join two chains end to end.  `m` links go on top of `n` links.  *The shape we need:* a numeral, `λf.λx. (m + n links ending in x)`.
+
+```text
+n f x                    the n links of the second numeral, ending at x
+m f (n f x)              m more links on top: m's chain starts from the end of n's chain
+λx. m f (n f x)          x is the starting value
+λf.λx. m f (n f x)       f is the thing being repeated
+λn.λf.λx. m f (n f x)    n is the second numeral
+λm.λn.λf.λx. m f (n f x) m is the first numeral
+```
+
+*Why `f` and `x`?*  `ADD` returns a numeral, so it takes `f` and `x` like every numeral does, and it has to supply them to `m` and `n` because neither numeral can run without them.  *Why does each numeral get the original `f`?*  We want one long chain of the same links.  If `m` were given a different function, the result would not be a count of `f`s.  *Why is `x` only in the innermost place?*  A chain has one starting value, at the bottom.  The starting value for `m`'s links is the end of `n`'s links, which is `n f x`, so `x` appears once, inside `n f x`.  *Why not `m f x` and `n f x` side by side?*  They would be two separate results, and writing them next to each other would apply one result to the other, which is not addition.  Passing `n f x` as the starting value of `m` is what makes the chains join.
+
+**Predict:** in `m f (n f x)`, whose links sit closest to `x`, the links of `m` or of `n`?
+
+    [[?]] Hint: the links of `n`.  They are built first, directly on `x`, and `m`'s links are applied to that result afterwards.
+
+```python
+f = lambda s: "f(" + s + ")"
+TWO = lambda f: lambda x: f(f(x))
+THREE = lambda f: lambda x: f(f(f(x)))
+inner = THREE(f)("x")                  # n f x
+print("n f x       =", inner)
+print("m f (n f x) =", TWO(f)(inner))
+```
+@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
+
+```text
+n f x       = f(f(f(x)))
+m f (n f x) = f(f(f(f(f(x)))))
+```
+
 **Addition.** In `ADD TWO THREE`, the first two substitutions give `λf.λx.TWO f (THREE f x)`. We reduce the application of `TWO` before reducing its argument. The final term has two `f`s from `TWO` around three from `THREE`:
 
 ```text
@@ -908,7 +1059,21 @@ THREE  f -> f -> f -> x
 ADD    f -> f -> f -> f -> f -> x     TWO's two f's sit on top of THREE's three
 ```
 
-**A second way to add: repeat SUCC.**  `ADD_ALT` is $\lambda m.\lambda n.\, m\ \textbf{SUCC}\ n$.  The numeral `n` is the starting value, and `m` repeats `SUCC` on it $m$ times, so we add one $m$ times.  The trace picks the same redexes as `ADD TWO THREE` above:
+**A second way to add: repeat SUCC.**  `ADD_ALT` is $\lambda m.\lambda n.\, m\ \textbf{SUCC}\ n$.  The numeral `n` is the starting value, and `m` repeats `SUCC` on it $m$ times, so we add one $m$ times.
+
+*The shape we need:* a numeral again, but this time we do not have to build one by hand.  Build it from the pieces that already return numerals:
+
+```text
+SUCC                 a function that takes a numeral and returns the next one
+m SUCC               m is a repeater: this is SUCC applied m times, a function that adds m
+m SUCC n             start the repetition at n
+λn. m SUCC n         n is the second numeral
+λm.λn. m SUCC n      m is the first numeral
+```
+
+*Why are there no `f` and `x`?*  `n` is already a numeral, and `SUCC` returns numerals, so `m SUCC n` is a numeral without any further work.  The `f` and `x` live inside `n` and inside `SUCC`.  Compare `ADD`, which builds the new numeral itself and so has to name `f` and `x`.  *Why does `n` start the repetition?*  `m` repeats a function on a starting value, and the numeral we want to grow is `n`, so it plays the part that `x` played in a numeral: it is the value the repeats are applied to.  `m` supplies the repeater and `SUCC` is what gets repeated, in the same way that `f` is repeated inside a numeral.
+
+The trace picks the same redexes as `ADD TWO THREE` above:
 
 ```text
     ⟦(λm.λn.m SUCC n) TWO⟧ THREE
@@ -940,6 +1105,17 @@ assert to_int(ADD(ZERO)(THREE)) == to_int(ADD_ALT(ZERO)(THREE)) == 3
 assert to_int(ADD(THREE)(ZERO)) == to_int(ADD_ALT(THREE)(ZERO)) == 3
 assert ADD_ALT(TWO)(THREE)(mark)("x") == "f(f(f(f(f(x)))))"
 ```
+
+**Why `ISZERO = λn. n (λz. FALSE) TRUE` has no `f` and no `x`.**  *Idea:* a numeral applies its function once for each count, so `ZERO` is the only numeral that returns its starting value untouched.  We choose `f` and `x` ourselves so that the answer tells us whether `f` ran.
+
+```text
+n                         the numeral to test
+n (λz. FALSE)             f := a function that answers FALSE whatever it is given
+n (λz. FALSE) TRUE        x := TRUE, the answer if f never runs
+λn. n (λz. FALSE) TRUE    n is the only input
+```
+
+`ISZERO` returns a boolean, not a numeral, so it does not need a numeral's `f` and `x` as parameters.  It uses them as arguments for `n` instead.  The `λz` is there because `f` must be a function the numeral can call, and `z` is the argument it receives, which we ignore, so `z` is absent from the body.  The answer is FALSE and not TRUE because if `f` runs at all, `n` is at least one.
 
 `ISZERO` hands the numeral a function that always answers FALSE, and TRUE to start from.  Zero applications leave TRUE; one or more replace it:
 
@@ -984,6 +1160,18 @@ assert to_bool(ISZERO(ZERO)) is True
 assert to_bool(ISZERO(ONE)) is False
 assert to_bool(ISZERO(TWO)) is False
 ```
+
+**Why `MULT = λm.λn. m (PLUS n) ZERO` has no `f` and no `x`.**  *Idea:* multiplying is repeated adding: add `n` to zero, `m` times.  *The shape we need:* a numeral.  Build it from pieces that already take and return numerals:
+
+```text
+PLUS n                a function that adds n to any numeral it is given
+m (PLUS n)            m repeats it: m is the repeater, PLUS n is the function being repeated
+m (PLUS n) ZERO       the starting value is ZERO, so we have added n to nothing, m times
+λn. m (PLUS n) ZERO   n is the second numeral
+λm.λn. ...            m is the first numeral
+```
+
+There is no `f` or `x` because the result is built by `m`, whose own `f` and `x` we fill in: its `f` is `PLUS n` and its `x` is `ZERO`.  Those are numerals, and `PLUS` returns numerals, so the answer is a numeral without a hand-built `λf.λx`.  We start from `ZERO` because it is the number that adding does not change.  Starting from `ONE` would give $m \cdot n + 1$.
 
 `MULT TWO THREE` with this section's `MULT = λm.λn. m (PLUS n) ZERO`: `TWO` applies `(PLUS THREE)` twice to `ZERO`, and each `PLUS THREE` puts three more f's on top.  Sixteen steps, ending at SIX:
 
@@ -1042,6 +1230,48 @@ group 2:  f -> f -> f
 joined:   f -> f -> f -> f -> f -> f -> x     six f's in all
 ```
 
+**Building MULT one piece at a time.**  *Idea:* `m` groups of `n`.  *The shape we need:* a numeral that applies `f` exactly $m \cdot n$ times.  We start from what we have: `m` repeats whatever function it is given, `m` times.
+
+```text
+f                           one application of f
+n f                         a block: n applications of f, still waiting for its starting value
+m (n f)                     repeat that block m times: m groups of n, still waiting for its starting value
+m (n f) x                   give it the starting value: m * n applications of f, ending at x
+λx. m (n f) x               x is the starting value, so it becomes a parameter
+λf.λx. m (n f) x            f is the thing being repeated
+λn.λf.λx. m (n f) x         n is the second numeral
+λm.λn.λf.λx. m (n f) x      m is the first numeral: MULT_FULL
+```
+
+*Why `n f` and not `f`?*  `m f` is `m` applications of `f`, which is only $f^{m}$.  `n f` is "do `f` `n` times", a block with its own length.  When `m` repeats that block, every repeat contributes `n` applications, so we get `m` groups of `n`.  *Why is there no `x` in `m (n f)`?*  Look at the third line.  `m (n f)` is already a function that is waiting for a starting value, which is exactly what `λx. m (n f) x` produces.  The `λx. ... x` wrapper takes `x` and passes it straight to `m (n f)`.  That is the eta-expanded form of `m (n f)`, and the two are equal by eta, as long as `x` does not occur in `m (n f)`, which it does not.  Drop the wrapper and you get `MULT_SHORT = λm.λn.λf. m (n f)`.  It still behaves as a numeral: it takes `f`, and the result still waits for an `x`.  Nothing changed except that the `x` is no longer written down.  *Why does the order of `m` and `n` not matter?*  `n (m f)` gives `n` groups of `m`, which is the same count, so `MULT` gives the same number either way even though the two terms are different.
+
+```python
+f = lambda s: "f(" + s + ")"
+TWO = lambda f: lambda x: f(f(x))
+THREE = lambda f: lambda x: f(f(f(x)))
+block = THREE(f)                         # n f: three applications of f, waiting for x
+print("n f applied to x   =", block("x"))
+print("m (n f) applied to x =", TWO(block)("x"))
+MULT_FULL = lambda m: lambda n: lambda f: lambda x: m(n(f))(x)
+MULT_SHORT = lambda m: lambda n: lambda f: m(n(f))
+print("short, no x written =", MULT_SHORT(TWO)(THREE)(f)("x"))
+print("full, with x        =", MULT_FULL(TWO)(THREE)(f)("x"))
+```
+@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
+
+```text
+n f applied to x   = f(f(f(x)))
+m (n f) applied to x = f(f(f(f(f(f(x))))))
+short, no x written = f(f(f(f(f(f(x))))))
+full, with x        = f(f(f(f(f(f(x))))))
+```
+
+**Predict:** what is `MULT_SHORT(TWO)(THREE)(f)`, a number, a function, or a string of `f`s?
+
+    [[?]] Hint: a function.  It is `TWO(THREE(f))`, a block of six `f`s that still waits for `x`.  Giving it `"x"` is what produces the string.
+
+The trace below checks the same result one beta step at a time.
+
 ```text
     ⟦(λm.λn.λf.λx.m (n f) x) TWO⟧ THREE
 ->β ⟦(λn.λf.λx.TWO (n f) x) THREE⟧                       m := TWO
@@ -1096,6 +1326,8 @@ assert to_int(MULT_FULL(THREE)(ZERO)) == to_int(MULT_SHORT(THREE)(ZERO)) == to_i
 assert to_int(MULT_FULL(ONE)(THREE)) == to_int(MULT_SHORT(ONE)(THREE)) == to_int(MULT_ALT(ONE)(THREE)) == 3
 assert to_int(MULT_SHORT(THREE)(ONE)) == to_int(MULT_ALT(THREE)(ONE)) == 3
 ```
+
+**Why `MULT_ALT = λm.λn. m (ADD n) ZERO` has neither `f` nor `x`.**  It is the same shape as `ADD_ALT`, one level up.  `ADD n` takes a numeral and returns a numeral, so `m` repeats it.  `ZERO` is the starting numeral.  The numeral shape comes from `ADD` and `ZERO`, not from parameters we write ourselves.  This is the same term as the `MULT` in section 3, with `ADD` as another name for `PLUS`.
 
 **Exponentiation.** `POW = λm.λn.n m` takes the base `m` first, then the exponent `n`. The exponent repeats the base numeral as a function. For base `TWO`, `TWO g` turns any function `g` into one that applies `g` twice. Doing that twice gives four applications. In the trace, `y` is the function to repeat and `t` is its starting value:
 
@@ -1189,6 +1421,24 @@ $$
 
 The first step is legal because `x` is not free in `e b f`.  The second is legal because `f` is not free in `e b`.  The argument order is still base first, exponent second.  In the term `e b`, though, it is the exponent that does the iterating, and the base is what gets iterated.
 
+**Building POW one piece at a time.**  *Idea:* the exponent repeats the base numeral, treated as a function transformer.  *The shape we need:* a numeral that applies `f` $b^{e}$ times.  A numeral `b` is also a function from functions to functions: given `f`, it returns `b f`, which does `f` `b` times.  Repeat that transformer and the counts multiply:
+
+```text
+b f                      count b
+b (b f)                  the outer b repeats the block (b f) b times: count b * b
+e b                      the transformer b repeated e times: a function that takes f
+e b f                    b applied e times to f: count b to the e
+e b f x                  starting value supplied: b^e applications ending at x
+λx. e b f x              x is the starting value
+λf.λx. e b f x           f is the thing being repeated
+λe.λf.λx. e b f x        e is the exponent
+λb.λe.λf.λx. e b f x     b is the base
+```
+
+*Why are there no `f` and no `x` in the short form `λb.λe. e b`?*  The last line is the eta-expanded form.  `e b` is already a function waiting for `f`, and `e b f` is already a function waiting for `x`, so each `λ` wrapper only passes its argument along.  Dropping `x` and then `f` leaves `e b`.  *Why does `e` get `b` and not `f`?*  `e f` would repeat `f` `e` times and give $f^{e}$.  We want the base `b` inside, so that each repeat multiplies the count, and `e` repeats whatever it is handed.  Handing it `b` makes each repeat a multiplication by `b`.  *Why does the base come first in `λb.λe.`?*  Only so the term is read "base, then exponent".  Swapping the roles gives `λe.λb. b e`, the same function with its arguments in the other order.
+
+Compare what each repeater is handed.  `ADD` hands its repeater `f`, `MULT` hands it `n f`, and `POW` hands it `b`.  Each is one level above the last: an application, a block of applications, and a transformer of blocks.
+
 `POW TWO THREE` reduces to `THREE TWO`, which is $\lambda y.\,\textbf{TWO}\,(\textbf{TWO}\,(\textbf{TWO}\, y))$.  Reading the three `TWO`s from the inside out, the number of applications of `y` goes 1, then 2, then 4, then 8, and the last line is the full eight-fold numeral:
 
 ```text
@@ -1235,6 +1485,8 @@ assert to_int(POW(TWO)(ONE)) == 2 and to_int(POW(ONE)(THREE)) == 1
     [[?]] Hint: `f1(0)` is 2, `f2(0)` is 4, and `f3(0)` is 8.  `THREE(TWO)` applies `TWO` three times to what it is given, so `THREE(TWO)(increment)` is `f3`, and its value at 0 is 8.
 
 **A second way to exponentiate: repeat MULT.**  `POW_ALT` is $\lambda b.\lambda e.\, e\,(\textbf{MULT}\, b)\ \textbf{ONE}$.  Start at `ONE`, and multiply by `b` once for each application, `e` times.  The direct `POW` instead iterates the base as a transformer.
+
+*Why `λb.λe. e (MULT b) ONE` has no `f` and no `x`.*  The shape is the same as `MULT_ALT`.  `MULT b` takes a numeral and returns a numeral, so `e` repeats it, and `ONE` is the starting numeral.  We start at `ONE` and not `ZERO` because multiplying by `b` leaves `ONE` alone, and multiplying `ZERO` by anything stays `ZERO`.  The numeral shape comes from `MULT` and `ONE`.
 
 <!-- church-py: pow-alt -->
 ```python
@@ -1299,6 +1551,17 @@ Each level of arithmetic repeats the level below it.  Alongside it sits a direct
 | addition | `ADD_ALT`: repeated successor | `ADD`: join the two chains |
 | multiplication | `MULT_ALT`: repeated addition | `MULT_FULL`, `MULT_SHORT`: compose `n f`, `m` times |
 | exponentiation | `POW_ALT`: repeated multiplication | `POW`: iterate the base as a transformer |
+
+What the repeater is handed, level by level:
+
+| Operation | The numeral that repeats | It is handed | Why |
+|-----------|--------------------------|--------------|-----|
+| `ADD` | `m` | `f` | `m` more links on the same chain |
+| `MULT` | `m` | `n f` | each repeat is a block of `n` links |
+| `POW` | `e` | `b` | each repeat multiplies the count by `b` |
+| `ADD_ALT` | `m` | `SUCC` | each repeat adds one |
+| `MULT_ALT` | `m` | `ADD n` | each repeat adds `n` |
+| `POW_ALT` | `e` | `MULT b` | each repeat multiplies by `b` |
 
 | Operation | Definition | Interpretation | Python |
 |-----------|------------|----------------|--------|
@@ -1532,6 +1795,8 @@ $$
 \text{FACT} = \lambda n.\, \text{IF}\, (\text{ISZERO}\, n)\, \overline{1}\, (\text{MULT}\, n\, (\;???\;(\text{PRED}\, n)))
 $$
 
+Read this term piece by piece before looking for the missing name.  `λn` is the one parameter, the number whose factorial we want.  `IF (ISZERO n)` is the question "are we at the bottom?".  `\overline{1}` is the answer at the bottom, because $0! = 1$.  Otherwise the answer is `MULT n (...)`, because $n! = n \cdot (n-1)!$, and the parenthesized part is the recursive call, which has to be the factorial of something smaller.  `PRED n` is that smaller number, and without it the recursion would never reach the base case.
+
 The whole exercise is that box.  In Scheme, `define` puts `FACT` there before the body ever runs.  Here there is no `define`, the term has no name, and a term cannot refer to itself.  So stop reaching outward for a name, and ask instead what a lambda term can get at.
 
 It can get at its arguments.  That is the only thing it can get at.
@@ -1623,6 +1888,8 @@ $$
 $$
 
 Now $\text{FACT} = \textbf{Z}\, G$.  This is a combinator: closed, generic, and finished.  Hand it any generator and it hands you back the recursive function that generator describes.  Nothing about factorials survives in it.
+
+Reading `Z` from the outside in.  `f` is the generator, the one thing we hand it.  The two halves `(λx. f (λv. (x x) v))` are the same function, and the term applies one to the other, which is the $F\, F$ of Step 1.  `x` is the `self` parameter: whenever `x x` runs, it rebuilds the whole machine, ready for one more layer.  `v` is the number that the wrapper delays, so that `x x` is not run until `f` actually asks for the recursive call.
 
 **In Python:**
 
@@ -1916,6 +2183,58 @@ print(f"3 - 4 = {church_to_int(MINUS(THREE)(FOUR))}")   # 0 (floored)
 > **CTQ 8.2** Subtraction `m - n` is defined as "apply PRED n times to m."  What is `3 - 5` under this definition?  This is called *monus* (truncated subtraction).  Is this a bug or a deliberate design choice?
 
 > **CTQ 8.3** You now have booleans, conditionals, numerals, arithmetic, and pairs.  What other data structures (lists, trees) could you build from Church pairs?  Sketch the encoding for a two-element list [a, b].
+
+### Why Pairs, SHIFT, PRED and SUB Have These Shapes
+
+**PAIR.**  *Idea:* hold two values and give them to whoever asks.  A function can return only one thing, so `PAIR` cannot return both values.  Instead it returns a function that is waiting for a selector, and it applies the selector to both:
+
+```text
+a b                      two values to keep
+s a b                    hand both to a selector s, and let s choose
+λs. s a b                s is the selector, supplied later
+λa.λb.λs. s a b          a and b are supplied now, and are remembered until s arrives
+```
+
+`a` and `b` appear only inside `λs`, so they stay stored until a selector is supplied.  `FST = λp. p TRUE` and `SND = λp. p FALSE` supply the selectors from Part II: `p` already contains `a` and `b`, so `FST` needs only `p` as a parameter, and TRUE keeps the first value while FALSE keeps the second.
+
+**SHIFT.**  *Idea:* slide a window along the numbers, so the pair `(a, b)` becomes `(a + 1, a)`.  The new first value is `SUCC (FST p)`, one more than the old first.  The new second value is `FST p`, the old first, so the second value always lags one step behind.  `SHIFT = λp. PAIR (SUCC (FST p)) (FST p)` takes only `p` because the new pair is built from the old one.
+
+**PRED.**  *Idea:* a numeral can count up but cannot count down, so to find $n - 1$ we keep a value that lags behind.  Start with `(0, 0)` and shift `n` times, which gives `(n, n-1)` for any `n` of at least one, and then keep the second value:
+
+```text
+PAIR ZERO ZERO                 the starting pair
+n SHIFT (PAIR ZERO ZERO)       n is the repeater, SHIFT is f, and the starting pair is x
+SND (n SHIFT (PAIR ZERO ZERO)) keep the lagging half
+λn. SND (...)                  n is the only input
+```
+
+`PRED` has no `f` and no `x` because it returns a numeral built by `SND`, and the `f` and `x` of `n` are filled in by us, as in `ISZERO`.  If `n` is `ZERO`, there are no shifts and `SND (ZERO, ZERO)` is `ZERO`, which is why `PRED ZERO = ZERO`.
+
+**SUB.**  *Idea:* subtract `n` by taking one off `n` times.  `SUB = λm.λn. n PRED m` has `n` in the repeater position, `PRED` as the function repeated, and `m` as the value it starts from.  This is why `m` comes first in the parameters but last in the body, just as `POW` takes the base first and hands it to the exponent.
+
+```python
+ZERO = lambda f: lambda x: x
+SUCC = lambda n: lambda f: lambda x: f(n(f)(x))
+TRUE = lambda x: lambda y: x
+FALSE = lambda x: lambda y: y
+PAIR = lambda a: lambda b: lambda s: s(a)(b)
+FST = lambda p: p(TRUE)
+SND = lambda p: p(FALSE)
+SHIFT = lambda p: PAIR(SUCC(FST(p)))(FST(p))
+to_int = lambda n: n(lambda k: k + 1)(0)
+pair = PAIR(ZERO)(ZERO)
+for step in range(4):
+    print("after", step, "shifts:", (to_int(FST(pair)), to_int(SND(pair))))
+    pair = SHIFT(pair)
+```
+@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
+
+```text
+after 0 shifts: (0, 0)
+after 1 shifts: (1, 0)
+after 2 shifts: (2, 1)
+after 3 shifts: (3, 2)
+```
 
 ### Worked: FST, SND and PRED, One Redex per Line
 

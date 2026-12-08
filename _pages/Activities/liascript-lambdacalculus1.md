@@ -249,6 +249,18 @@ assert TWICE(g)("a") == "g(g(a))"
 
 Result: `g(g a)`.  This applies `g` twice to `a`, exactly what `twice(g)(a)` does in Python.
 
+**Why the term has this shape.**  We want a function that does something twice, so it needs two inputs: the thing to do, `f`, and the thing to do it to, `x`.  Build it from the inside out:
+
+```text
+x                  the starting value
+f x                apply f once
+f (f x)            apply f again, to the result of the first
+λx. f (f x)        x is the starting value, so it becomes the inner parameter
+λf.λx. f (f x)     f is the thing to repeat, so it becomes the outer parameter
+```
+
+The outer parameter is `f`, so applying the term to `g` gives back a function `λx. g (g x)` that is still waiting for its starting value.  That is why `(λf.λx. f (f x)) g a` takes two applications.  Part III of Lambda Calculus II reuses exactly this shape for the number two.
+
 > **Watch out**: One reduction path may loop while another reaches normal form. By the Church-Rosser theorem, if both paths reach normal form, their results agree up to alpha renaming. When you work by hand, try **normal order**: contract the leftmost outermost redex. It reaches a normal form whenever one exists.
 
 ---
