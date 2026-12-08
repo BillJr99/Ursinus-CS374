@@ -155,6 +155,23 @@ g = lambda s: "g(" + s + ")"     # a stand-in for the free g that shows each cal
 assert ZERO(g)("a") == "a"
 assert TWO(g)("a") == "g(g(a))"
 
+# --- church-py: curry-steps ---
+# Each call to a curried function binds exactly one parameter.
+increment = lambda x: x + 1
+keep_three = (lambda x: lambda y: x)(3)    # binds x := 3 and returns a function of y
+assert keep_three(99) == 3                  # binds y := 99; the body reads x, so the answer is 3
+three_incs = THREE(increment)               # binds f := increment; still a function of x
+assert callable(three_incs)
+assert three_incs(0) == 3                   # binds x := 0
+assert THREE(increment)(0) == 3
+
+# --- church-py: partial-application ---
+# ADD(TWO) and MULT(THREE) are partial applications: each is still a function until it gets its second numeral.
+add_two = ADD(TWO)
+assert callable(add_two) and to_int(add_two(THREE)) == 5
+times_three = MULT(THREE)
+assert callable(times_three) and to_int(times_three(TWO)) == 6
+
 # --- church-py: succ-one ---
 # SUCC ONE ->> TWO
 assert to_int(SUCC(ONE)) == 2
@@ -164,6 +181,14 @@ assert SUCC(ONE)(g)("a") == TWO(g)("a") == "g(g(a))"
 # SUCC TWO ->> THREE
 assert to_int(SUCC(TWO)) == 3
 
+# --- church-py: succ-three ---
+# SUCC = λn.λf.λx.f (n f x), and SUCC THREE ->> FOUR
+SUCC = lambda n: lambda f: lambda x: f(n(f)(x))
+mark = lambda s: "f(" + s + ")"       # shows each application of f
+assert to_int(SUCC(THREE)) == 4
+assert SUCC(THREE)(mark)("x") == "f(f(f(f(x))))"
+assert to_int(SUCC(ZERO)) == 1 and SUCC(ZERO)(mark)("x") == "f(x)"
+
 # --- church-py: add-two-three ---
 # ADD TWO THREE and PLUS TWO THREE ->> λf.λx.f (f (f (f (f x)))), which is FIVE
 assert to_int(ADD(TWO)(THREE)) == 5
@@ -172,6 +197,15 @@ assert PLUS(TWO)(THREE)(g)("x") == "g(g(g(g(g(x)))))"
 # --- church-py: plus-one-two ---
 # PLUS ONE TWO ->> THREE
 assert to_int(PLUS(ONE)(TWO)) == 3
+
+# --- church-py: add-alt ---
+# ADD = λm.λn.λf.λx.m f (n f x).  ADD_ALT = λm.λn.m SUCC n: n starts and m repeats SUCC.
+ADD = lambda m: lambda n: lambda f: lambda x: m(f)(n(f)(x))
+ADD_ALT = lambda m: lambda n: m(SUCC)(n)
+assert to_int(ADD(TWO)(THREE)) == to_int(ADD_ALT(TWO)(THREE)) == 5
+assert to_int(ADD(ZERO)(THREE)) == to_int(ADD_ALT(ZERO)(THREE)) == 3
+assert to_int(ADD(THREE)(ZERO)) == to_int(ADD_ALT(THREE)(ZERO)) == 3
+assert ADD_ALT(TWO)(THREE)(mark)("x") == "f(f(f(f(f(x)))))"
 
 # --- church-py: iszero ---
 # ISZERO ZERO ->> TRUE, ISZERO ONE ->> FALSE and ISZERO TWO ->> FALSE
@@ -185,12 +219,90 @@ assert to_bool(ISZERO(TWO)) is False
 assert to_int(MULT(TWO)(THREE)) == 6
 assert to_int(MULT(THREE)(TWO)) == 6
 
+# --- church-py: mult-direct ---
+# MULT_FULL = λm.λn.λf.λx.m (n f) x, MULT_SHORT = λm.λn.λf.m (n f), MULT_ALT = λm.λn.m (ADD n) ZERO
+increment = lambda x: x + 1
+g = THREE(increment)
+MULT_FULL = lambda m: lambda n: lambda f: lambda x: m(n(f))(x)
+MULT_SHORT = lambda m: lambda n: lambda f: m(n(f))
+MULT_ALT = lambda m: lambda n: m(ADD(n))(ZERO)
+assert [g(0), g(g(0)), TWO(g)(0)] == [3, 6, 6]
+assert to_int(MULT_FULL(TWO)(THREE)) == to_int(MULT_SHORT(TWO)(THREE)) == to_int(MULT_ALT(TWO)(THREE)) == 6
+assert to_int(MULT_FULL(ZERO)(THREE)) == to_int(MULT_SHORT(ZERO)(THREE)) == to_int(MULT_ALT(ZERO)(THREE)) == 0
+assert to_int(MULT_FULL(THREE)(ZERO)) == to_int(MULT_SHORT(THREE)(ZERO)) == to_int(MULT_ALT(THREE)(ZERO)) == 0
+assert to_int(MULT_FULL(ONE)(THREE)) == to_int(MULT_SHORT(ONE)(THREE)) == to_int(MULT_ALT(ONE)(THREE)) == 3
+assert to_int(MULT_SHORT(THREE)(ONE)) == to_int(MULT_ALT(THREE)(ONE)) == 3
+
 # --- church-py: pow ---
 # POW TWO TWO ->> FOUR, and POW TWO ZERO ->> λx.x, which acts like ONE
 POW = lambda m: lambda n: n(m)
 assert to_int(POW(TWO)(TWO)) == 4
 assert POW(TWO)(ZERO)("anything") == "anything"
 assert to_int(POW(TWO)(ZERO)) == 1
+
+# --- church-py: pow-transformer ---
+# POW = λb.λe.e b: the exponent e iterates the base numeral b as a function transformer.
+POW = lambda b: lambda e: e(b)
+increment = lambda x: x + 1
+f0 = increment
+f1 = TWO(f0)
+f2 = TWO(f1)
+f3 = TWO(f2)
+assert [f0(0), f1(0), f2(0), f3(0)] == [1, 2, 4, 8]
+assert THREE(TWO)(increment)(0) == 8
+assert to_int(POW(TWO)(THREE)) == 8
+assert to_int(POW(THREE)(TWO)) == 9
+assert to_int(POW(TWO)(ONE)) == 2 and to_int(POW(ONE)(THREE)) == 1
+
+# --- church-py: pow-alt ---
+# POW_ALT = λb.λe.e (MULT b) ONE: start at ONE and multiply by b, e times.
+POW_ALT = lambda b: lambda e: e(MULT(b))(ONE)
+assert to_int(POW_ALT(TWO)(THREE)) == to_int(POW(TWO)(THREE)) == 8
+assert to_int(POW_ALT(THREE)(TWO)) == to_int(POW(THREE)(TWO)) == 9
+assert to_int(POW_ALT(TWO)(ZERO)) == to_int(POW(TWO)(ZERO)) == 1
+assert to_int(POW_ALT(ZERO)(ZERO)) == to_int(POW(ZERO)(ZERO)) == 1
+
+# --- church-py: pow-zero ---
+# POW TWO ZERO and POW ZERO ZERO reduce to λx.x, which acts like ONE (beta-eta equal, not beta-equal).
+identity = lambda x: x
+assert POW(TWO)(ZERO)(increment)(5) == ONE(increment)(5) == 6
+assert POW(TWO)(ZERO)("anything") == identity("anything")
+assert to_int(POW(ZERO)(ZERO)) == 1 and 0 ** 0 == 1
+assert to_int(POW(ZERO)(THREE)) == 0
+
+# --- church-py: church-arithmetic-demo ---
+# Church arithmetic in one cell: every operation, every alternative, and the checks.
+ZERO = lambda f: lambda x: x
+ONE = lambda f: lambda x: f(x)
+TWO = lambda f: lambda x: f(f(x))
+THREE = lambda f: lambda x: f(f(f(x)))
+TO_INT = lambda n: n(lambda x: x + 1)(0)
+
+SUCC = lambda n: lambda f: lambda x: f(n(f)(x))
+ADD = lambda m: lambda n: lambda f: lambda x: m(f)(n(f)(x))
+ADD_ALT = lambda m: lambda n: m(SUCC)(n)
+MULT_FULL = lambda m: lambda n: lambda f: lambda x: m(n(f))(x)
+MULT_SHORT = lambda m: lambda n: lambda f: m(n(f))
+MULT_ALT = lambda m: lambda n: m(ADD(n))(ZERO)
+POW = lambda b: lambda e: e(b)
+POW_ALT = lambda b: lambda e: e(MULT_ALT(b))(ONE)
+
+print("SUCC THREE =", TO_INT(SUCC(THREE)))
+print("ADD TWO THREE =", TO_INT(ADD(TWO)(THREE)))
+print("MULT TWO THREE =", TO_INT(MULT_SHORT(TWO)(THREE)))
+print("POW TWO THREE =", TO_INT(POW(TWO)(THREE)))
+print("POW THREE TWO =", TO_INT(POW(THREE)(TWO)))
+print("POW TWO ZERO =", TO_INT(POW(TWO)(ZERO)))
+
+NUMS = [ZERO, ONE, TWO, THREE]
+assert [TO_INT(n) for n in NUMS] == [0, 1, 2, 3]
+assert [TO_INT(SUCC(THREE)), TO_INT(ADD(TWO)(THREE)), TO_INT(MULT_SHORT(TWO)(THREE))] == [4, 5, 6]
+assert [TO_INT(POW(TWO)(THREE)), TO_INT(POW(THREE)(TWO)), TO_INT(POW(TWO)(ZERO))] == [8, 9, 1]
+assert all(TO_INT(SUCC(a)) == TO_INT(a) + 1 for a in NUMS)
+assert all(TO_INT(ADD(a)(b)) == TO_INT(ADD_ALT(a)(b)) == TO_INT(a) + TO_INT(b) for a in NUMS for b in NUMS)
+assert all(TO_INT(MULT_FULL(a)(b)) == TO_INT(MULT_SHORT(a)(b)) == TO_INT(MULT_ALT(a)(b)) == TO_INT(a) * TO_INT(b) for a in NUMS for b in NUMS)
+assert all(TO_INT(POW(a)(b)) == TO_INT(POW_ALT(a)(b)) == TO_INT(a) ** TO_INT(b) for a in NUMS for b in NUMS)
+assert TO_INT(POW(ZERO)(ZERO)) == TO_INT(POW_ALT(ZERO)(ZERO)) == 1
 
 # --- church-py: f-f-three ---
 # F F THREE ->> SIX.  PRED is the predecessor from the pairs extension at the end of this page.

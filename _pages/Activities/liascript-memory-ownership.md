@@ -728,6 +728,57 @@ Copying a `shared_ptr` (into `b`, or into `reader`'s parameter) increments the c
 
 > **CTQ 10.1** `shared_ptr` updates its count with atomic instructions so that it is safe to share across threads.  Rust has two types for this, `Rc` (not thread-safe) and `Arc` (atomic).  What does Rust gain by splitting them, and how does the compiler stop you from sending an `Rc` to another thread?
 
+### When Not to Share
+
+Reach for `std::unique_ptr` first.  Use `std::shared_ptr` only when two or more owners really have independent lifetimes, so that nobody can say in advance which one lets go last.  If one place owns the object and everyone else only looks at it, give the owner a `unique_ptr` and pass observers a plain reference.  Sharing costs an atomic count update on every copy, and it hides who decides when the object dies.  A `unique_ptr` can be moved into a `shared_ptr` later, at the point where a second owner appears.
+
+```cpp
+// when_not_shared.cpp: shared_ptr is for genuinely shared ownership.  If one
+// place owns the object and everyone else only looks at it, use unique_ptr for
+// the owner and a plain reference for the observers.
+// Build and run: g++ -std=c++20 -Wall when_not_shared.cpp -o when_not_shared && ./when_not_shared
+#include <iostream>
+#include <memory>
+#include <string>
+
+struct Doc {
+    std::string title;
+    explicit Doc(std::string t) : title(std::move(t)) { std::cout << "  construct " << title << "\n"; }
+    ~Doc() { std::cout << "  destroy " << title << "\n"; }
+};
+
+// Only reads the Doc, so a reference says so and takes no ownership.
+void show(const Doc& d) { std::cout << "  show: " << d.title << "\n"; }
+
+// Needlessly shared: each call adds an owner (an atomic count update) and
+// hides who really decides when the Doc dies.
+void show_shared(std::shared_ptr<Doc> d) {
+    std::cout << "  show_shared: " << d->title << " (use_count = " << d.use_count() << ")\n";
+}
+
+int main() {
+    auto owner = std::make_unique<Doc>("one owner");
+    show(*owner);                       // no ownership change, no count
+    std::shared_ptr<Doc> s = std::move(owner);   // promote only when a second owner is needed
+    std::cout << "after promotion: owner is " << (owner ? "set" : "null")
+              << ", use_count = " << s.use_count() << "\n";
+    show_shared(s);                     // a second owner, just to read
+    std::cout << "end of main\n";
+    return 0;
+} // s destroyed here, the last owner
+```
+
+```text
+  construct one owner
+  show: one owner
+after promotion: owner is null, use_count = 1
+  show_shared: one owner (use_count = 2)
+end of main
+  destroy one owner
+```
+
+> **CTQ 10.2** In `main`, which call to `show` or `show_shared` needed to own the `Doc`?  Which owner is the last one, and where does the `destroy` line come from?
+
 ## 11.  `std::weak_ptr`: Breaking a Cycle
 
 A cycle of `shared_ptr`s leaks for the same reason as a cycle of `Rc`s.  The destructor output shows it: in the first scope, no `destroy` line appears.

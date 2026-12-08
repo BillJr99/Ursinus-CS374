@@ -708,6 +708,47 @@ assert TWO(g)("a") == "g(g(a))"
 
 `church_to_int` gives the numeral a function that adds one and a starting value of `0`. The result counts the applications of that function.
 
+### Reading a Numeral: Repeated Application and Currying
+
+Every Church numeral has one shape, $n = \lambda f.\lambda x.\, f^{n}(x)$.  The superscript counts repeated application.  It is not a numeric power of `f`: $f^{3}(x)$ means `f (f (f x))`, and $f^{0}(x)$ means `x`.
+
+Application is left-associative and every abstraction takes one argument, so `THREE f x` means `(THREE f) x`.  A numeral is a function that returns a function:
+
+| Expression | What it is | Python |
+|------------|------------|--------|
+| `THREE` | a function waiting for `f` | `THREE` |
+| `THREE f` | an intermediate function, $\lambda x.\, f^{3}(x)$, waiting for `x` | `THREE(increment)` |
+| `THREE f x` | a value, $f^{3}(x)$ | `THREE(increment)(0)` |
+
+This is the same two-step binding as the `(λx.λy.x) 3` warm-up in [Lambda Calculus I](liascript-lambdacalculus1.md).  The first call binds the first parameter and returns a function.  The second call, with `99` there and with `0` here, binds the next parameter and runs the body.  If the argument is itself a free `y`, as in `(λx.λy.x) y`, the bound `y` is renamed first, giving `λz.y`, so the free `y` is not captured.
+
+<!-- church-py: curry-steps -->
+```python
+# Each call to a curried function binds exactly one parameter.
+increment = lambda x: x + 1
+keep_three = (lambda x: lambda y: x)(3)    # binds x := 3 and returns a function of y
+assert keep_three(99) == 3                  # binds y := 99; the body reads x, so the answer is 3
+three_incs = THREE(increment)               # binds f := increment; still a function of x
+assert callable(three_incs)
+assert three_incs(0) == 3                   # binds x := 0
+assert THREE(increment)(0) == 3
+```
+
+Partial application is the same idea for arithmetic.  `ADD(TWO)` has its first numeral and waits for the second.  `MULT(THREE)` does too:
+
+<!-- church-py: partial-application -->
+```python
+# ADD(TWO) and MULT(THREE) are partial applications: each is still a function until it gets its second numeral.
+add_two = ADD(TWO)
+assert callable(add_two) and to_int(add_two(THREE)) == 5
+times_three = MULT(THREE)
+assert callable(times_three) and to_int(times_three(TWO)) == 6
+```
+
+**CTQ 3.0** (predict before you run it).  Is `THREE(increment)` a number or a function?  What does `ADD(TWO)` return, and what is still missing before it becomes a number?
+
+    [[?]] Hint: Both are functions.  `THREE(increment)` still waits for a starting value, and `THREE(increment)(0)` is 3.  `ADD(TWO)` still waits for the second numeral.
+
 **SUCC ONE reduces to TWO.**  `SUCC` takes a numeral `n` and returns a numeral that applies `f` one more time than `n` does.  We unfold `ONE` with bound names `g` and `y`, so that they cannot be confused with `SUCC`'s own `f` and `x`:
 
 ```text
@@ -763,6 +804,35 @@ assert to_int(SUCC(TWO)) == 3
 ```
 
 Some references spell the same term with other letters.  [Cornell's CS 312 notes](http://www.cs.cornell.edu/courses/cs312/2008sp/recitations/rec26.html) write the successor as `λw.λy.λx. y (w y x)`, which is this `SUCC` with `n`, `f`, and `x` renamed, so the reduction is the same.
+
+**Why SUCC works.**  `SUCC n` must apply `f` one more time than `n` does: $f^{n+1}(x) = f\,(f^{n}(x)) = f\,(n\, f\, x)$.  Abstracting over `n`, `f`, and `x` gives $\lambda n.\lambda f.\lambda x.\, f\,(n\, f\, x)$.  The inner `n f x` is the old chain, and the outer `f` is the one new link.  Read the diagram left to right, from the outermost `f` to the starting `x`:
+
+```text
+THREE       f -> f -> f -> x          three links
+SUCC THREE  f -> f -> f -> f -> x     the same chain with one new f on the front
+```
+
+**SUCC THREE reduces to FOUR.**  The bound names `g` and `y` of the unfolded `THREE` differ from `SUCC`'s own `f` and `x`, so nothing is captured:
+
+```text
+    SUCC THREE
+=   ⟦(λn.λf.λx.f (n f x)) THREE⟧             unfold SUCC
+->β λf.λx.f (THREE f x)                       n := THREE
+=   λf.λx.f (⟦(λg.λy.g (g (g y))) f⟧ x)     unfold THREE with bound names g and y
+->β λf.λx.f ⟦(λy.f (f (f y))) x⟧              g := f
+->β λf.λx.f (f (f (f x)))                     y := x
+=   FOUR                                      fold FOUR
+```
+
+<!-- church-py: succ-three -->
+```python
+# SUCC = λn.λf.λx.f (n f x), and SUCC THREE ->> FOUR
+SUCC = lambda n: lambda f: lambda x: f(n(f)(x))
+mark = lambda s: "f(" + s + ")"       # shows each application of f
+assert to_int(SUCC(THREE)) == 4
+assert SUCC(THREE)(mark)("x") == "f(f(f(f(x))))"
+assert to_int(SUCC(ZERO)) == 1 and SUCC(ZERO)(mark)("x") == "f(x)"
+```
 
 
 ### Worked: PLUS, ISZERO and MULT, One Redex per Line
@@ -828,6 +898,47 @@ assert PLUS(TWO)(THREE)(g)("x") == "g(g(g(g(g(x)))))"
 ```python
 # PLUS ONE TWO ->> THREE
 assert to_int(PLUS(ONE)(TWO)) == 3
+```
+
+**Why ADD works.**  Run `n`'s applications first, then put `m`'s on top: $f^{m+n}(x) = f^{m}(f^{n}(x)) = m\, f\, (n\, f\, x)$.  Abstracting gives $\lambda m.\lambda n.\lambda f.\lambda x.\, m\, f\, (n\, f\, x)$.  Both numerals receive the original `f`, because each one is a chain of `f`s and the chains are being joined end to end:
+
+```text
+TWO    f -> f -> x
+THREE  f -> f -> f -> x
+ADD    f -> f -> f -> f -> f -> x     TWO's two f's sit on top of THREE's three
+```
+
+**A second way to add: repeat SUCC.**  `ADD_ALT` is $\lambda m.\lambda n.\, m\ \textbf{SUCC}\ n$.  The numeral `n` is the starting value, and `m` repeats `SUCC` on it $m$ times, so we add one $m$ times.  The trace picks the same redexes as `ADD TWO THREE` above:
+
+```text
+    ⟦(λm.λn.m SUCC n) TWO⟧ THREE
+->β ⟦(λn.TWO SUCC n) THREE⟧                                    m := TWO
+->β TWO SUCC THREE                                              n := THREE
+=   ⟦(λg.λy.g (g y)) SUCC⟧ THREE                                unfold TWO with bound names g and y
+->β ⟦(λy.SUCC (SUCC y)) THREE⟧                                 g := SUCC
+->β SUCC (SUCC THREE)                                           y := THREE
+=   ⟦(λn.λf.λx.f (n f x)) (SUCC THREE)⟧                         unfold the outer SUCC
+->β λf.λx.f (SUCC THREE f x)                                    n := (SUCC THREE)
+=   λf.λx.f (⟦(λn.λg.λy.g (n g y)) THREE⟧ f x)                  unfold the inner SUCC with bound names g and y
+->β λf.λx.f (⟦(λg.λy.g (THREE g y)) f⟧ x)                      n := THREE
+->β λf.λx.f ⟦(λy.f (THREE f y)) x⟧                              g := f
+->β λf.λx.f (f (THREE f x))                                     y := x
+=   λf.λx.f (f (⟦(λg.λy.g (g (g y))) f⟧ x))                    unfold THREE with bound names g and y
+->β λf.λx.f (f ⟦(λy.f (f (f y))) x⟧)                            g := f
+->β λf.λx.f (f (f (f (f x))))                                   y := x
+```
+
+Five applications of `f`, so this is `FIVE`.
+
+<!-- church-py: add-alt -->
+```python
+# ADD = λm.λn.λf.λx.m f (n f x).  ADD_ALT = λm.λn.m SUCC n: n starts and m repeats SUCC.
+ADD = lambda m: lambda n: lambda f: lambda x: m(f)(n(f)(x))
+ADD_ALT = lambda m: lambda n: m(SUCC)(n)
+assert to_int(ADD(TWO)(THREE)) == to_int(ADD_ALT(TWO)(THREE)) == 5
+assert to_int(ADD(ZERO)(THREE)) == to_int(ADD_ALT(ZERO)(THREE)) == 3
+assert to_int(ADD(THREE)(ZERO)) == to_int(ADD_ALT(THREE)(ZERO)) == 3
+assert ADD_ALT(TWO)(THREE)(mark)("x") == "f(f(f(f(f(x)))))"
 ```
 
 `ISZERO` hands the numeral a function that always answers FALSE, and TRUE to start from.  Zero applications leave TRUE; one or more replace it:
@@ -914,6 +1025,78 @@ assert to_int(MULT(THREE)(TWO)) == 6
 
 **Try the operands in the other order.** Reduce `MULT THREE TWO` on your own, one redex per arrow. After unfolding `MULT` and taking its first two beta steps, you get `THREE (PLUS TWO) ZERO`. This time you apply “add two” three times, starting from zero. Can you account for all six applications of `f` in the normal form?
 
+**A direct MULT: compose, do not add.**  Let `g = n f`.  Then `g x` is $f^{n}(x)$, and applying `g` `m` times gives $(f^{n})^{m}(x) = m\, g\, x = m\,(n\, f)\, x$.  So
+
+$$
+\textbf{MULT}_{\text{full}} = \lambda m.\lambda n.\lambda f.\lambda x.\, m\,(n\, f)\, x
+\qquad
+\textbf{MULT}_{\text{short}} = \lambda m.\lambda n.\lambda f.\, m\,(n\, f)
+$$
+
+The short form is the eta-reduction $\lambda x.\, M\, x \to_\eta M$ with $M = m\,(n\, f)$, which is allowed because `x` is not free in `M`.  The numeral `m` repeats whatever function it is given.  If you hand it `f`, it applies `f` `m` times, which is just $f^{m}$.  If you hand it `n f`, each repeat does `n` applications of `f`, so you get `m` groups of `n`.  That is why we pass `n f` and not `f`.  Two groups of three:
+
+```text
+MULT TWO THREE
+group 1:  f -> f -> f
+group 2:  f -> f -> f
+joined:   f -> f -> f -> f -> f -> f -> x     six f's in all
+```
+
+```text
+    ⟦(λm.λn.λf.λx.m (n f) x) TWO⟧ THREE
+->β ⟦(λn.λf.λx.TWO (n f) x) THREE⟧                       m := TWO
+->β λf.λx.TWO (THREE f) x                                 n := THREE
+=   λf.λx.⟦(λg.λy.g (g y)) (THREE f)⟧ x                  unfold TWO with bound names g and y
+->β λf.λx.⟦(λy.THREE f (THREE f y)) x⟧                   g := (THREE f)
+->β λf.λx.THREE f (THREE f x)                             y := x
+=   λf.λx.⟦(λg.λy.g (g (g y))) f⟧ (THREE f x)            unfold the left THREE with bound names g and y
+->β λf.λx.⟦(λy.f (f (f y))) (THREE f x)⟧                 g := f
+->β λf.λx.f (f (f (THREE f x)))                           y := (THREE f x)
+=   λf.λx.f (f (f (⟦(λg.λy.g (g (g y))) f⟧ x)))          unfold the right THREE with bound names g and y
+->β λf.λx.f (f (f ⟦(λy.f (f (f y))) x⟧))                  g := f
+->β λf.λx.f (f (f (f (f (f x)))))                         y := x
+=   SIX                                                   fold SIX
+```
+
+Here is the same idea in running code.  `THREE(increment)` is a function that adds three, `g` applied twice adds six, and `TWO(g)` is `g` repeated twice:
+
+```python
+increment = lambda x: x + 1
+THREE = lambda f: lambda x: f(f(f(x)))
+TWO = lambda f: lambda x: f(f(x))
+g = THREE(increment)
+print(g(0))
+print(g(g(0)))
+print(TWO(g)(0))
+```
+@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
+
+```text
+3
+6
+6
+```
+
+**CTQ 3.4a** (predict first).  What would `TWO(THREE)(increment)(0)` print: 6, 8, or 9?  Say what `TWO(THREE)` is as a function before you decide.
+
+    [[?]] Hint: `TWO(THREE)` applies `THREE` twice, so it is `λy.THREE (THREE y)`, and it turns `increment` into three applications of three applications.  The count is 9, which is three squared, not 2 * 3 or 2 to the 3.
+
+<!-- church-py: mult-direct -->
+```python
+# MULT_FULL = λm.λn.λf.λx.m (n f) x, MULT_SHORT = λm.λn.λf.m (n f), MULT_ALT = λm.λn.m (ADD n) ZERO
+increment = lambda x: x + 1
+g = THREE(increment)
+MULT_FULL = lambda m: lambda n: lambda f: lambda x: m(n(f))(x)
+MULT_SHORT = lambda m: lambda n: lambda f: m(n(f))
+MULT_ALT = lambda m: lambda n: m(ADD(n))(ZERO)
+assert [g(0), g(g(0)), TWO(g)(0)] == [3, 6, 6]
+assert to_int(MULT_FULL(TWO)(THREE)) == to_int(MULT_SHORT(TWO)(THREE)) == to_int(MULT_ALT(TWO)(THREE)) == 6
+assert to_int(MULT_FULL(ZERO)(THREE)) == to_int(MULT_SHORT(ZERO)(THREE)) == to_int(MULT_ALT(ZERO)(THREE)) == 0
+assert to_int(MULT_FULL(THREE)(ZERO)) == to_int(MULT_SHORT(THREE)(ZERO)) == to_int(MULT_ALT(THREE)(ZERO)) == 0
+assert to_int(MULT_FULL(ONE)(THREE)) == to_int(MULT_SHORT(ONE)(THREE)) == to_int(MULT_ALT(ONE)(THREE)) == 3
+assert to_int(MULT_SHORT(THREE)(ONE)) == to_int(MULT_ALT(THREE)(ONE)) == 3
+```
+
 **Exponentiation.** `POW = λm.λn.n m` takes the base `m` first, then the exponent `n`. The exponent repeats the base numeral as a function. For base `TWO`, `TWO g` turns any function `g` into one that applies `g` twice. Doing that twice gives four applications. In the trace, `y` is the function to repeat and `t` is its starting value:
 
 ```text
@@ -976,6 +1159,107 @@ assert POW(TWO)(ZERO)("anything") == "anything"
 assert to_int(POW(TWO)(ZERO)) == 1
 ```
 
+**Exponentiation as a transformer.**  Think of a numeral `b` as a function transformer: `b f` turns a function into one that applies it `b` times.  Then `b f` has count $b$, `b (b f)` has count $b^{2}$ because each of the outer `b` repeats applies the inner $b$-fold function, and `b (b (b f))` has count $b^{3}$:
+
+$$
+b\, f = f^{b}
+\qquad
+b\,(b\, f) = f^{b^{2}}
+\qquad
+b\,(b\,(b\, f)) = f^{b^{3}}
+$$
+
+With an exponent numeral `e`, `e b` iterates the transformer `b` `e` times, so
+
+$$
+e\ b\ f = f^{b^{e}}
+\qquad
+e\ b\ f\ x = f^{b^{e}}(x)
+$$
+
+Abstract over the four names, then eta-reduce twice:
+
+$$
+\lambda b.\lambda e.\lambda f.\lambda x.\, e\, b\, f\, x
+\ \to_\eta\ 
+\lambda b.\lambda e.\lambda f.\, e\, b\, f
+\ \to_\eta\ 
+\lambda b.\lambda e.\, e\, b
+$$
+
+The first step is legal because `x` is not free in `e b f`.  The second is legal because `f` is not free in `e b`.  The argument order is still base first, exponent second.  In the term `e b`, though, it is the exponent that does the iterating, and the base is what gets iterated.
+
+`POW TWO THREE` reduces to `THREE TWO`, which is $\lambda y.\,\textbf{TWO}\,(\textbf{TWO}\,(\textbf{TWO}\, y))$.  Reading the three `TWO`s from the inside out, the number of applications of `y` goes 1, then 2, then 4, then 8, and the last line is the full eight-fold numeral:
+
+```text
+    POW TWO THREE
+=   ⟦(λb.λe.e b) TWO⟧ THREE                                   unfold POW, with the base named b and the exponent named e
+->β ⟦(λe.e TWO) THREE⟧                                        b := TWO
+->β THREE TWO                                                  e := THREE
+=   ⟦(λg.λy.g (g (g y))) TWO⟧                                  unfold THREE with bound names g and y
+->β λy.TWO (TWO (TWO y))                                       g := TWO
+=   λy.TWO (TWO (⟦(λg.λu.g (g u)) y⟧))                         unfold the innermost TWO with bound names g and u
+->β λy.TWO (TWO (λu.y (y u)))                                  g := y
+=   λy.TWO (⟦(λh.λv.h (h v)) (λu.y (y u))⟧)                    unfold the middle TWO with bound names h and v
+->β λy.TWO (λv.(λu.y (y u)) ((λu.y (y u)) v))                  h := (λu.y (y u))
+=   λy.TWO (λv.(λu.y (y u)) (⟦(λu.y (y u)) v⟧))                the inner redex first
+->β λy.TWO (λv.(λu.y (y u)) (y (y v)))                         u := v
+=   λy.TWO (λv.⟦(λu.y (y u)) (y (y v))⟧)                       the outer redex next
+->β λy.TWO (λv.y (y (y (y v))))                                           u := (y (y v))
+=   λy.⟦(λk.λw.k (k w)) (λv.y (y (y (y v))))⟧                             unfold the outer TWO with bound names k and w
+->β λy.λw.(λv.y (y (y (y v)))) ((λv.y (y (y (y v)))) w)                              k := (λv.y (y (y (y v))))
+=   λy.λw.(λv.y (y (y (y v)))) (⟦(λv.y (y (y (y v)))) w⟧)                            the inner redex first
+->β λy.λw.(λv.y (y (y (y v)))) (y (y (y (y w))))                    v := w
+=   λy.λw.⟦(λv.y (y (y (y v)))) (y (y (y (y w))))⟧                  the outer redex next
+->β λy.λw.y (y (y (y (y (y (y (y w)))))))                                                 v := (y (y (y (y w))))
+```
+
+<!-- church-py: pow-transformer -->
+```python
+# POW = λb.λe.e b: the exponent e iterates the base numeral b as a function transformer.
+POW = lambda b: lambda e: e(b)
+increment = lambda x: x + 1
+f0 = increment
+f1 = TWO(f0)
+f2 = TWO(f1)
+f3 = TWO(f2)
+assert [f0(0), f1(0), f2(0), f3(0)] == [1, 2, 4, 8]
+assert THREE(TWO)(increment)(0) == 8
+assert to_int(POW(TWO)(THREE)) == 8
+assert to_int(POW(THREE)(TWO)) == 9
+assert to_int(POW(TWO)(ONE)) == 2 and to_int(POW(ONE)(THREE)) == 1
+```
+
+**CTQ 3.5** (predict first).  `f0` is `increment`, and each `f` below doubles the count of the one before.  Before you read the asserts, what do `f1(0)`, `f2(0)`, and `f3(0)` print?  What function is `THREE(TWO)`, and which of `f1`, `f2`, or `f3` does `THREE(TWO)(increment)` equal?
+
+    [[?]] Hint: `f1(0)` is 2, `f2(0)` is 4, and `f3(0)` is 8.  `THREE(TWO)` applies `TWO` three times to what it is given, so `THREE(TWO)(increment)` is `f3`, and its value at 0 is 8.
+
+**A second way to exponentiate: repeat MULT.**  `POW_ALT` is $\lambda b.\lambda e.\, e\,(\textbf{MULT}\, b)\ \textbf{ONE}$.  Start at `ONE`, and multiply by `b` once for each application, `e` times.  The direct `POW` instead iterates the base as a transformer.
+
+<!-- church-py: pow-alt -->
+```python
+# POW_ALT = λb.λe.e (MULT b) ONE: start at ONE and multiply by b, e times.
+POW_ALT = lambda b: lambda e: e(MULT(b))(ONE)
+assert to_int(POW_ALT(TWO)(THREE)) == to_int(POW(TWO)(THREE)) == 8
+assert to_int(POW_ALT(THREE)(TWO)) == to_int(POW(THREE)(TWO)) == 9
+assert to_int(POW_ALT(TWO)(ZERO)) == to_int(POW(TWO)(ZERO)) == 1
+assert to_int(POW_ALT(ZERO)(ZERO)) == to_int(POW(ZERO)(ZERO)) == 1
+```
+
+**Exponent zero, and zero to the zero.**  `POW TWO ZERO` reduced to `λx.x` above.  The numeral `ONE` is `λf.λx.f x`, which eta-reduces to `λf.f`, and that is also the identity.  So `λx.x` and `ONE` agree on every input, which makes them beta-eta equivalent.  They are not beta-equivalent in the untyped calculus, because they are different beta normal forms.  The same reasoning gives `POW ZERO ZERO = ZERO ZERO = λx.x`, which decodes as 1.  So $0^{0} = 1$ is the convention this encoding follows, and it matches Python's `0 ** 0`.
+
+<!-- church-py: pow-zero -->
+```python
+# POW TWO ZERO and POW ZERO ZERO reduce to λx.x, which acts like ONE (beta-eta equal, not beta-equal).
+identity = lambda x: x
+assert POW(TWO)(ZERO)(increment)(5) == ONE(increment)(5) == 6
+assert POW(TWO)(ZERO)("anything") == identity("anything")
+assert to_int(POW(ZERO)(ZERO)) == 1 and 0 ** 0 == 1
+assert to_int(POW(ZERO)(THREE)) == 0
+```
+
+**Contrast two powers.**  `TWO^THREE` is 8 and `THREE^TWO` is 9, so `POW` is not commutative.  `POW TWO THREE` is `THREE TWO`: `THREE` repeats the transformer `TWO` three times.  `POW THREE TWO` is `TWO THREE`: `TWO` repeats the transformer `THREE` twice.
+
 **Decode helper, "peek inside" a Church numeral:**
 
 <!-- run: id=cs374-liascript-lambdacalculus2-4 viz=env -->
@@ -996,6 +1280,84 @@ print("church_to_int(TWO)  =", church_to_int(TWO))
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus2-4) <!-- code-viz link -->
 
 The helper hands the numeral the successor function on Python ints and the seed 0.  If the numeral applies its function twice (as TWO does), you get `0 + 1 + 1 = 2`.  The number of applications is exactly the Church numeral's value.
+
+### Common Misconceptions, and the Whole Hierarchy
+
+Five mistakes to look for in your own reductions:
+
+1. **The superscript is a numeric power.**  $f^{3}(x)$ is `f (f (f x))`.  It counts applications and does not multiply anything.
+2. **ADD gives `m` the result of `n f`.**  `ADD` gives both numerals the original `f`.  Handing `m` the function `n f` is MULT, and it multiplies the counts.
+3. **MULT hands `f` straight to `m`.**  `m f` is only $f^{m}$.  You need `m (n f)`, so that every repeat does `n` applications.
+4. **`TWO THREE` is 2 times 3 or 2 cubed.**  `TWO THREE` applies `TWO` to `THREE`, which is `THREE` squared, or 9.  `POW` swaps its arguments so that the exponent comes first in the term.
+5. **`POW TWO ZERO` and `ONE` are the same term.**  They are beta-eta equivalent: `λx.x` and `λf.λx.f x`, which eta-reduces to `λf.f`, but not beta-equivalent.
+
+Each level of arithmetic repeats the level below it.  Alongside it sits a direct way to define the same operation by composing or transforming functions:
+
+| Level | Repeated form | Direct form |
+|-------|---------------|-------------|
+| one more | `SUCC` | |
+| addition | `ADD_ALT`: repeated successor | `ADD`: join the two chains |
+| multiplication | `MULT_ALT`: repeated addition | `MULT_FULL`, `MULT_SHORT`: compose `n f`, `m` times |
+| exponentiation | `POW_ALT`: repeated multiplication | `POW`: iterate the base as a transformer |
+
+| Operation | Definition | Interpretation | Python |
+|-----------|------------|----------------|--------|
+| `SUCC` | $\lambda n.\lambda f.\lambda x.\, f\,(n\, f\, x)$ | one more application of `f` | `lambda n: lambda f: lambda x: f(n(f)(x))` |
+| `ADD` | $\lambda m.\lambda n.\lambda f.\lambda x.\, m\, f\,(n\, f\, x)$ | `m` applications on top of `n` | `lambda m: lambda n: lambda f: lambda x: m(f)(n(f)(x))` |
+| `ADD_ALT` | $\lambda m.\lambda n.\, m\ \textbf{SUCC}\ n$ | start at `n`, repeat successor `m` times | `lambda m: lambda n: m(SUCC)(n)` |
+| `MULT_FULL` | $\lambda m.\lambda n.\lambda f.\lambda x.\, m\,(n\, f)\, x$ | `m` groups of `n` applications | `lambda m: lambda n: lambda f: lambda x: m(n(f))(x)` |
+| `MULT_SHORT` | $\lambda m.\lambda n.\lambda f.\, m\,(n\, f)$ | the same, eta-reduced | `lambda m: lambda n: lambda f: m(n(f))` |
+| `MULT_ALT` | $\lambda m.\lambda n.\, m\,(\textbf{ADD}\, n)\ \textbf{ZERO}$ | add `n` to zero, `m` times | `lambda m: lambda n: m(ADD(n))(ZERO)` |
+| `POW` | $\lambda b.\lambda e.\, e\, b$ | iterate the base transformer `e` times | `lambda b: lambda e: e(b)` |
+| `POW_ALT` | $\lambda b.\lambda e.\, e\,(\textbf{MULT}\, b)\ \textbf{ONE}$ | multiply `ONE` by `b`, `e` times | `lambda b: lambda e: e(MULT(b))(ONE)` |
+
+Here is the whole page in one runnable cell.  The decoder `TO_INT` and the Python arithmetic in the asserts are only for checking.  The Church terms themselves use no arithmetic:
+
+<!-- church-py: church-arithmetic-demo -->
+```python
+# Church arithmetic in one cell: every operation, every alternative, and the checks.
+ZERO = lambda f: lambda x: x
+ONE = lambda f: lambda x: f(x)
+TWO = lambda f: lambda x: f(f(x))
+THREE = lambda f: lambda x: f(f(f(x)))
+TO_INT = lambda n: n(lambda x: x + 1)(0)
+
+SUCC = lambda n: lambda f: lambda x: f(n(f)(x))
+ADD = lambda m: lambda n: lambda f: lambda x: m(f)(n(f)(x))
+ADD_ALT = lambda m: lambda n: m(SUCC)(n)
+MULT_FULL = lambda m: lambda n: lambda f: lambda x: m(n(f))(x)
+MULT_SHORT = lambda m: lambda n: lambda f: m(n(f))
+MULT_ALT = lambda m: lambda n: m(ADD(n))(ZERO)
+POW = lambda b: lambda e: e(b)
+POW_ALT = lambda b: lambda e: e(MULT_ALT(b))(ONE)
+
+print("SUCC THREE =", TO_INT(SUCC(THREE)))
+print("ADD TWO THREE =", TO_INT(ADD(TWO)(THREE)))
+print("MULT TWO THREE =", TO_INT(MULT_SHORT(TWO)(THREE)))
+print("POW TWO THREE =", TO_INT(POW(TWO)(THREE)))
+print("POW THREE TWO =", TO_INT(POW(THREE)(TWO)))
+print("POW TWO ZERO =", TO_INT(POW(TWO)(ZERO)))
+
+NUMS = [ZERO, ONE, TWO, THREE]
+assert [TO_INT(n) for n in NUMS] == [0, 1, 2, 3]
+assert [TO_INT(SUCC(THREE)), TO_INT(ADD(TWO)(THREE)), TO_INT(MULT_SHORT(TWO)(THREE))] == [4, 5, 6]
+assert [TO_INT(POW(TWO)(THREE)), TO_INT(POW(THREE)(TWO)), TO_INT(POW(TWO)(ZERO))] == [8, 9, 1]
+assert all(TO_INT(SUCC(a)) == TO_INT(a) + 1 for a in NUMS)
+assert all(TO_INT(ADD(a)(b)) == TO_INT(ADD_ALT(a)(b)) == TO_INT(a) + TO_INT(b) for a in NUMS for b in NUMS)
+assert all(TO_INT(MULT_FULL(a)(b)) == TO_INT(MULT_SHORT(a)(b)) == TO_INT(MULT_ALT(a)(b)) == TO_INT(a) * TO_INT(b) for a in NUMS for b in NUMS)
+assert all(TO_INT(POW(a)(b)) == TO_INT(POW_ALT(a)(b)) == TO_INT(a) ** TO_INT(b) for a in NUMS for b in NUMS)
+assert TO_INT(POW(ZERO)(ZERO)) == TO_INT(POW_ALT(ZERO)(ZERO)) == 1
+```
+@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
+
+```text
+SUCC THREE = 4
+ADD TWO THREE = 5
+MULT TWO THREE = 6
+POW TWO THREE = 8
+POW THREE TWO = 9
+POW TWO ZERO = 1
+```
 
 ---
 
