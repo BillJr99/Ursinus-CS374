@@ -1076,7 +1076,7 @@ This direction requires precise line and column positions on every error, the fa
 
 ### Walkthrough: A Small Flex Scanner
 
-This walkthrough scans a small language with one keyword, so you can see how a `.l` file works before you write yours.  It is practice and is not a deliverable.  Check that you have the tools with `flex --version` and `gcc --version`.  (On Ubuntu, `sudo apt install flex gcc` installs them.)
+This walkthrough scans a small language with one keyword, so you can see how a `.l` file works before you write yours.  It is practice and is not a deliverable.  Check that you have the tools with `flex --version` and `gcc --version`.  (On Ubuntu, run `sudo apt update` and then `sudo apt install flex libfl-dev gcc` to install them.)
 
 A `.l` file has three sections, separated by `%%` lines: definitions, rules, and your own C code.  Flex turns the file into a C scanner, `lex.yy.c`.  Save this as `small.l`:
 

@@ -374,7 +374,7 @@ Use this section if your language has native dependencies: Flex/Bison, LLVM, a c
 
 Docker is the right choice when:
 
-- Your language runtime requires system packages (`apt-get install flex bison llvm`).
+- Your language runtime requires system packages (`apt-get install flex libfl-dev bison llvm`).
 - You want users to run your language on any operating system without installing anything except Docker.
 - Your language runtime is compiled (C, C++, Rust) rather than interpreted by Python or Node.
 
@@ -394,7 +394,7 @@ WORKDIR /app
 # Install system dependencies if your language needs them.
 # Uncomment and modify as needed:
 # RUN apt-get update && apt-get install -y --no-install-recommends \
-#     flex bison llvm-14 \
+#     flex libfl-dev bison llvm-14 \
 #  && rm -rf /var/lib/apt/lists/*
 
 # Copy only the files needed for installation first.

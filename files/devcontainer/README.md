@@ -114,7 +114,7 @@ If you cannot run Docker, install the tools directly:
 
 3.  **Only if** you take the generator-toolchain directions (or build the
    mininote scaffold), install the OS packages for flex/bison:
-   - Debian/Ubuntu: `sudo apt install flex bison gcc make`
+   - Debian/Ubuntu: `sudo apt update`, then `sudo apt install flex libfl-dev bison gcc make`
    - macOS: `xcode-select --install` then `brew install flex bison`
    - Windows: use WSL2 (Ubuntu) and the Debian/Ubuntu line above; MSYS2
      works but WSL2 matches the course instructions exactly.

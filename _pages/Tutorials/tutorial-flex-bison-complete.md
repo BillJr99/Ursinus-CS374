@@ -84,7 +84,13 @@ Build logs and version strings are sample output.
 [Open the terminal recording]({{ site.baseurl }}/viz/?mode=terminal#cs374-tut-flex-bison-hello-calc-terminal)
 
 
-On Debian/Ubuntu: `sudo apt-get install flex bison gcc`
+On Debian/Ubuntu, run these as two separate commands (`libfl-dev` provides the library for `-lfl`):
+
+```bash
+sudo apt update
+sudo apt install flex libfl-dev bison gcc
+```
+
 On macOS: `brew install flex bison`
 
 ## 1.2 The Simplest Flex File

@@ -25,7 +25,7 @@ FROM python:3.11-slim
 # the course updates them, your copy does not follow. Comparing this value
 # against the one in the tutorial's Step 3 tells you whether your image is
 # current. Bump it whenever this file changes.
-ARG CS374_IMAGE_VERSION=2026.09.02
+ARG CS374_IMAGE_VERSION=2026.12.08
 
 LABEL org.opencontainers.image.title="CS374 course development environment" \
       org.opencontainers.image.description="Python 3.11 with pytest/hypothesis/ply and uv, plus flex, bison, gcc, and make for the CS374 language-pipeline assignments and generator-toolchain directions, and Scheme (guile, and mit-scheme where Debian builds it) for the functional programming assignment" \
@@ -37,8 +37,9 @@ LABEL org.opencontainers.image.title="CS374 course development environment" \
 ENV CS374_IMAGE_VERSION=$CS374_IMAGE_VERSION
 
 # System packages (each one earns its place):
-#   flex, bison -- the scanner/parser generators used by the
-#                  generator-toolchain directions and the mininote scaffold
+#   flex, libfl-dev, bison -- the scanner/parser generators used by the
+#                  generator-toolchain directions and the mininote scaffold;
+#                  libfl-dev supplies libfl.a for programs linked with -lfl
 #   gcc, libc6-dev, make -- compile and drive the C code that flex/bison emit
 #   git         -- commit and push your work from inside the container
 #   zip         -- package submissions
@@ -55,6 +56,7 @@ ENV CS374_IMAGE_VERSION=$CS374_IMAGE_VERSION
 # `--no-install-recommends` and the cache cleanup keep the image small.
 RUN apt-get update && apt-get install -y --no-install-recommends \
         flex \
+        libfl-dev \
         bison \
         gcc \
         libc6-dev \
