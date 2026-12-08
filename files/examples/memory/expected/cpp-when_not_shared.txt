@@ -1,0 +1,6 @@
+  construct one owner
+  show: one owner
+after promotion: owner is null, use_count = 1
+  show_shared: one owner (use_count = 2)
+end of main
+  destroy one owner
