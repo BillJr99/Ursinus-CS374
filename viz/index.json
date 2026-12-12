@@ -1,7 +1,7 @@
 {
  "course": "cs374",
  "site": "https://billjr99.github.io/Ursinus-CS374",
- "built": "2026-12-08 21:45",
+ "built": "2026-12-12 14:56",
  "examples": [
   {
    "id": "cs374-liascript-ast-1",
@@ -4791,7 +4791,7 @@
    "line": 857,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/tutorial-coroutines-generators",
    "error": null,
-   "steps": 800,
+   "steps": 697,
    "modes": [
     "run",
     "explain"
@@ -7891,7 +7891,7 @@
    "viz": "plain",
    "lang": "prolog",
    "page": "_pages/Tutorials/tutorial-prolog-swish.md",
-   "line": 64,
+   "line": 63,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/tutorial-prolog-swish",
    "error": null,
    "steps": 0,
@@ -7922,7 +7922,7 @@
    "viz": "plain",
    "lang": "prolog",
    "page": "_pages/Tutorials/tutorial-prolog-swish.md",
-   "line": 120,
+   "line": 119,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/tutorial-prolog-swish",
    "error": null,
    "steps": 0,
@@ -7936,7 +7936,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-prolog-swish.md",
-   "line": 168,
+   "line": 167,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/tutorial-prolog-swish",
    "error": null,
    "steps": 800,
