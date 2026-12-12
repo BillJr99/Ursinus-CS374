@@ -1396,7 +1396,7 @@ The rules, as a specification:
 
 ### F.2: A curated set of the Ninety-Nine Prolog Problems
 
-Solve the following six problems from the classic [Ninety-Nine Prolog Problems](https://www.metalevel.at/prolog/99) list.  I chose them to span list recursion, structural recursion, arithmetic, logic, and constraint search:
+Solve the following six problems from the classic Ninety-Nine Prolog Problems (link no longer available) list.  I chose them to span list recursion, structural recursion, arithmetic, logic, and constraint search:
 
 **You write:** `logic.pl` - the clauses for all six problems; `logic_session.md` - one query per problem with its answers, and the P90 solution count.
 **You run:** each query in SWISH; for P90, `?- aggregate_all(count, queens(Qs), N).` counts the solutions for you, once you have seen a few of them one at a time with `;`.

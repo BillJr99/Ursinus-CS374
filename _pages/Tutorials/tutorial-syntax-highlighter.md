@@ -18,7 +18,7 @@ readings:
   - rtitle: "tree-sitter: Creating Parsers"
     rlink: "https://tree-sitter.github.io/tree-sitter/creating-parsers"
   - rtitle: "tree-sitter: Playground"
-    rlink: "https://tree-sitter.github.io/tree-sitter/playground"
+    rlink: "https://web.archive.org/web/20241223132358/https://tree-sitter.github.io/tree-sitter/playground"
   - rtitle: "VS Code: Syntax Highlight Guide"
     rlink: "https://code.visualstudio.com/api/language-extensions/syntax-highlight-guide"
 
@@ -90,7 +90,7 @@ tree-sitter generate
 echo 'let x = 2 + 3 * 4; print x;' | tree-sitter parse /dev/stdin
 ```
 
-You should see a parse tree.  Iterate in the [tree-sitter playground](https://tree-sitter.github.io/tree-sitter/playground); paste your grammar and type programs to watch the tree update live.
+You should see a parse tree.  Iterate in the [tree-sitter playground](https://web.archive.org/web/20241223132358/https://tree-sitter.github.io/tree-sitter/playground); paste your grammar and type programs to watch the tree update live.
 
 > **Reuse your EBNF:** your team already wrote a grammar with a precedence ladder.  Your tree-sitter `prec.left`/`prec.right` annotations mirror that ladder; this is the same knowledge in a new notation.
 
@@ -150,7 +150,7 @@ At Demo Day, open a sample program from your `examples/` folder in a real editor
 ## Reference
 
 - [tree-sitter: Creating Parsers](https://tree-sitter.github.io/tree-sitter/creating-parsers)
-- [tree-sitter Playground](https://tree-sitter.github.io/tree-sitter/playground)
+- [tree-sitter Playground](https://web.archive.org/web/20241223132358/https://tree-sitter.github.io/tree-sitter/playground)
 - [VS Code Syntax Highlight Guide](https://code.visualstudio.com/api/language-extensions/syntax-highlight-guide)
 - [VS Code: Programmatic Language Features (diagnostics)](https://code.visualstudio.com/api/language-extensions/programmatic-language-features)
 

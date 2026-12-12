@@ -471,7 +471,7 @@ These are the same exercises as the **Functional Programming with Scheme** assig
 ## Further Reading
 
 - [The Scheme Programming Language](https://www.scheme.com/tspl3/) (R. Kent Dybvig): the standard reference, and readable front to back
-- [Structure and Interpretation of Computer Programs](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pubs/6515/sicp.pdf) (Abelson and Sussman), Chapter 1: the functional core, in Scheme
+- [Structure and Interpretation of Computer Programs](https://sarabander.github.io/sicp/) (Abelson and Sussman), Chapter 1: the functional core, in Scheme
 - [Closures in Scheme](https://www.artificialworlds.net/presentations/scheme-03-closures/scheme-03-closures.html) (Andy Balaam): where `make-counter` comes from
 - [QuickSort in Scheme](https://riptutorial.com/scheme/example/10903/quicksort): eight lines, worth reading beside your own sorting code
 - [Implementing Python as Syntax Rules for Racket](https://github.com/pedropramos/PyonR/): what "one syntax rule" buys you, taken to its logical end

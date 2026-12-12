@@ -920,7 +920,7 @@ PLY uses the same LALR(1) algorithm as Bison, but expressed entirely in Python u
 
 ## Further Reading
 
-- PLY Documentation: https://www.dabeaz.com/ply/ply.html
+- PLY Documentation: https://web.archive.org/web/20261104215839/http://www.dabeaz.com/ply/ply.html
 - Flex Manual: https://westes.github.io/flex/manual/
 - Bison Manual: https://www.gnu.org/software/bison/manual/
 - This course's companion activity: [Parsing, Part 2]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-parsing2.md), where you implement the LALR family's tables and driver yourself
