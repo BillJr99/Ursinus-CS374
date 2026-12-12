@@ -748,7 +748,7 @@ If an optimizer replaces the first with the second (constant folding), how much 
 
 # Further Reading
 
-- *Structure and Interpretation of Computer Programs* (Abelson, Sussman): free online at https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pubs/6515/sicp.pdf; considered by many to be the finest programming languages textbook ever written; Chapters 1 and 3 are directly relevant to the first half of this course.
+- *Structure and Interpretation of Computer Programs* (Abelson, Sussman): free online at https://sarabander.github.io/sicp/; considered by many to be the finest programming languages textbook ever written; Chapters 1 and 3 are directly relevant to the first half of this course.
 
 - *Programming Languages: Application and Interpretation* (Shriram Krishnamurthi): the PLAI textbook used in this course; builds an interpreter incrementally, one language feature at a time, exactly as we will.
 

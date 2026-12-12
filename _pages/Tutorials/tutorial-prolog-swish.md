@@ -19,8 +19,7 @@ readings:
     rlink: "https://www.metalevel.at/prolog"
   - rtitle: "SWISH: SWI-Prolog in the Browser"
     rlink: "https://swish.swi-prolog.org/"
-  - rtitle: "The Ninety-Nine Prolog Problems"
-    rlink: "https://www.metalevel.at/prolog/99"
+  - rtitle: "The Ninety-Nine Prolog Problems (link no longer available)"
 
 tags:
   - logic-programming
@@ -95,7 +94,7 @@ Query `?- rev([1,2,3], R).` gives `R = [3,2,1]`.  Note there is no "return": `re
 
 ## Section 3: The curated Ninety-Nine problems
 
-This section works a deliberately small, representative slice of the classic [Ninety-Nine Prolog Problems](https://www.metalevel.at/prolog/99), chosen to span the paradigm:
+This section works a deliberately small, representative slice of the classic Ninety-Nine Prolog Problems (link no longer available), chosen to span the paradigm:
 
 | Problem | Relation | What it exercises |
 |---------|----------|-------------------|
@@ -406,7 +405,7 @@ Take 5-10 minutes individually to respond to the following prompt in your notebo
 **Implementations to Explore**
 
 - SWI-Prolog (https://www.swi-prolog.org/): the standard modern Prolog, with excellent documentation.
-- Tau Prolog (https://tau-prolog.org/): Prolog in the browser, good for experimentation.
+- Tau Prolog (http://tau-prolog.org/): Prolog in the browser, good for experimentation.
 - Python `pyswip`: calls SWI-Prolog from Python.
 
 ---
@@ -415,4 +414,4 @@ Take 5-10 minutes individually to respond to the following prompt in your notebo
 
 - [The Power of Prolog](https://www.metalevel.at/prolog): the modern, free, complete text (with videos).
 - [SWISH](https://swish.swi-prolog.org/): run and share Prolog in the browser.
-- [The Ninety-Nine Prolog Problems](https://www.metalevel.at/prolog/99), the full problem ladder if you want more than the curated six.
+- The Ninety-Nine Prolog Problems (link no longer available), the full problem ladder if you want more than the curated six.

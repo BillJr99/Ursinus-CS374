@@ -18,7 +18,7 @@ readings:
   - rtitle: "Python Packaging User Guide"
     rlink: "https://packaging.python.org/en/latest/"
   - rtitle: "npm Documentation: Creating a Package"
-    rlink: "https://docs.npmjs.com/creating-a-nodejs-package"
+    rlink: "https://docs.npmjs.com/about-packages-and-modules/"
   - rtitle: "GitHub Container Registry Documentation"
     rlink: "https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry"
 

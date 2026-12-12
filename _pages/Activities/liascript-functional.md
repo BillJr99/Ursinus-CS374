@@ -1646,7 +1646,7 @@ Answer these in your course notebook if you work through the metacircular evalua
 
 - **Runnable example archive**: [SchemeInterpreter.zip](https://www.billmongan.com/Ursinus-CS374-Fall2026/files/replit/SchemeInterpreter.zip): a complete reference implementation of this activity's evaluator.  Explore it after you have attempted the activity yourself.
 
-- **SICP Chapter 4**: Abelson & Sussman, *Structure and Interpretation of Computer Programs*, 2nd ed.  The original metacircular evaluator.  MIT Press open access: [https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pubs/6515/sicp.pdf](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pubs/6515/sicp.pdf)
+- **SICP Chapter 4**: Abelson & Sussman, *Structure and Interpretation of Computer Programs*, 2nd ed.  The original metacircular evaluator.  MIT Press open access: [https://sarabander.github.io/sicp/](https://sarabander.github.io/sicp/)
 
 - **"The Art of the Interpreter"**: Guy Steele & Gerald Sussman (1978).  The founding paper on meta-circular evaluation, environments, and the relationship between interpreters and compilers.  [MIT AI Memo 452.](https://dspace.mit.edu/handle/1721.1/6094)
 
@@ -1670,7 +1670,7 @@ Purity forbids a function from leaving traces on the world.  That makes it trust
 - **SICP Sections 1.1-1.3**: Abelson & Sussman: the functional core
 - **Python `functools` documentation**: `reduce`, `partial`, `lru_cache`
 - **Haskell Tour**: for seeing what pure FP looks like at full scale: https://www.haskell.org/tutorial/
-- **"Structure and Interpretation of Computer Programs"**: online at https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pubs/6515/sicp.pdf
+- **"Structure and Interpretation of Computer Programs"**: online at https://sarabander.github.io/sicp/
 - [Haskell Essentials](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/HaskellEssentials): the Haskell behind this unit, covering functions, pattern matching, algebraic data types, and higher-order style.
 - [Parser Combinators: Parsers as First-Class Values](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/ParserCombinators): parsers themselves as composable higher-order functions.
 - Monads (Maybe, List, IO), the monad laws, do-notation, thunks, and infinite streams: not covered in the course materials.  The [Coroutines and Generators tutorial](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/CoroutinesAndGenerators) covers lazy, pausable computation with generators in Python.
