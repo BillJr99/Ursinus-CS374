@@ -16,7 +16,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 This deck goes with the in-class [Lambda Calculus I](liascript-lambdacalculus1.md) slides.  Work through it after class, at your own pace: the step tracer and the other runnable models, then the quiz questions, the exercises, and practical lambdas in Python and JavaScript.  Attempt the exercises before the Lambda Calculus lab.
 
-# Part III: Runnable Models
+# Runnable Models
 
 ## Model 3: Beta Reduction Step Tracer
 
@@ -244,7 +244,7 @@ Expected output: without renaming you get a term whose free-variable set is empt
 
 ## Model 3b: Interactive Reduction Simulator
 
-> **Self-paced today.**  Models 3b, 4, and 5 are after-class work; see How Today Runs at the top of this page.
+> **Self-paced.**  Work through Models 3b, 4, and 5 on your own after class.
 
 > **Intuition**: This simulator uses Python dataclasses (`Var`, `Lam`, `App`) to represent the three syntactic forms as Python objects, so the structure of each expression is explicit and easy to inspect.  Use it to check your hand reductions from Model 2: build the same expression you reduced on the whiteboard, run `normalize`, and verify that the steps match.  Note that the `subst` function here does not implement full capture-avoiding renaming.  Compare it with Model 3 to see what is missing.
 

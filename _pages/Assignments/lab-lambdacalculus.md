@@ -5,7 +5,7 @@ title: "CS374: Principles of Programming Languages - Lab: Lambda Calculus"
 
 info:
   coursenum: CS374
-  purpose: "The lambda calculus has no booleans and no numbers, only functions. In this lab you show, by hand, that functions alone can make a decision and can count. That is the floor underneath every functional language we use this term."
+  purpose: "The lambda calculus has no booleans and no numbers, only functions. In this lab you show, by hand, that functions alone can make a decision and can count. Every functional language we use this term is built on this idea."
   tilt:
     task: "Alone or with a partner, fill in the AND and OR tables, build XOR from its truth table, and answer six short questions about SUCC and ADD. Multiplication is an optional challenge."
     criteria: "I look for correct tables, an XOR that passes all four rows, answers that point to a line of the reductions, and a single, clearly named and organized file turned in on time. The rubric below lists every item."

@@ -104,7 +104,7 @@ That is the entire grammar. There are no numbers, no booleans and no operators.
 
 <details><summary>Speaker notes</summary>
 
-In that Python expression, x and f are variables, lambda x: is the abstraction, and f(f(x)) is two nested applications. Next time we build booleans and numbers out of nothing but these three forms, so take a moment to let "that is all there is" sink in.
+In that Python expression, x and f are variables, lambda x: is the abstraction, and f(f(x)) is two nested applications. Next time we build booleans and numbers out of nothing but these three forms.
 
 </details>
 

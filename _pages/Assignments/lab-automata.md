@@ -110,7 +110,7 @@ On `x1`, the machine moves from `q0` to `q1` on `x` and loops on `1`, so it acce
 
 **You write (on paper, then in `writeup.md` under the same `## Part 0` heading):** a partial subset-construction table and one accepted string.  No code.
 
-The subset construction makes one DFA state for each set of NFA states the machine could be in at once.  [The class notes work a small example](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#16).  You trace it in full in Part 3, so a short first pass now pays off twice.
+The subset construction makes one DFA state for each set of NFA states the machine could be in at once.  [The class notes work a small example](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#16).  You trace it in full in Part 3, so a short first pass now makes Part 3 easier.
 
 Use this NFA over `{a, b}`.  It accepts strings whose second-to-last symbol is `a`.  It starts in `q0`, accepts in `q2`, and has no ε-moves.  On each `a`, `q0` may guess that this is the second-to-last symbol:
 
