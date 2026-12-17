@@ -229,6 +229,8 @@ schedule:
   - rtitle: "Allison, Ch. 1: Introduction, Formal Languages and Finite State Machines"
   - rtitle: "Course overview"
     rlink: "https://www.billmongan.com/Ursinus-CS374-Overview"
+  - rtitle: "Working in the Terminal (LiaScript activity)"
+    rlink: "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-Exercises/main/Terminal/liascript-terminal.md"
 - week: "0"
   date: "1"
   title: "Programming Paradigms, Evaluating Languages, and Introduction to Functional Programming"
