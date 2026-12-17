@@ -100,10 +100,10 @@ info:
       proficient: "The starter file's headings, tables and question numbers are kept, and every answer sits under its own question."
     - weight: 2
       description: "Properly named"
-      preemerging: "The file name gives no clue what it is, such as IMG_2041.jpg or Document1."
-      beginning: "The file is named for the course or the lab, but not in the required form."
-      progressing: "The file is named almost right, such as Reductions final.md."
-      proficient: "The file is named reductions.md, or reductions.pdf for a paper copy."
+      preemerging: "The file name gives no clue what it holds, such as IMG_2041.jpg or Document1."
+      beginning: "The file has a name of your own instead of the one this page gives."
+      progressing: "The file almost matches the name this page gives, such as Reductions final.md."
+      proficient: "The file uses the name this page gives: reductions.md, or reductions.pdf for a paper copy."
     - weight: 2
       description: "Reflection"
       preemerging: "No reflection."
