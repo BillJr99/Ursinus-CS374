@@ -27,7 +27,7 @@
 
 - [ ] Make the project more defined and project-based, and more practical for groups to execute: clearer coordination (who does what, by when) and a focus on group accountability.
 
-- [ ] Simplify the Overview assignment and streamline its software setup. Leave the Warmup syllabus survey assignment unchanged.
+- [ ] Simplify the Overview assignment and streamline its software setup.
 
 - [ ] Refine the rubrics and the assignment steps: make each rubric row match what the assignment steps ask students to do, and make each step concrete enough to check.
 
@@ -45,8 +45,6 @@
 
 - [ ] Add a bit more Prolog at the beginning of the course, so logic programming appears alongside the other paradigms in the opening weeks. (added 2026-11-16)
 
-- [ ] Have students submit any warmup survey in Canvas. This supersedes the earlier instruction to leave the warmup survey unchanged; the Overview assignment TODO is unaffected.
-- [ ] Include an updated syllabus quiz based on the current syllabus.
 - [ ] Develop POGIL activities for course topics, starting with canonical LR(1) parsing.
 - [ ] Expire assignments automatically when the late penalty would bring the score to zero or on the last class day, whichever comes first: update the code/ scripts (Canvas deploy, syllabus tooling) and the course skills that set due and lock dates, and install the updated skills wherever they are used.
 - [ ] Consider making the number of on-time submissions and attendance graded Gradebook elements (for example, Canvas assignment groups or columns that count toward the final grade), and update the syllabus grading section and the code/ scripts that build the Gradebook to match.
