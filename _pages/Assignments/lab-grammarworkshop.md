@@ -110,7 +110,7 @@ Every later step that says "an `ebnf` block" or "a `text` block" means a block i
 
 ## Worked Example: One Derivation and Its Parse Tree
 
-The [worked derivation slide](https://liascript.github.io/course/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-derivationsambiguity.md#6) derives `2 + 3 * 4` on a three-production grammar and draws its tree, one rule per line, and it explains the two notations for repetition: `( X )*` and `{ X }` mean the same thing, as do `( X )?` and `[ X ]`, and you may use either in `grammar.md`.  When you apply a production with a repeated group, decide how many times the group repeats and write every copy in that one step, citing the production and the count.
+The [worked derivation slide](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-derivationsambiguity.md#6) derives `2 + 3 * 4` on a three-production grammar and draws its tree, one rule per line, and it explains the two notations for repetition: `( X )*` and `{ X }` mean the same thing, as do `( X )?` and `[ X ]`, and you may use either in `grammar.md`.  When you apply a production with a repeated group, decide how many times the group repeats and write every copy in that one step, citing the production and the count.
 
 Make one derivation of your own on this grammar, smaller than the one you'll write, so the mechanics are settled before the real work.
 

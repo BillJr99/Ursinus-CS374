@@ -85,7 +85,7 @@ There is nothing to install and nothing to run for this lab.  You need:
 
 ### The EBNF Shortcuts We Use
 
-Every grammar in this course uses one notation: `::=`, `<name>`, `"x"`, `|`, `{ X }` for zero or more, `[ X ]` for optional, and `( X | Y )` for grouping.  The [EBNF Shortcuts slide](https://liascript.github.io/course/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-syntaxbnf.md#14) defines each one with an example.  **Use the bracket style for everything you write here.**  Every nonterminal that appears on a right side needs its own production.  The [BNF/EBNF Tester]({{ site.baseurl }}/Tools/BNFTester) reads this notation, and it can check your grammar.
+Every grammar in this course uses one notation: `::=`, `<name>`, `"x"`, `|`, `{ X }` for zero or more, `[ X ]` for optional, and `( X | Y )` for grouping.  The [EBNF Shortcuts slide](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-syntaxbnf.md#14) defines each one with an example.  **Use the bracket style for everything you write here.**  Every nonterminal that appears on a right side needs its own production.  The [BNF/EBNF Tester]({{ site.baseurl }}/Tools/BNFTester) reads this notation, and it can check your grammar.
 
 ---
 

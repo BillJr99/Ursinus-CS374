@@ -113,7 +113,7 @@ print({frozen: "a set as a dictionary key"}[frozenset({"b", "a"})])
 > a set as a dictionary key
 > ```
 
-A set can print its items in any order, so wrap it in `sorted` when you want the same output every time.  A regular set can't go inside another set or serve as a dictionary key, because it could change after Python filed it away, and a `frozenset` can.  The second Finite Automata activity has [more worked examples of `set` and `frozenset`](https://liascript.github.io/course/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#11).
+A set can print its items in any order, so wrap it in `sorted` when you want the same output every time.  A regular set can't go inside another set or serve as a dictionary key, because it could change after Python filed it away, and a `frozenset` can.  The second Finite Automata activity has [more worked examples of `set` and `frozenset`](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#11).
 
 ## Strings and f-strings
 

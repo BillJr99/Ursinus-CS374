@@ -46,12 +46,9 @@
 - [ ] Add a bit more Prolog at the beginning of the course, so logic programming appears alongside the other paradigms in the opening weeks. (added 2026-11-16)
 
 - [ ] Develop POGIL activities for course topics, starting with canonical LR(1) parsing.
-- [ ] Expire assignments automatically when the late penalty would bring the score to zero or on the last class day, whichever comes first: update the code/ scripts (Canvas deploy, syllabus tooling) and the course skills that set due and lock dates, and install the updated skills wherever they are used.
 - [ ] Consider making the number of on-time submissions and attendance graded Gradebook elements (for example, Canvas assignment groups or columns that count toward the final grade), and update the syllabus grading section and the code/ scripts that build the Gradebook to match.
 - [ ] Break up assignment and project deliverables into smaller pieces, each with its own deadline, so students submit and get feedback on each piece in turn. (added 2026-11-29)
-- [ ] Add an interactive shell tutorial. (added 2026-11-25)
 
-- [ ] Have teams establish themselves up front, and write a script that forms those groups. (added 2026-11-29)
 - [ ] Increase the lecture material on NFA epsilon closure and state sets (computing the epsilon closure of a set of states, and tracking the set of current states as the NFA reads input), in support of the Finite Automata Simulators lab. (added 2026-11-29)
 
 - [ ] Organize and streamline the project process and team organization (added 2026-12-02). Things to tackle:
@@ -62,8 +59,6 @@
   - **Project page and rubric consolidation:** one project page and one rubric, with the Demo Day Guide, sprint pages and self-check rows pointing to it instead of repeating it.
   - **Duplicated or conflicting instructions to reconcile (pointers only):** `_pages/Projects/proj-teamlanguage.md` (team of three; step 6 "Draw lots"; the presentation-order checklist row), `_pages/syllabus.md` (Demo Day row and the grade-categories note: seven teams, nine minutes each, final exam period), and the OneNote Class Agendas for the project sessions.
 - [ ] Condense the course material and align it with the assignments: make class notes and tutorials concise and cohesive, put each example where students need it for an assignment, and replace repeated explanations with links. (added 2026-12-02)
-- [ ] Canvas availability windows (Ursinus Boilerplate Code's Canvas deploy and any other assignment-creating scripts): unlock each assignment on its syllabus hand-out date instead of the term start, and lock it N days after its due date, where N = ceil(100 / late penalty percent per day) from the syllabus (10% per day gives 10 days). Inline updates and syncs move unlock_at and lock_at whenever the hand-out or due date changes.
 - [ ] Make the LiaScript decks flow more like the teaching briefs (the order and pacing used in class), and move the other material into tutorials linked from the decks; add a speaker view in LiaScript if it supports one. (added 2026-12-07)
-- [ ] Use my LiaScript renderer (http://www.billmongan.com/LiaScript/, the BillJr99/LiaScript fork) instead of the stock https://liascript.github.io/course/ renderer for every deck link. (added 2026-12-07)
 
 - [ ] Assignments: add a first-draft due date before each final due date. Grade the first draft all-or-nothing on submission, with heavy written feedback. Grade the final draft partly on how well the student incorporated that feedback and reflected on it, including a short reflection on the changes.

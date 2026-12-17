@@ -73,16 +73,16 @@ In this lab you write two programs that run finite automata: a DFA simulator and
 The class notes cover every idea this lab uses, with a worked example of each.  Read these before Part 0, and come back when a step points to one:
 
 - [Python for Language Work]({{ site.baseurl }}/Tutorials/PythonForLanguageWork): dictionaries, sets, f-strings, JSON, classes, and exceptions, if you have not used them
-- [What a DFA is, and how to trace one](https://liascript.github.io/course/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata.md#5)
-- [A DFA as JSON, and in Python](https://liascript.github.io/course/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata.md#15)
-- [Designing a DFA by asking what it must remember](https://liascript.github.io/course/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata.md#17), with [a worked machine](https://liascript.github.io/course/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata.md#18)
-- [What an NFA is](https://liascript.github.io/course/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#3)
-- [Reading an NFA's transitions](https://liascript.github.io/course/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#10)
-- [Python's `set` and `frozenset`](https://liascript.github.io/course/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#11)
-- [One step of an NFA: move, then close](https://liascript.github.io/course/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#12)
-- [The ε-closure](https://liascript.github.io/course/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#17)
-- [The subset construction](https://liascript.github.io/course/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#16), and [with ε-moves and a dead state](https://liascript.github.io/course/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#18)
-- [Thompson's construction](https://liascript.github.io/course/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#27)
+- [What a DFA is, and how to trace one](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata.md#5)
+- [A DFA as JSON, and in Python](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata.md#15)
+- [Designing a DFA by asking what it must remember](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata.md#17), with [a worked machine](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata.md#18)
+- [What an NFA is](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#3)
+- [Reading an NFA's transitions](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#10)
+- [Python's `set` and `frozenset`](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#11)
+- [One step of an NFA: move, then close](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#12)
+- [The ε-closure](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#17)
+- [The subset construction](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#16), and [with ε-moves and a dead state](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#18)
+- [Thompson's construction](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#27)
 
 ---
 
@@ -110,7 +110,7 @@ On `x1`, the machine moves from `q0` to `q1` on `x` and loops on `1`, so it acce
 
 **You write (on paper, then in `writeup.md` under the same `## Part 0` heading):** a partial subset-construction table and one accepted string.  No code.
 
-The subset construction makes one DFA state for each set of NFA states the machine could be in at once.  [The class notes work a small example](https://liascript.github.io/course/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#16).  You trace it in full in Part 3, so a short first pass now pays off twice.
+The subset construction makes one DFA state for each set of NFA states the machine could be in at once.  [The class notes work a small example](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#16).  You trace it in full in Part 3, so a short first pass now pays off twice.
 
 Use this NFA over `{a, b}`.  It accepts strings whose second-to-last symbol is `a`.  It starts in `q0`, accepts in `q2`, and has no ε-moves.  On each `a`, `q0` may guess that this is the second-to-last symbol:
 
@@ -218,7 +218,7 @@ Each arrow in the diagram is one entry in `delta`.  The `1` arrow from `even` to
 
 #### Before You Code: How a DFA Lives in Python
 
-When `json.load` reads the file above, each JSON object becomes a Python dictionary, so finding the next state takes two lookups: `delta[state]` picks the row for the current state, and `[symbol]` picks the arrow.  Together, `delta["even"]["1"]` is `'odd'`.  The class notes [walk through this with code you can run](https://liascript.github.io/course/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata.md#15).
+When `json.load` reads the file above, each JSON object becomes a Python dictionary, so finding the next state takes two lookups: `delta[state]` picks the row for the current state, and `[symbol]` picks the arrow.  Together, `delta["even"]["1"]` is `'odd'`.  The class notes [walk through this with code you can run](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata.md#15).
 
 Start with this one machine, not with the full simulator.  The smallest program that runs it is about ten lines long, and you write it now in its own file, `dfa_core.py`.  Every later step builds on the same idea, so you see it work in its simplest form first.
 
@@ -645,7 +645,7 @@ python3 simulator.py machines/even_ones.json 0120
 
 ### Step 1.4: Design the Ends-in-ab DFA
 
-To design a DFA, decide what each state must remember.  For this language the question is short: how much of the suffix `ab` has the machine just seen?  The parity machine shows the method.  Each of its two states stands for one fact about the input so far ("even number of 1s" or "odd"), and each arrow says how one more symbol changes that fact.  Do the same here, with one state for each answer to "how much of `ab` have I just seen?"  Every state needs an arrow on both `a` and `b`.  [The class notes build the mirror image, ends in `ba`, with the subset construction](https://liascript.github.io/course/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#16), if you want to check your approach after you design yours.
+To design a DFA, decide what each state must remember.  For this language the question is short: how much of the suffix `ab` has the machine just seen?  The parity machine shows the method.  Each of its two states stands for one fact about the input so far ("even number of 1s" or "odd"), and each arrow says how one more symbol changes that fact.  Do the same here, with one state for each answer to "how much of `ab` have I just seen?"  Every state needs an arrow on both `a` and `b`.  [The class notes build the mirror image, ends in `ba`, with the subset construction](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#16), if you want to check your approach after you design yours.
 
 > **Do this.**
 > 1. Design a DFA for **Ends in ab**: strings over `{a, b}` that end with the suffix `ab`.
@@ -711,7 +711,7 @@ Here is part of an NFA as a diagram and then as JSON.  The fragment does not say
 
 The `a` arrows out of `q0` go two ways, so `"q0,a"` lists two targets.  That is the nondeterminism.  Pairs with no arrow, such as `q1` on `a` or `q2` on anything, have no key.  Read transitions with `machine["delta"].get(key, [])`, so a missing key means "no moves" and does not raise a `KeyError`.
 
-Before you write any NFA code, encode an NFA whose behavior you already know, so you have something to test against.  This one accepts strings over `{a, b}` that end in `ab`, and [the class notes trace `aab` through it](https://liascript.github.io/course/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#12).  Step 2.2 checks your `run_nfa` against that trace.
+Before you write any NFA code, encode an NFA whose behavior you already know, so you have something to test against.  This one accepts strings over `{a, b}` that end in `ab`, and [the class notes trace `aab` through it](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#12).  Step 2.2 checks your `run_nfa` against that trace.
 
 ![NFA for strings that end in ab. States q0, q1, and q2; q0 is the start state and q2 is the only accepting state. q0 loops to itself on a or b, q0 goes to q1 on a, and q1 goes to q2 on b.]({{ site.baseurl }}/files/dotty/example_nfa_ends_in_ab.svg)
 
@@ -745,20 +745,20 @@ Before you write any NFA code, encode an NFA whose behavior you already know, so
 
 #### Before You Code: Keys and Sets
 
-In the NFA format, `"q0,a": ["q0", "q1"]` reads as "from state `q0`, reading `a`, the machine can go to `q0` or to `q1`."  The key holds the state and the symbol in one string, and the value lists every arrow with that label.  A pair with no arrow has no key, so read with `delta.get(key, [])`.  The class notes [read a whole NFA this way](https://liascript.github.io/course/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#10).
+In the NFA format, `"q0,a": ["q0", "q1"]` reads as "from state `q0`, reading `a`, the machine can go to `q0` or to `q1`."  The key holds the state and the symbol in one string, and the value lists every arrow with that label.  A pair with no arrow has no key, so read with `delta.get(key, [])`.  The class notes [read a whole NFA this way](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#10).
 
-The machine is in a set of states, so you use a Python `set`: `moved = set()` starts one, `moved.update(targets)` adds every item of a list, `"q2" in active` tests membership, and `sorted(active)` prints it in a fixed order.  A `frozenset` is a set that cannot change, which is what `eps_closure` returns.  The class notes [show each of these with examples](https://liascript.github.io/course/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#11).
+The machine is in a set of states, so you use a Python `set`: `moved = set()` starts one, `moved.update(targets)` adds every item of a list, `"q2" in active` tests membership, and `sorted(active)` prints it in a fixed order.  A `frozenset` is a set that cannot change, which is what `eps_closure` returns.  The class notes [show each of these with examples](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#11).
 
 ### Step 2.2: Write `run_nfa` Without ε-Moves
 
-Get the set of states working first, on a machine with no ε-moves.  The "ends in `ab`" NFA is that machine, and [the class notes already trace `aab` through it](https://liascript.github.io/course/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#12).  Step 2.3 then adds ε-moves by changing two lines.
+Get the set of states working first, on a machine with no ε-moves.  The "ends in `ab`" NFA is that machine, and [the class notes already trace `aab` through it](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#12).  Step 2.3 then adds ε-moves by changing two lines.
 
 **You write:** `nfa_move` and a first version of `run_nfa` in `simulator.py`, below `run_dfa` and above `main`.
 **You run:** the commands after each sub-step.
 
 #### Step 2.2.1: One move, and why it is a union
 
-Each state in the active set is a guess that might be right, and the machine does not know which one.  So on the next symbol, every active state moves, and the next active set keeps everything any of them can reach.  Collecting those results is [the union in the class notes' rule](https://liascript.github.io/course/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#12).  Here is the active set `{q0, q1}` reading `b`:
+Each state in the active set is a guess that might be right, and the machine does not know which one.  So on the next symbol, every active state moves, and the next active set keeps everything any of them can reach.  Collecting those results is [the union in the class notes' rule](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#12).  Here is the active set `{q0, q1}` reading `b`:
 
 ```text
 active state     lookup                 targets
@@ -849,7 +849,7 @@ python3 simulator.py machines/ends_in_ab_nfa.json ""
 
 ### Step 2.3: Add ε-Moves
 
-An ε-move reads no input, so your `run_nfa` never takes one.  Here is a machine that shows the problem.  It is [`ab?` from the class notes](https://liascript.github.io/course/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#12): an `a`, optionally followed by a `b`.
+An ε-move reads no input, so your `run_nfa` never takes one.  Here is a machine that shows the problem.  It is [`ab?` from the class notes](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#12): an `a`, optionally followed by a `b`.
 
 ```text
 q0 --a--> q1 --b--> q2 (accepts)
@@ -966,7 +966,7 @@ python3 -c "import simulator as s; m = s.load_machine('machines/ab_optional.json
 
 #### Step 2.3.2: Close after each move, and at the start
 
-The machine can take free moves at any time, so the active set must always include them.  That gives two places to close, [the *move, then ε-close* rule](https://liascript.github.io/course/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#12).  Make one change at a time, and watch what each one fixes.
+The machine can take free moves at any time, so the active set must always include them.  That gives two places to close, [the *move, then ε-close* rule](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#12).  Make one change at a time, and watch what each one fixes.
 
 *Close after each move.*  In the loop of `run_nfa`, change the move line so that `active` becomes the `eps_closure` of what `nfa_move` returns.
 
