@@ -33,8 +33,6 @@
 
 - [ ] Add an ungraded interview with each student (a short one-on-one conversation about their work and progress).
 
-- [ ] Add a grading component tied to on-time submissions.
-
 - [ ] Add more on typing: type systems beyond the current Type Systems session (for example static and dynamic typing, type inference, and gradual typing), with examples students can run. (added 2026-11-16)
 
 - [ ] Add advanced memory management and dynamic pointers: manual allocation and deallocation, pointers and references, dangling pointers and leaks, and how garbage collection and ownership each answer those problems. (added 2026-11-16)
@@ -46,7 +44,6 @@
 - [ ] Add a bit more Prolog at the beginning of the course, so logic programming appears alongside the other paradigms in the opening weeks. (added 2026-11-16)
 
 - [ ] Develop POGIL activities for course topics, starting with canonical LR(1) parsing.
-- [ ] Consider making the number of on-time submissions and attendance graded Gradebook elements (for example, Canvas assignment groups or columns that count toward the final grade), and update the syllabus grading section and the code/ scripts that build the Gradebook to match.
 - [ ] Break up assignment and project deliverables into smaller pieces, each with its own deadline, so students submit and get feedback on each piece in turn. (added 2026-11-29)
 
 - [ ] Increase the lecture material on NFA epsilon closure and state sets (computing the epsilon closure of a set of states, and tracking the set of current states as the NFA reads input), in support of the Finite Automata Simulators lab. (added 2026-11-29)
