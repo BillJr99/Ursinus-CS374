@@ -176,13 +176,13 @@ goals:
 
 grade_breakdown:
 - category: "Programming Assignments"
-  weight: "27%"
+  weight: "30%"
 - category: "Labs"
-  weight: "27%"
+  weight: "25%"
 - category: "Team Language Project"
-  weight: "27%"
+  weight: "25%"
 - category: "Class Activities and Participation"
-  weight: "9%"
+  weight: "10%"
 - category: "On-Time Submissions"
   weight: "10%"
 
