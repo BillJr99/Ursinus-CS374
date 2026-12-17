@@ -395,6 +395,9 @@ schedule:
     dlink: "Assignments/Automata"
     points: "15"
     rubricpath: "_pages/Assignments/lab-automata.md"
+  - dtitle: "Participation: One-on-One Interview"
+    dlink: "Assignments/Interview"
+    points: 0
   readings:
   - rtitle: "Tutorial: Parser Combinators (Parsers as First-Class Values)"
     rlink: "Tutorials/ParserCombinators"

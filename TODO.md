@@ -31,8 +31,6 @@
 
 - [ ] Refine the rubrics and the assignment steps: make each rubric row match what the assignment steps ask students to do, and make each step concrete enough to check.
 
-- [ ] Add an ungraded interview with each student (a short one-on-one conversation about their work and progress).
-
 - [ ] Add more on typing: type systems beyond the current Type Systems session (for example static and dynamic typing, type inference, and gradual typing), with examples students can run. (added 2026-11-16)
 
 - [ ] Add advanced memory management and dynamic pointers: manual allocation and deallocation, pointers and references, dangling pointers and leaks, and how garbage collection and ownership each answer those problems. (added 2026-11-16)
