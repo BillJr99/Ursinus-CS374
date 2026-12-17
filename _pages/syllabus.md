@@ -501,6 +501,9 @@ schedule:
     points: "28"
     rubricpath: "_pages/Projects/proj-teamlanguage.md"
   readings:
+  - rtitle: "Lambda Calculus I: Practice and Going Further (after class)"
+    rlink: "Activities/liascript-lambdacalculus1-practice.md"
+    liapage: true
   - rtitle: "Allison, Ch. 8: Turing Machines and the Church-Turing Thesis"
   - rtitle: "Gabriel Lebec, Lambda Calculus: Fundamentals of Lambda Calculus and Functional Programming in JavaScript"
     rlink: "https://www.youtube.com/watch?v=3VQ382QG-y4"
