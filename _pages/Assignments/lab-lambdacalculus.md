@@ -8,30 +8,108 @@ info:
   purpose: "The lambda calculus has no booleans and no numbers, only functions. In this lab you show, by hand, that functions alone can make a decision and can count. That is the floor underneath every functional language we use this term."
   tilt:
     task: "Alone or with a partner, fill in the AND and OR tables, build XOR from its truth table, and answer six short questions about SUCC and ADD. Multiplication is an optional challenge."
-    criteria: "I look for correct tables, an XOR that passes all four rows, and answers that point to a line of the reductions. The rubric below has the details."
+    criteria: "I look for correct tables, an XOR that passes all four rows, answers that point to a line of the reductions, and a single, clearly named and organized file turned in on time. The rubric below lists every item."
   points: 15
   goals:
     - To show how Church booleans compute AND, OR and XOR by picking one of their two arguments
     - To follow reductions of SUCC and ADD on Church numerals and explain why they count correctly
   rubric:
-    - weight: 30
-      description: "AND and OR (Goal 1)"
-      preemerging: "Neither table is filled in."
-      beginning: "One table is filled in, or several rows give the wrong result or the wrong picked argument."
-      progressing: "Both tables are filled in with at most one wrong row, or the picked-argument column is missing."
-      proficient: "Every row of both tables shows the term after substitution, which argument the first boolean picks, and the correct result."
-    - weight: 30
-      description: "XOR (Goal 1)"
+    - weight: 12
+      description: "Part 1: AND table (Goal 1)"
+      preemerging: "The AND table is blank or has only the worked row."
+      beginning: "Two or more rows give the wrong result, or rows give a result with no term after substitution."
+      progressing: "All four rows are filled in, with one wrong entry, or the picked-argument column is missing on some rows."
+      proficient: "All four rows show the term after substitution, name which argument the first boolean picks, and give the correct result."
+    - weight: 12
+      description: "Part 1: OR table (Goal 1)"
+      preemerging: "The OR table is blank or has only the worked row."
+      beginning: "Two or more rows give the wrong result, or rows give a result with no term after substitution."
+      progressing: "All four rows are filled in, with one wrong entry, or the picked-argument column is missing on some rows."
+      proficient: "All four rows show the term after substitution, name which argument the first boolean picks, and give the correct result."
+    - weight: 12
+      description: "Part 2: XOR formula (Goal 1)"
       preemerging: "No formula is written."
-      beginning: "A formula is written, but it fails more than one row of the truth table."
-      progressing: "The formula is correct, but not all four rows are checked, or one checked row is wrong."
-      proficient: "The formula is correct, and all four rows are checked against the truth table."
-    - weight: 40
-      description: "SUCC and ADD (Goal 2)"
-      preemerging: "The questions are not answered."
-      beginning: "The questions are answered, but the answers do not refer to the reductions."
-      progressing: "Most answers are correct and point to a line of the walkthrough, with at most one error."
-      proficient: "Every answer is correct and points to a line of the walkthrough, and SUCC ZERO and ADD TWO ONE are worked out to their numerals."
+      beginning: "A formula is written, but it fails two or more rows of the truth table."
+      progressing: "The formula fails one row, or it is correct but uses something other than p, q, NOT, TRUE and FALSE."
+      proficient: "XOR = λp.λq. p ___ ___ is filled in with a formula that is correct on all four rows."
+    - weight: 8
+      description: "Part 2: XOR checked against the truth table (Goal 1)"
+      preemerging: "No rows are checked."
+      beginning: "One or two rows are checked."
+      progressing: "All four rows are checked, but one check is wrong or skips the term after substitution."
+      proficient: "All four rows show the term after substitution and the result, and each one is marked as matching the truth table."
+    - weight: 10
+      description: "Part 3: SUCC questions 1 and 2 (Goal 2)"
+      preemerging: "Neither question is answered."
+      beginning: "One question is answered, or the answers are guesses that do not refer to the walkthrough."
+      progressing: "Both are answered, with one error, such as naming the wrong copy of f as the new one."
+      proficient: "Question 1 names which f came from SUCC and which from ONE, and question 2 explains in words what n f x means and why SUCC needs it."
+    - weight: 6
+      description: "Part 3: SUCC ZERO worked out (Goal 2)"
+      preemerging: "SUCC ZERO is not attempted."
+      beginning: "An answer is given with no steps, or the steps stop before a numeral."
+      progressing: "Each step is shown, with one substitution error, or the final numeral is not named."
+      proficient: "SUCC ZERO is reduced one line at a time to λf.λx. f x, and the result is named as ONE."
+    - weight: 10
+      description: "Part 3: ADD questions 4 and 6 (Goal 2)"
+      preemerging: "Neither question is answered."
+      beginning: "One question is answered, or the answers do not refer to what the numerals do to f."
+      progressing: "Both are answered, with one error or a missing reason."
+      proficient: "Question 4 says what the outer ONE's x becomes at line 3 and why that adds the counts, and question 6 explains from the copies of f why ADD ONE TWO gives the same numeral."
+    - weight: 6
+      description: "Part 3: ADD TWO ONE worked out (Goal 2)"
+      preemerging: "ADD TWO ONE is not attempted."
+      beginning: "An answer is given with no steps, or the steps stop before a numeral."
+      progressing: "Each step is shown, with one substitution error, or the count of f is not stated."
+      proficient: "ADD TWO ONE is reduced one line at a time to λf.λx. f (f (f x)), and the answer says it has three copies of f."
+    - weight: 6
+      description: "Part 3: Answers point to the walkthrough"
+      preemerging: "No answer names a line of a walkthrough."
+      beginning: "One or two answers name a line."
+      progressing: "Most answers name a line, but one names a line that does not show the claim."
+      proficient: "Every answer in Part 3 names the walkthrough line that shows it."
+    - weight: 3
+      description: "On time"
+      preemerging: "Not submitted before the lab locks (10 days after the due date)."
+      beginning: "Submitted two or more days late, before the lab locks."
+      progressing: "Submitted up to one day late."
+      proficient: "Submitted on Canvas by 11:59 PM Eastern on the due date."
+    - weight: 3
+      description: "Documented"
+      preemerging: "No names appear on the submission."
+      beginning: "Your name appears, but a partner is missing, or it is unclear who did the work."
+      progressing: "Both names appear, but not at the top, or the reflection does not say what AI tools were used."
+      proficient: "Your name, and your partner's if you worked as a pair, is on the first line, and the reflection says what AI tools you used and how (or that you used none)."
+    - weight: 3
+      description: "All required files included"
+      preemerging: "Nothing is uploaded, or the upload is not the lab."
+      beginning: "The file is uploaded, but whole parts (1, 2 or 3) are missing from it."
+      progressing: "All three graded parts are there, but the reflection is missing."
+      proficient: "One file holds Parts 1 through 3 and the reflection (Part 4 is optional)."
+    - weight: 2
+      description: "Nothing extraneous"
+      preemerging: "The submission is a folder or zip of unrelated files."
+      beginning: "Extra files are uploaded alongside the lab, such as drafts or screenshots of the slides."
+      progressing: "Only the lab is uploaded, but it still contains leftover notes or crossed-out attempts that make it hard to tell which answer counts."
+      proficient: "Only the lab file is uploaded, and each blank has one clear final answer."
+    - weight: 3
+      description: "Well organized"
+      preemerging: "Answers are not tied to any part or question."
+      beginning: "Answers are out of order, or several are hard to match to a question."
+      progressing: "Answers follow the starter file, but one or two tables or questions are out of place or unlabeled."
+      proficient: "The starter file's headings, tables and question numbers are kept, and every answer sits under its own question."
+    - weight: 2
+      description: "Properly named"
+      preemerging: "The file name gives no clue what it is, such as IMG_2041.jpg or Document1."
+      beginning: "The file is named for the course or the lab, but not in the required form."
+      progressing: "The file is named almost right, such as Reductions final.md."
+      proficient: "The file is named reductions.md, or reductions.pdf for a paper copy."
+    - weight: 2
+      description: "Reflection"
+      preemerging: "No reflection."
+      beginning: "The reflection is a single word or does not answer either question."
+      progressing: "The reflection answers one of the two questions."
+      proficient: "One or two sentences say which surprised you more and what AI tools you used and how."
   readings:
     - rtitle: "Lambda Calculus I Activity"
       rlink: "Activities/liascript-lambdacalculus1.md"
@@ -146,11 +224,18 @@ Multiplying is repeated repeating. `m` times `n` means: do "apply `f`, `n` times
 
 ## What to Turn In
 
-Submit `reductions.md`, or a PDF of your paper copy, on Canvas. Put your name at the top, and your partner's name if you worked as a pair (both partners submit). Parts 1 through 3 are graded. Part 4 earns no points whether or not you include it.
+Upload one file to Canvas:
+
+- `reductions.md`, the starter file with every blank filled in, or `reductions.pdf`, a scan or photo of your paper copy saved as one PDF.
+- Put your name on the first line, and your partner's name if you worked as a pair. Both partners submit the same file.
+- Keep the starter file's headings, tables and question numbers, and leave one clear final answer in each blank.
+- Upload only that one file: no drafts, extra screenshots or zip files.
+
+Parts 1 through 3 and the reflection are graded. Part 4 earns no points whether or not you include it.
 
 ## How It Is Graded
 
-The rubric at the bottom of this page has one row for each graded part. Parts 1 and 2 are worth 30% each, and Part 3 is worth 40%.
+The rubric at the bottom of this page is a checklist of everything I look for. It has one row for each table, formula and question in Parts 1 through 3, and one row each for turning the work in on time, putting your names and AI use on it, including everything, leaving out anything extra, keeping it organized, and naming the file correctly. Read the Proficient column before you submit: if your work matches every entry there, you have full credit.
 
 ## Self-Check
 
