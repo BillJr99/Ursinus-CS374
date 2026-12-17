@@ -3,7 +3,7 @@
 - [ ] Break things down into smaller, more frequent deliverables
 - [ ] Slow down the Scheme and functional programming unit by about two class days, and shift the later sessions and deliverable dates to match
 - [ ] Add functional programming exercises in Python to the Scheme assignment (map, filter, and reduce, lambdas, closures, and recursion written in Python alongside the Scheme versions) so students see the paradigm carry across languages
-- [ ] Improve student accountability through firm deliverable schedules and clearer late policies: publish a deliverable calendar students can plan against, state the late penalty and any grace or extension mechanism in plain terms up front, and apply it consistently. (added 2026-10-22)
+- [ ] Improve student accountability through firm deliverable schedules: publish a deliverable calendar students can plan against. (added 2026-10-22)
 
 - [ ] Simplify the language across the course so each page is concise and easy to scan:
   - **Syllabus table:** shorten the wording in the schedule table (titles, reading entries, and deliverable descriptions) to the minimum a student needs; move any longer explanation to the linked page instead of the table.
@@ -67,7 +67,5 @@
 - [ ] Canvas availability windows (Ursinus Boilerplate Code's Canvas deploy and any other assignment-creating scripts): unlock each assignment on its syllabus hand-out date instead of the term start, and lock it N days after its due date, where N = ceil(100 / late penalty percent per day) from the syllabus (10% per day gives 10 days). Inline updates and syncs move unlock_at and lock_at whenever the hand-out or due date changes.
 - [ ] Make the LiaScript decks flow more like the teaching briefs (the order and pacing used in class), and move the other material into tutorials linked from the decks; add a speaker view in LiaScript if it supports one. (added 2026-12-07)
 - [ ] Use my LiaScript renderer (http://www.billmongan.com/LiaScript/, the BillJr99/LiaScript fork) instead of the stock https://liascript.github.io/course/ renderer for every deck link. (added 2026-12-07)
-
-- [ ] Consolidate the syllabus policies on attendance, late assignments, and generative AI. Revise them so students can more easily follow them, including by scheduling when assignments open and close. Update Ursinus Canvas and the related scripts to match.
 
 - [ ] Assignments: add a first-draft due date before each final due date. Grade the first draft all-or-nothing on submission, with heavy written feedback. Grade the final draft partly on how well the student incorporated that feedback and reflected on it, including a short reflection on the changes.
