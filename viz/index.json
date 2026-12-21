@@ -1,7 +1,7 @@
 {
  "course": "cs374",
  "site": "https://billjr99.github.io/Ursinus-CS374",
- "built": "2026-12-17 23:44",
+ "built": "2026-12-21 23:17",
  "examples": [
   {
    "id": "cs374-liascript-ast-1",
@@ -3086,7 +3086,7 @@
    "line": 135,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Activities/liascript-types",
    "error": null,
-   "steps": 80,
+   "steps": 85,
    "modes": [
     "run",
     "explain"
@@ -4791,7 +4791,7 @@
    "line": 857,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/tutorial-coroutines-generators",
    "error": null,
-   "steps": 697,
+   "steps": 800,
    "modes": [
     "run",
     "explain"
