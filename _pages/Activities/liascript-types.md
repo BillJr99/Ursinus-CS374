@@ -151,7 +151,7 @@ print("\n=== Probe 2: is Python dynamic? ===")
 def risky(x):
     return x * 2        # licensed for int, float, str, list, but not dict
 
-for value in [5, "ab", [1, 2], {"k": 1}]:
+for value in [5, 3.5, "ab", [1, 2], {"k": 1}]:
     try:
         print(f"  risky({value!r:10}) -> {risky(value)!r}")
     except TypeError as e:
