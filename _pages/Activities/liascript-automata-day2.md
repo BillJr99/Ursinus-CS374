@@ -102,53 +102,6 @@ run_nfa(ENDS_IN_AB_NFA, "aab", trace=True)
 
 > **Watch out!**  An NFA does not "guess" which path to take; that phrasing makes it sound like luck is involved.  The machine *explores all paths at once*, and it accepts if *any* of them reaches an accepting state.  The simulation above makes this concrete: `current` is always a set, never a single lucky choice.
 
-### Reading the Code
-
-- The simulator never backtracks and never guesses.  It carries a set of states and advances all of them at once.  That is why an NFA runs in time proportional to the input rather than exponentially.
-- That set is a DFA state in disguise.  Model 4 names each set ahead of time; here the same sets are computed lazily, one input symbol at a time.
-- Acceptance is a set-intersection test: accept if *any* reachable state is accepting.  "The machine may guess" means nothing more than that, made deterministic.
-- A missing entry in `delta` means that path dies.  Because we track a set, one dead path does not end the run; the others carry on.
-
-### One Step, Up Close
-
-Strip `run_nfa` down to its inner loop and one step is all that is left: for every state in the current set, collect its arrows on the symbol, and union the results.
-
-<!-- run: id=cs374-liascript-automata-day2-2 viz=env -->
-```python
-import traceback
-
-try:
-    # ends-in-ab NFA: q0 loops on a,b; q0 -a-> q1; q1 -b-> q2; q2 accepting
-    delta = {("q0","a"):{"q0","q1"}, ("q0","b"):{"q0"}, ("q1","b"):{"q2"}}
-    current = {"q0"}
-    for symbol in "aab":
-        nxt = set()
-        for q in current:                     # the union over EVERY state in the set
-            nxt |= delta.get((q, symbol), set())
-        current = nxt
-        print(f"read {symbol} -> {sorted(current)}")
-    print("accept" if "q2" in current else "reject")
-except Exception as e:
-    print(f"[automata:nfa_step] {e}")
-    traceback.print_exc()
-```
-@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-automata-day2-2) <!-- code-viz link -->
-
-You should see:
-
-```text
-read a -> ['q0', 'q1']
-read a -> ['q0', 'q1']
-read b -> ['q0', 'q2']
-accept
-```
-
-### Reading the Code
-
-- The inner `for q in current` loop is the whole idea.  The union over *every* state in the set is the step people skip, both here in `run_nfa` and in the subset-construction table, where each row's entry is the union of the arrows from every NFA state in that set, not just the first one you look at.
-- Follow only `q0` and you never see `q2`: on the final `b`, `q0` goes back to `{q0}` and only `q1` reaches `q2`.  Drop any state from the union and the machine rejects `aab`, a string it should accept.
-
 ### Try It Yourself
 
 Build an NFA of your own and watch the state set grow and shrink.
@@ -326,6 +279,126 @@ In the last step, each state in the set contributes its own targets, and the uni
 | end | | {q1, q2} contains q2 | accept |
 
 Skip the closure after the move and the active set is `{q1}`, so `a` is wrongly rejected.
+
+### The ε-Closure, in One Sentence
+
+The **ε-closure** of a set of states $S$, written $E(S)$, is $S$ together with every state you can reach from $S$ by following ε-arrows alone, zero or more of them.
+
+Here is a five-state NFA over $\{a, b\}$ that accepts strings ending in `bb`.  The ε-arrows are the free moves, and `q4` is the only accepting state.
+
+```text
+q0 ──ε──▶ q1
+q1 ──a──▶ q1        (loop)
+q1 ──b──▶ q1        (loop)
+q1 ──b──▶ q2
+q2 ──ε──▶ q3
+q3 ──b──▶ q4        (q4 accepts)
+```
+
+Because zero moves count, $E(\{q4\}) = \{q4\}$, and $E(\{q0\}) = \{q0, q1\}$.
+
+> **Discuss.**  Before the machine reads anything, which states can it be in?  Follow the ε-arrows out of `q0` and say why `q1` is in the set and `q2` is not.
+
+### A Closure by Hand: the Worklist
+
+To close a set, follow its ε-arrows until nothing new appears.  Keep a *worklist* of the states whose ε-arrows you have not followed yet, and a set of the states you have already collected.  A state already in the set is not added again, so a cycle ends.
+
+Close $E(\{q0, q2\})$ on the machine above.
+
+| Worklist | Take | New ε-targets | Closure so far |
+|---|---|---|---|
+| [q0, q2] | q0 | q1 | {q0, q1, q2} |
+| [q2, q1] | q2 | q3 | {q0, q1, q2, q3} |
+| [q1, q3] | q1 | none | {q0, q1, q2, q3} |
+| [q3] | q3 | none | {q0, q1, q2, q3} |
+| [] | | | done: $E(\{q0, q2\}) = \{q0, q1, q2, q3\}$ |
+
+> **Do this.**  Close $E(\{q1, q2\})$.  It is one step shorter than the example; say which ε-arrow you followed.
+
+### A Full Trace: Move, Then Close
+
+Trace `abb` through the same machine.  Each row reads one symbol: the *move set* is the union of the arrows on that symbol, the *closure* is $E$ of the move set, and the *state set* is the active set after closing.
+
+| Step | Symbol | Move set | Closure | State set |
+|---|---|---|---|---|
+| start | (none) | (none) | $E(\{q0\}) = \{q0, q1\}$ | {q0, q1} |
+| 1 | `a` | {q1} | $E(\{q1\}) = \{q1\}$ | {q1} |
+| 2 | `b` | {q1, q2} | $E(\{q1, q2\}) = \{q1, q2, q3\}$ | {q1, q2, q3} |
+| 3 | `b` | {q1, q2, q4} | $E(\{q1, q2, q4\}) = \{q1, q2, q3, q4\}$ | {q1, q2, q3, q4} |
+| end | | | {q1, q2, q3, q4} contains `q4` | accept |
+
+The state set is always the closure of the move set: the machine may slide along ε-arrows at any time, so the active set absorbs them.
+
+> **Do this.**  Read the table backwards: which row's closure added `q4`, and which arrow put it there?
+
+### The Closure as Code
+
+`eps_closure` is the worklist as a function.  It reads the `eps` keys, the same keys the lab's JSON format uses.
+
+<!-- run: id=cs374-liascript-automata-day2-14 viz=env -->
+```python
+NFA = {
+    "start": "q0",
+    "accept": ["q4"],
+    "delta": {
+        "q0,eps": ["q1"],
+        "q1,a": ["q1"],
+        "q1,b": ["q1", "q2"],
+        "q2,eps": ["q3"],
+        "q3,b": ["q4"],
+    },
+}
+
+def eps_closure(machine, states):
+    """Every state reachable from states by eps moves alone, including states itself."""
+    closure = set(states)
+    frontier = list(states)
+    while frontier:
+        state = frontier.pop()
+        for target in machine["delta"].get(state + ",eps", []):
+            if target not in closure:
+                closure.add(target)
+                frontier.append(target)
+    return frozenset(closure)
+
+print("E({q0, q2}) =", sorted(eps_closure(NFA, {"q0", "q2"})))
+assert eps_closure(NFA, {"q0", "q2"}) == frozenset({"q0", "q1", "q2", "q3"})
+print("matches the hand table")
+```
+@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-automata-day2-14) <!-- code-viz link -->
+
+> **You should see.**  `E({q0, q2}) = ['q0', 'q1', 'q2', 'q3']` and `matches the hand table`.
+
+> **Do this.**  Add the line `print(sorted(eps_closure(NFA, {"q1", "q2"})))` and check it against your hand answer from the last slide.
+
+### Your Turn: Trace `bab`
+
+Trace `bab` through the same machine.  Fill the table; the move set is the union of the arrows on that symbol, and the state set is its closure.
+
+| Step | Symbol | Move set | Closure | State set |
+|---|---|---|---|---|
+| start | (none) | | | |
+| 1 | `b` | | | |
+| 2 | `a` | | | |
+| 3 | `b` | | | |
+| end | | | | |
+
+> **Do this.**  Fill the table, then say which row first reaches `q4`, or say that none does.
+
+***********************************************************************
+
+| Step | Symbol | Move set | Closure | State set |
+|---|---|---|---|---|
+| start | (none) | (none) | $E(\{q0\}) = \{q0, q1\}$ | {q0, q1} |
+| 1 | `b` | {q1, q2} | $E(\{q1, q2\}) = \{q1, q2, q3\}$ | {q1, q2, q3} |
+| 2 | `a` | {q1} | $E(\{q1\}) = \{q1\}$ | {q1} |
+| 3 | `b` | {q1, q2} | $E(\{q1, q2\}) = \{q1, q2, q3\}$ | {q1, q2, q3} |
+| end | | | no `q4` in the set | reject |
+
+The machine never reaches `q4`: after the second `b` it is back in `{q1, q2, q3}`, and `q4` needs a `b` from `q3`.
+
+***********************************************************************
 
 ## The Conversion Chain: ε-NFA → NFA → DFA → Regular Expression
 
@@ -1408,62 +1481,6 @@ Use these as a procedure when working a conversion by hand.
 6. When eliminating $k$, use $R'_{ij} = R_{ij} \mid R_{ik}(R_{kk})^*R_{kj}$ for every pair $(i, j)$ through $k$.
 7. Continue until only the new start and final states remain.
 8. The label between them is the final regular expression.
-
----
-
-# Check Your Understanding
-
-An NFA can be in several states at once, yet simulating it needs no backtracking. That is because:
-
-[(X)] The simulator carries the whole set of possible states and advances all of them on each symbol
-[( )] Every NFA is secretly deterministic
-[( )] It tries each path and undoes the ones that fail
-[( )] Nondeterministic machines run in parallel on real hardware
-
----
-
-In the subset construction, a DFA state is:
-
-[(X)] A set of NFA states: exactly the set the NFA could be in at that point
-[( )] A single NFA state chosen arbitrarily
-[( )] A pair of an NFA state and an input symbol
-[( )] A path through the NFA
-
----
-
-The construction can produce up to `2^n` DFA states from `n` NFA states. In practice:
-
-[(X)] Most subsets are unreachable so the DFA is usually far smaller, but languages exist where the bound is met exactly
-[( )] The bound is never approached and is purely theoretical
-[( )] The bound is always met, which is why DFAs are impractical
-[( )] The bound applies only to NFAs with epsilon transitions
-
----
-
-NFAs and DFAs recognize exactly the same class of languages. What differs is:
-
-[(X)] Size and convenience: NFAs are often far smaller and easier to design, DFAs are simpler and faster to run
-[( )] The languages they accept
-[( )] Whether they can be built from a regular expression
-[( )] Whether they terminate on all inputs
-
----
-
-In ε-NFA → NFA conversion, state $q$ has $q \xrightarrow{\varepsilon} q_f$, and $q_f$ is accepting.  In the ε-free NFA, $q$:
-
-[( )] Stays non-accepting, because accepting status never changes
-[(X)] Becomes accepting, because $E(q) \cap F \neq \emptyset$
-[( )] Is deleted along with the ε-transition
-[( )] Accepts only if it also has an arrow on a real symbol into $q_f$
-
----
-
-State elimination on a DFA always produces:
-
-[(X)] A regex for the same language, whose written form depends on the order of elimination
-[( )] The shortest possible regex for the language
-[( )] The same regex no matter which order the states are eliminated in
-[( )] A regex only when the DFA has no cycles
 
 ---
 

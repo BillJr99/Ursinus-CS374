@@ -44,8 +44,6 @@
 - [ ] Develop POGIL activities for course topics, starting with canonical LR(1) parsing.
 - [ ] Break up assignment and project deliverables into smaller pieces, each with its own deadline, so students submit and get feedback on each piece in turn. (added 2026-11-29)
 
-- [ ] Increase the lecture material on NFA epsilon closure and state sets (computing the epsilon closure of a set of states, and tracking the set of current states as the NFA reads input), in support of the Finite Automata Simulators lab. (added 2026-11-29)
-
 - [ ] Organize and streamline the project process and team organization (added 2026-12-02). Things to tackle:
   - **Team formation and size:** settle how teams form (today: three from the standing POGIL groups; see also the earlier entry on a script that forms groups up front) and the team size, so the seven Demo Day teams are balanced.
   - **Roles:** keep one role set with clear duties and rotation per sprint, written once.
