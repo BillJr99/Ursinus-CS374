@@ -50,7 +50,6 @@
   - **Team formation and size:** settle how teams form (today: three from the standing POGIL groups; see also the earlier entry on a script that forms groups up front) and the team size, so the seven Demo Day teams are balanced.
   - **Roles:** keep one role set with clear duties and rotation per sprint, written once.
   - **Milestones and check-ins:** a short, predictable list of sprint boundaries and check-ins, each with one owner and one date, in step with the smaller-deliverables entries above.
-  - **Demo Day order without drawing lots:** replace "Draw lots for the Demo Day presentation order" with a stated, deterministic rule (for example by team name or a fixed schedule published with the Demo Day Guide).
   - **Project page and rubric consolidation:** one project page and one rubric, with the Demo Day Guide, sprint pages and self-check rows pointing to it instead of repeating it.
   - **Duplicated or conflicting instructions to reconcile (pointers only):** `_pages/Projects/proj-teamlanguage.md` (team of three; step 6 "Draw lots"; the presentation-order checklist row), `_pages/syllabus.md` (Demo Day row and the grade-categories note: seven teams, nine minutes each, final exam period), and the OneNote Class Agendas for the project sessions.
 - [ ] Condense the course material and align it with the assignments: make class notes and tutorials concise and cohesive, put each example where students need it for an assignment, and replace repeated explanations with links. (added 2026-12-02)

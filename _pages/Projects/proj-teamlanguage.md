@@ -474,7 +474,7 @@ Sprint 3 completes the feature, hardens errors, and finishes the sample suite.  
 > 3. Finish the test suite: the core language, the distinctive feature, error cases, and programs that check the implementation against `SEMANTICS.md`.  Direction B: every semantic equation has at least one test against a hand-computed event list, the algebraic law is verified on at least three instances, and stochastic constructs reproduce under a fixed seed.
 > 4. Document at least three fixed bugs with their regression tests.
 > 5. Run the [ShipIt self-check]({{ site.baseurl }}/Tutorials/ShipIt) as a team: the secrets audit, the public flip with a license, pinned dependencies, the recruiter-legible README, the packaging path verified cold by the teammate who did not build it, and each member's portfolio entry.
-> 6. Draw lots for the Demo Day presentation order.
+> 6. Teams present at Demo Day in order of team name.
 > 7. Rehearse the 9-minute demo with a timer, and prepare a fallback (a recording or transcript of the REPL session).
 
 > **Watch out.**  Flip the repository public only after the secrets audit.  Public means the full history is public.
@@ -492,7 +492,7 @@ Sprint 3 completes the feature, hardens errors, and finishes the sample suite.  
 - [ ] The test suite covering the core language, the distinctive feature, error cases, and programs that check `SEMANTICS.md`, with results tracked across sprints.
 - [ ] At least three fixed bugs documented with regression tests.
 - [ ] The ShipIt self-check run: public repository, license, secrets audit, pinned dependencies, README, packaging verified cold, portfolio entries.
-- [ ] Presentation order drawn, and the demo rehearsed with a fallback ready.
+- [ ] Presentation order set by team name, and the demo rehearsed with a fallback ready.
 
 ---
 
