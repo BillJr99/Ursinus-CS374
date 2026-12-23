@@ -2,7 +2,6 @@
 
 - [ ] Break things down into smaller, more frequent deliverables
 - [ ] Slow down the Scheme and functional programming unit by about two class days, and shift the later sessions and deliverable dates to match
-- [ ] Add functional programming exercises in Python to the Scheme assignment (map, filter, and reduce, lambdas, closures, and recursion written in Python alongside the Scheme versions) so students see the paradigm carry across languages
 - [ ] Improve student accountability through firm deliverable schedules: publish a deliverable calendar students can plan against. (added 2026-10-22)
 
 - [ ] Simplify the language across the course so each page is concise and easy to scan:

@@ -238,6 +238,58 @@ Here is the hint. Add a `(let ((X y)) ...)` to the lambda, where `X` is a name a
 5. **The empty-list question**: `sumlist` from Part 1 errors on `'()`. Fix it so it returns 0, and then argue in two or three sentences whether that was a bug in `sumlist` or a deliberate choice about what summing nothing should mean. There is a defensible answer either way; I am grading the argument.
 {: start="5"}
 
+### The same ideas in Python
+
+Every idea here is in Python too. The table once, in both languages.
+
+| Idea | Scheme form | Python form |
+| --- | --- | --- |
+| `map` | `(map f L)` | `list(map(f, L))` |
+| `filter` | `(filter p L)` | `list(filter(p, L))` |
+| fold / reduce | `(fold + 0 L)` | `reduce(lambda a, b: a + b, L, 0)` |
+| lambda | `(lambda (x) ...)` | `lambda x: ...` |
+| `define` | `(define (f x) ...)` | `def f(x): ...` |
+| closure | `(lambda (n) (lambda (x) ...))` | `lambda n: lambda x: ...` |
+
+`reduce` is in `functools`.
+
+A worked pair, `member`, not graded in either assignment.
+
+```scheme
+(define member
+  (lambda (item L)
+    (cond ((null? L)             #f)
+          ((equal? item (car L)) #t)
+          (else                  (member item (cdr L))))))
+(display (member 'b '(a b c)))   ; #t
+(newline)
+```
+
+The shape is above: the empty list answers first, the step checks `(car L)` then asks about `(cdr L)`. In Python:
+
+```python
+def member(item, L):
+    if not L:                    # the empty list
+        return False
+    if item == L[0]:             # the head
+        return True
+    return member(item, L[1:])   # the rest
+
+assert member('b', ['a', 'b', 'c']) is True
+assert member('q', ['a', 'b', 'c']) is False
+```
+
+`not L` tests the empty list, `L[0]` is `car`, `L[1:]` holds `cdr`.
+
+Practice, not graded: `take(L, n)`, the first `n` items of `L`, by recursion.
+
+```python
+def take(L, n):
+    # your code
+assert take(['a', 'b', 'c', 'd'], 2) == ['a', 'b']
+assert take(['a', 'b'], 5) == ['a', 'b']
+```
+
 ---
 
 ## Part 3: Functions as Values
@@ -287,6 +339,55 @@ Run it, then draw (on paper, and describe in your write-up) how `a` and `b` bind
 Run it with two counters interleaved. Then answer in your write-up: what exactly did each returned function capture, and where does that captured value live once `make-counter` has returned? Compare a closure with an object in two or three sentences.
 
 That `(let ((count 0)) ...)` at the top of `make-counter` is the same `let` the primer below covers in more depth: it is what gives this counter a private variable that nothing outside the function can see or reset. If you have not written `let` before this exercise, read the primer first and come back.
+
+### The same two ideas in Python
+
+A lambda handed to a higher-order function, and a function that returns a function, are both Python ideas.
+
+```scheme
+(display (map (lambda (n) (* n n)) '(2 3 4)))   ; (4 9 16)
+(newline)
+```
+
+```python
+assert list(map(lambda n: n * n, (2, 3, 4))) == [4, 9, 16]
+```
+
+```scheme
+(define make-adder
+  (lambda (step) (lambda (value) (+ value step))))
+(display ((make-adder 3) 10))                   ; 13
+(newline)
+```
+
+```python
+def make_adder(step):
+    return lambda value: value + step
+assert make_adder(3)(10) == 13
+```
+
+`make_adder` returns a function that still knows `step`; that captured binding is the closure.
+
+Practice, not graded: `product(L)` with `reduce`, returning 1 on the empty list.
+
+```python
+from functools import reduce
+def product(L):
+    # your code
+assert product([2, 3, 4]) == 24
+assert product([]) == 1
+```
+
+Practice, not graded: `make_multiplier(step)`. Two multipliers keep their own `step`.
+
+```python
+def make_multiplier(step):
+    # your code
+double = make_multiplier(2)
+half = make_multiplier(0.5)
+assert double(5) == 10
+assert half(10) == 5.0
+```
 
 ---
 
