@@ -329,48 +329,34 @@ Trace `abb` through the same machine.  Each row reads one symbol: the *move set*
 
 The state set is always the closure of the move set: the machine may slide along ε-arrows at any time, so the active set absorbs them.
 
-> **Do this.**  Read the table backwards: which row's closure added `q4`, and which arrow put it there?
+> **Do this.**  Find the row where `q4` first appears.  Did the move or the closure put it there, and along which arrow?  Then name one state that a closure added.
 
-### The Closure as Code
+### Check the Closure with Code
 
-`eps_closure` is the worklist as a function.  It reads the `eps` keys, the same keys the lab's JSON format uses.
+This program closes a set in *rounds*: add every ε-target of every state in the set, and stop when a round adds nothing.  The ε-arrows are the two from the machine above.
 
-<!-- run: id=cs374-liascript-automata-day2-14 viz=env -->
 ```python
-NFA = {
-    "start": "q0",
-    "accept": ["q4"],
-    "delta": {
-        "q0,eps": ["q1"],
-        "q1,a": ["q1"],
-        "q1,b": ["q1", "q2"],
-        "q2,eps": ["q3"],
-        "q3,b": ["q4"],
-    },
-}
+EPS = {"q0": {"q1"}, "q2": {"q3"}}
 
-def eps_closure(machine, states):
-    """Every state reachable from states by eps moves alone, including states itself."""
-    closure = set(states)
-    frontier = list(states)
-    while frontier:
-        state = frontier.pop()
-        for target in machine["delta"].get(state + ",eps", []):
-            if target not in closure:
-                closure.add(target)
-                frontier.append(target)
-    return frozenset(closure)
+def one_round(states):
+    """The set, plus everything one ε-arrow away from it."""
+    return states | {target for state in states for target in EPS.get(state, set())}
 
-print("E({q0, q2}) =", sorted(eps_closure(NFA, {"q0", "q2"})))
-assert eps_closure(NFA, {"q0", "q2"}) == frozenset({"q0", "q1", "q2", "q3"})
+current = {"q0", "q2"}
+while one_round(current) != current:
+    current = one_round(current)
+    print("after a round:", sorted(current))
+
+assert current == {"q0", "q1", "q2", "q3"}
 print("matches the hand table")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-automata-day2-14) <!-- code-viz link -->
 
-> **You should see.**  `E({q0, q2}) = ['q0', 'q1', 'q2', 'q3']` and `matches the hand table`.
+> **You should see.**  `after a round: ['q0', 'q1', 'q2', 'q3']` and `matches the hand table`.
 
-> **Do this.**  Add the line `print(sorted(eps_closure(NFA, {"q1", "q2"})))` and check it against your hand answer from the last slide.
+> **Do this.**  Start from `{"q1", "q2"}`, change the `assert` to your hand answer from the worklist slide, and run it again.
+
+> **Discuss.**  Each round looks at every state again, even ones it has already followed.  How does the worklist avoid that?  In the lab you write the worklist version, `eps_closure`.
 
 ### Your Turn: Trace `bab`
 
@@ -1494,6 +1480,33 @@ Use these as a procedure when working a conversion by hand.
 6.  *DFA to regex, two ways.*  The DFA over $\{a, b\}$ with states $P$ (start, accepting) and $Q$, where $P \xrightarrow{a} Q$, $P \xrightarrow{b} P$, $Q \xrightarrow{a} Q$, $Q \xrightarrow{b} P$, accepts the empty string and every string ending in `b`.  Convert it to a regex by state elimination, first eliminating $Q$ then $P$, and again eliminating $P$ then $Q$.  Show each new arrow.  Check both answers against the Model 4b code cell, then explain in a sentence why they look different.
 
 ---
+
+# Check Your Understanding
+
+In the subset construction, a DFA state is:
+
+[(X)] A set of NFA states: exactly the set the NFA could be in at that point
+[( )] A single NFA state chosen arbitrarily
+[( )] A pair of an NFA state and an input symbol
+[( )] A path through the NFA
+
+---
+
+In ε-NFA → NFA conversion, state $q$ has $q \xrightarrow{\varepsilon} q_f$, and $q_f$ is accepting.  In the ε-free NFA, $q$:
+
+[( )] Stays non-accepting, because accepting status never changes
+[(X)] Becomes accepting, because $E(q) \cap F \neq \emptyset$
+[( )] Is deleted along with the ε-transition
+[( )] Accepts only if it also has an arrow on a real symbol into $q_f$
+
+---
+
+State elimination on a DFA always produces:
+
+[(X)] A regex for the same language, whose written form depends on the order of elimination
+[( )] The shortest possible regex for the language
+[( )] The same regex no matter which order the states are eliminated in
+[( )] A regex only when the DFA has no cycles
 
 # Part IV: Formal Language Theory in Practice, Adapted Examples
 
