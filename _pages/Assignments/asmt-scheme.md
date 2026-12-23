@@ -240,7 +240,7 @@ Here is the hint. Add a `(let ((X y)) ...)` to the lambda, where `X` is a name a
 
 ### The same ideas in Python
 
-Every idea here is in Python too. The table once, in both languages.
+Every idea here is in Python too.
 
 | Idea | Scheme form | Python form |
 | --- | --- | --- |
@@ -251,7 +251,7 @@ Every idea here is in Python too. The table once, in both languages.
 | `define` | `(define (f x) ...)` | `def f(x): ...` |
 | closure | `(lambda (n) (lambda (x) ...))` | `lambda n: lambda x: ...` |
 
-`reduce` is in `functools`.
+`reduce` is in `functools`. The table's `(fold + 0 L)` is in `srfi-1`, so a Guile run starts with `(use-modules (srfi srfi-1))`.
 
 A worked pair, `member`, not graded in either assignment.
 
@@ -285,7 +285,8 @@ Practice, not graded: `take(L, n)`, the first `n` items of `L`, by recursion.
 
 ```python
 def take(L, n):
-    # your code
+    pass  # replace with your code
+
 assert take(['a', 'b', 'c', 'd'], 2) == ['a', 'b']
 assert take(['a', 'b'], 5) == ['a', 'b']
 ```
@@ -342,7 +343,7 @@ That `(let ((count 0)) ...)` at the top of `make-counter` is the same `let` the 
 
 ### The same two ideas in Python
 
-A lambda handed to a higher-order function, and a function that returns a function, are both Python ideas.
+A lambda handed to a higher-order function, and a function that returns a function, both work in Python too.
 
 ```scheme
 (display (map (lambda (n) (* n n)) '(2 3 4)))   ; (4 9 16)
@@ -373,7 +374,8 @@ Practice, not graded: `product(L)` with `reduce`, returning 1 on the empty list.
 ```python
 from functools import reduce
 def product(L):
-    # your code
+    pass  # replace with your code
+
 assert product([2, 3, 4]) == 24
 assert product([]) == 1
 ```
@@ -382,7 +384,8 @@ Practice, not graded: `make_multiplier(step)`. Two multipliers keep their own `s
 
 ```python
 def make_multiplier(step):
-    # your code
+    pass  # replace with your code
+
 double = make_multiplier(2)
 half = make_multiplier(0.5)
 assert double(5) == 10
