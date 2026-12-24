@@ -57,9 +57,9 @@ Write the DFA states you reach, each as a set of NFA states, and the transition 
 
 ## Problem 2: Longest match and rule order
 
-A lexer has these rules, in this order: `LE` for `<=`, `EQEQ` for `==`, `EQ` for `=`, `LT` for `<`, `GT` for `>`. Tokenize `<==` and name the rule that fires at each position. Then say what the stream would be if `EQ` came before `LE`.
+A lexer has these rules, in this order: `LE` for `<=`, `EQEQ` for `==`, `EQ` for `=`, `LT` for `<`, `GT` for `>`. Tokenize `<==` and name the rule that fires at each position. Then say what the stream would be if `LT` came before `LE`.
 
-**Why this step:** state in one sentence the difference between the two rules that settle the case, longest match and rule order, and say which one fires here.
+**Why this step:** state the difference between longest match and rule order, and say which one settles this case and which one settles the swapped order.
 
 ## Problem 3: Token stream for a tricky line
 
@@ -75,7 +75,7 @@ total = total + 12.5 <= 42
 
 Draw the AST for `1 + 2 * 3` under two precedence rules. First, the usual rule: `*` binds tighter than `+`. Second, a language where `*` and `+` have equal precedence and group to the right. Then draw the tree for `1 + 2 + 3` under the same two rules, and say what changes and whether any value changes.
 
-**Why this step:** point at the node that moves, and name which operator becomes the parent in the second tree.
+**Why this step:** point at the node that moves, and name the operator that becomes its parent.
 
 ## Problem 5: Which stage rejects which error
 
