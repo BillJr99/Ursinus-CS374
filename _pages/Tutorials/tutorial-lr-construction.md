@@ -494,7 +494,7 @@ Notice that each reduce fills its whole row, which is LR(0): the rule from Secti
 
 ### Where the eight states come from: an NFA of items
 
-The states above came from closure and GOTO.  There is a second way to get them, and it uses the construction from the Automata lab: build an NFA from the grammar, then turn it into a DFA with the subset construction.  The DFA that comes out is exactly the eight states above, which shows that closure and GOTO were the subset construction all along.
+The states above came from closure and GOTO.  There is a second way to get them, and it uses the construction from the DFA Simulator lab: build an NFA from the grammar, then turn it into a DFA with the subset construction.  The DFA that comes out is exactly the eight states above, which shows that closure and GOTO were the subset construction all along.
 
 **Step 1: every item is an NFA state.**  Put the dot in every possible place in every production.  This grammar has eleven items, so the NFA has eleven states, `i0` to `i10`.  The start state is `i0`, the item `S' -> . S`.
 
@@ -566,7 +566,7 @@ for i, item in enumerate(ITEMS):
     print("  i%-2d %-16s %s" % (i, show(item), arrows or "(none)"))
 
 def eps_closure(states):
-    """Follow epsilon arrows until nothing new appears (a visited set, as in the Automata lab)."""
+    """Follow epsilon arrows until nothing new appears (a visited set, as in the DFA Simulator lab)."""
     result, frontier = set(states), list(states)
     while frontier:
         for sym, dst in edges(frontier.pop()):
