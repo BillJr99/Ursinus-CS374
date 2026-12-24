@@ -58,20 +58,20 @@ tags:
   - pipeline
 
 ---
-In this assignment you turn the class tokenizer into a **component**: a module that other code imports and uses without changing it.  You leave with a `Lexer` class behind a three-method contract (`peek`, `advance`, and `expect`), a token specification you can swap out with a JSON file, and a test suite that proves both.
+You turn the class tokenizer into a **component**: a module that other code imports unchanged.  You leave with a `Lexer` class behind a three-method contract (`peek`, `advance`, and `expect`), a token specification you can swap out with a JSON file, and a test suite that proves both.
 
 - **Build:** Parts 1-3 step by step (hand-rolled direction), or the same component from a generator specification.
 - **Hand in:** one ZIP with `lexer.py`, `token_spec.json`, `token_spec_alt.json`, `test_lexer.py`, `test_output.txt`, and `readme.md`.  See [Deliverables](#deliverables).
 - **Run and test:** `python3 test_lexer.py`, from your project folder, after each test class.
 - **Graded on:** the token spec (27 points), the `Lexer` class (36 points), errors, positions, and the test suite (27 points), and the warm-up below (10 points).
 
-Read the direction you build and skip the other one.
+Build one direction; skip the other.
 
 ---
 
 ## Choose Your Direction
 
-One assignment, one deliverable, one rubric, two directions.
+Two directions, one deliverable.
 
 | Direction | What you build | What you need | Pick this if |
 |-----------|----------------|---------------|--------------|
@@ -84,7 +84,7 @@ The generator direction swaps the *vehicle* of Parts 1 and 2 for a generator spe
 
 ## Set Up
 
-You need Python 3.10 or newer with only the standard library, your class tokenizer and its tested Regex patterns, and a terminal and an editor (see the [dev environment]({{ site.baseurl }}/Tutorials/DevEnvironment) and [shell primer]({{ site.baseurl }}/Tutorials/ShellForLanguageDev) pages if either is new to you).  Record your Python version in your readme.
+You need Python 3.10 or newer with only the standard library, your class tokenizer and its tested Regex patterns, and a terminal and an editor (see the [dev environment]({{ site.baseurl }}/Tutorials/DevEnvironment) and [shell primer]({{ site.baseurl }}/Tutorials/ShellForLanguageDev) pages if either is new to you).
 
 Make one folder (`mkdir cs374-lexer`, then `cd cs374-lexer`), create the five deliverable files in it up front, and run every command from inside it (`python3 --version` should report 3.10 or newer).
 
@@ -102,7 +102,7 @@ Do this first: the Step 1b dataclass with six rules (`WHITESPACE`, `LET`, `IDENT
 
 > **If the first run fails.** `lets` comes out as `LET` plus `IDENT("s")`: the keyword pattern needs its `(?!\w)` boundary check.  `ModuleNotFoundError`: run from inside `cs374-lexer`.
 
-See the course schedule for the assigned and due dates; the Automata lab window builds the state-machine reasoning Part 1 needs.
+See the course schedule for the assigned and due dates.
 
 | Checkpoint | You should have |
 |------------|----------------|
@@ -115,7 +115,7 @@ See the course schedule for the assigned and due dates; the Automata lab window 
 
 ## Part 0: Before You Start (Tokens and Scanning)
 
-Do this part on paper (about twenty minutes) before you write any lexer code: hand-tokenize `x = 12 + foo(3)` with a type and a value per token, predict what your scanner should do with `12foo` and with `= =` versus `==`, write the regexes for three token classes, and name one overlapping pair: which rule wins, and why does order matter?  Bring your answer for `12foo` to class: one token, two tokens, or an error.
+Do this part on paper (about twenty minutes): hand-tokenize `x = 12 + foo(3)` with a type and value per token; predict `12foo` and `= =` versus `==`; write regexes for three token classes; name one overlapping pair and which rule wins.  Bring your `12foo` answer to class.
 
 ---
 
@@ -125,13 +125,13 @@ Do this part on paper (about twenty minutes) before you write any lexer code: ha
 
 ### Before You Code: How a Lexer Lives in Python
 
-Part 1 uses `(name, pattern)` tuples, `re.compile` with `.match(source, pos)`, a generator, and a dataclass.  [A Lexer's Tools]({{ site.baseurl }}/Tutorials/PythonForLanguageWork#a-lexers-tools) shows each one with a short script, `explore_lexer.py`, to run before you start.
+Part 1 uses `(name, pattern)` tuples, `re.compile` with `.match(source, pos)`, a generator, and a dataclass; [A Lexer's Tools]({{ site.baseurl }}/Tutorials/PythonForLanguageWork#a-lexers-tools) covers each with a short script, `explore_lexer.py`, to run before you start.
 
 ### Step 1a: Define the TOKEN_SPEC
 
 **Run:** the seven cases below, once Step 1c's `tokenize` works.
 
-Each rule is a `(token_name, regex_pattern)` pair in a raw string; order the list the way the box above says.  Replace your six-rule `TOKEN_SPEC` with this list and fill in each `TODO`; the comments give each token's lexemes, with a few rules worked for you.
+Each rule is a `(token_name, regex_pattern)` pair in a raw string; order the list the way the box above says.  Replace your six-rule `TOKEN_SPEC` with this list and fill in each `TODO`; the comments give each token's lexemes.
 
 ```python
 TOKEN_SPEC = [
@@ -194,7 +194,7 @@ class Token:
 
 **Run:** the one-line check after each helper, then `python3 scratch.py`.
 
-`tokenize(source: str) -> Iterator[Token]` finds the first matching rule, yields a token unless it is WHITESPACE or COMMENT, and moves past the match.  If `yield` is new to you, start with [Generators and `yield`]({{ site.baseurl }}/Tutorials/PythonForLanguageWork#generators-and-yield) and the deck's [What `yield` Does]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-tokensscanning.md#13) slide.
+`tokenize(source: str) -> Iterator[Token]` yields a token per match unless it is WHITESPACE or COMMENT.  If `yield` is new to you, start with [Generators and `yield`]({{ site.baseurl }}/Tutorials/PythonForLanguageWork#generators-and-yield) and the deck's [What `yield` Does]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-tokensscanning.md#13) slide.
 
 **Track the line and column** (`advance_position`): add the function below to `lexer.py` and write its body from its `# Step` comments.
 
@@ -350,7 +350,7 @@ class Lexer:
 
 The class holds the generator behind a one-token *buffer* that `peek` reads, `advance` empties, and `_fill` refills.  Add the skeleton above to `lexer.py`, then write the methods one at a time in the order `__init__`, `_fill`, `peek`, `advance`, `expect`.
 
-**`__init__` and `_fill`.** `__init__(source, config_path=None)` stores `tokenize(source)` in `_tokens` (nothing is lexed yet) and sets `_buffer` to `None`.  Ignore `config_path` for now; Step 2d uses it.  `_fill()` asks the generator for one token only when the buffer is empty, which is what makes `peek` idempotent.  Implement both, then run this probe in `scratch.py`:
+**`__init__` and `_fill`.** `__init__(source, config_path=None)` stores `tokenize(source)` in `_tokens` (nothing is lexed yet) and sets `_buffer` to `None`.  Ignore `config_path` for now; Step 2d uses it.  `_fill()` asks the generator for one token only when the buffer is empty, which is what makes `peek` idempotent:
 
 ```python
 from lexer import Lexer
@@ -438,7 +438,7 @@ print(lx.advance())       # EOF again, never StopIteration
 
 ### Step 2b: Verify Two Consumption Patterns
 
-Both ways of reading must agree.  Build `lexer_a` and `lexer_b` over the same source in `scratch.py`, paste the two loops below under them, and run `python3 scratch.py`.
+Build `lexer_a` and `lexer_b` over the same source in `scratch.py`, paste the two loops below under them, and run `python3 scratch.py`.
 
 ```python
 from lexer import Lexer
@@ -464,7 +464,7 @@ Silent run means the assertion passed (`==` works field by field only because `@
 
 ### Before Step 2c: Capture Groups
 
-Step 2c matches a whole string literal as one token and then takes its body apart; both jobs use capture groups.  Review [Part III of the Regular Expressions activity](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-regex.md#21) before you start.
+Step 2c matches a whole string literal and then takes its body apart, both with capture groups; review [Part III of the Regular Expressions activity](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-regex.md#21) first.
 
 ### Step 2c: String Literals with Escapes
 
@@ -474,7 +474,7 @@ Extend the STRING pattern to support four escape sequences: `\"`, `\\`, `\n` (ne
 
 **The decoded-value field.** Add a fifth `Token` field for the decoded value (the Step 1b TODO), defaulting to `None` so every other token is still built with four arguments; only `STRING` tokens set it.  Re-run the Step 1c token printer: every token now ends with the new field set to `None`.
 
-**The `STRING` rule.** A backslash passes through two readers: Python reads the literal first, then the engine reads what Python built.  To match one real backslash, the engine must see two; in an ordinary string you would type four, but an `r` prefix turns off Python's step.  A raw string cannot end in a single backslash, and `print` shows real characters while `repr` doubles each backslash.
+**The `STRING` rule.** A backslash passes through two readers: Python reads the literal first, then the engine reads what Python built.  To match one real backslash, the engine must see two; in an ordinary string you would type four, but an `r` prefix turns off Python's step.  `print` shows real characters while `repr` doubles each backslash.
 >
 > ```python
 > print(len("\\"), len(r"\\"))      # 1 2: Python halved the first; the raw string kept both
@@ -589,7 +589,7 @@ python3 -c "from lexer import load_spec; s = load_spec('token_spec.json'); print
 
 > **Expected:** `37 COMMENT Pattern`.  Then, in a copy of the file, change a pattern to `"("` and confirm `load_spec` raises a `LexError` naming that pattern.
 
-**Give `tokenize` a `spec` parameter.** Give `tokenize` a second parameter, `spec`, defaulting to `COMPILED_SPEC`, and try the rules in `spec` instead of the global (every call you already wrote still works unchanged).  Check that the JSON-loaded rules tokenize exactly as the built-in ones do:
+**Give `tokenize` a `spec` parameter.** Give `tokenize` a second parameter, `spec`, defaulting to `COMPILED_SPEC`, and try the rules in `spec` instead of the global.  Check that the JSON-loaded rules tokenize exactly as the built-in ones do:
 
 ```bash
 python3 -c "from lexer import tokenize, load_spec; src = 'let total = x1 <= 42; # done\nprint total;'; print(list(tokenize(src, load_spec('token_spec.json'))) == list(tokenize(src)))"
@@ -671,7 +671,7 @@ With `error_mode="fail_fast"` (the default), raise `LexError` on the first unrec
 
 **The `LexErrorList` exception.** Define `LexErrorList(errors: list)`: an exception keeping the list in an `errors` attribute, with a short summary message such as `2 lexical errors`.  Check it: `python3 -c "from lexer import LexError, LexErrorList as L; el = L([LexError('a', 1, 2, '@')]); print(len(el.errors), el.errors[0].col)"` prints `1 2`.
 
-**Plumb `error_mode` through.** Add an `error_mode` keyword argument, defaulting to `"fail_fast"`, to both `tokenize` and `Lexer.__init__` (`Lexer` passes its value through).  In `fail_fast` mode nothing changes: rerun your Step 3a probe; it must print exactly what it printed before.
+**Plumb `error_mode` through.** Add an `error_mode` keyword argument, defaulting to `"fail_fast"`, to both `tokenize` and `Lexer.__init__` (`Lexer` passes its value through).
 
 **The `collect_all` branch.** In `collect_all` mode, each unrecognized character produces one `LexError` with its own line and column, and is then skipped; lexing resumes at the very next character.  Every good token still comes out, in order.  Raise the `LexErrorList` where EOF would have been yielded, and only if at least one error was recorded:
 
@@ -705,7 +705,7 @@ except LexErrorList as el:
 
 Build `test_lexer.py` from the test cases below, one test class at a time; each test asserts types in order and, for selected tokens, value, line, and col.  Name each method after its case (`test_munch_iffy`).
 
-**The frame and `TestTokenTypes`.** Create `test_lexer.py` from the frame below, run it once on the frame alone (one test, `test_int`, ending in `OK`), then fill in `TestTokenTypes` and run again.
+**The frame and `TestTokenTypes`.** Create `test_lexer.py` from the frame below and run it once (one test, `test_int`, ending in `OK`), then fill in `TestTokenTypes` and run again.
 
 ```python
 import unittest
@@ -728,16 +728,13 @@ if __name__ == "__main__":
 
 - **Token type coverage (one test per type in Step 1a's `TOKEN_SPEC`):** the literals INT, FLOAT, STRING (with escape), and IDENT; every keyword; and every operator and punctuation token.  For COMMENT and WHITESPACE, assert that they produce no token (`x # note` lexes to just IDENT; the newline in `x\ny` advances `line` on the second IDENT).
 
-**`TestMaximalMunch`.**
-- **Maximal-munch cases (one method each; run after adding):** `iffy` -> single IDENT, not IF + IDENT; `whiles` -> single IDENT; `<=` -> LE, not LT + EQ; `==` -> EQEQ, not EQ + EQ; `!=` -> NEQ, not two tokens.
+**`TestMaximalMunch`** (one method per case; run after adding): `iffy` -> single IDENT, not IF + IDENT; `whiles` -> single IDENT; `<=` -> LE, not LT + EQ; `==` -> EQEQ, not EQ + EQ; `!=` -> NEQ, not two tokens.
 
-**`TestStringEscapes`.**
-- **String escape cases (one method each; run after adding):** `"no escapes"` -> value equals `no escapes`; `"tab\there"` -> value contains a real tab; `"line\nbreak"` -> value contains a real newline; `"quote\"end"` -> value contains a double-quote.
+**`TestStringEscapes`** (one method per case; run after adding): `"no escapes"` -> value equals `no escapes`; `"tab\there"` -> value contains a real tab; `"line\nbreak"` -> value contains a real newline; `"quote\"end"` -> value contains a double-quote.
 
 Write the `r` before a test's source string whenever it contains a backslash; without it, Python turns `"\t"` into a real tab before your lexer ever sees the backslash.  If a `TestStringEscapes` test fails on `"tab\there"`, you compared against the raw lexeme instead of the decoded value.
 
-**`TestErrors`.**
-- **Deliberate error programs, one method each (five required; run after adding):**
+**`TestErrors`** (one method per program; five required; run after adding):
   1. A program with `@`: expect `LexError at line 1, col ...`
   2. An unterminated string `"hello`: expect `LexError` at the opening quote
   3. A program with `$` in the middle: check position is mid-program, not line 1
@@ -878,21 +875,3 @@ Submit a ZIP with the files below.
 **Generator-toolchain direction:** the structure is identical with the vehicle swapped.  Submit the `.l` file (plus a `Makefile` that builds the scanner from scratch) or the PLY lexer module; the default and alternate-dialect rule specifications; the wrapper exposing `peek`/`advance`/`expect`; the same test suite and `test_output.txt`; and a readme that also records your toolchain versions and explains the keyword-table idiom.
 
 ---
-
-## Self-Check Before You Submit
-
-- [ ] Every token type is in my spec, keywords before `IDENT`, longer operators before their prefixes.
-- [ ] All seven maximal-munch cases from Step 1a pass, including `notable` and `->`.
-- [ ] `import lexer` in a fresh Python session prints and runs nothing.
-- [ ] Ten `peek()` calls return the same token; `advance()` at end of input returns EOF every time.
-- [ ] `expect()` on a mismatch raises a `LexError` naming the expected type, the found type, and the position.
-- [ ] Every `LexError` carries a 1-indexed line and column and the offending text; an unterminated string points at its opening quote.
-- [ ] `collect_all` reports every error from one pass, and tokens after an error still come out.
-- [ ] `test_output.txt` ends in `OK`; the readme lists my Python version, the ordering rationale, the error modes, and the Step 1d answers.
-
----
-
-## Reflection Prompts
-
-- Which scanning rule (maximal munch or priority) caused you a real bug, and how did your tests catch it?
-- The `expect` method was designed for the parser's benefit.  Explain why the parser needs `expect` rather than just calling `advance` and checking the type afterward.
