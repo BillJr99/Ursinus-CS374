@@ -108,7 +108,7 @@ See the course schedule for the assigned and due dates.
 |------------|----------------|
 | On assignment | `Token` dataclass and a six-rule `tokenize` generator working (grown from the class tokenizer) |
 | Checkpoint 1 | Parts 1-2a: full `TOKEN_SPEC` passing all maximal-munch cases, and the core `Lexer` class with `peek`/`advance`/`expect` working |
-| Automata lab due | Parts 2b-2c: string escapes and JSON configuration (both dialects) |
+| DFA lab due | Parts 2b-2c: string escapes and JSON configuration (both dialects) |
 | Due date | Part 3 error modes with precise positions and the full test suite complete; readme written; ZIP assembled and submitted |
 
 ---
