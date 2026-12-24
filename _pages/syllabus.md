@@ -341,6 +341,10 @@ schedule:
   link: "Activities/liascript-automata.md"
   liapage: true
   deliverables:
+  - dtitle: "Lab: BNF Workshop Due"
+    dlink: "Assignments/BNFWorkshop"
+    points: "15"
+    rubricpath: "_pages/Assignments/lab-bnfworkshop.md"
   - dtitle: "Lab: Grammar and Derivations Workshop Handed Out"
     dlink: "Assignments/GrammarWorkshop"
     points: "15"
@@ -356,10 +360,6 @@ schedule:
   link: "Activities/liascript-automata-day2.md"
   liapage: true
   deliverables:
-  - dtitle: "Lab: BNF Workshop Due"
-    dlink: "Assignments/BNFWorkshop"
-    points: "15"
-    rubricpath: "_pages/Assignments/lab-bnfworkshop.md"
   - dtitle: "Programming Assignment: Regular Expressions Handed Out"
     dlink: "Assignments/Regex"
     points: "100"
@@ -369,6 +369,15 @@ schedule:
   title: "Tokens and Scanning: Building a Lexer"
   link: "Activities/liascript-tokensscanning.md"
   liapage: true
+  deliverables:
+  - dtitle: "Lab: Grammar and Derivations Workshop Due"
+    dlink: "Assignments/GrammarWorkshop"
+    points: "15"
+    rubricpath: "_pages/Assignments/lab-grammarworkshop.md"
+  - dtitle: "Lab: DFA Simulator Handed Out"
+    dlink: "Assignments/Automata"
+    points: "7"
+    rubricpath: "_pages/Assignments/lab-automata.md"
   readings:
   - rtitle: "Allison, Ch. 2 §2.4: Machines with Output, Lexical Analysis"
   - rtitle: "Tutorial: Python for Language Work: generators and yield"
@@ -378,11 +387,6 @@ schedule:
   title: "Abstract Syntax Trees"
   link: "Activities/liascript-ast.md"
   liapage: true
-  deliverables:
-  - dtitle: "Lab: Grammar and Derivations Workshop Due"
-    dlink: "Assignments/GrammarWorkshop"
-    points: "15"
-    rubricpath: "_pages/Assignments/lab-grammarworkshop.md"
   readings:
   - rtitle: "Allison, Ch. 6 §6.2: Expression Trees, Operator Precedence, and Associativity"
 - week: "7"
@@ -391,10 +395,22 @@ schedule:
   link: "Activities/liascript-recursivedescent.md"
   liapage: true
   deliverables:
-  - dtitle: "Lab: Finite Automata Simulators Handed Out"
+  - dtitle: "Programming Assignment: Regular Expressions Due"
+    dlink: "Assignments/Regex"
+    points: "100"
+    rubricpath: "_pages/Assignments/asmt-regex.md"
+  - dtitle: "Lab: DFA Simulator Due"
     dlink: "Assignments/Automata"
-    points: "15"
+    points: "7"
     rubricpath: "_pages/Assignments/lab-automata.md"
+  - dtitle: "Lab: NFA Simulator and Thompson's Construction Handed Out"
+    dlink: "Assignments/AutomataNFA"
+    points: "8"
+    rubricpath: "_pages/Assignments/lab-automata-nfa.md"
+  - dtitle: "Programming Assignment: Build a Lexer Handed Out"
+    dlink: "Assignments/Lexer"
+    points: "100"
+    rubricpath: "_pages/Assignments/asmt-lexer.md"
   - dtitle: "Participation: One-on-One Interview"
     dlink: "Assignments/Interview"
     points: 0
@@ -404,26 +420,51 @@ schedule:
 - week: "8"
   date: "0"
   title: "Abstract Syntax Trees"
-  deliverables:
-  - dtitle: "Programming Assignment: Regular Expressions Due"
-    dlink: "Assignments/Regex"
-    points: "100"
-    rubricpath: "_pages/Assignments/asmt-regex.md"
   readings:
   - rtitle: "Allison, Ch. 6 §6.1-6.2: Context-Free Grammars, Derivation Trees, and Expression Trees"
 - week: "8"
   date: "1"
   title: "Recursive Descent Parsing: From Grammar to Code"
   deliverables:
-  - dtitle: "Programming Assignment: Build a Lexer Handed Out"
-    dlink: "Assignments/Lexer"
-    points: "100"
-    rubricpath: "_pages/Assignments/asmt-lexer.md"
+  - dtitle: "Lab: NFA Simulator and Thompson's Construction Due"
+    dlink: "Assignments/AutomataNFA"
+    points: "8"
+    rubricpath: "_pages/Assignments/lab-automata-nfa.md"
   readings:
   - rtitle: "Tutorial: Python for Language Work: generators and yield"
     rlink: "Tutorials/PythonForLanguageWork#generators-and-yield"
   - rtitle: "Tutorial: PLY Lexer and Parser in Python"
     rlink: "Tutorials/PLYLexerAndParser"
+- week: "9"
+  date: "0"
+  title: "Tree-Walking Interpretation with Control Flow"
+  link: "Activities/liascript-interpretation.md"
+  liapage: true
+  readings:
+  - rtitle: "Allison, Ch. 6 §6.1-6.2: Context-Free Grammars, Derivation Trees, and Expression Trees"
+  - rtitle: "PLY Lexer and Parser in Python (the generator-toolchain path through the Lexer and Parser assignments)"
+    rlink: "Tutorials/PLYLexerAndParser"
+  - rtitle: "Property-Based Testing with Hypothesis, covering the round-trip property over evaluation"
+    rlink: "Tutorials/PropertyBasedTesting"
+  - rtitle: "CI and TDD for Interpreters"
+    rlink: "Tutorials/CITDDForInterpreters"
+- week: "9"
+  date: "1"
+  title: "Binding and Scope"
+  link: "Activities/liascript-bindingscope.md"
+  liapage: true
+  deliverables:
+  - dtitle: "Programming Assignment: Build a Lexer Due"
+    dlink: "Assignments/Lexer"
+    points: "100"
+    rubricpath: "_pages/Assignments/asmt-lexer.md"
+  - dtitle: "Programming Assignment: Parser Handed Out"
+    dlink: "Assignments/Parser"
+    points: "100"
+    rubricpath: "_pages/Assignments/asmt-parser.md"
+  readings:
+  - rtitle: "Krishnamurthi, PLAI (3rd ed.): the Stacker, the SMoL Tutor, and the chapters on functions, scope, and environments"
+    rlink: "https://www.plai.org/"
 - week: "10"
   date: "0"
   title: "Recursive Descent Parsing: From Grammar to Code"
@@ -455,10 +496,10 @@ schedule:
   link: "Activities/liascript-parsing2.md"
   liapage: true
   deliverables:
-  - dtitle: "Lab: Finite Automata Simulators Due"
-    dlink: "Assignments/Automata"
+  - dtitle: "Lab: Environments and Scope Handed Out"
+    dlink: "Assignments/EnvironmentsLab"
     points: "15"
-    rubricpath: "_pages/Assignments/lab-automata.md"
+    rubricpath: "_pages/Assignments/lab-environments.md"
   readings:
   - rtitle: "Tutorial: Building an LR Parser from the Grammar Up"
     rlink: "Tutorials/LRConstruction"
@@ -469,11 +510,6 @@ schedule:
   title: "Calculator with Variables"
   link: "Activities/liascript-calculator-variables.md"
   liapage: true
-  deliverables:
-  - dtitle: "Programming Assignment: Parser Handed Out"
-    dlink: "Assignments/Parser"
-    points: "100"
-    rubricpath: "_pages/Assignments/asmt-parser.md"
   readings:
   - rtitle: "Tutorial: C for Flex and Bison: structs, pointers, strings, linked lists, and Make"
     rlink: "Tutorials/CForFlexAndBison"
@@ -483,10 +519,14 @@ schedule:
   date: "0"
   title: "Parsing, Part 2: LR Tables, Conflicts, and Flex and Bison"
   deliverables:
-  - dtitle: "Programming Assignment: Build a Lexer Due"
-    dlink: "Assignments/Lexer"
+  - dtitle: "Programming Assignment: Parser Due"
+    dlink: "Assignments/Parser"
     points: "100"
-    rubricpath: "_pages/Assignments/asmt-lexer.md"
+    rubricpath: "_pages/Assignments/asmt-parser.md"
+  - dtitle: "Lab: Environments and Scope Due"
+    dlink: "Assignments/EnvironmentsLab"
+    points: "15"
+    rubricpath: "_pages/Assignments/lab-environments.md"
   readings:
   - rtitle: "Tutorial: Flex and Bison from Zero to a Working Language"
     rlink: "Tutorials/FlexAndBison"
@@ -532,6 +572,11 @@ schedule:
   title: "From Calculator to Scheme, and the Mock Technical Interview"
   link: "Activities/liascript-calculator-to-scheme.md"
   liapage: true
+  deliverables:
+  - dtitle: "Lab: Lambda Calculus Due"
+    dlink: "Assignments/LambdaCalculusLab"
+    points: "15"
+    rubricpath: "_pages/Assignments/lab-lambdacalculus.md"
   readings:
   - rtitle: "Demo Day Guide: The Mock Technical Interview (the last 25 minutes of this session)"
     rlink: "Tutorials/DemoDayGuide"
@@ -545,22 +590,12 @@ schedule:
     rlink: "Tutorials/CITDDForInterpreters"
 - week: "14"
   date: "1"
-  title: "Binding and Scope, and Scope Chains and Closures"
-  link: "Activities/liascript-bindingscope.md"
+  title: "Environments and Closures"
+  link: "Activities/liascript-scope-chains.md"
   liapage: true
-  deliverables:
-  - dtitle: "Lab: Lambda Calculus Due"
-    dlink: "Assignments/LambdaCalculusLab"
-    points: "15"
-    rubricpath: "_pages/Assignments/lab-lambdacalculus.md"
   readings:
-  - rtitle: "Scope Chains and Closures (the second activity for this session)"
-    rlink: "Activities/liascript-scope-chains.md"
-    liapage: true
-  - rtitle: "Environments and Type Checking"
+  - rtitle: "Environments and Scope lab"
     rlink: "Assignments/EnvironmentsLab"
-  - rtitle: "Krishnamurthi, PLAI (3rd ed.): the Stacker, the SMoL Tutor, and the chapters on functions, scope, and environments"
-    rlink: "https://www.plai.org/"
   - rtitle: "Tutorial: Garbage Collection (Implementing Memory Management)"
     rlink: "Tutorials/GarbageCollection"
 - week: "15"
@@ -569,10 +604,6 @@ schedule:
   link: "Activities/liascript-types.md"
   liapage: true
   deliverables:
-  - dtitle: "Programming Assignment: Parser Due"
-    dlink: "Assignments/Parser"
-    points: "100"
-    rubricpath: "_pages/Assignments/asmt-parser.md"
   - dtitle: "Team Language Project: Demo Day Presentations Due"
     dlink: "Projects/TeamLanguage"
     points: "72"
@@ -616,7 +647,7 @@ I write every assignment in this course to be transparent about three things, so
 
 When you open an assignment, please read the Purpose first.  It tells you what the assignment is for, and that is the fastest way to make good decisions when the task gets ambiguous.  Every assignment also closes by asking you to reflect on what you did, what fought you, how long it took, and what grade you would give yourself against the criteria.  I count that reflection as part of the work.
 
-A note on grade categories: the **Overview** (100 points) and **Warmup** (10 points) onboarding assignments are assessed within **Class Activities and Participation**; the four programming assignments (Functional Programming with Scheme, Regular Expressions, Lexer, and Parser) make up the **Programming Assignments** category.  The **Labs** category comprises four short labs (BNF Workshop, Grammar and Derivations Workshop, Finite Automata Simulators, and Lambda Calculus), each scoped to roughly two to three hours.  Labs may be completed **in pairs** (both partners submit, naming each other; both earn the same grade); the programming assignments remain individual work.  Every lab feeds the assignment it scaffolds rather than adding to your load.  The Finite Automata Simulators lab, for example, falls mid-assignment and completes a piece of the Lexer in place.  The Grammar and Derivations Workshop stands apart from both patterns: it closes out the grammars and derivations unit while that material is fresh, and the grammar you write there is the one your parser implements later in the term.  **There is no midterm or written final exam**: Demo Day, held during the scheduled final exam period, is the course's terminal event, and no work is accepted after it.  Seven teams present for nine minutes each within that period, and external guests are welcome.
+A note on grade categories: the **Overview** (100 points) and **Warmup** (10 points) onboarding assignments are assessed within **Class Activities and Participation**; the four programming assignments (Functional Programming with Scheme, Regular Expressions, Lexer, and Parser) make up the **Programming Assignments** category.  The **Labs** category comprises six short labs (BNF Workshop, Grammar and Derivations Workshop, DFA Simulator, NFA Simulator and Thompson's Construction, Environments and Scope, and Lambda Calculus), each scoped to roughly two to three hours.  Labs may be completed **in pairs** (both partners submit, naming each other; both earn the same grade); the programming assignments remain individual work.  Every lab feeds the assignment it scaffolds rather than adding to your load.  The DFA Simulator and NFA Simulator labs, for example, fall mid-assignment and complete a piece of the Lexer in place.  The Grammar and Derivations Workshop stands apart from both patterns: it closes out the grammars and derivations unit while that material is fresh, and the grammar you write there is the one your parser implements later in the term.  **There is no midterm or written final exam**: Demo Day, held during the scheduled final exam period, is the course's terminal event, and no work is accepted after it.  Seven teams present for nine minutes each within that period, and external guests are welcome.
 
 ## Generative AI Policy
 
