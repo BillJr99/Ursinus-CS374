@@ -676,7 +676,7 @@ In `writeup.md`:
 
 ---
 
-Twenty-five of the 100 points are the [written problems]({{ site.baseurl }}/Assignments/SchemeProblems), six questions on paper, due with this assignment.
+Twenty-five of the 100 points are the [written problems]({{ site.baseurl }}/Assignments/SchemeProblems), six paper questions, due with this assignment.
 
 ## Deliverables
 

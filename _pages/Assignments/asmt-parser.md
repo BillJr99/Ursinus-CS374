@@ -1044,7 +1044,7 @@ The values go to standard output and the error goes to standard error. When the 
 
 ---
 
-Twenty-five of the 100 points are the [written problems]({{ site.baseurl }}/Assignments/ParserProblems), six questions on paper, due with this assignment.
+Twenty-five of the 100 points are the [written problems]({{ site.baseurl }}/Assignments/ParserProblems), six paper questions, due with this assignment.
 
 ## Deliverables
 

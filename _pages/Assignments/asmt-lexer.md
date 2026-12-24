@@ -858,7 +858,7 @@ Flex pairs with Bison (or PLY's `yacc` module); that half is out of scope here. 
 
 ---
 
-Twenty-five of the 100 points are the [written problems]({{ site.baseurl }}/Assignments/LexerProblems), six questions on paper, due with this assignment.
+Twenty-five of the 100 points are the [written problems]({{ site.baseurl }}/Assignments/LexerProblems), six paper questions, due with this assignment.
 
 ## Deliverables
 

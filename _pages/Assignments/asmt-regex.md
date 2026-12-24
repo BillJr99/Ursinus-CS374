@@ -611,7 +611,7 @@ ERROR lines written to errors.txt
 
 ---
 
-Twenty-five of the 100 points are the [written problems]({{ site.baseurl }}/Assignments/RegexProblems), six questions on paper, due with this assignment.
+Twenty-five of the 100 points are the [written problems]({{ site.baseurl }}/Assignments/RegexProblems), six paper questions, due with this assignment.
 
 ## Deliverables
 
