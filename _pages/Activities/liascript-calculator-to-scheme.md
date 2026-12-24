@@ -55,8 +55,9 @@ Work in your POGIL team with your rotated roles (**Manager**, **Recorder**, **Pr
 | Steps 1 and 2: Read, Then Evaluate | Run both cells, trace `(+ 1 (* 2 3))`, and answer CTQs 1.1-2.2 |
 | Step 3: Define | Run the cell, and answer CTQ 3.1 |
 | Step 4: If | Predict first, run the cell, and answer CTQs 4.1 and 4.2 |
-| Step 5: Quote | Run the cell, and answer CTQs 5.1 and 5.2 |
 | Where this goes | Read the Interpreter connection, and name what is still missing |
+| Mock technical interview (last 25 minutes) | Pair with someone from another team, and use the question bank in the [Demo Day Guide](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/DemoDayGuide) |
+| After class: Step 5, Quote | Run the cell, and answer CTQs 5.1 and 5.2 on your own |
 
 ---
 
@@ -332,6 +333,8 @@ The general call at the end of `evaluate` evaluates every part first.  `if` cann
 
 # Step 5: Quote
 
+> **After class:** Do this step on your own.  In class, go on to *Where This Goes*, and then to the mock technical interview.
+
 `(1 2 3)` looks like a call to a function named `1`.  To talk about a list instead of running it, you need a form that hands back its operand unevaluated.
 
 <!-- run: id=cs374-liascript-calculator-to-scheme-5 viz=env -->
@@ -416,7 +419,7 @@ Look at the last line of output: `(+ 1 2)` is a program, and with `quote` it is 
 
 # Where This Goes
 
-You now have numbers, names, conditionals, and lists in about fifty lines.  Three things are missing:
+With Step 5, you have numbers, names, conditionals, and lists in about fifty lines.  Three things are missing:
 
 - **Functions.**  `lambda` needs somewhere for its parameters to live.  One dictionary will not do, for the same reason it could not hold two `x`s.  *Scope Chains and Closures* adds it, to this same code.
 - **A real parser.**  The Team Language Project's Interpreter starter has the same shape in C, with Flex and Bison doing the reading: its `items` rule builds these same lists.
@@ -424,7 +427,7 @@ You now have numbers, names, conditionals, and lists in about fifty lines.  Thre
 
 ---
 
-**In-class work stops here.**  Everything below is self-paced.  It is the same evaluator built with explicit AST node classes in place of lists, with control flow, statements, and a REPL, for a language with ordinary syntax.
+**In-class work on this activity stops here.**  The last 25 minutes of class are the mock technical interview, in the [Demo Day Guide](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/DemoDayGuide).  Finish Step 5 after class.  Everything below is self-paced.  It is the same evaluator built with explicit AST node classes in place of lists, with control flow, statements, and a REPL, for a language with ordinary syntax.
 
 # Extension: Evaluation Is a Fold over an AST (self-paced)
 

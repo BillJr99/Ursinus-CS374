@@ -529,10 +529,12 @@ schedule:
     rlink: "Tutorials/FlexAndBison"
 - week: "14"
   date: "0"
-  title: "From Calculator to Scheme"
+  title: "From Calculator to Scheme, and the Mock Technical Interview"
   link: "Activities/liascript-calculator-to-scheme.md"
   liapage: true
   readings:
+  - rtitle: "Demo Day Guide: The Mock Technical Interview (the last 25 minutes of this session)"
+    rlink: "Tutorials/DemoDayGuide"
   - rtitle: "Tutorial: Build an Interpreter"
     rlink: "Tutorials/BuildAnInterpreter"
   - rtitle: "Tutorial: Build a Bytecode VM"

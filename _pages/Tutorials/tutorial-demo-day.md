@@ -59,7 +59,7 @@ Have these five moves rehearsed before Demo Day:
 
 ### The Mock Technical Interview
 
-Before Demo Day, the class runs the mock technical interview in its own class session, announced in class and listed in the course schedule.  It is credited as ordinary class participation, and it is rehearsal for work you already owe: you pair **across teams** for interview rounds, because explaining your language to someone who has never seen it is exactly the Demo Day game, and interviewing someone else about their language teaches you what a good question feels like from the interviewer's chair.  Your own teammates know too much to be useful practice.
+The mock technical interview takes the last 25 minutes of *From Calculator to Scheme*, the first class meeting of Week 14.  It is credited as ordinary class participation, and it is rehearsal for work you already owe: you pair **across teams** for interview rounds, because explaining your language to someone who has never seen it is exactly the Demo Day game, and interviewing someone else about their language teaches you what a good question feels like from the interviewer's chair.  Your own teammates know too much to be useful practice.
 
 **Format.**  Ten minutes per round, then swap roles.  The interviewer asks from the question bank below, or invents better ones.  The interviewee answers **without slides**; a whiteboard or paper is allowed, and the shared repository is not.  Close each round with two fields in the peer-review card vocabulary: one **Strength**, and one **Question** the interviewee should be ready for at Demo Day.
 
