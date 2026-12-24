@@ -119,7 +119,7 @@ print("  a pipeline of functions, or nothing at all.")
 - Version 3 is deliberately written the ugly way, with explicit `lambda`s, so you can see the three separate jobs: select, transform, combine.  Those three jobs have names (`filter`, `map`, `reduce`), and by the end of the functional sessions you will reach for them without thinking.
 - Version 4 is the shortest and hides the most.  Hiding machinery is what "declarative" means, and it is a tradeoff, not a free win: ask anyone who has tried to make a slow SQL query fast.
 - Say what version 4 *is*, precisely, because the notation is older than the language.  It names a source, a filter, and a transformation, and says nothing about the order of the work.  Mathematicians write $\{\, x^2 \mid x \in data,\ x \text{ even} \,\}$; SQL writes `SELECT x*x FROM data WHERE x % 2 = 0`; Python writes the comprehension you are looking at.  Three notations, one idea.  What the machinery gets in exchange for your silence about ordering is freedom: SQL's optimizer may reorder the filter, use an index, or split the work across cores, none of which you asked for or can prevent.
-- Version 1 is the opposite bargain: it specifies the order exactly, and the answer does not exist until the last step runs.
+- Version 1 is the opposite bargain: it specifies the order exactly, and the answer does not exist until the last step runs.  That is what **imperative** means.
 
 ### Critical Thinking Questions
 
@@ -182,9 +182,9 @@ likes(tom, salad).
 likes(ann, pizza).
 ```
 
-`?- likes(tom, What).` answers `What = pizza`, then `What = salad` when you press `;`.  `?- likes(Who, pizza).` answers `Who = tom`, then `Who = ann`.  The same three facts answer both questions, and you never wrote a loop, an index, or an order.  That is the paradigm's signature: state what is true, and let the engine search every way to prove the query.
+`?- likes(tom, What).` answers `What = pizza`, then `What = salad` when you press `;`.  `?- likes(Who, pizza).` answers `Who = tom`, then `Who = ann`.  The same three facts answer both questions, and you never wrote a loop or an index.  Prolog tries the facts from top to bottom, which is why `pizza` comes first.  That is the paradigm's signature: state what is true, and let the engine search every way to prove the query.
 
-**Predict:** add `likes(ann, salad).` and write down `?- likes(Who, salad).` before you run it.  Then ask `?- likes(tom, pizza).` and notice that this query is a yes-or-no question, not a search.
+**Predict:** add `likes(ann, salad).` and write down `?- likes(Who, salad).` before you run it.  Then ask `?- likes(tom, pizza).` and notice that this query has no variable to fill in, so the answer is only true or false.
 
 ---
 
