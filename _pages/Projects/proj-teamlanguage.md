@@ -444,6 +444,20 @@ python3 -m pytest tests/               # runs the test suite
 - [ ] The charter re-read, with a revision filed if it no longer describes the team.
 - [ ] Roles rotated for Sprint 2, recorded in the decision log.
 
+### The Sprint 1 Peer Pulse (confidential)
+
+At the Sprint 1 boundary, every member fills a **confidential peer pulse**, a private Canvas survey due before the first class meeting of Week 14.  It takes about five minutes and it is not a grade: I read every pulse, and an early warning starts a conversation, never a penalty.
+
+Rate **yourself and each teammate** from 1 to 5 on the five CATME dimensions:
+
+1. **Contributing to the team's work.**  Doing a fair share, with real work behind it.
+2. **Interacting with teammates.**  Being reachable, listening, and giving useful feedback.
+3. **Keeping the team on track.**  Raising problems early, watching the plan and the clock.
+4. **Expecting quality.**  Pushing the team to test, document, and finish, not just to be done.
+5. **Having relevant knowledge, skills, and abilities.**  Bringing the skills the sprint needs, and building the ones it does not.
+
+For any rating of **2 or below**, add one sentence of evidence: what you saw or did not see.  The sentence is the part I can act on; a bare number cannot start a conversation.  Your ratings are confidential: no teammate sees them, and they never enter a rubric or a contribution statement.  They are how I learn that a team needs help before Week 14, while there is still time to fix it.
+
 ---
 
 ## Milestone 4: Release and Review

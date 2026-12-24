@@ -23,6 +23,7 @@ tags:
 ### Goals
 
 - To open your project for a non-specialist in ninety seconds: what the language is, why it exists, and what working means, without jargon
+- To practice the interview form on your own work: explaining your pipeline, defending a design decision, and telling a real bug story with its fix
 - To handle questions honestly, including redirecting a question you cannot answer and disclosing a known limitation without being asked
 - To connect the project to what comes next, whether that is a portfolio story, a resume conversation, or venues for presenting student work beyond the course
 
@@ -56,6 +57,26 @@ Have these five moves rehearsed before Demo Day:
 4. **The redirect.**  For questions you cannot answer: "I don't know, my teammate built that part, let me hand you to them," or "I don't know, but here's how I'd find out."  Both are strong answers.  Bluffing is the only weak one.
 5. **The question back.**  Prepare two real questions to ask a guest, about their work, their team's languages and tools, or their path.  Demo Day is a networking event wearing a final-exam costume; treat the conversation as two-way.
 
+### The Mock Technical Interview
+
+Before Demo Day, the class runs the mock technical interview in its own class session, announced in class and listed in the course schedule.  It is credited as ordinary class participation, and it is rehearsal for work you already owe: you pair **across teams** for interview rounds, because explaining your language to someone who has never seen it is exactly the Demo Day game, and interviewing someone else about their language teaches you what a good question feels like from the interviewer's chair.  Your own teammates know too much to be useful practice.
+
+**Format.**  Ten minutes per round, then swap roles.  The interviewer asks from the question bank below, or invents better ones.  The interviewee answers **without slides**; a whiteboard or paper is allowed, and the shared repository is not.  Close each round with two fields in the peer-review card vocabulary: one **Strength**, and one **Question** the interviewee should be ready for at Demo Day.
+
+**Question bank** (interviewers: pick three or four, follow the answers, and dig where they wobble):
+
+- Walk me through what happens when this one line of your language runs, from characters to final value, naming each stage and what it hands to the next.
+- Why an environment chain instead of one big dictionary?  What breaks in your language if you flatten it?
+- How would you add a `while` loop, string interpolation, or a new operator (the interviewer picks one)?  Which pipeline stages does it touch, and which one is the risky edit?
+- Tell me about a bug that lived *between* two stages, where the fix was not in either component but in the contract between them.
+- What design decision would you reverse with one more sprint, and what would reversing it cost now?
+- Your parser accepts a program your evaluator crashes on.  Whose bug is that, and how do you decide?
+
+**Interview reflection prompts.**  Answer individually after your rounds:
+
+- Which question made you realize you understood something less well than you thought, and what did you do about it before Demo Day?
+- What did you learn from being the *interviewer* that you could not have learned as the interviewee?
+
 ### Taking It Further
 
 The project does not have to end at Demo Day:
@@ -85,6 +106,7 @@ Answer individually after Demo Day:
 
 | Criterion | Pre-Emerging | Beginning | Progressing | Proficient |
 |---|---|---|---|---|
+| Self-Check: Mock Technical Interview | I missed the rounds, or I could not explain my own component | I explained my component but not how it connects to the rest of the pipeline, or I could not tell one concrete bug story | I walked my partner through the pipeline token to value, defended one design decision, and told one bug story, though I leaned on notes or slides | Without slides, I explained the pipeline end to end, defended a design decision by naming the alternative we rejected and why, told a bug story with its regression test, and asked my partner at least one probing question about their language when roles reversed |
 | Self-Check: Guest-Facing Communication | I cannot explain the project without assuming the listener took this course | I can describe the language, but my opening runs long, leans on jargon, or hides what does not work | I can open the project in about ninety seconds in plain language and disclose a limitation when asked, though my answers to unexpected questions still wobble | I can open the project in ninety seconds in plain language, volunteer one rehearsed limitation with its triage rationale, redirect a question I cannot answer honestly ("I don't know, but here is how I would find out"), and ask a guest a real question back |
 | Self-Check: Portfolio Story | I have no way to show this project to anyone outside the course | I can point at the repository but cannot yet tell its story in a way a recruiter would follow | My 200-word project story exists and names my contribution, though it is not yet linked from anywhere or rehearsed aloud | My project story is written, linked from my profile or portfolio per the ShipIt guide, rehearsed aloud as a two-minute narrative, a drafted (publication-optional) LinkedIn-style post exists, and I can produce the evidence behind every claim in it on request |
 
