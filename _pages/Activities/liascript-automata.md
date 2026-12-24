@@ -185,7 +185,7 @@ The five-tuple maps almost directly onto Python data.  States become string keys
 <!-- run: id=cs374-liascript-automata-2 viz=env -->
 ```python
 # DFA as data: states are strings, delta is a dict of dicts.
-# This representation is exactly what your Automata assignment generalizes.
+# This representation is exactly what your DFA Simulator lab generalizes.
 
 EVEN_ONES = {
     "states": {"even", "odd"},
@@ -311,7 +311,7 @@ Expected output once you fill in the table: the two machines agree on `aa` and `
 
 ## Worked Example: A DFA as JSON, and in Python
 
-The Finite Automata Simulators lab reads each machine from a JSON (JavaScript Object Notation) file, so that one program can run any machine.  Here is the parity machine in that format:
+The DFA Simulator lab reads each machine from a JSON (JavaScript Object Notation) file, so that one program can run any machine.  Here is the parity machine in that format:
 
 ```json
 {
@@ -651,7 +651,7 @@ Worked answers to the *mechanical* questions.  The design questions (2, 3, 4, 7)
 
 # Further Reading
 
-- [Python for Language Work](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/PythonForLanguageWork): dictionaries, sets, f-strings, and JSON, which this activity and the Finite Automata lab use.
+- [Python for Language Work](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/PythonForLanguageWork): dictionaries, sets, f-strings, and JSON, which this activity and the DFA Simulator lab use.
 
 - Allison, Chapter 2 §2.1-2.2, on deterministic and non-deterministic finite automata.
 - Allison, Chapter 2 §2.4, on machines with output and lexical analysis.
