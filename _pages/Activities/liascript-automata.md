@@ -311,7 +311,7 @@ Expected output once you fill in the table: the two machines agree on `aa` and `
 
 ## Worked Example: A DFA as JSON, and in Python
 
-The Finite Automata Simulators lab reads each machine from a JSON (JavaScript Object Notation) file, so that one program can run any machine.  Here is the parity machine in that format:
+The DFA Simulator lab reads each machine from a JSON (JavaScript Object Notation) file, so that one program can run any machine.  Here is the parity machine in that format:
 
 ```json
 {

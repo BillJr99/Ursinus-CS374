@@ -170,7 +170,7 @@ Expected output: `aba` and `bbabab` accepted; `abba`, `aab` and the empty string
 
 ### Reading an NFA's Transitions
 
-The Finite Automata Simulators lab stores an NFA's moves differently from a DFA's, because a DFA row gives one next state per symbol and an NFA can have several arrows with the same label.  Here is one entry from the "ends in `ab`" NFA:
+The NFA Simulator lab stores an NFA's moves differently from a DFA's, because a DFA row gives one next state per symbol and an NFA can have several arrows with the same label.  Here is one entry from the "ends in `ab`" NFA:
 
 ```json
 "q0,a": ["q0", "q1"]
