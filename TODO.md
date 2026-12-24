@@ -37,8 +37,6 @@
 
 - [ ] Consider expanding coverage of passing by value and by reference, borrowing, and ownership. (added 2026-12-08)
 
-- [ ] Add a bit more Prolog at the beginning of the course, so logic programming appears alongside the other paradigms in the opening weeks. (added 2026-11-16)
-
 - [ ] Develop POGIL activities for course topics, starting with canonical LR(1) parsing.
 - [ ] Break up assignment and project deliverables into smaller pieces, each with its own deadline, so students submit and get feedback on each piece in turn. (added 2026-11-29)
 
