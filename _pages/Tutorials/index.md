@@ -12,7 +12,7 @@ These tutorials are where you go for depth on your own schedule.  They are worke
 
 - [BNF/EBNF Tester](../Tools/BNFTester): test a grammar against strings and see the parse tree and leftmost derivation, in the BNF Workshop's angle-bracket notation or the Grammar Workshop's token notation, with EBNF off until you turn it on
 - [regex101](https://regex101.com/) (set the Flavor to Python) and [pythex](https://pythex.org/): try regular expressions interactively for the Regular Expressions and Lexer assignments
-- [FSM Simulator](https://ivanzuzak.info/noam/webapps/fsm_simulator/), [FSM2Regex](https://ivanzuzak.info/noam/webapps/fsm2regex/), and [Automata Studio](https://reyescarlata0.github.io/automata-studio/): step DFAs, NFAs, and ε-NFAs, convert between regular expressions and automata, and check a subset construction for the Finite Automata lab
+- [FSM Simulator](https://ivanzuzak.info/noam/webapps/fsm_simulator/), [FSM2Regex](https://ivanzuzak.info/noam/webapps/fsm2regex/), and [Automata Studio](https://reyescarlata0.github.io/automata-studio/): step DFAs, NFAs, and ε-NFAs, convert between regular expressions and automata, and check a subset construction for the DFA and NFA labs
 
 ## Companions to the Assignments
 
