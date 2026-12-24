@@ -92,7 +92,7 @@ Make one folder (`mkdir cs374-lexer`, then `cd cs374-lexer`), create the five de
 |------|------------|
 | `lexer.py` | the Lexer module |
 | `token_spec.json`, `token_spec_alt.json` | the default and alternate-dialect specifications |
-| `test_lexer.py` | the test suite, saved as `test_output.txt` |
+| `test_lexer.py` | the test suite; save what it prints as `test_output.txt` |
 | `readme.md` | interface notes, your Python version, and the theory answers |
 | `explore_lexer.py`, `scratch.py` (scratch) | tour script and probe playground; not submitted |
 
@@ -219,7 +219,7 @@ def advance_position(text: str, line: int, col: int) -> tuple[int, int]:
 python3 -c "from lexer import advance_position as a; print(a('let', 1, 1), a('\n  ', 1, 4), a('x\ny\n', 2, 3))"
 ```
 
-> **Expected:** `(1, 4) (2, 3) (4, 1)`.
+> **Expected:**
 >
 > ```text
 > (1, 4) (2, 3) (4, 1)
@@ -475,22 +475,22 @@ Extend the STRING pattern to support four escape sequences: `\"`, `\\`, `\n` (ne
 **The decoded-value field.** Add a fifth `Token` field for the decoded value (the Step 1b TODO), defaulting to `None` so every other token is still built with four arguments; only `STRING` tokens set it.  Re-run the Step 1c token printer: every token now ends with the new field set to `None`.
 
 **The `STRING` rule.** A backslash passes through two readers: Python reads the literal first, then the engine reads what Python built.  To match one real backslash, the engine must see two; in an ordinary string you would type four, but an `r` prefix turns off Python's step.  `print` shows real characters while `repr` doubles each backslash.
->
-> ```python
-> print(len("\\"), len(r"\\"))      # 1 2: Python halved the first; the raw string kept both
-> print(r"\n" == "\\n")             # True: each is a backslash and then the letter n, not a newline
-> ```
+
+```python
+print(len("\\"), len(r"\\"))      # 1 2: Python halved the first; the raw string kept both
+print(r"\n" == "\\n")             # True: each is a backslash and then the letter n, not a newline
+```
 
 Replace the middle of your `STRING` rule with an escape-aware body (a backslash plus the next character counts as one unit, so `\"` does not end the string early), then check the rule on its own before you touch `tokenize`:
->
-> ```python
-> import re
-> from lexer import TOKEN_SPEC
->
-> STRING = re.compile(dict(TOKEN_SPEC)["STRING"])   # just your STRING rule
-> for lexeme in [r'"no escapes"', r'"quote\"end"', r'"c:\\new"', r'""', r'"open', r'"a" "b"']:
->     print(f"{lexeme:14}", bool(STRING.fullmatch(lexeme)))
-> ```
+
+```python
+import re
+from lexer import TOKEN_SPEC
+
+STRING = re.compile(dict(TOKEN_SPEC)["STRING"])   # just your STRING rule
+for lexeme in [r'"no escapes"', r'"quote\"end"', r'"c:\\new"', r'""', r'"open', r'"a" "b"']:
+    print(f"{lexeme:14}", bool(STRING.fullmatch(lexeme)))
+```
 
 > **Expected output** (`"open` never closes; `"a" "b"` is two literals).
 >
@@ -506,13 +506,13 @@ Replace the middle of your `STRING` rule with an escape-aware body (a backslash 
 > **If it fails.** `False` on `"quote\"end"`: the string ended at the escaped quote; the backslash branch is missing or comes after a branch that already accepts `\`.
 
 **The decoder.** Write `decode(body: str) -> str`: one left-to-right pass replacing each of the four escapes with the character it stands for (so `c:\\new` becomes a backslash plus the letter `n`, never a newline; `""` decodes to `""`).  Check it on its own before `tokenize` calls it:
->
-> ```python
-> from lexer import decode
->
-> for body in [r"no escapes", r"tab\there", r"line\nbreak", r"quote\"end", r"back\\slash", r"c:\\new", ""]:
->     print(f"{body:14} -> '{decode(body)}'")
-> ```
+
+```python
+from lexer import decode
+
+for body in [r"no escapes", r"tab\there", r"line\nbreak", r"quote\"end", r"back\\slash", r"c:\\new", ""]:
+    print(f"{body:14} -> '{decode(body)}'")
+```
 
 > **Expected output:**
 >
@@ -875,3 +875,10 @@ Submit a ZIP with the files below.
 **Generator-toolchain direction:** the structure is identical with the vehicle swapped.  Submit the `.l` file (plus a `Makefile` that builds the scanner from scratch) or the PLY lexer module; the default and alternate-dialect rule specifications; the wrapper exposing `peek`/`advance`/`expect`; the same test suite and `test_output.txt`; and a readme that also records your toolchain versions and explains the keyword-table idiom.
 
 ---
+
+## Reflection Prompts
+
+- Which scanning rule (maximal munch or priority) caused you a real bug, and how did your tests catch it?
+- Which direction did you choose, and what did that choice make easier or harder than you expected?  If you took the generator toolchain: what did Flex or PLY do for you that you would otherwise have written by hand, and what did it hide that you had to recover?
+- What about your lexer would you change if your language used significant indentation like Python?
+- The `expect` method was designed for the parser's benefit.  Explain why the parser needs `expect` rather than just calling `advance` and checking the type afterward.
