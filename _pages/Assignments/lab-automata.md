@@ -62,48 +62,48 @@ tags:
 
 ---
 
-In this lab you turn the class automata into **programs**: a DFA simulator and an NFA simulator that each read a machine from a JSON file.  You leave with two simulators that run any machine, two machines of your own design, and one by-hand Thompson construction.  Parts 0 and 3 are paper work; Parts 1 and 2 are code.
+In this lab you turn the class automata into **programs**: a DFA simulator and an NFA simulator that read machines from JSON files.  Parts 0 and 3 are paper work; Parts 1 and 2 are code.
 
-- **Build:** `dfa_core.py`, then `simulator.py` with a loader, `run_dfa`, `run_nfa`, and `eps_closure`; plus two designed machine files.
+- **Build:** `dfa_core.py`, then `simulator.py` (loader, `run_dfa`, `run_nfa`, `eps_closure`), plus two designed machine files.
 - **Hand in:** a ZIP with the two Python files, the machine files, and `writeup.md` (see Deliverables).
-- **Run and test:** `python3 simulator.py <machine.json> <string> [--trace]`, plus one-line checks after each helper.
+- **Run and test:** `python3 simulator.py <machine.json> <string> [--trace]`, plus one-line checks.
 - **Graded on:** the Part 0 paper work, the Parts 1 and 2 simulators and designs, and the Part 3 Thompson NFA (weights 10/36/36/18 on this page).
 
-**Pair policy.**  You may work in pairs or alone.  A pair can share one screen, or split the DFA and NFA halves and review each other's work.  Both partners submit the same ZIP, name each other in the writeup, and earn the same grade.  This lab needs no individual-work certification.  The reflection asks who did what instead.
+**Pair policy.**  You may work in pairs or alone.  A pair can share one screen, or split the halves and review each other's work.  Both partners submit the same ZIP, name each other in the writeup, and earn the same grade.  This lab needs no individual-work certification.  The reflection asks who did what instead.
 
 ---
 
 ## Background in the Class Notes
 
-The class notes cover every idea this lab uses, with a worked example of each.  Read these before Part 0, and come back when a step points to one: [Python for Language Work]({{ site.baseurl }}/Tutorials/PythonForLanguageWork) (dictionaries, sets, JSON, classes); the [automata activity](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata.md#5) (what a DFA is, tracing, JSON form, design by remembering); and the [day-two activity](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#3) (NFAs, sets, move-then-close, ε-closure, subset construction, Thompson's).
+The class notes cover every idea this lab uses.  Read these before Part 0, and come back when a step points to one: [Python for Language Work]({{ site.baseurl }}/Tutorials/PythonForLanguageWork); the [automata activity](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata.md#5); and the [day-two activity](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#3).
 
 ---
 
 ## Part 0: Before You Start - Regular Expressions and Finite Automata
 
-Do this part on paper before you write any code; you may do it alone.  A regular expression and a finite automaton describe the same set of strings, and building both for one language shows that they agree.
+Do this part on paper before you write any code; you may do it alone.  A regex and a finite automaton describe the same strings; building both for one language shows they agree.
 
 ### Step 0.1: Write a Regular Expression and a Matching NFA
 
 **You write (on paper, then in `writeup.md` under a `## Part 0` heading):** a regular expression, a drawn NFA, and four test strings.  No code.
 
-*Example.*  An identifier is a letter followed by any number of letters or digits (`L` a letter, `D` a digit): the regex is `L(L|D)*`, and this two-state NFA accepts the same language:
+*Example.*  An identifier is a letter followed by letters or digits (`L` a letter, `D` a digit): the regex is `L(L|D)*`, with this NFA:
 
-![NFA for identifiers. States q0 and q1; q0 is the start state and q1 is the only accepting state. q0 goes to q1 on a letter L, and q1 loops to itself on a letter L or a digit D.]({{ site.baseurl }}/files/dotty/lab_identifier_nfa.svg)
+![NFA diagram for identifiers; states and arrows match the regex above.]({{ site.baseurl }}/files/dotty/lab_identifier_nfa.svg)
 
-On `x1` the machine accepts; on `1x` it rejects, and the regex agrees.  Choose a different token class for your own work.
+On `x1` both accept; on `1x` both reject.  Choose a different token class for your own work.
 
-> **Do this.** Pick a token class (floats, signed integers, string literals); write a regex for it; draw an NFA accepting the same language (start state marked, accepting states double-circled); and test both on two strings the class should accept and two it should not.  The regex and the NFA must agree on all four.
+> **Do this.** Pick a token class; write a regex; draw an NFA for the same language (start marked, accepts double-circled); test both on two strings each way.  Regex and NFA must agree on all four.
 
 ### Step 0.2: Convert a Small NFA to a DFA by Hand
 
 **You write (on paper, then in `writeup.md` under the same `## Part 0` heading):** a partial subset-construction table and one accepted string.  No code.
 
-The subset construction makes one DFA state per set of NFA states the machine could be in at once ([worked example in the class notes](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#16)).  You trace it in full in Part 3, so a short first pass now makes Part 3 easier.
+The subset construction makes one DFA state per set of NFA states ([worked example](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#16)).
 
-Use this NFA over `{a, b}`: strings whose second-to-last symbol is `a`; start `q0`, accept `q2`, no ε-moves.  On each `a`, `q0` may guess that this is the second-to-last symbol:
+Use this NFA over `{a, b}` for strings whose second-to-last symbol is `a` (start `q0`, accept `q2`, no ε-moves); on each `a`, `q0` may guess that this is the second-to-last symbol:
 
-![NFA for strings whose second-to-last symbol is a. States q0, q1, and q2; q0 is the start state and q2 is the only accepting state. q0 loops to itself on a or b, q0 goes to q1 on a, and q1 goes to q2 on a or b.]({{ site.baseurl }}/files/dotty/lab_second_to_last_nfa.svg)
+![NFA diagram for second-to-last-symbol-a; transitions match the table below.]({{ site.baseurl }}/files/dotty/lab_second_to_last_nfa.svg)
 
 | state | on `a` | on `b` |
 |---|---|---|
@@ -111,19 +111,17 @@ Use this NFA over `{a, b}`: strings whose second-to-last symbol is `a`; start `q
 | q1 | {q2} | {q2} |
 | q2 | ∅ | ∅ |
 
-The first row, worked: start at `{q0}`; on `a` the cell is `{q0, q1}`, on `b` it is `{q0}`; the new set `{q0, q1}` is the next row, where each cell is the union over both states.
+> **Do this.** Copy the NFA and its table (the first row is already worked); continue from `{q0, q1}` until no new sets appear, writing each state as its full set and each cell as the union you took; name one accepted string; circle where it stopped being obvious and write one line about what got hard.
 
-> **Do this.** Copy the NFA and its table; continue the construction from `{q0, q1}` until no new sets appear (or at least two or three input symbols), writing each DFA state as its full set and each cell as the union you took (`q0 -> {...} ∪ q1 -> {...}`); name one string the DFA accepts; and if the sets stopped being obvious, circle that step and write one line about what got hard.
-
-> **Bring to class.** Bring your construction even if it stalled, with the stalling step marked; Part 2 automates that step.  Put this page in `writeup.md` under a Part 0 heading; a photo of the paper is fine.
+> **Bring to class.** Bring your construction even if it stalled, with the stalling step marked.  A photo of the paper in `writeup.md` is fine.
 
 ---
 
 ## Set Up
 
-You need Python 3.10 or newer, a terminal, and an editor.  The lab uses only the standard library, so there is nothing to install.  Keep your Part 0 work nearby.  If the terminal is new to you, read the [dev environment tutorial]({{ site.baseurl }}/Tutorials/DevEnvironment) and the [shell primer]({{ site.baseurl }}/Tutorials/ShellForLanguageDev) first.
+You need Python 3.10 or newer, a terminal, and an editor; nothing to install (standard library only).  If the terminal is new to you, read the [dev environment tutorial]({{ site.baseurl }}/Tutorials/DevEnvironment) and the [shell primer]({{ site.baseurl }}/Tutorials/ShellForLanguageDev) first.
 
-Check the version first (`python3 --version`; if the shell cannot find `python3`, try `python`):
+Check the version (`python3 --version`; try `python` if that is missing):
 
 ```bash
 python3 --version
@@ -133,7 +131,7 @@ python3 --version
 Python 3.11.4
 ```
 
-Make the project folder with a `machines/` folder inside it, move into it, and create `writeup.md` (it holds your Part 0 work, test strings, Thompson NFA, and reflection).  You create the two Python files when the steps ask for them; each machine goes in `machines/` as its own JSON file:
+Make the project folder with `machines/` inside it, move into it, and create `writeup.md` (Part 0 work, test strings, Thompson NFA, reflection).  Each machine goes in `machines/` as its own JSON file; the steps say when to create the two Python files:
 
 ```bash
 mkdir -p cs374-automata/machines
@@ -146,10 +144,7 @@ cd cs374-automata
 | `machines/*.json` | one file per machine (provided, broken, and designed) |
 | `writeup.md` | Part 0 work, test strings, state annotations, Thompson NFA, reflection |
 
-> **Time budget.** Plan about three hours (with your partner, if you have one) for Parts 1 and 2, and about an hour for the paper work in Parts 0 and 3.  Write the reflection as you go, not at the end.  See the course schedule for the assigned and due dates.
-> - On assignment: the loader and DFA simulator work on the provided machines.
-> - Midpoint: the NFA simulator and epsilon-closure work, and both designed machines are encoded and tested.
-> - Due date: the Thompson NFA and writeup are assembled and the ZIP is submitted.
+> **Time budget.** Plan about three hours for Parts 1 and 2 and an hour for Parts 0 and 3; write the reflection as you go.  See the course schedule for the assigned dates, the midpoint check, and the due date.
 
 ---
 
@@ -167,11 +162,11 @@ Every machine is a JSON (JavaScript Object Notation) file with these keys:
 | `accept` | list of strings | the accepting states |
 | `delta` | object | transition function |
 
-For a DFA, `delta` is a nested object.  `delta[state][symbol]` gives the next state, and the object must contain every (state, symbol) pair over the alphabet.
+For a DFA, `delta` is a nested object: `delta[state][symbol]` gives the next state, and every (state, symbol) pair must exist.
 
-Here is the two-state parity machine for "even number of 1s," first as a diagram and then as the JSON you type.  In the diagram, the arrow from nowhere marks the start state, a double circle marks an accepting state, and each arrow carries the symbol that triggers it.
+Here is the two-state parity machine for "even number of 1s," as a diagram and then as JSON.  In the diagram, the arrow from nowhere marks the start, a double circle marks accept, and each arrow carries its symbol.
 
-![DFA for an even number of 1s. States even and odd; even is the start state and the only accepting state. Each state loops to itself on 0, even goes to odd on 1, and odd goes back to even on 1.]({{ site.baseurl }}/files/dotty/even_ones.svg)
+![DFA diagram for even parity; transitions match the JSON below.]({{ site.baseurl }}/files/dotty/even_ones.svg)
 
 ```json
 {
@@ -186,7 +181,7 @@ Here is the two-state parity machine for "even number of 1s," first as a diagram
 }
 ```
 
-Each arrow in the diagram is one entry in `delta` (the `"1": "odd"` inside `"even"`), the double circle is the `accept` list, and the arrow from nowhere is the `start` key.  Save the JSON as `machines/even_ones.json`, then trace `"0110"` (accept) and `"100"` (reject) through the diagram by hand before you trust the program:
+Save the JSON as `machines/even_ones.json`, then trace both strings by hand before you trust the program:
 
 | String | States visited | Result |
 |---|---|---|
@@ -195,54 +190,11 @@ Each arrow in the diagram is one entry in `delta` (the `"1": "odd"` inside `"eve
 
 #### Before You Code: How a DFA Lives in Python
 
-`json.load` turns each JSON object into a Python dictionary, so `delta[state][symbol]` is two lookups: the row, then the arrow ([walked through with runnable code in the class notes](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata.md#15)).
-
-Start with this one machine in its own file, `dfa_core.py`, so you see the idea work in its simplest form first.  Each piece below matches one part of the diagram.
+`json.load` turns each JSON object into a dictionary, so `delta[state][symbol]` is two lookups ([walkthrough](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata.md#15)); each part of the file below matches one part of the diagram.
 
 **Build / run:** `machines/even_ones.json` (above) and a new file, `dfa_core.py`.  Run `python3 dfa_core.py 0110` and `python3 dfa_core.py 100`.
 
-1. The two modules: `json` reads the machine file, `sys` gives the input string.
-
-   ```python
-   import json
-   import sys
-   ```
-
-2. Load the machine into a dictionary.
-
-   ```python
-   with open("machines/even_ones.json") as f:
-       machine = json.load(f)
-   ```
-
-3. The start state: the arrow from nowhere.
-
-   ```python
-   state = machine["start"]
-   ```
-
-4. One symbol at a time: `sys.argv[1]` is the word after the program name, and looping over a string gives one character per pass.
-
-   ```python
-   for symbol in sys.argv[1]:
-   ```
-
-5. Inside the loop, follow one arrow: the transition function $$\delta(q, a)$$ in Python.
-
-   ```python
-       state = machine["delta"][state][symbol]
-   ```
-
-6. After the loop, check for a double circle: accept exactly when the end state is in the `accept` list.
-
-   ```python
-   if state in machine["accept"]:
-       print("accept")
-   else:
-       print("reject")
-   ```
-
-Put together, the whole file is eleven lines:
+The whole file is eleven lines:
 
 ```python
 import json
@@ -261,25 +213,29 @@ else:
     print("reject")
 ```
 
-> **Do this.** Type `dfa_core.py` piece by piece in `cs374-automata`; run `python3 dfa_core.py 0110` and then `python3 dfa_core.py 100`; and **predict** before you run it what `python3 dfa_core.py ""` prints, and why.
+> **Do this.** Type `dfa_core.py` piece by piece, run both commands above, and **predict** what `python3 dfa_core.py ""` prints, and why.
 
 > **You should see.** `accept`, then `reject`; the empty string prints `accept`, because the loop never runs and the machine stays in the accepting start state.
 
-> **If it fails.** `FileNotFoundError`: you ran from a different folder; `cd` into `cs374-automata`.  `JSONDecodeError`: the JSON file has a missing comma or quote.  `IndexError`: you forgot the input string.  `KeyError: '2'`: you typed a symbol the machine does not know; Step 1.3 adds checks.
+> **If it fails.** `FileNotFoundError`: wrong folder; `cd` into `cs374-automata`.  `JSONDecodeError`: missing comma or quote.  `IndexError`: no input string.  `KeyError: '2'`: unknown symbol (Step 1.3 adds checks).
 
-`dfa_core.py` is now finished; leave it as it is.  It hard-codes one machine path and crashes on bad input; the rest of Part 1 fixes both problems in a new file, `simulator.py`.
+Leave `dfa_core.py` as it is; the rest of Part 1 fixes both problems in a new file, `simulator.py`.
 
 ### Step 1.2: Write the Loader
 
-A wrong machine file is the most common bug in this lab.  Your loader checks the file once, up front, and reports every problem at the same time, so you never chase a `KeyError` deep inside the simulator.
+A wrong machine file is the most common bug in this lab.  Your loader checks the file once, up front, and reports every problem at the same time.
 
-**Build / run:** a new file, `simulator.py`, containing `MachineError`, `is_nfa`, three small checker helpers, and `load_machine`.  Do not edit `dfa_core.py`.  Run a one-line check after each helper, then the loader on the good file and on a broken file.
+**Build / run:** `MachineError`, `is_nfa`, three checker helpers, and `load_machine` in a new file, `simulator.py`.  Do not edit `dfa_core.py`.  Run the one check block at the end.
 
-`load_machine(path)` reads a JSON file and checks that the start state, the accept states, and every transition refer only to declared states and alphabet symbols.  It collects every problem in a list, then raises one `MachineError` that lists them, one per line.  It accepts both `delta` shapes (DFA objects of objects; NFA `"state,symbol"` keys with list values, where `eps` is allowed and every other out-of-alphabet symbol is rejected).
+`load_machine(path)` reads the JSON, checks every row of this contract, and raises one `MachineError` listing every problem one per line.  Write one helper per row: each takes the loaded dictionary (only `load_machine` opens files), returns a list of sentences, and never raises.  Word your messages like the output below.
 
-Write each check as its own small helper and test it on its own.  Every helper starts an empty list, appends a sentence naming each bad value, and returns the list without raising.  Word your messages like the expected output below.  The last piece integrates the helpers into `load_machine`.
+| Input | Check | Message |
+|---|---|---|
+| start, accept | each is a declared state | `start state 'evn' is not a declared state` |
+| DFA delta | every state-symbol pair exists with a declared target | `missing transition for state 'odd' on symbol '1'` |
+| NFA delta | each key's state half declared; symbol half in alphabet or `eps`; every target declared | `target 'qx' is not a declared state` |
 
-Before you start, save this deliberately broken machine as `machines/broken.json` (a test file you do not submit): misspelled start and accept states, and no arrow out of `odd` on `1`.
+First save two deliberately broken machines.  `machines/broken.json`: misspelled start and accept states, and no arrow out of `odd` on `1`.
 
 ```json
 {
@@ -294,9 +250,21 @@ Before you start, save this deliberately broken machine as `machines/broken.json
 }
 ```
 
-The helpers take a machine that is already a dictionary, so their checks load the JSON with `json.load` directly.  Only `load_machine` opens files itself.
+`machines/broken_nfa.json`: an NFA whose `q1` arrow on `a` targets an undeclared state `qx`.
 
-**`MachineError` and `is_nfa`.** Create `simulator.py` next to `dfa_core.py`; type in the lines below, then write the body of `is_nfa` from its `# Step` comments.
+```json
+{
+  "states": ["q0", "q1", "q2"],
+  "alphabet": ["a", "b"],
+  "start": "q0",
+  "accept": ["q2"],
+  "delta": {"q0,a": ["q0", "q1"], "q1,a": ["qx"]}
+}
+```
+
+Type the skeletons below into `simulator.py`, then write each body from its `# Step` comments.
+
+**`MachineError` and `is_nfa`.**
 
 ```python
 import json
@@ -317,17 +285,7 @@ def is_nfa(machine):
     ...
 ```
 
-| Step | How to think about it |
-|---|---|
-| `is_nfa` | You only need to know whether some value is a list.  `isinstance(value, list)` answers that for one value, and `any(...)` asks it of all of them at once.  Part 2 is the first time it returns `True`. |
-
-```bash
-python3 -c "import json, simulator as s; print(s.is_nfa(json.load(open('machines/even_ones.json'))))"
-```
-
-> **You should see.** `False`: the parity machine is a DFA.
-
-**Check the start and accept states.** Add the helper below `is_nfa`, write its body, and run the check.
+**Check the start and accept states.**
 
 ```python
 def check_start_and_accept(machine, states):
@@ -341,20 +299,7 @@ def check_start_and_accept(machine, states):
     ...
 ```
 
-| Step | How to think about it |
-|---|---|
-| start and accept (Steps 2 and 3) | Membership in the set of declared states is the whole test.  Inside an f-string, `!r` prints a value with quotes around it, so a stray space or a misspelling is easy to see. |
-
-```bash
-python3 -c "import json, simulator as s; m = json.load(open('machines/broken.json')); print(s.check_start_and_accept(m, set(m['states'])))"
-```
-
-> **You should see.** A list of two sentences, one per misspelling.  Your wording may differ:
-```text
-["start state 'evn' is not a declared state", "accept state 'od' is not a declared state"]
-```
-
-**Check a DFA's transitions.** Add the helper below, write its body, and run the check.
+**Check a DFA's transitions.**
 
 ```python
 def check_dfa_delta(machine, states, alphabet):
@@ -367,21 +312,7 @@ def check_dfa_delta(machine, states, alphabet):
     ...
 ```
 
-| Step | How to think about it |
-|---|---|
-| DFA pairs (Step 2) | Loop over the declared states and the alphabet, not over the keys of `delta`.  A row that is missing from `delta` is exactly what you are looking for, and a loop over `delta` would never visit it.  `dict.get` with a default never crashes: a missing row can default to an empty dictionary, and a missing symbol then gives `None`.  `None` means the pair is missing, so name both the state and the symbol.  Otherwise, check that the target is declared. |
-
-```bash
-python3 -c "import json, simulator as s; m = json.load(open('machines/broken.json')); print(s.check_dfa_delta(m, set(m['states']), set(m['alphabet'])))"
-```
-
-> **You should see.**
-```text
-["missing transition for state 'odd' on symbol '1'"]
-```
-> Run the same command on `machines/even_ones.json` as well.  It prints `[]`, because the parity machine has every pair.
-
-**Check an NFA's transitions.** Add the helper below and write its body.
+**Check an NFA's transitions.**
 
 ```python
 def check_nfa_delta(machine, states, alphabet):
@@ -394,13 +325,7 @@ def check_nfa_delta(machine, states, alphabet):
     ...
 ```
 
-| Step | How to think about it |
-|---|---|
-| NFA keys (Step 2) | Visit each key together with its list of targets; `.items()` gives you both.  Each key is one string, so split it at the comma into its state half and its symbol half.  `str.partition` or `str.split` both work.  The symbol test has two ways to pass: in the alphabet, or the word `eps`. |
-
-You cannot test this helper until Part 2 gives you an NFA file.  Write it now anyway, because Part 2 relies on it.
-
-**Integrate the checks into `load_machine`.** Add `load_machine` below the three helpers; each check is now one call.
+**Integrate the checks into `load_machine`.**
 
 ```python
 def load_machine(path):
@@ -420,40 +345,30 @@ def load_machine(path):
     ...
 ```
 
-| Step | How to think about it |
-|---|---|
-| combine (Steps 3 and 4) | Each helper returns a list, and `+` or `list.extend` joins two lists.  Nothing raises until Step 5. |
-| raise once (Step 5) | An empty list is false in an `if`.  `str.join` with a newline turns the list into one message with one problem per line. |
-
-`simulator.py` has no command line yet, so test it by importing it, on the good file first:
+**One run: good file, two bad ones.** The good file passes silently; each bad file raises one `MachineError`, one line per problem.  Your wording may differ, but every problem must appear:
 
 ```bash
 python3 -c "import simulator; simulator.load_machine('machines/even_ones.json')"
-```
-
-> **You should see.** Nothing.  Silence means the file passed.
-
-Now check that the loader reports every problem at once on the broken machine:
-
-```bash
 python3 -c "import simulator; simulator.load_machine('machines/broken.json')"
+python3 -c "import simulator; simulator.load_machine('machines/broken_nfa.json')"
 ```
 
-> **You should see.** A traceback ending with one `MachineError` listing all three problems, one per line.  Your wording may differ, but every problem must appear:
 ```text
 simulator.MachineError: start state 'evn' is not a declared state
 accept state 'od' is not a declared state
 missing transition for state 'odd' on symbol '1'
+simulator.MachineError: target 'qx' is not a declared state
 ```
-> If only the first line appears, you raised inside a check instead of appending to `errors` and raising once.
+
+> **If it fails.** Only the first line of a traceback: you raised inside a check instead of appending to `errors` and raising once.  A `MachineError` about `eps`: your loader rejects `eps` as unknown; allow it for NFAs.  Silence on a broken file: a helper returns `None` instead of a list, or the loader never calls it.
 
 ### Step 1.3: Write `run_dfa` and the Command Line
 
-`dfa_core.py` crashes on an unknown symbol, and it hard-codes the machine path.  This step fixes both problems in `simulator.py` and adds trace mode, reusing the Step 1.1 loop with checks around it.
+This step fixes both `dfa_core.py` problems (crash on an unknown symbol, hard-coded path) in `simulator.py` and adds trace mode, reusing the Step 1.1 loop with checks around it.
 
-**Build / run:** `run_dfa` and `main` in `simulator.py`, below `load_machine`.  Run a one-line check after each pass of `run_dfa`, then the three commands at the end of this step.
+**Build / run:** `run_dfa` and `main` in `simulator.py`, below `load_machine`.  Build `run_dfa` in three passes, then run the three commands at the end of this step.
 
-`run_dfa` does what `dfa_core.py` does, plus three things a real tool needs: no crash on an unknown symbol, the empty string as valid input, and a trace mode.  Build it in three passes, checking each pass before starting the next.
+`run_dfa` does what `dfa_core.py` does, plus no crash on an unknown symbol, the empty string as valid input, and a trace mode.  Build it in three passes:
 
 **The core loop.** A DFA has exactly one arrow per state and symbol, so one variable holds the state and each symbol takes one lookup.  Add this skeleton below `load_machine`, replacing each `TODO` with one line:
 
@@ -466,7 +381,7 @@ def run_dfa(machine, s, trace=False):
     # TODO: return whether state is in the machine's accept list.
 ```
 
-The same lines you wrote in `dfa_core.py`.  Here is the run on `01` with the parity machine, so you can compare:
+The same lines as `dfa_core.py`.  Here is the run on `01`, so you can compare:
 
 ```text
 state = even                        the start state
@@ -475,21 +390,9 @@ read 1: delta["even"]["1"] is odd,  so state = odd
 "odd" is not in the accept list, so return False
 ```
 
-Plain `[...]` lookups are safe here: the loader already proved every pair exists.  The empty string needs no special case: the loop never runs, so the last line tests the start state.
+Plain `[...]` lookups are safe here: the loader already proved every pair exists.
 
-```bash
-python3 -c "import simulator as s; m = s.load_machine('machines/even_ones.json'); print(s.run_dfa(m, '0110'), s.run_dfa(m, '100'), s.run_dfa(m, ''))"
-```
-
-> **You should see.** `True False True`
-
-**Reject an unknown symbol.** The loader never sees the input string, so try a symbol the machine does not have:
-
-```bash
-python3 -c "import simulator as s; m = s.load_machine('machines/even_ones.json'); print(s.run_dfa(m, '0120'))"
-```
-
-This crashes with `KeyError: '2'`, because the row for `even` has no key `"2"`.  The fix runs before the lookup, as the first thing inside the loop:
+**Reject an unknown symbol.** The loader never sees the input string, so add this guard as the first thing inside the loop:
 
 ```python
     for symbol in s:
@@ -497,31 +400,13 @@ This crashes with `KeyError: '2'`, because the row for `even` has no key `"2"`. 
         #       reject: symbol '2' is not in the alphabet
 ```
 
-`f"{symbol!r}"` prints the symbol with quotes.  Run the same command again.
+`f"{symbol!r}"` prints the symbol with quotes.
 
-> **You should see.** The reason, then `False`, and no traceback:
-```text
-reject: symbol '2' is not in the alphabet
-False
-```
-
-**Add the trace.** Two prints, each under `if trace:` so a normal run stays quiet.  Print the start state once, then the state after each move:
+**Add the trace.** Two prints, each under `if trace:`: the start state once, then the state after each move:
 
 ```python
     # TODO: after setting the start state, if trace is on, print:   start: even
     # TODO: after the move in the loop, if trace is on, print:      read 1 -> odd
-```
-
-```bash
-python3 -c "import simulator as s; m = s.load_machine('machines/even_ones.json'); print(s.run_dfa(m, '01', trace=True))"
-```
-
-> **You should see.**
-```text
-start: even
-read 0 -> even
-read 1 -> odd
-False
 ```
 
 **Integrate: add `main` and run the program.** Add a `main` taking the machine path and input string from the command line and honoring `--trace`; `main` and the `if __name__ == "__main__":` lines go last.  Type `main` exactly as shown; it is complete.
@@ -541,22 +426,18 @@ if __name__ == "__main__":
     main(sys.argv[1:])
 ```
 
-`main` mentions `run_nfa`, which you do not write until Part 2; the line still works for a DFA, because Python evaluates only the branch it takes.  When you finish this step, `simulator.py` holds these pieces, from top to bottom:
+`main` mentions `run_nfa`, unwritten until Part 2; the line still works for a DFA, because Python evaluates only the branch it takes.  Your file now holds these pieces, top to bottom:
 
 ```text
 import json, import sys
-class MachineError          (Step 1.2.1)
-def is_nfa                  (Step 1.2.1)
-def check_start_and_accept  (Step 1.2.2)
-def check_dfa_delta         (Step 1.2.3)
-def check_nfa_delta         (Step 1.2.4)
-def load_machine            (Step 1.2.5)
-def run_dfa                 (Steps 1.3.1 to 1.3.3)
-def main                    (Step 1.3.4)
-if __name__ == "__main__"   (Step 1.3.4, always last)
+class MachineError, is_nfa, check_start_and_accept,
+check_dfa_delta, check_nfa_delta, load_machine   (Step 1.2)
+def run_dfa                 (this step, three passes)
+def main                    (this step, last)
+if __name__ == "__main__"   (always last)
 ```
 
-Test all three rules:
+Run all three:
 
 ```bash
 python3 simulator.py machines/even_ones.json 0110 --trace
@@ -573,19 +454,21 @@ read 1 -> even
 read 0 -> even
 accept
 ```
-> For the empty string, `accept` alone, because the start state `even` accepts.  For the third command, a one-line reason such as `reject: symbol '2' is not in the alphabet`, then `reject`, and no traceback.
+> For the empty string, `accept` alone.  For the third, a one-line reason such as `reject: symbol '2' is not in the alphabet`, then `reject`, no traceback.
+
+> **If it fails.** `KeyError`: the guard is missing or after the lookup.  Trace on a normal run: a print slipped outside its `if trace:`.
 
 > **Checkpoint.** Test the parity machine on at least four strings it accepts and four it rejects, recording each with its result in `writeup.md`.
 
 ### Step 1.4: Design the Ends-in-ab DFA
 
-To design a DFA, decide what each state must remember.  Here the question is short: how much of the suffix `ab` has the machine just seen?  The parity machine shows the method: each state stands for one fact about the input so far, and each arrow says how one more symbol changes that fact.  Every state needs an arrow on both `a` and `b`.  ([The class notes build the mirror image, ends in `ba`, if you want to check your approach after.](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#16))
+To design a DFA, decide what each state remembers: here, how much of the suffix `ab` the machine has just seen.  Each state stands for one fact about the input so far; every state needs an arrow on both `a` and `b`.  ([The class notes build the mirror image, ends in `ba`.](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#16))
 
-> **Do this.** Design a DFA for **Ends in ab** (strings over `{a, b}` ending in `ab`); draw it on paper, then encode it as `machines/ends_in_ab.json`; annotate each state in `writeup.md` with one sentence about what it remembers; and test at least four strings it accepts and four it rejects, recorded next to the annotations.
+> **Do this.** Design a DFA for **Ends in ab**; draw it on paper, then encode it as `machines/ends_in_ab.json`; annotate each state in `writeup.md` with what it remembers; test four accepts and four rejects, recorded next to the annotations.
 
-**Build / run:** `machines/ends_in_ab.json`, plus a heading for this machine in `writeup.md` with your state annotations and test strings.  No Python changes; `simulator.py` already runs any DFA.  Run the three commands below, then your own eight test strings.
+**Build / run:** `machines/ends_in_ab.json`, plus a `writeup.md` heading with state annotations and test strings.  No Python changes.  Run the three commands below, then your own eight test strings.
 
-Worked example: `"aab"` -> accept; `"ba"` -> reject; `"ab"` -> accept; `""` -> reject.  Hint: you need at least three states.  Start from this skeleton, renaming states if you like, and replace each `"TODO"` and decide which states accept:
+Worked example: `"aab"` and `"ab"` accept; `"ba"` and `""` reject.  Hint: you need at least three states.  Start from this skeleton, replace each `"TODO"`, and decide which states accept:
 
 ```json
 {
@@ -609,7 +492,7 @@ python3 simulator.py machines/ends_in_ab.json ba
 python3 simulator.py machines/ends_in_ab.json ""
 ```
 
-> **You should see.** `accept`, `reject`, `reject`.  If the empty string accepts, you marked the start state as accepting; it does not end in `ab`.
+> **You should see.** `accept`, `reject`, `reject` (if `""` accepts, you marked the start as accepting; it does not end in `ab`).
 
 > **If it fails.** `MachineError` on a missing pair: a DFA needs an arrow out of every state on both symbols.  `"abb"` accepts: after `ab`, `b` must forget the suffix entirely.  `"aab"` rejects: after `a`, another `a` must stay, since the newer `a` could still start the suffix.
 
@@ -619,13 +502,11 @@ python3 simulator.py machines/ends_in_ab.json ""
 
 ### Step 2.1: Read the NFA Machine Format
 
-For an NFA, `delta` maps `"state,symbol"` string keys to lists of states.  `"eps"` marks an ε-transition, a move taken without reading input; do not list it in `alphabet`.  A state may have any number of targets per symbol, including none.
+For an NFA, `delta` maps `"state,symbol"` keys to lists of targets.  `"eps"` marks an ε-move (no input read; keep it out of `alphabet`).  Any number of targets per symbol, including none.
 
-> **Watch it run.**  The [FSM Simulator](https://ivanzuzak.info/noam/webapps/fsm_simulator/) steps a DFA, NFA, or ε-NFA one symbol at a time and highlights the active set your `run_nfa` computes.  It writes ε as `$` (ours is `eps`) and lists transitions as `q0:a>q0,q1` instead of JSON keys.
+Part of an NFA as a diagram and JSON (no accepting states shown):
 
-Here is part of an NFA as a diagram and then as JSON (no accepting states shown, so no double circle).
-
-![Fragment of an NFA with states q0, q1, and q2; accepting states are not shown. q0 loops to itself on a, q0 goes to q1 on a, q1 goes to q2 on b, and q0 goes to q2 on an epsilon move, drawn dashed.]({{ site.baseurl }}/files/dotty/lab_nfa_fragment.svg)
+![NFA fragment diagram; transitions match the JSON below.]({{ site.baseurl }}/files/dotty/lab_nfa_fragment.svg)
 
 ```json
 "delta": {
@@ -635,9 +516,9 @@ Here is part of an NFA as a diagram and then as JSON (no accepting states shown,
 }
 ```
 
-The `a` arrows out of `q0` go two ways: that is the nondeterminism.  Pairs with no arrow have no key, so read with `machine["delta"].get(key, [])`.  Before you write any NFA code, encode an NFA whose behavior you already know: strings ending in `ab` ([class-notes trace of `aab`](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#12); Step 2.2 checks your `run_nfa` against it).
+The two `a` arrows out of `q0` are the nondeterminism; no arrow means no key (read with `.get(key, [])`).  Before writing NFA code, encode this ends-in-`ab` NFA ([class-notes trace of `aab`](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#12)); Step 2.2 checks your `run_nfa` against it.
 
-![NFA for strings that end in ab. States q0, q1, and q2; q0 is the start state and q2 is the only accepting state. q0 loops to itself on a or b, q0 goes to q1 on a, and q1 goes to q2 on b.]({{ site.baseurl }}/files/dotty/example_nfa_ends_in_ab.svg)
+![NFA diagram for ends-in-ab; transitions match the table above.]({{ site.baseurl }}/files/dotty/example_nfa_ends_in_ab.svg)
 
 | state | on `a` | on `b` |
 |---|---|---|
@@ -645,9 +526,9 @@ The `a` arrows out of `q0` go two ways: that is the nondeterminism.  Pairs with 
 | q1 | ∅ | {q2} |
 | q2 | ∅ | ∅ |
 
-**Build / run:** `machines/ends_in_ab_nfa.json`.  It is a test file, and you do not need to submit it.  Run `python3 -c "import simulator; simulator.load_machine('machines/ends_in_ab_nfa.json')"`
+**Build:** `machines/ends_in_ab_nfa.json` (a test file).  Run `python3 -c "import simulator; simulator.load_machine('machines/ends_in_ab_nfa.json')"`
 
-> **Do this.** Start from the JSON below (`"q0,a"` is the `{q0, q1}` cell, done for you); add one key per other non-empty cell (∅ gets no key); and run the loader command.  Silence means the file passed, and the NFA branch of your loader with it.
+> **Do this.** Start from the JSON below (`"q0,a"` is the `{q0, q1}` cell, done for you); add one key per other non-empty cell (∅ gets no key); run the loader command.  Silence means the file passed, and the NFA branch of your loader with it.
 
 ```json
 {
@@ -661,19 +542,19 @@ The `a` arrows out of `q0` go two ways: that is the nondeterminism.  Pairs with 
 }
 ```
 
-> **If it fails.**  A `MachineError` about a symbol such as `'a"'` or `' b'` usually means a stray quote or space inside a key.  Each key is exactly a state, a comma, and a symbol, with no spaces.  When you finish, the file has three keys.
+> **If it fails.**  A `MachineError` about a symbol such as `'a"'` or `' b'` means a stray quote or space inside a key: each key is exactly state, comma, symbol, no spaces.  The finished file has three keys.
 
 #### Before You Code: Keys and Sets
 
-`"q0,a": ["q0", "q1"]` reads as "from `q0` on `a`, the machine can go to `q0` or `q1`"; a pair with no arrow has no key, so read with `delta.get(key, [])` ([a whole NFA read this way](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#10)).  The machine is in a set of states: `moved = set()` starts one, `moved.update(targets)` adds a list, `"q2" in active` tests membership, `sorted(active)` prints in a fixed order, and `frozenset` is the unchangeable set `eps_closure` returns ([examples](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#11)).
+A key reads as "from `q0` on `a`, go to `q0` or `q1`", and the machine sits in a set of states (`set`, `.update`, `in`, `sorted`, `frozenset`; [NFA example](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#10) and [set examples](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#11)).
 
 ### Step 2.2: Write `run_nfa` Without ε-Moves
 
-Get the set of states working first, on a machine with no ε-moves ([the class notes trace `aab` through the "ends in `ab`" NFA](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#12)).  Step 2.3 then adds ε-moves by changing two lines.
+Get the set of states working first, on a machine with no ε-moves ([class-notes trace of `aab`](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#12)).
 
-**Build / run:** `nfa_move` and a first version of `run_nfa` in `simulator.py`, below `run_dfa` and above `main`, checking each piece as below.
+**Build / run:** `nfa_move` and a first `run_nfa` in `simulator.py`, below `run_dfa` and above `main`.
 
-**One move, and why it is a union.** Each active state is a guess that might be right, so on the next symbol every active state moves and the next set keeps everything any of them can reach ([the union in the class notes' rule](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#12)).  Here is `{q0, q1}` reading `b`:
+**One move, and why it is a union.** Every active state moves, and the next set keeps everything any of them can reach ([class-notes rule](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#12)).  Here is `{q0, q1}` reading `b`:
 
 ```text
 active state     lookup                 targets
@@ -682,7 +563,7 @@ active state     lookup                 targets
     q1     --->  "q1,b": ["q2"]   --->    q2  /
 ```
 
-Neither result can be dropped: keep only `q0`'s on `aab` and the machine never reaches `q2`; keep only `q1`'s on `aabab` and it strands in `q2` with no arrows.  In pseudocode:
+Neither result can be dropped: keep only one state's targets and the machine strands, or never reaches `q2`.  In pseudocode:
 
 ```text
 move(active, symbol):
@@ -705,15 +586,9 @@ def nfa_move(machine, active, symbol):
     return moved
 ```
 
-```bash
-python3 -c "import simulator as s; m = s.load_machine('machines/ends_in_ab_nfa.json'); print(sorted(s.nfa_move(m, {'q0', 'q1'}, 'b')), sorted(s.nfa_move(m, {'q0'}, 'a')), s.nfa_move(m, {'q2'}, 'a'))"
-```
+Start the set outside the loop and only add inside it; the full program run below proves it (a union reading `['q0', 'q2']` after `b`).
 
-> **You should see.** `['q0', 'q2'] ['q0', 'q1'] set()`.  The first list is the diagram above.  The last value is the empty set, because `q2` has no `a` arrow.
-
-> **If it fails.**  If the first list holds only one state, your code kept one active state's targets and lost the other's.  Check that `moved = set()` stays above the loop, and that the loop adds to `moved` and never assigns a new value to it.
-
-**One move per symbol.** `run_nfa` has the same shape as `run_dfa`, with a set of states where `run_dfa` had one state:
+**One move per symbol.** `run_nfa` has the same shape as `run_dfa`, with a set of states where `run_dfa` had one:
 
 ```text
 run(s):
@@ -723,7 +598,7 @@ run(s):
     accept if any state in active is an accepting state
 ```
 
-The last line is the NFA's rule for accepting: the string is in the language if at least one guess worked.  In Python, `any(state in active for state in machine["accept"])` asks that question.  Add this skeleton below `nfa_move`:
+The last line is the NFA's acceptance rule: the string is in the language if at least one guess worked.  Add this skeleton below `nfa_move`:
 
 ```python
 def run_nfa(machine, s, trace=False):
@@ -738,7 +613,7 @@ def run_nfa(machine, s, trace=False):
     # TODO: return whether any accepting state is in active.
 ```
 
-No special cases: an empty active set stays empty and rejects, and an out-of-alphabet symbol has no key so it empties the set too.  `main` already calls `run_nfa` when `is_nfa` returns true, so run the whole program:
+No special cases: an empty active set stays empty and rejects, and an out-of-alphabet symbol has no key so it empties the set too.  Run the whole program (`main` already calls `run_nfa` when `is_nfa` returns true):
 
 ```bash
 python3 simulator.py machines/ends_in_ab_nfa.json aab --trace
@@ -759,7 +634,7 @@ reject
 
 ### Step 2.3: Add ε-Moves
 
-An ε-move reads no input, so your `run_nfa` never takes one.  Here is a machine that shows the problem: [`ab?` from the class notes](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#12), an `a` optionally followed by a `b`.
+Your `run_nfa` never takes an ε-move: it reads no input.  Watch it fail on [`ab?` from the class notes](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#12), an `a` optionally followed by a `b`.
 
 ```text
 q0 --a--> q1 --b--> q2 (accepts)
@@ -767,40 +642,35 @@ q0 --a--> q1 --b--> q2 (accepts)
             `---ε---'
 ```
 
-**Build / run:** two test files, `machines/ab_optional.json` and `machines/eps_cycle.json`; `eps_closure` in `simulator.py`, below `run_nfa` and above `main`; and two changed lines in `run_nfa`, checking each piece as below.
+**Build / run:** `machines/ab_optional.json` and `machines/eps_cycle.json`; `eps_closure` in `simulator.py`, below `run_nfa`; and two changed lines in `run_nfa`.
 
-Save this as `machines/ab_optional.json`, a test file you do not submit:
+Save this as `machines/ab_optional.json`:
 
 ```json
-{
-  "states": ["q0", "q1", "q2"],
-  "alphabet": ["a", "b"],
-  "start": "q0",
-  "accept": ["q2"],
-  "delta": {"q0,a": ["q1"], "q1,b": ["q2"], "q1,eps": ["q2"]}
-}
+{"states": ["q0", "q1", "q2"], "alphabet": ["a", "b"], "start": "q0", "accept": ["q2"],
+ "delta": {"q0,a": ["q1"], "q1,b": ["q2"], "q1,eps": ["q2"]}}
 ```
 
 ```bash
 python3 simulator.py machines/ab_optional.json a --trace
 ```
 
-> **You should see this wrong answer.**  The machine should accept `a`, but the active set stops at `q1`.  From `q1` it can reach `q2` for free, so the active set should be `{q1, q2}`.
+> **You should see this wrong answer.**  The machine should accept `a`, but the active set stops at `q1` instead of the correct `{q1, q2}`.
 ```text
 start: ['q0']
 read a -> ['q1']
 reject
 ```
 
-> **If it fails.**  A `MachineError` that mentions `eps` means your loader rejects `eps` as an unknown symbol.  Allow it for NFAs in `check_nfa_delta` (Step 1.2.4).
+> **If it fails.**  A `MachineError` that mentions `eps` means your loader rejects `eps` as an unknown symbol.  Allow it for NFAs in `check_nfa_delta` (Step 1.2).
 
-**Follow the free moves (`eps_closure`).** An ε-arrow is stored like any other arrow, with `eps` as the symbol, and looked up the same way; `eps` stays out of `alphabet`.  One lookup is not enough, because free moves chain:
+**Follow the free moves (`eps_closure`).** An ε-arrow is stored like any other arrow, with `eps` as the symbol; `eps` stays out of `alphabet`.  One lookup is not enough, because free moves chain:
 
 ```text
 q0 --ε--> q1 --ε--> q2
 ```
 
-If the machine can be in `q0`, it can also be in `q1`, and so also in `q2`: look up each new state too.  Arrows can lead back, so remember what you already found or a cycle runs forever.  The ε-closure of a set is that set plus everything reachable by ε-arrows alone; in pseudocode, with a to-do list called the *frontier*:
+If the machine can be in `q0`, it can also be in `q1`, and so in `q2`: look up each new state too.  Arrows can lead back, so remember what you already found or a cycle runs forever:
 
 ```text
 closure(states):
@@ -829,44 +699,22 @@ def eps_closure(machine, states):
     return frozenset(closure)
 ```
 
-Now test the hard case, a cycle.  Save this as `machines/eps_cycle.json`, another test file you do not submit:
+Now test the hard case, a cycle.  Save this as `machines/eps_cycle.json`:
 
 ```json
-{
-  "states": ["q0", "q1", "q2"],
-  "alphabet": ["a"],
-  "start": "q0",
-  "accept": ["q2"],
-  "delta": {"q0,eps": ["q1"], "q1,eps": ["q2"], "q2,eps": ["q0"]}
-}
-```
-
-Here is the closure of `{q0}`, one `while` pass per line:
-
-```text
-closure = {q0},          frontier = [q0]
-take q0: targets [q1], q1 is new.      closure = {q0, q1},      frontier = [q1]
-take q1: targets [q2], q2 is new.      closure = {q0, q1, q2},  frontier = [q2]
-take q2: targets [q0], q0 is not new.  closure = {q0, q1, q2},  frontier = []
+{"states": ["q0", "q1", "q2"], "alphabet": ["a"], "start": "q0", "accept": ["q2"],
+ "delta": {"q0,eps": ["q1"], "q1,eps": ["q2"], "q2,eps": ["q0"]}}
 ```
 
 ```bash
 python3 -c "import simulator as s; m = s.load_machine('machines/eps_cycle.json'); print(sorted(s.eps_closure(m, {'q0'})))"
-python3 -c "import simulator as s; m = s.load_machine('machines/ab_optional.json'); print(sorted(s.eps_closure(m, {'q1'})), sorted(s.eps_closure(m, {'q0'})))"
 ```
 
-> **You should see.**
-```text
-['q0', 'q1', 'q2']
-['q1', 'q2'] ['q0']
-```
-> Closure only follows arrows forward, and a state with no ε-arrows closes to itself.
+> **You should see.** `['q0', 'q1', 'q2']`.  One `while` pass per line: taking `q0` finds `q1`, taking `q1` finds `q2`, taking `q2` finds only `q0`, which is already in the closure.  A state with no ε-arrows closes to itself, as the `ab` machine runs below will confirm.
 
-> **If it fails.**
-> - The command never finishes: the `if` check is missing, so the cycle runs forever.  Press Ctrl+C to stop it.
-> - Only `['q0']`: new states are not going onto the frontier, so you followed one arrow and stopped.
+> **If it fails.**  The command never finishes: the `if` check is missing, so the cycle runs forever.  Press Ctrl+C to stop it.  Only `['q0']`: new states are not going onto the frontier.
 
-**Close after each move, and at the start.** The machine can take free moves at any time, so the active set must always include them ([the *move, then ε-close* rule](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#12)).  Make one change at a time, and watch what each one fixes: in the loop of `run_nfa`, change the move line so that `active` becomes the `eps_closure` of what `nfa_move` returns.
+**Close after each move, and at the start.** Free moves can happen at any time, so the active set must always include them ([the *move, then ε-close* rule](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#12)).  First, in the loop of `run_nfa`, close what `nfa_move` returns:
 
 ```bash
 python3 simulator.py machines/ab_optional.json a --trace
@@ -886,15 +734,7 @@ accept
 reject
 ```
 
-*Close at the start.*  The machine can also take free moves before it reads anything.  The cycle machine's start state reaches its accepting state by ε-moves alone, so it should accept the empty string:
-
-```bash
-python3 simulator.py machines/eps_cycle.json ""
-```
-
-> **You should see this wrong answer.** `reject`.  The loop never runs on the empty string, so nothing has closed the start state yet.
-
-Change the first line of `run_nfa` so that `active` starts as the `eps_closure` of the set holding the start state.  Then run the cycle machine again, and rerun the first machine to confirm nothing broke:
+*Close at the start.*  The machine can also take free moves before it reads anything: the cycle machine should accept the empty string, but the loop never runs on `""`, so nothing has closed the start state yet.  Change the first line of `run_nfa` so that `active` starts as the `eps_closure` of the set holding the start state, then run the cycle machine and rerun the no-ε machine to confirm nothing broke:
 
 ```bash
 python3 simulator.py machines/eps_cycle.json ""
@@ -902,19 +742,19 @@ python3 simulator.py machines/eps_cycle.json a
 python3 simulator.py machines/ends_in_ab_nfa.json aab --trace
 ```
 
-> **You should see.** `accept`, then `reject`, and then the same `aab` trace as Step 2.2.2.  The string `a` rejects because no state has an `a` arrow, so the active set becomes empty.  The `aab` trace does not change, because that machine has no ε-arrows and each closure leaves its set as it was.
+> **You should see.** `accept`, then `reject`, then the same `aab` trace as Step 2.2 (`a` has no arrow anywhere, and the no-ε trace is unchanged).
 
 ### Step 2.4: Design the Contains-aa NFA
 
-An NFA can guess: here the guess is "the `aa` starts here," and the machine keeps every guess alive at once.
+An NFA can guess: here the guess is "the `aa` starts here."
 
-> **Do this.** Design an NFA for **Contains aa** (strings over `{a, b}` containing `aa` somewhere); encode it as `machines/contains_aa.json`; test at least four strings it accepts and four it rejects, recorded in `writeup.md`; and include the `--trace` output for one accepted string.
+> **Do this.** Design an NFA for **Contains aa**; encode it as `machines/contains_aa.json`; test four accepts and four rejects, recorded in `writeup.md`; include the `--trace` output for one accepted string.
 
-Worked example: `"baaab"` -> accept; `"ababab"` -> reject.  Hint: the start state loops on every symbol until the machine guesses, a chain of states spells out `aa`, and the accepting state loops on every symbol after it appears.  Your design must use nondeterminism; a DFA in disguise does not count.
+Worked example: `"baaab"` accepts, `"ababab"` rejects.  Hint: the start state loops on every symbol until the guess, a chain spells out `aa`, and the accept state loops after it appears.  Your design must use nondeterminism; a DFA in disguise does not count.
 
-**Build / run:** `machines/contains_aa.json`, plus a heading for this machine in `writeup.md` with your test strings and one `--trace` output.  No Python changes; `simulator.py` already runs any NFA.  Run the two commands below, then your own eight test strings.
+**Build / run:** `machines/contains_aa.json`, plus a `writeup.md` heading with test strings and one `--trace` output.  No Python changes.  Run the two commands below, then your own eight.
 
-You can start from this skeleton (`q0` has not yet guessed, `q1` has read the first `a`, `q2` has seen `aa`).  Draw the arrows on paper first, then replace the placeholder key with one `"state,symbol"` key per state and symbol that has an arrow (no key for no arrow).  Your loader reports the placeholder if you forget it, because `"TODO"` is not a declared state:
+Start from this skeleton (`q0` has not yet guessed, `q1` has read the first `a`, `q2` has seen `aa`); draw the arrows on paper first, then replace the placeholder key with one `"state,symbol"` key per arrow.  Your loader reports a forgotten placeholder, because `"TODO"` is not a declared state:
 
 ```json
 {
@@ -928,14 +768,14 @@ You can start from this skeleton (`q0` has not yet guessed, `q1` has read the fi
 }
 ```
 
-> **Watch out.** At least one `"state,symbol"` key in your JSON should list two or more targets.  If every list has one entry and there is no `eps` key, you have written a DFA in NFA format.
+> **Watch out.** At least one key should list two or more targets; if every list has one entry and there is no `eps` key, you wrote a DFA in NFA format.
 
 ```bash
 python3 simulator.py machines/contains_aa.json baaab --trace
 python3 simulator.py machines/contains_aa.json ababab
 ```
 
-> **You should see.** A trace whose active set grows when the machine guesses that an `a` starts the `aa`, ending in `accept`; and `reject` for `ababab`.  Your state names will differ, but the shape looks like this:
+> **You should see.** A trace whose active set grows at the guessed `a`, ending in `accept`; and `reject` for `ababab`.  Your state names will differ:
 ```text
 start: ['q0']
 read b -> ['q0']
@@ -950,13 +790,13 @@ accept
 
 ## Part 3: Thompson's Construction by Hand
 
-Part 3 is paper work for your writeup, with no code.  Thompson's construction turns a regular expression into an NFA by fixed rules, joining pieces with ε-arrows.  First see the rules build a few small fragments, then build one machine yourself.
+Part 3 is paper work for your writeup, with no code: Thompson's construction turns a regex into an NFA by fixed rules, joining pieces with ε-arrows.  First see the rules build two small machines, then build one yourself.
 
-Below, `1 -x-> 2` means an arrow from state 1 to state 2 on `x`, and `2 -ε-> 3` means a free move.  Number states in creation order, and keep the numbers when you reuse a fragment.
+Below, `1 -x-> 2` means an arrow from 1 to 2 on `x`.  Number states in creation order, and keep the numbers when you reuse a fragment.
 
-*A single symbol.*  Two new states and one arrow:
+*A single symbol.*  Two new states and one arrow.  The union needs two symbols, so build both:
 
-![Thompson rule for a single symbol x: a start state s with one arrow labeled x to an accepting state f.]({{ site.baseurl }}/files/dotty/thompson_rule_symbol.svg)
+![Thompson single-symbol rule diagram; arrows listed below.]({{ site.baseurl }}/files/dotty/thompson_rule_symbol.svg)
 
 ```text
 x:     1 -x-> 2                 start 1, accept 2
@@ -965,7 +805,7 @@ y:     3 -y-> 4                 start 3, accept 4
 
 *Union.*  A new start with ε-arrows into both fragments, and a new accept with ε-arrows out of both:
 
-![Thompson rule for union: a new start state s with dashed epsilon arrows into fragment A and fragment B, and dashed epsilon arrows from both fragments into a new accepting state f.]({{ site.baseurl }}/files/dotty/thompson_rule_union.svg)
+![Thompson union rule diagram; arrows listed below.]({{ site.baseurl }}/files/dotty/thompson_rule_union.svg)
 
 ```text
 x|y:   5 -ε-> 1    5 -ε-> 3     new start 5
@@ -974,32 +814,22 @@ x|y:   5 -ε-> 1    5 -ε-> 3     new start 5
 
 *Concatenation.*  One ε-arrow from the first accept to the second start, and no new states.  To build `(x|y)z`, join the `z` fragment to the union:
 
-![Thompson rule for concatenation: fragment A, drawn as a box, joined to fragment B by one dashed epsilon arrow from A's accept to B's start.]({{ site.baseurl }}/files/dotty/thompson_rule_concat.svg)
+![Thompson concatenation rule diagram; arrow listed below.]({{ site.baseurl }}/files/dotty/thompson_rule_concat.svg)
 
 ```text
 z:     7 -z-> 8                 start 7, accept 8
 (x|y)z: 6 -ε-> 7                start 5, accept 8
 ```
 
-States 2, 4, and 6 accepted in their own fragments, but only the outermost accept does now.  Here is the finished machine:
+States 2, 4, and 6 accepted in their own fragments, but now only the outermost accept does.  Here is the finished machine:
 
-![The finished Thompson NFA for (x|y)z. Start state 5 has dashed epsilon arrows to 1 and 3; 1 goes to 2 on x and 3 goes to 4 on y; 2 and 4 have dashed epsilon arrows to 6; 6 has a dashed epsilon arrow to 7; 7 goes to the accepting state 8 on z.]({{ site.baseurl }}/files/dotty/thompson_xy_z.svg)
+![Finished Thompson NFA for (x|y)z; arrows listed above.]({{ site.baseurl }}/files/dotty/thompson_xy_z.svg)
 
-*Star.*  A new start, a new accept, and four ε-arrows: in, out, back around, and straight past for zero repetitions.  To build `(ab)*`, first make `ab`, then wrap it:
+*Star.*  A new start, a new accept, and four ε-arrows: enter, stop, repeat, and straight past for zero.  To build `(ab)*`, first make `ab`, then wrap it:
 
-![Thompson rule for star: a new start state s and a new accepting state f around fragment A. Dashed epsilon arrows go from s into A (enter), from A to f (stop), from A back to its own start (repeat), and from s straight to f (zero times).]({{ site.baseurl }}/files/dotty/thompson_rule_star.svg)
+![Thompson star rule diagram; arrows listed below.]({{ site.baseurl }}/files/dotty/thompson_rule_star.svg)
 
-```text
-a:     1 -a-> 2                 start 1, accept 2
-b:     3 -b-> 4                 start 3, accept 4
-ab:    2 -ε-> 3                 start 1, accept 4
-(ab)*: 5 -ε-> 1                 enter
-       4 -ε-> 6                 stop
-       4 -ε-> 1                 go around again
-       5 -ε-> 6                 zero times            start 5, accept 6
-```
-
-![The finished Thompson NFA for (ab)*. Start state 5 has dashed epsilon arrows to 1 (enter) and to the accepting state 6 (zero times); 1 goes to 2 on a, 2 has a dashed epsilon arrow to 3, 3 goes to 4 on b, and 4 has dashed epsilon arrows to 6 (stop) and back to 1 (repeat).]({{ site.baseurl }}/files/dotty/thompson_ab_star.svg)
+![Finished Thompson NFA for (ab)*; arrows listed above.]({{ site.baseurl }}/files/dotty/thompson_ab_star.svg)
 
 ### Step 3.1: Build `a(b|c)*`
 
