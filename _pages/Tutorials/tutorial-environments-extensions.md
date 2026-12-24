@@ -1,7 +1,7 @@
 ---
 layout: textbook
 permalink: /Tutorials/EnvironmentsExtensions
-title: "CS374: Optional Extensions to the Environments Tutorial"
+title: "CS374: Optional Extensions to the Environments and Scope Lab"
 
 info:
   coursenum: CS374
@@ -19,7 +19,7 @@ tags:
 
 ---
 
-Everything here is optional and earns no points.  These sections go deeper into both halves of [Environments and Type Checking]({{ site.baseurl }}/Assignments/EnvironmentsLab): paper traces of lexical and dynamic scope, worked models of type systems, the remaining type rules, and running the checker on real source files.  Where a section asks for written answers, put them in `notes.md` under the section's name.
+Everything here is optional and earns no points.  These sections go deeper into both halves of [Environments and Scope]({{ site.baseurl }}/Assignments/EnvironmentsLab): paper traces of lexical and dynamic scope, worked models of type systems, the remaining type rules, and running the checker on real source files.  Where a section asks for written answers, put them in `notes.md` under the section's name.
 
 ### Extension A: Trace Binding and Scope on Paper
 
