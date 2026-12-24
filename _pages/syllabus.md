@@ -473,6 +473,10 @@ schedule:
     dlink: "Projects/TeamLanguage"
     points: "100"
     rubricpath: "_pages/Projects/proj-teamlanguage.md"
+  - dtitle: "Team Language Project: First Draft Handed Out"
+    dlink: "Projects/TeamLanguage"
+    points: "10"
+    rubricpath: "_pages/Projects/proj-teamlanguage.md"
   readings:
   - rtitle: "Tutorial: PLY Lexer and Parser in Python"
     rlink: "Tutorials/PLYLexerAndParser"
@@ -559,6 +563,10 @@ schedule:
     dlink: "Assignments/LambdaCalculusLab"
     points: "15"
     rubricpath: "_pages/Assignments/lab-lambdacalculus.md"
+  - dtitle: "Team Language Project: First Draft Due"
+    dlink: "Projects/TeamLanguage"
+    points: "10"
+    rubricpath: "_pages/Projects/proj-teamlanguage.md"
   readings:
   - rtitle: "Church Encodings"
   - rtitle: "Gabriel Lebec, A Flock of Functions, Part II"
@@ -606,7 +614,7 @@ schedule:
   deliverables:
   - dtitle: "Team Language Project: Demo Day Presentations Due"
     dlink: "Projects/TeamLanguage"
-    points: "72"
+    points: "62"
     rubricpath: "_pages/Projects/proj-teamlanguage.md"
   readings:
   - rtitle: "Lambda Calculus II, finished: exact derivations from Church numerals to factorial"
