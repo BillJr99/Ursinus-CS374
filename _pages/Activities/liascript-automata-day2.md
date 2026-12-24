@@ -170,7 +170,7 @@ Expected output: `aba` and `bbabab` accepted; `abba`, `aab` and the empty string
 
 ### Reading an NFA's Transitions
 
-The Finite Automata Simulators lab stores an NFA's moves differently from a DFA's, because a DFA row gives one next state per symbol and an NFA can have several arrows with the same label.  Here is one entry from the "ends in `ab`" NFA:
+The NFA Simulator lab stores an NFA's moves differently from a DFA's, because a DFA row gives one next state per symbol and an NFA can have several arrows with the same label.  Here is one entry from the "ends in `ab`" NFA:
 
 ```json
 "q0,a": ["q0", "q1"]
@@ -633,7 +633,7 @@ A DFA state accepts exactly when its set contains an accepting NFA state, and on
 
 ***********************************************************************
 
-> **Check it yourself.**  Enter the NFA above into [Automata Studio](https://reyescarlata0.github.io/automata-studio/), which prints the full subset table and then minimizes the DFA, and watch A and C merge.  The [FSM Simulator](https://ivanzuzak.info/noam/webapps/fsm_simulator/) steps the same NFA one symbol at a time (it writes ε as `$`), and each set of active states it highlights is one row of the table above.  The Automata lab's Step 0.2 asks for a short trace of this same kind.
+> **Check it yourself.**  Enter the NFA above into [Automata Studio](https://reyescarlata0.github.io/automata-studio/), which prints the full subset table and then minimizes the DFA, and watch A and C merge.  The [FSM Simulator](https://ivanzuzak.info/noam/webapps/fsm_simulator/) steps the same NFA one symbol at a time (it writes ε as `$`), and each set of active states it highlights is one row of the table above.  The DFA Simulator lab's Step 0.2 asks for a short trace of this same kind.
 
 ### Removing ε-Moves First: From an ε-NFA to an Ordinary NFA
 
@@ -1759,7 +1759,7 @@ In your notebook: a DFA's whole intelligence is choosing what little to remember
 
 ---
 
-Up next: the *Tokens and Scanning* activity turns this machinery into a working lexer, and these constructions are the heart of the Automata assignment.
+Up next: the *Tokens and Scanning* activity turns this machinery into a working lexer, and these constructions are the heart of the NFA Simulator lab.
 
 # Answer Key
 
