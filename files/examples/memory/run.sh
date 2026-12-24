@@ -31,3 +31,14 @@ for src in cpp/*.cpp; do
         echo "cpp $name: did not compile (see out/cpp-$name.compile.txt)"
     fi
 done
+
+for src in c/*.c; do
+    name=$(basename "$src" .c)
+    # Both C programs carry the bug on purpose: the sanitizer report IS the output.
+    if gcc -std=c11 -g -fsanitize=address -o "build/$name" "$src" 2> "out/c-$name.compile.txt"; then
+        "./build/$name" > "out/c-$name.txt" 2>&1
+        echo "c $name: ran (exit $?)"
+    else
+        echo "c $name: did not compile (see out/c-$name.compile.txt)"
+    fi
+done

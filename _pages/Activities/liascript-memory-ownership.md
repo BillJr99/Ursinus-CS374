@@ -955,7 +955,72 @@ Read it from the top: the kind of error (`heap-use-after-free`), the read and th
 
 > **CTQ 13.1** AddressSanitizer found the bug because this run took the path that reallocates.  What if `v` had been created with spare capacity, for example after `v.reserve(10)`?  What does that tell you about testing as a way to find memory errors?
 
-## 14.  Custom Deleters
+## 14.  The Same Bugs in Plain C
+
+C is the manual row.  The dangling pointer: `realloc` may move the buffer and free the old one, and the saved pointer still points into freed memory:
+
+```c
+// dangling.c: realloc may move the buffer, which frees the old one, and the
+// saved pointer still points into the freed memory.  Same bug as borrow_error.rs.
+// Build and run: gcc -std=c11 -g -fsanitize=address c/dangling.c -o dangling && ./dangling
+
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int *v = malloc(3 * sizeof(int)); // the program, not the runtime, owns freeing
+    if (v == NULL) return 1;
+    v[0] = 1; v[1] = 2; v[2] = 3;
+    int *saved = &v[0];               // a pointer into v's buffer
+    int *grown = realloc(v, 4 * sizeof(int)); // may move the buffer and free the old one
+    if (grown == NULL) { free(v); return 1; }
+    v = grown;
+    printf("v[0] = %d\n", v[0]);      // fine: v points at the new buffer
+    printf("saved = %d\n", *saved);   // reads freed memory: undefined behavior
+    free(v);
+    return 0;
+}
+```
+
+```text
+==98==ERROR: AddressSanitizer: heap-use-after-free on address 0x502000000010
+READ of size 4 ... in main c/dangling.c:17
+freed by thread T0 here:
+    #0 ... in realloc
+    #1 ... in main c/dangling.c:13
+SUMMARY: AddressSanitizer: heap-use-after-free c/dangling.c:17 in main
+```
+
+And the leak: dropping the only pointer without freeing loses the buffer.  LeakSanitizer, part of AddressSanitizer, prints it at exit:
+
+```c
+// leak.c: the allocation is never freed.  Dropping the only pointer loses the buffer.
+// Build and run: gcc -std=c11 -g -fsanitize=address c/leak.c -o leak && ./leak
+
+#include <stdlib.h>
+
+int main() {
+    int *v = malloc(3 * sizeof(int)); // the manual row: nothing frees this
+    if (v == NULL) return 1;
+    v[0] = 1;
+    v = NULL;                         // drop the only pointer, without freeing
+    return 0;
+}
+```
+
+```text
+==105==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 12 byte(s) in 1 object(s) allocated from:
+    #1 ... in main c/leak.c:7
+SUMMARY: AddressSanitizer: 12 byte(s) leaked in 1 allocation(s).
+```
+
+**By value and by reference.**  C passes every argument by value: `void f(int *p)` copies the pointer, and through that copy the callee can reach and free the caller's memory.  Python passes the reference by value: assignment copies the reference, never the object, and the interpreter owns freeing (the Garbage Collection tutorial).  Rust makes the choice explicit in the type: by value moves ownership (Section 2), by reference borrows (Section 3).
+
+> **CTQ 14.1** In `dangling.c`, why would changing the last `printf` to read `v` instead of `saved` keep the program correct?
+
+## 15.  Custom Deleters
 
 A smart pointer runs cleanup code when the last owner lets go, and that code does not have to be `delete`.  A **custom deleter** can close a file, release a lock, or return a buffer to a pool.
 
@@ -1010,7 +1075,7 @@ Rust gets the same effect by implementing `Drop` for a wrapper type.  For exampl
 
 # Part IV: Side by Side
 
-## 15.  What the Compiler Checks
+## 16.  What the Compiler Checks
 
 | Concern | Rust | C++ |
 |---------|------|-----|
@@ -1027,7 +1092,7 @@ Rust gets the same effect by implementing `Drop` for a wrapper type.  For exampl
 
 Both languages free memory at predictable points, with no garbage collector.  C++ provides the tools and trusts you to use them.  Rust makes the rules part of the type system, so a program that breaks them does not compile.  Neither one frees a reference cycle on its own, and a tracing garbage collector (mark-and-sweep, from the tutorial) can: it frees whatever is unreachable, cycles included.
 
-> **CTQ 15.1** Your team's language has a heap.  Pick one row of the Part I table for it (manual, garbage collected, or owned) and defend the choice in three sentences.  What would your interpreter have to track for each option?
+> **CTQ 16.1** Your team's language has a heap.  Pick one row of the Part I table for it (manual, garbage collected, or owned) and defend the choice in three sentences.  What would your interpreter have to track for each option?
 
 ---
 
@@ -1060,6 +1125,13 @@ The C++ program in Section 13 compiles without a warning.  How was its bug found
 
 ---
 
+## Practice
+
+1.  Fix `dangling.c` so the second `printf` reads the new buffer's first element, two ways: read through `v` after the `realloc`, and replace `saved` with something a moving `realloc` cannot invalidate.  Build each fix with `-fsanitize=address`.
+2.  In Rust, write `fn by_value(v: Vec<i32>) -> usize` and `fn by_reference(v: &Vec<i32>) -> i32`.  Predict which one lets `main` keep using the vector, then check with the compiler.
+
+---
+
 ## Reflection Prompt
 
 In your notebook: Rust rejects some programs that would have run correctly, because the borrow checker cannot prove they are safe.  Is that a fair price for removing use-after-free from safe code?  Answer for one specific kind of program you might write (a game, a web server, an interpreter, or a script), and say how your answer would change for the others.
@@ -1068,7 +1140,7 @@ In your notebook: Rust rejects some programs that would have run correctly, beca
 
 ## Building and Running These Examples
 
-The folder [files/examples/memory/](https://github.com/BillJr99/Ursinus-CS374-Fall2026/tree/gh-pages/files/examples/memory) has every program from this deck and a script, `run.sh`, that builds each one and saves its output (or its expected compile error) in `out/`.  You need `rustc` and `g++`.  The `rust` Docker image has both:
+The folder [files/examples/memory/](https://github.com/BillJr99/Ursinus-CS374-Fall2026/tree/gh-pages/files/examples/memory) has every program from this deck and a script, `run.sh`, that builds each one and saves its output (or its expected compile error) in `out/`.  You need `rustc`, `gcc` and `g++`.  The `rust` Docker image has all three:
 
 ```bash
 cd files/examples/memory
