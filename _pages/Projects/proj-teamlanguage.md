@@ -8,7 +8,7 @@ info:
   purpose: "To design, build, document, and present a programming language of your own, starting from a small working language I give you, and to show that a language can grow one stage at a time."
   tilt:
     task: "In rotating-role team sprints, choose your language's direction, grow the starter language into your own, add a distinctive feature (going deeper via the Extensions Menu if you choose), and ship a REPL, file-runner, samples, tests, and SEMANTICS.md, then present the language at Demo Day."
-    criteria: "I assess your work on the proposal, language design and documentation, implementation correctness and integration, testing, reproducibility, and the Demo Day presentation.  You submit the proposal; the rest is earned with the final submission, due on the last class day, and the presentation at Demo Day.  See the course schedule for the dates, and the rubric below for the full breakdown."
+    criteria: "I assess your work on the proposal, the first draft, language design and documentation, implementation correctness and integration, testing, reproducibility, and the Demo Day presentation.  You submit the proposal and the first draft; the rest is earned with the final submission, due on the last class day, and the presentation at Demo Day.  See the course schedule for the dates, and the rubric below for the full breakdown."
   points: 100
   goals:
     - To design a programming language with a niche, a documented grammar, and exhaustive semantics
@@ -25,13 +25,19 @@ info:
       beginning: The proposal names the team and an idea, but leaves out the direction, the distinctive feature, or the team's plan for sharing and checking the work
       progressing: The proposal names the team, states the niche and direction, and gives a workable plan, but leaves a responsibility or a check for success unclear
       proficient: The proposal names all three teammates, explains the niche and why the chosen direction fits, and gives a realistic plan for building and testing one distinctive feature, including who will start each major task and how the team will tell whether the feature works
+    - weight: 10
+      description: First Draft
+      preemerging: No draft is handed in, or it does not run from a fresh clone
+      beginning: The draft runs the core of the language on one sample program, but the README or SEMANTICS.md is missing, or the list of what is missing is absent
+      progressing: The draft runs from a fresh clone on one sample program, with the README and SEMANTICS.md started and a list of what is missing, but one of the three is thin
+      proficient: The draft runs from a fresh clone, shows the core of the language on one sample program, starts the README and SEMANTICS.md, and lists what is missing; the final report says in half a page what the team changed because of the feedback
     - weight: 19
       description: Language Design and Documentation
       preemerging: The language has no documented grammar or semantics, or the design is the starter language unchanged
       beginning: A grammar exists but diverges from the implementation, and semantics documentation is generic or incomplete
       progressing: The grammar and SEMANTICS.md are complete and largely match the implementation, with a stated niche and scorecard, and minor gaps
       proficient: The niche, scorecard, EBNF grammar, node inventory, and exhaustive SEMANTICS.md are complete, current, and verified against the implementation, with a decision log recording contested choices and their rationales
-    - weight: 19
+    - weight: 9
       description: Implementation Correctness and Integration
       preemerging: The implementation fails to run the sample programs
       beginning: The implementation runs but fails on several sample or test programs due to one or more minor issues
@@ -86,13 +92,14 @@ Your team will design, build, document, and present a programming language of yo
 
 ## Milestone Timeline
 
-The project is worth **100 points**, earned at two graded milestones: the proposal (28 points) and the Demo Day Presentations deliverable (72 points), which you submit on the last class day and present at Demo Day.  Your peer review and release work goes in with the final submission.  See the course schedule for the assigned and due dates; it is the source of truth for every date below.
+The project is worth **100 points**, earned at three graded milestones: the proposal (28 points), the first draft (10 points), and the Demo Day Presentations deliverable (62 points), which you submit on the last class day and present at Demo Day.  Your peer review and release work goes in with the final submission.  See the course schedule for the assigned and due dates; it is the source of truth for every date below.
 
 | Milestone (see the course schedule for dates) | What is due | Points |
 |---|---|---|
 | Project hand-out | Nothing is submitted. Form a team of three and discuss possible niches. | - |
 | **Proposal** | **One plan per team: name your partners, describe what you will build, and say how you will divide and check the work. No prototype.** | **28** |
-| **Demo Day Presentations: submitted on the last class day, then presented at Demo Day (final exam period)** | **The final submission, due on the last class day, including your peer review cards and triage and the ShipIt Release Checklist, and the presentation at Demo Day** | **72** |
+| **First Draft** | **A fresh clone of the team repository that runs the core of the language on one sample program, with the README and SEMANTICS.md started and a list of what is missing.** | **10** |
+| **Demo Day Presentations: submitted on the last class day, then presented at Demo Day (final exam period)** | **The final submission, due on the last class day, including your peer review cards and triage and the ShipIt Release Checklist, and the presentation at Demo Day** | **62** |
 
 Demo Day takes place in the course's final exam period, which the course schedule lists.  The final submission is due earlier, on the last class day.  There is no written final exam; Demo Day is the course's terminal event, and I accept no work after it.
 
@@ -115,17 +122,9 @@ It ships with a REPL, a file-runner, at least five sample programs (one that sho
 
 ## How Your Team Works
 
-Teams are three members each, formed in the design phase from your standing POGIL groups.  The project uses four roles: Coordinator (sprint planning and scope), Builder (implementation), Evaluator (testing and sample programs), and Scribe (documentation and the decision log).  Roles rotate at every sprint boundary so that every member holds every role.  Your report's contribution statements must show the rotation.
+Teams are three members each, formed in the design phase from your standing POGIL groups.  The project uses four rotating roles, defined in the team charter you hand in with the proposal.  Roles rotate at every sprint boundary so that every member holds every role.  Your report's contribution statements must show the rotation.
 
-**Your team over the project's six weeks.**  Teams reliably pass through recognizable stages (Tuckman, 1965; the fifth stage, *adjourning*, was added by Tuckman and Jensen, 1977), and I placed this project's milestones on that map on purpose:
-
-- *Forming* is finding your partners and agreeing on how to meet.
-- *Storming* is discussing which niche to serve and what your team can realistically build.
-- *Norming* is settling on a plan in the proposal, then writing your team charter at the start of Sprint 1.
-- *Performing* is the sprints, where role rotation and stand-ups carry the load and the team self-corrects without drama.
-- *Adjourning* is Demo Day's retrospective.  Close deliberately, with contribution statements and the portfolio story each member takes away.
-
-If the design phase feels contentious, the map is working.  Run the charter's conflict-repair process and keep going.
+Teams pass through recognizable stages (Tuckman, 1965; the fifth, *adjourning*, added by Tuckman and Jensen, 1977): forming, storming, norming, performing, and adjourning.  The design phase is the stormy part; run the charter's conflict-repair process and keep going.
 
 **Where you start.**  Most teams should start from the [small working language]({{ site.baseurl }}/files/starters/teamlanguage/README.md).  You may instead choose Direction C, [Extend the Interpreter]({{ site.baseurl }}/Projects/TeamLanguage#direction-c-extend-the-interpreter), as your final project, or use the Make-a-Lisp option under Direction A.  You may use your own code or a teammate's instead, as long as the project README says which.  I grade the language you design and build on top, and I do not care where you started.  Spend your sprint time on the design and the distinctive feature.
 
@@ -349,7 +348,7 @@ The hand-out opens a design phase that runs outside class.  There is no class se
 > 2. Put a team meeting on the calendar, early in the design phase.  Pick one external communication channel (Discord, text, or email) and use it from now on.
 > 3. At the meeting, discuss who would use your language and what they would use it for. Read Choose Your Direction above and decide which direction best fits your idea.
 
-> **Why this matters.**  This is Tuckman's *storming*.  The argument over which niche to serve is productive conflict.  Have it now, in person, while nothing is graded yet.
+> **Why this matters.**  This is the stormy part.  The argument over which niche to serve is productive conflict.  Have it now, in person, while nothing is graded yet.
 
 ### The Niche and the Design Scorecard
 
@@ -376,27 +375,45 @@ Submit one short written plan per team in Canvas. Name your partners and tell me
 
 For example, a team building a recipe language might plan a `scale` feature that doubles the quantities in a recipe without changing their units. The proposal says who will start the parser, evaluator, and tests, and names an example the team will run later: scaling `2 cups` by two should give `4 cups`.
 
-See [Demo Day and Final Submission](#milestone-5-demo-day-and-final-submission-72-points) for what you build and turn in after the proposal.
+See [Demo Day and Final Submission](#milestone-5-demo-day-and-final-submission-62-points) for what you build and turn in after the proposal.
+
+### Team Charter (hand in with the proposal)
+
+One page. Fill in every blank; a reader must be able to say yes or no to each line.
+
+Team members (typed names): ____________________
+
+Roles, rotated each sprint so everyone holds each one: **Coordinator** (sprint plan and scope), **Builder** (implementation), **Evaluator** (tests and sample programs), **Scribe** (documentation and decision log).
+
+| Line | Fill in |
+|---|---|
+| Two weekly slots | ____________________ (day and time, 30 minutes, outside class) |
+| Reply time | within ______ hours on weekdays, ______ on weekends |
+| Handing over work | ____________________ |
+| Done means | ____________________ |
+| If someone is late | they tell the team at least 24 hours before and name the new date |
+| If someone goes silent | ____________________ (steps with days) |
+| A tie is broken by | ____________________ |
+
+Signed: ____________________  Date: ____________________
+
+### The First Draft (10 points)
+
+The first draft is handed out with the proposal and due about two weeks before the final submission (see the course schedule).  It is a checkpoint, not a polished product, and it is complete or it is not.
+
+Hand in a fresh clone of the team repository that:
+
+- runs the core of the language on one sample program;
+- starts the README and `SEMANTICS.md`;
+- lists what is missing.
+
+You get written feedback from me.  The final report says in half a page what the team changed because of it.
 
 ---
 
 ## Milestone 3: Sprint 1: Get It Running and Grow the Core
 
 Development starts here, after the proposal. Set up the shared repository and draft your design scorecard, EBNF grammar (mark changes from the starter), AST node inventory (fields and producing and consuming rules), and `SEMANTICS.md` (one section per rule, with a small example and its expected output). Scope the distinctive feature's syntax, behavior, and affected pipeline stages. For Direction B, draft the timed-event equations before you build the evaluator. Name the biggest risk and the smallest experiment that would help you check it. Use these drafts to build and revise the artifacts you will submit at the end.
-
-### The Team Charter
-
-At the start of Sprint 1, write a short team charter you will actually use. Cover these four topics:
-
-**Role rotation plan.**  The project uses four roles: Coordinator (sprint planning, scope), Builder (implementation), Evaluator (testing and sample programs), and Scribe (documentation and decision log).  State how your team will rotate them, for example: "we will rotate by sprint, in alphabetical order by last name."  Every member must hold every role at least once.
-
-**External communication channel and norms.**  State where the team will communicate outside class (Discord, text, email; pick one channel and use it consistently).  State your response-time norm, for example: "we will respond within 24 hours on weekdays, 48 on weekends."  State how you will signal availability changes (illness, travel, exam crunch).
-
-**Preparation norms.**  State what "prepared for class" means for your team, for example: "readings and previous activity reviewed before class; laptop charged; roles assigned by the start of class."  State what you will do if a member is unprepared.
-
-**Disagreement resolution.**  State a concrete mechanism for resolving technical disagreements (for example, "we will vote; ties go to the Coordinator") and interpersonal disagreements (for example, "we will raise the issue with the Scribe, who records it in the decision log; unresolved issues go to the instructor").  Having this written before a disagreement occurs is the point.
-
-Keep one charter in your team repository, with each teammate's typed name. Revisit it during the sprint and revise it if it no longer describes how you work.
 
 ### Build and Test the Core
 
@@ -443,20 +460,6 @@ python3 -m pytest tests/               # runs the test suite
 - [ ] A failing test for the distinctive feature, committed.
 - [ ] The charter re-read, with a revision filed if it no longer describes the team.
 - [ ] Roles rotated for Sprint 2, recorded in the decision log.
-
-### The Sprint 1 Peer Pulse (confidential)
-
-At the Sprint 1 boundary, every member fills a **confidential peer pulse**, a private Canvas survey due before the first class meeting of Week 14.  It takes about five minutes and it is not a grade: I read every pulse, and an early warning starts a conversation, never a penalty.
-
-Rate **yourself and each teammate** from 1 to 5 on the five CATME dimensions:
-
-1. **Contributing to the team's work.**  Doing a fair share, with real work behind it.
-2. **Interacting with teammates.**  Being reachable, listening, and giving useful feedback.
-3. **Keeping the team on track.**  Raising problems early, watching the plan and the clock.
-4. **Expecting quality.**  Pushing the team to test, document, and finish, not just to be done.
-5. **Having relevant knowledge, skills, and abilities.**  Bringing the skills the sprint needs, and building the ones it does not.
-
-For any rating of **2 or below**, add one sentence of evidence: what you saw or did not see.  The sentence is the part I can act on; a bare number cannot start a conversation.  Your ratings are confidential: no teammate sees them, and they never enter a rubric or a contribution statement.  They are how I learn that a team needs help before Week 14, while there is still time to fix it.
 
 ---
 
@@ -510,7 +513,7 @@ Sprint 3 completes the feature, hardens errors, and finishes the sample suite.  
 
 ---
 
-## Milestone 5: Demo Day and Final Submission (72 points)
+## Milestone 5: Demo Day and Final Submission (62 points)
 
 All teams present during the final exam period.  The final submission is due before that, on the last class day.  There is no written final exam, and I accept no work after Demo Day.  Demo Day is external-facing: alumni, industry guests, and faculty from other departments may join the audience and Q&A, as available.  Your grade never depends on who attends.  Prepare with the [Demo Day Guide]({{ site.baseurl }}/Tutorials/DemoDayGuide).
 
@@ -538,7 +541,7 @@ Submit these four deliverables on the last class day, before you present:
 1. **The repository:** the implementation, REPL and file-runner, test suite, sample programs with expected outputs, all configuration in JSON, located exception handling throughout, and a readme tested by the teammate who did not write it.  Ensure reproducibility by fixing random seeds where applicable and listing software version information.  The repository is public and recruiter-legible: run the [ShipIt self-check]({{ site.baseurl }}/Tutorials/ShipIt) before Demo Day; it is scored within the Documentation and Reproducibility dimension.  (Direction B: the timed-event test fixtures and, if you used bison, the automaton report ride along here.)
 2. **The language reference** (approximately four pages): teach your language to a newcomer with examples for every construct, the full EBNF grammar with changes from the starter identified, the AST node inventory, the distinctive feature's guide, and a section per adopted extension.
 3. **`SEMANTICS.md`,** final and verified against the implementation by your semantics programs. Direction B: include one denotational equation per construct, at least one algebraic law, and the embedded-versus-external design rationale with at least two alternatives you rejected.
-4. **The report** (approximately four pages): the design story with the decision log's three most contested calls, the build experience (which features came easily, which did not, and why), the evaluation summary, limitations (your disclose bucket, verbatim), responses to the Strength, Question, and Risk cards from your peer review, and individual contribution statements covering the rotation.  (Direction B: include the performance postmortem, what performing revealed that the test suite could not, and, if you rendered audio, the translation-layer section.)
+4. **The report** (approximately four pages): the design story with the decision log's three most contested calls, the build experience (which features came easily, which did not, and why), the evaluation summary, limitations (your disclose bucket, verbatim), responses to the Strength, Question, and Risk cards from your peer review, what the team changed because of the first-draft feedback, and individual contribution statements covering the rotation.  (Direction B: include the performance postmortem, what performing revealed that the test suite could not, and, if you rendered audio, the translation-layer section.)
 
 **Deliverables checklist:**
 
