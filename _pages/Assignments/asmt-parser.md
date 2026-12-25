@@ -87,7 +87,7 @@ gcc --version
 make --version
 ```
 
-Make a folder named `cs374-parser`. Copy the `python` and `flexbison` folders from the [starter kit]({{ site.baseurl }}/files/starters/parser/) into it, keeping their filenames and layout. The complete file blocks further down this page are the same files; copy the whole block when you want the full text rather than the excerpt. Run each check after finishing its step.
+Make a folder named `cs374-parser`. Copy the `python` and `flexbison` folders from the [starter kit]({{ site.baseurl }}/files/starters/parser/) into it, keeping their filenames and layout. Run each check after finishing its step.
 
 ---
 

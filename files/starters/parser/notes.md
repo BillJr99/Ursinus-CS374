@@ -1,6 +1,6 @@
 # Parser hand trace
 
-This optional template is for the hand trace in Step 1.1. Use the tiny grammar from that step, not the calculator grammar. You can use this layout or write the same trace in your own `notes.md`.
+This optional template is for the hand trace in Part 1. Use the tiny grammar from that part, not the calculator grammar. You can use this layout or write the same trace in your own `notes.md`.
 
 ## Closure of `[S' -> . E, $]`
 
