@@ -70,7 +70,7 @@ Write a regular expression, over `{a, b}`, for the strings with exactly two `b`s
 
 A DFA has states 0, 1, 2. State 0 starts and state 2 alone accepts. From 0: `a` to 1, `b` to 0. From 1: `a` to 1, `b` to 2. From 2: `a` to 2, `b` to 2.
 
-Write a regular expression for its language. Show the equation for each state, then solve for the start state. Test it on `aab` and `bbba`, and report whether each is accepted.
+Write a regular expression for its language by state elimination. Remove state 1 first, and show the label of every new arrow. Test it on `aab` and `bbba`, and report whether each is accepted.
 
 **Why this step:** say what each state remembers, and why that gives the expression this shape.
 
@@ -80,7 +80,7 @@ Trace `aabb` through the Thompson NFA for `(a|b)*abb` from the automata activity
 
 For each symbol, write the move set and then its epsilon-closure. Report the final state set and whether the string is accepted.
 
-**Why this step:** name the first row where the set holds two states, and say what it believes.
+**Why this step:** name the first row where the move set, before you close it, holds two states, and say what each state is guessing.
 
 ## Problem 5: Two parse trees, one string
 
@@ -90,6 +90,6 @@ Take the grammar `E -> E + E | E * E | num`. Draw two distinct parse trees for `
 
 ## Problem 6: A language no DFA accepts
 
-Consider `{ a^n b^n | n >= 1 }`: some number of `a`s followed by the same number of `b`s. Explain in three to five sentences why no deterministic finite automaton accepts it. Name the thing a DFA lacks, and use the fact that the number of `a`s is unbounded. Do not use the pumping lemma; it was cut.
+Consider `{ a^n b^n | n >= 1 }`: some number of `a`s followed by the same number of `b`s. Explain in three to five sentences why no deterministic finite automaton accepts it. Name the thing a DFA lacks, and use the fact that the number of `a`s is unbounded. You do not need the pumping lemma.
 
 **Why this step:** end with what would change your answer if `n` were bounded, say `n <= 4`.

@@ -7,7 +7,7 @@ info:
   coursenum: CS374
   purpose: "To extend a general simulator to nondeterministic finite automata (NFAs) with ε-moves, design an NFA of your own, and build Thompson's construction once by hand."
   tilt:
-    task: "Individually or with a partner, extend your Lab A simulator to NFAs with ε-moves, design one NFA, and build one Thompson's construction NFA by hand."
+    task: "Individually or with a partner, extend your DFA lab simulator to NFAs with ε-moves, design one NFA, and build one Thompson's construction NFA by hand."
     criteria: "I grade a correct NFA simulator that handles ε-moves and cycles, one annotated NFA design that uses nondeterminism, and the by-hand Thompson construction.  The rubric below breaks this down in full."
   points: 8
   goals:
@@ -22,7 +22,7 @@ info:
       progressing: The NFA simulator passes the provided test cases but would fail on machines with epsilon cycles, or the designed NFA does not actually use nondeterminism
       proficient: A correct NFA simulator computes epsilon-closures with cycle detection, tracks the set of active states, and passes all provided test machines plus the designed NFA with traced execution paths
     - weight: 33
-      description: "By-Hand Constructions (Goals 3, 4)"
+      description: "By-Hand Construction (Goal 3)"
       preemerging: The Thompson construction is not attempted, or is fundamentally incorrect
       beginning: The NFA for a(b|c)* is attempted but contains significant errors, such as a wrong or missing operator rule
       progressing: The NFA for a(b|c)* follows the rules with minor errors, such as a missing or misdirected epsilon arrow or an unnumbered state
@@ -44,14 +44,14 @@ tags:
 
 ---
 
-This lab continues the DFA lab: you extend the simulator you built there to NFAs with ε-moves, design one NFA of your own, and build Thompson's construction once by hand.  Below, Part 2 is code and Part 3 is paper work; the numbers continue from Lab A.
+This lab continues the DFA lab: you extend the simulator you built there to NFAs with ε-moves, design one NFA of your own, and build Thompson's construction once by hand.  Below, Part 2 is code and Part 3 is paper work; the numbers continue from the DFA lab.
 
-- **Build:** `nfa_move`, `run_nfa`, and `eps_closure` in your Lab A `simulator.py`, plus one designed machine file.
+- **Build:** `nfa_move`, `run_nfa`, and `eps_closure` in your DFA lab `simulator.py`, plus one designed machine file.
 - **Hand in:** a ZIP with the Python files, the machine files, and `writeup.md` (see Deliverables).
 - **Run and test:** `python3 simulator.py <machine.json> <string> [--trace]`, plus one-line checks.  Every run below is a test your code must pass.
 - **Graded on:** the Part 2 NFA simulator and design and the Part 3 Thompson NFA (weights 67/33 on this page).
 
-> **If Lab A does not run yet.** Rerun its checks until the good file passes silently and both bad files raise; this lab needs a working loader and `main`.  Bring a traceback to office hours if you are stuck.
+> **If your DFA simulator does not run yet.** Rerun its checks until the good file passes silently and both bad files raise; this lab needs a working loader and `main`.  Bring a traceback to office hours if you are stuck.
 
 **Pair policy.**  You may work in pairs or alone.  A pair can share one screen, or split the halves and review each other's work.  Both partners submit the same ZIP, name each other in the writeup, and earn the same grade.  This lab needs no individual-work certification.  The reflection asks who did what instead.
 
@@ -59,7 +59,7 @@ This lab continues the DFA lab: you extend the simulator you built there to NFAs
 
 ## Background in the Class Notes
 
-The class notes cover every idea this lab uses.  Read the [day-two activity](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#3) before Part 1: NFAs, sets, move-then-close, ε-closure, Thompson's.  Stuck on a helper?  The activity teaches it; office hours unstick you.
+The class notes cover every idea this lab uses.  Read the [day-two activity](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#3) before Part 2: NFAs, sets, move-then-close, ε-closure, Thompson's.  Stuck on a helper?  The activity teaches it; office hours unstick you.
 
 ---
 
@@ -81,7 +81,7 @@ Part of an NFA as a diagram and JSON (no accepting states shown):
 }
 ```
 
-Your Lab A loader already checks both `delta` shapes against this contract:
+Your DFA lab loader already checks both `delta` shapes against this contract:
 
 | Input | Check |
 |-------|-------|
@@ -205,7 +205,7 @@ read a -> ['q1']
 reject
 ```
 
-> **If it fails.**  A `MachineError` that mentions `eps` means your loader rejects `eps` as an unknown symbol.  Allow it for NFAs in `check_nfa_delta` (Lab A, Step 1.2).
+> **If it fails.**  A `MachineError` that mentions `eps` means your loader rejects `eps` as an unknown symbol.  Allow it for NFAs in `check_nfa_delta` (DFA lab, Step 1.2).
 
 **Follow the free moves (`eps_closure`).** An ε-arrow is stored like any other arrow, with `eps` as the symbol; `eps` stays out of `alphabet`.  One lookup is not enough, because free moves chain:
 
@@ -377,15 +377,15 @@ Submit a ZIP that contains the files below.  List your Python version in the wri
 
 | File or artifact | What it shows | Rubric row |
 |------------------|---------------|------------|
-| `simulator.py` | your Lab A simulator plus `nfa_move`, `run_nfa`, `eps_closure` | Part 2 |
+| `simulator.py` | your DFA lab simulator plus `nfa_move`, `run_nfa`, `eps_closure` | Part 2 |
 | `machines/ends_in_ab_nfa.json` | the encoded ends-in-`ab` NFA | Part 2 |
 | `machines/ab_optional.json`, `machines/eps_cycle.json` | test machines for ε-moves | Part 2 |
 | `machines/contains_aa.json` | your designed NFA | Part 2 |
-| `writeup.md` | your Lab A writeup plus test strings and one trace for `contains_aa`, and your Thompson NFA for `a(b|c)*` | Parts 2 and 3 |
+| `writeup.md` | your DFA lab writeup plus test strings and one trace for `contains_aa`, and your Thompson NFA for `a(b|c)*` | Parts 2 and 3 |
 
 ---
 
 ## Reflection Prompts
 
-- In Lab A (Part 0) you converted an NFA to a DFA, and in Part 3 you built an NFA from a regular expression by following rules.  Compare the two tasks: which took more judgment, and why?
+- In the DFA lab (Part 0) you converted an NFA to a DFA, and in Part 3 you built an NFA from a regular expression by following rules.  Compare the two tasks: which took more judgment, and why?
 - If you worked in a pair, who did what?  Name one thing your partner caught that you would have missed.  If you worked alone, say so.

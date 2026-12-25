@@ -57,9 +57,9 @@ Write the DFA states you reach, each as a set of NFA states, and the transition 
 
 ## Problem 2: Longest match and rule order
 
-A lexer has these rules, in this order: `LE` for `<=`, `EQEQ` for `==`, `EQ` for `=`, `LT` for `<`, `GT` for `>`. Tokenize `<==` and name the rule that fires at each position. Then say what the stream would be if `LT` came before `LE`.
+A lexer has these rules, in this order: `ARROW` for `->`, `GE` for `>=`, `EQEQ` for `==`, `EQ` for `=`, `MINUS` for `-`, `GT` for `>`. Tokenize `->=` and name the rule that fires at each position. Then move `MINUS` above `ARROW` and tokenize it twice more: once for a scanner that takes the first rule that matches, as yours does, and once for a scanner that takes the longest match.
 
-**Why this step:** state the difference between longest match and rule order, and say which one settles this case and which one settles the swapped order.
+**Why this step:** say which of the two scanners depends on the order of these rules, and what kind of tie the other one still needs rule order for.
 
 ## Problem 3: Token stream for a tricky line
 
@@ -73,7 +73,7 @@ total = total + 12.5 <= 42
 
 ## Problem 4: One expression, two ASTs
 
-Draw the AST for `1 + 2 * 3` under two precedence rules. First, the usual rule: `*` binds tighter than `+`. Second, a language where `*` and `+` have equal precedence and group to the right. Then draw the tree for `1 + 2 + 3` under the same two rules, and say what changes and whether any value changes.
+Draw the AST for `1 + 2 * 3` under two precedence rules. First, the usual rule: `*` binds tighter than `+`. Second, a language where `*` and `+` have equal precedence and group to the left. Then draw the tree for `1 + 2 + 3` under the same two rules, and say what changes and whether any value changes.
 
 **Why this step:** point at the node that moves, and name the operator that becomes its parent.
 

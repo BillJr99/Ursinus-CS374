@@ -6,9 +6,9 @@ title: "CS374: Principles of Programming Languages - Written Problems: The Parse
 info:
   coursenum: CS374
   points: 25
-  purpose: "To check, on paper, the bottom-up half of parsing: FIRST sets, one LR(1) closure, a shift-reduce trace, a conflict found and named, static and dynamic scope traced on one program, and one typing question."
+  purpose: "To check, on paper, the bottom-up half of parsing: FIRST sets, one LR(1) closure, a shift-reduce trace, a conflict found and named, static and dynamic scope traced on one program, and one grammar repaired for recursive descent."
   tilt:
-    task: "Answer six problems by hand: the FIRST sets of a grammar, one LR(1) closure, a shift-reduce trace, a conflict in a small grammar, a scope trace under both rules with drawings, and one typing derivation."
+    task: "Answer six problems by hand: the FIRST sets of a grammar, one LR(1) closure, a shift-reduce trace, a conflict in a small grammar, a scope trace under both rules with drawings, and one grammar rewritten so that recursive descent can parse it."
     criteria: "I grade each problem on correct steps, a correct result, and the reasons for one step. The rubric below spells out the four levels."
   goals:
     - To compute FIRST sets for a small grammar
@@ -16,14 +16,14 @@ info:
     - To trace a shift-reduce parse from a table
     - To find and name a shift-reduce or reduce-reduce conflict
     - To trace one program under static and dynamic scope, with environment drawings
-    - To derive the type of one expression and say where a checker would stop
+    - To remove left recursion and left-factor a grammar, and keep its operators left-associative
   rubric:
     - weight: 100
       description: "Written Problems: The Parser (Goals 1 to 6)"
       preemerging: Fewer than four problems are attempted, or the answers are results with no steps shown
       beginning: The FIRST sets are incomplete, the closure is a single pass, or the scope trace uses one environment for both rules
       progressing: All six problems are answered with steps, but one or two reasons are missing or restate the question
-      proficient: Every problem shows its steps and a one-sentence reason for one named step; the closure is closed under the prediction rule; the conflict is named by its two items and its token; the two scope traces differ, with a drawing for each; and the typing derivation names the rule at each line
+      proficient: Every problem shows its steps and a one-sentence reason for one named step; the closure is closed under the prediction rule; the conflict is named by its two items and its token; the two scope traces differ, with a drawing for each; and the repaired grammar has no left recursion, needs one token of lookahead, and still groups subtraction to the left
   readings:
     - rtitle: "Parsing, Part 2 Activity: shift-reduce parsing and a table built by hand"
       rlink: Activities/liascript-parsing2.md
@@ -33,8 +33,9 @@ info:
     - rtitle: "Binding and Scope Activity"
       rlink: Activities/liascript-bindingscope.md
       liapage: true
-    - rtitle: "Environments and Type Checking"
-      rlink: ../Assignments/EnvironmentsLab
+    - rtitle: "Recursive Descent Parsing Activity: left recursion and left factoring"
+      rlink: Activities/liascript-recursivedescent.md
+      liapage: true
 
 tags:
   - parser
@@ -90,6 +91,8 @@ state   num    +    *    $
 8              r3   r3   r3
 
 GOTO, from state 0:  E -> 1   T -> 2   F -> 3
+      from state 5:           T -> 7   F -> 3
+      from state 6:                    F -> 8
 ```
 
 Productions: 1 `E -> E + T`, 2 `E -> T`, 3 `T -> T * F`, 4 `T -> F`, 5 `F -> num`.
@@ -117,14 +120,15 @@ Say what the free variable is, and why the two rules disagree only about it.
 
 **Why this step:** name the binding each rule walks to, and say which environment the walk ends in.
 
-## Problem 6: One typing question
+## Problem 6: Repair a grammar for recursive descent
 
-Derive the type bottom-up, one line per subexpression, naming the rule used. The type environment starts empty. Types are `Int` and `Bool`; comparison yields `Bool`, arithmetic `Int`, both branches of an `if` must agree, and `let` extends the environment.
+This grammar describes subtraction, numbers, and calls such as `7(2 - 1)`:
 
 ```text
-let x = 2 in if x < 5 then x + 1 else 0
+E -> E - T | T
+T -> num | num ( E )
 ```
 
-Then do the same for `let x = 2 in if x then x + 1 else 0`, and say which line the checker stops at and which premise fails.
+Name the two features that stop a recursive descent parser with one token of lookahead, and rewrite the grammar to remove both. Write `parse_E` for your version, in Python or pseudocode. Then draw the tree your parser builds for `8 - 3 - 2` and give its value.
 
-**Why this step:** name the rule that fails, and say what a dynamic language would do instead at run time.
+**Why this step:** a classmate repairs the first rule as `E -> T - E | T`. Say what value their parser gives for `8 - 3 - 2`, and why.

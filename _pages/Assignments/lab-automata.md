@@ -121,7 +121,7 @@ cd cs374-automata
 
 | File | What it is |
 |------|------------|
-| `dfa_core.py`, `simulator.py` | the ten-line runner, then the full simulator |
+| `dfa_core.py`, `simulator.py` | the short runner, then the full simulator |
 | `machines/*.json` | one file per machine (provided, broken, and designed) |
 | `writeup.md` | Part 0 work, test strings, state annotations, reflection |
 
@@ -175,7 +175,7 @@ Save the JSON as `machines/even_ones.json`, then trace both strings by hand befo
 
 **Build / run:** `machines/even_ones.json` (above) and a new file, `dfa_core.py`.  Run `python3 dfa_core.py 0110` and `python3 dfa_core.py 100`.
 
-The whole file is eleven lines:
+The whole file is short:
 
 ```python
 import json
@@ -458,7 +458,7 @@ Submit a ZIP that contains the files below.  List your Python version in the wri
 
 | File or artifact | What it shows | Rubric row |
 |------------------|---------------|------------|
-| `dfa_core.py` | the ten-line DFA runner from Step 1.1, unchanged after that step | Part 1 |
+| `dfa_core.py` | the short DFA runner from Step 1.1, unchanged after that step | Part 1 |
 | `simulator.py` | `load_machine`, `run_dfa`, and the command-line entry point | Part 1 |
 | `machines/even_ones.json` | the provided parity machine, unchanged | Part 1 |
 | `machines/ends_in_ab.json` | your designed DFA | Part 1 |
