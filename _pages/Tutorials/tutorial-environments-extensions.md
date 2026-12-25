@@ -19,7 +19,7 @@ tags:
 
 ---
 
-Everything here is optional and earns no points.  These sections go deeper into both halves of [Environments and Scope]({{ site.baseurl }}/Assignments/EnvironmentsLab): paper traces of lexical and dynamic scope, worked models of type systems, the remaining type rules, and running the checker on real source files.  Where a section asks for written answers, put them in `notes.md` under the section's name.
+Everything here is optional and earns no points.  These sections go deeper than [Environments and Scope]({{ site.baseurl }}/Assignments/EnvironmentsLab): paper traces of lexical and dynamic scope, and worked models of type systems from the *Type Systems* activity.
 
 ### Extension A: Trace Binding and Scope on Paper
 
@@ -142,7 +142,7 @@ Every step of the program is one of five kinds:
 
 ### Extension C: Worked Models of Type Systems
 
-This extension opens with a short paper exercise, then four worked models: a runtime checker for the interpreter you are building, a trace of it on compound expressions, inference by hand, and a type-error postmortem.  Each model has a script you can run and questions to talk through (with your partner, if you have one).  They go further than Part 2 into what a type system buys and costs.
+This extension opens with a short paper exercise, then four worked models: a runtime checker for the interpreter you are building, a trace of it on compound expressions, inference by hand, and a type-error postmortem.  Each model has a script you can run and questions to talk through (with your partner, if you have one).  They go further than the lab into what a type system buys and costs.
 
 #### Type Systems on Paper
 
@@ -156,7 +156,7 @@ Plan on about fifteen minutes with pencil and paper.  Everyone has an opinion ab
 > 3. State one guarantee a type system gives you, and one program it forbids that you wish it allowed.
 > 4. Write your answers at the top of `notes.md`, or put a photo of your page in the ZIP.
 
-> **Bring to class.**  The program you wish the checker had allowed, even if you could not settle the question.  The unsettled cases are the ones we argue about, and Part 2 made you take a side in code.
+> **Bring to class.**  The program you wish the checker had allowed, even if you could not settle the question.  The unsettled cases are the ones we argue about.
 
 #### Model 1: A Dynamically, Strongly Typed Core
 

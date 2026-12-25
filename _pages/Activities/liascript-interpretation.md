@@ -16,6 +16,8 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 The lexer turned characters into tokens and the parser turned tokens into a tree.  Today the evaluator turns that tree into values, and it is the part that runs your program.  One meeting covers both halves: expressions, which produce a value, and statements, which change what runs next.  You will trace the evaluator by hand before you run it, so the code is a check on your prediction rather than a surprise.
 
+> **Before You Begin:** This activity follows *Calculator with Variables*.  The symbol table and its two operations, assignment and lookup, are already yours from that deck.  Here we keep the same table and add the parent link an interpreter needs once a block opens its own scope.
+
 ## Learning Goals
 
 By the end of this activity, you will be able to:
@@ -36,7 +38,7 @@ Work in your POGIL team with your rotated roles (**Manager**, **Recorder**, **Pr
 | Expression | A piece of code that computes a value. | `3 + price * 2` |
 | Value | The finished result of an expression. | `13.0` |
 | Abstract syntax tree (AST) | The tree the parser builds; each node is one construct. | `+` with children `3` and `*` |
-| Environment | A table from names to values, with a link to the enclosing scope. | `price` maps to `5.0` |
+| Environment | The symbol table from *Calculator with Variables*, given a parent link so a block can hold its own names. | `price` maps to `5.0` |
 | Statement | A piece of code that does something rather than computes a value. | `x = x + 1;` |
 | Post-order | Visit every child before the node that combines them. | evaluate `3`, then `price * 2`, then `+` |
 | Truthiness | Which values a condition accepts as true. | `0` is false, other numbers true |
@@ -85,7 +87,7 @@ The tree already encodes precedence: `*` is deeper than `+`, so it settles first
 
 Expressions produce values; statements do things.  The two statements you need today are `assign` and `print`.  `assign` updates the nearest binding of a name in the environment, and `print` writes a value and returns nothing.
 
-Here is a small evaluator for expressions and the two statements.  It uses the same `Environment` class as the *Binding and Scope* activity, so the scope rules you already know apply here.
+Here is a small evaluator for expressions and the two statements.  It builds on the symbol table from *Calculator with Variables*: the same `define`, `lookup`, and `assign`, with one added `_parent` link so a block opens its own scope.
 
 <!-- run: id=cs374-liascript-interpretation-1 viz=env -->
 ```python

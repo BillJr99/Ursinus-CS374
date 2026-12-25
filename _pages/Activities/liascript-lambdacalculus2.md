@@ -61,11 +61,11 @@ The reductions happen on the whiteboard, and the Python checks stay quick.  Part
 | Part IV: Recursion Without Names | Walk Steps 0 through 5, run Model 4, and answer CTQ 4.1 |
 | Parser check-in | Bring one question about Parts 2 and 3 of the Parser: Bison conflicts, `%left`, and variables |
 
-If the period runs short, the Try It Yourself blocks and CTQs 1.2, 1.4, 2.4, 3.4, and 4.2-4.3 move to homework.  The exercises after **In-class work stops here** are self-paced.  The two extensions after them, Church pairs and the predecessor, and the backwards derivation of $\textbf{Y}$ with why strictness matters, are where we finish the lambda calculus in class on December 8 (see the next slide).  The pairs extension supplies the `PRED` that Part IV's factorial uses.
+If the period runs short, the Try It Yourself blocks and CTQs 1.2, 1.4, 2.4, 3.4, and 4.2-4.3 move to homework.  The exercises after **In-class work stops here** are self-paced.  The two extensions after them, Church pairs and the predecessor, and the backwards derivation of $\textbf{Y}$ with why strictness matters, are where you finish the lambda calculus on your own after the meeting (see the next slide).  The pairs extension supplies the `PRED` that Part IV's factorial uses.
 
-## Finishing on December 8: From Numerals to Factorial, Exactly
+## Finishing the Lambda Calculus: From Numerals to Factorial, Exactly
 
-We stopped partway through Church numerals.  On December 8, let's finish this deck by deriving each result below one beta step at a time, in this order.  In every derivation, the redex that fires next is marked ⟦ ⟧ on the line above the step, and the site checks re-reduce every block whenever the page changes.
+We stopped partway through Church numerals.  After the meeting, finish this deck on your own by deriving each result below one beta step at a time, in this order.  In every derivation, the redex that fires next is marked ⟦ ⟧ on the line above the step, and the site checks re-reduce every block whenever the page changes.
 
 | # | Result | Where it is in this deck |
 |---|--------|--------------------------|
@@ -2008,7 +2008,7 @@ print("Z(sum_gen)([1, 2, 3, 4]) =", Z(sum_gen)([1, 2, 3, 4]))
 
 ---
 
-**In-class work stops here.**  Everything below is homework and going-deeper material; attempt the exercises as you work on the Lambda Calculus lab.  The exception is the two extensions at the end (pairs and the predecessor, and Y from the equation), which we finish together on December 8.
+**In-class work stops here.**  Everything below is homework and going-deeper material; attempt the exercises as you work on the Lambda Calculus lab.  The two extensions at the end (pairs and the predecessor, and Y from the equation) are yours to finish on your own.
 
 ---
 
@@ -2118,7 +2118,7 @@ The core lesson above stands on its own.  Two self-paced tutorials extend today'
 
 # Extension: Pairs and the Predecessor
 
-> We work through the `PRED` and `SUB` derivations here in class on December 8, because the factorial in Part IV borrows `PRED` from this extension.
+> Work through the `PRED` and `SUB` derivations here on your own, because the factorial in Part IV borrows `PRED` from this extension.
 
 > **Intuition before pairs:** A pair stores two values.  The pair itself is a function that waits for a "selector": `lambda sel: sel(a)(b)`.  FST passes `lambda x: lambda y: x` (which is TRUE, or K) to get the first element; SND passes `lambda x: lambda y: y` (which is FALSE, or KI) to get the second.  You built the selectors when you built booleans, so pairs come for free.
 
@@ -2406,7 +2406,7 @@ Recap: a pair is a function holding two values and waiting for a selector, and t
 
 # Extension: Y from the Equation, and Why Strictness Matters
 
-> We finish the lambda calculus here on December 8: `Y g = g (Y g)`, why `Y` loops under call-by-value, and `FACT TWO` reduced to a numeral.  Come back to it before you choose an evaluation order for your team's language.
+> Finish the lambda calculus here on your own: `Y g = g (Y g)`, why `Y` loops under call-by-value, and `FACT TWO` reduced to a numeral.  Come back to it before you choose an evaluation order for your team's language.
 
 ## 11.  The Same Term, Derived Backwards from the Equation
 

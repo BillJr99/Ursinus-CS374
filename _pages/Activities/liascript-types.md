@@ -1141,4 +1141,4 @@ Then: in Model 3, the checker deduced `c : Bool` from context alone, with no ann
 
 ---
 
-Up next: your team's language, and Demo Day.  A team that adds static checks builds directly on Model 2.
+Up next: *Memory Management: Ownership and Smart Pointers*, then your team's language and Demo Day.  A team that adds static checks builds directly on Model 2.

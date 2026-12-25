@@ -26,7 +26,7 @@ By the end of this activity, you will be able to:
 - Trace environment diagrams for closure creation and invocation, identifying captured variable bindings and parent environment pointers
 - Add `lambda` to a small Scheme, using a scope chain for its parameters
 
-> **Before You Begin:** You need *Binding and Scope*, *From Calculator to Scheme*, *Lambda Calculus II*, and Python classes with instance variables.
+> **Before You Begin:** You need *Binding and Scope*, *Tree-Walking Interpretation with Control Flow*, and Python classes with instance variables.
 
 ---
 
@@ -1904,4 +1904,4 @@ print(f"Closure counter: {clo_counter['value']()}")
 
 ---
 
-**Up next:** *Type Systems* asks what your interpreter should do with senseless values.
+**Up next:** *Lambda Calculus I* sets the interpreter aside and asks what computation is at bottom.

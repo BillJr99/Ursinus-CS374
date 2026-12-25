@@ -1846,7 +1846,7 @@ PASS test_random_expression_round_trip
 
 ---
 
-Up next: the *Recursive Descent Parsing* activity builds the machine that constructs these trees from tokens; together they show how a hand-written parser works, and the Parser assignment then builds the table-driven kind.
+Next comes a second AST session by hand, then the *Recursive Descent Parsing* activity builds the machine that constructs these trees from tokens.  The Parser assignment later builds the table-driven kind.
 
 # Answer Key
 

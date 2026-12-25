@@ -1979,4 +1979,4 @@ In Python, `0 or "fallback"` evaluates to `"fallback"`. This shows that Python's
 
 ---
 
-**Up next:** *Binding and Scope* gives us the vocabulary for what a name means and where that meaning reaches.
+**Up next:** *Type Systems* asks what the language should refuse before a program runs.

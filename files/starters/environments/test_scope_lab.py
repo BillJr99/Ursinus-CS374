@@ -1,26 +1,19 @@
-"""test_scope_lab.py: the provided tests for the CS374 lab Environments and Type Checking.
+"""test_scope_lab.py: the provided tests for the CS374 lab Environments and Scope.
 
 Put this file next to your scope_lab.py and run, from that folder:
 
-    python3 test_scope_lab.py            # all eleven tests
+    python3 test_scope_lab.py            # all six tests
     python3 test_scope_lab.py --trace    # the tests, then the Step 1.4 trace program
 
 The tests are numbered in the order you write the methods, so they pass one
 at a time as you go:
 
-    Part 1 (Environment)
      1. define writes into this scope's own table          (define)
      2. lookup finds a name here or in any enclosing scope (lookup)
      3. define in an inner scope shadows the outer binding (define + lookup)
      4. assign updates the nearest enclosing binding       (assign)
      5. assign to an undefined name raises, creating nothing
      6. leaving a block restores the outer bindings
-    Part 2 (the checker)
-     7. literals                                           (check_expr)
-     8. variables, typed through the Part 1 scope table    (check_expr)
-     9. arithmetic operators                               (check_expr)
-    10. comparison and equality operators                  (check_expr)
-    11. if and while conditions                            (check_condition)
 
 A method you have not written yet shows up as a FAIL that says so, not as a
 crash.  You never edit this file.
@@ -32,10 +25,7 @@ import sys
 import unittest
 
 try:
-    from scope_lab import (Environment, LangError, LangNameError, LangTypeError,
-                           Num, Str, BoolLit, Var, BinOp, Let, Print, Block, If,
-                           While, Program, check, check_stmt, check_expr,
-                           NUM, STR, BOOL)
+    from scope_lab import Environment, LangError, LangNameError
 except ImportError as exc:
     sys.exit(
         f"Could not import from scope_lab.py ({exc}).\n"
@@ -61,7 +51,7 @@ class todo:
 
 
 # ---------------------------------------------------------------------------
-# Part 1: the scope table
+# The scope table
 # ---------------------------------------------------------------------------
 
 class Part1Environment(unittest.TestCase):
@@ -157,88 +147,6 @@ class Part1Environment(unittest.TestCase):
 
 
 # ---------------------------------------------------------------------------
-# Part 2: the type checker
-# ---------------------------------------------------------------------------
-
-def let(name, typ, value, line=1):
-    return Let(name, value, annotation=typ, line=line, col=1)
-
-
-class Part2Checker(unittest.TestCase):
-
-    def assertTypeError(self, program_or_expr, *must_contain, tenv=None):
-        """The check raises LangTypeError whose message contains every given piece."""
-        with self.assertRaises(LangTypeError) as caught:
-            if isinstance(program_or_expr, Program):
-                check(program_or_expr)
-            else:
-                check_expr(program_or_expr, tenv or Environment())
-        text = str(caught.exception)
-        for piece in must_contain:
-            self.assertIn(piece, text, f"the error message {text!r} must contain {piece!r}")
-        return text
-
-    def test_07_literals(self):
-        """Num is Num, Str is Str, BoolLit is Bool."""
-        with todo(self):
-            tenv = Environment()
-            self.assertEqual(check_expr(Num(42), tenv), NUM)
-            self.assertEqual(check_expr(Str("hi"), tenv), STR)
-            self.assertEqual(check_expr(BoolLit(True), tenv), BOOL)
-
-    def test_08_variables_use_the_scope_table(self):
-        """A let binds its type in the Part 1 Environment; a Var looks it up; unknown is None."""
-        with todo(self):
-            tenv = Environment()
-            check_stmt(let("x", NUM, Num(1)), tenv)
-            self.assertEqual(tenv._bindings, {"x": NUM}, "the scope table holds the declared type")
-            self.assertEqual(check_expr(Var("x"), tenv), NUM)
-            inner = Environment(parent=tenv)
-            check_stmt(let("x", STR, Str("inner")), inner)
-            self.assertEqual(check_expr(Var("x"), inner), STR, "the inner x is a Str")
-            self.assertEqual(check_expr(Var("x"), tenv), NUM, "the outer x is still a Num")
-            self.assertIsNone(check_expr(Var("y"), tenv),
-                              "an undeclared name has the unknown type None, not an error")
-            self.assertTypeError(Program([let("x", NUM, Str("five"))]), "Num", "Str")
-
-    def test_09_arithmetic(self):
-        """+ - * / need two Nums and give Num; the error names both types and the position."""
-        with todo(self):
-            for op in ("+", "-", "*", "/"):
-                self.assertEqual(check_expr(BinOp(op, Num(1), Num(2)), Environment()), NUM, op)
-            text = self.assertTypeError(
-                BinOp("+", Num(1, 1, 14), BoolLit(True, 1, 18), 1, 16), "'+'", "Num", "Bool")
-            self.assertTrue(text.startswith("Type error at line 1, col 16"),
-                            f"the error must sit at the operator's position, got {text!r}")
-            self.assertEqual(check_expr(BinOp("*", Var("y"), Num(2)), Environment()), NUM,
-                             "an unknown operand skips the check")
-
-    def test_10_comparison_and_equality(self):
-        """< <= > >= need two Nums and give Bool; == != need equal types and give Bool."""
-        with todo(self):
-            for op in ("<", "<=", ">", ">="):
-                self.assertEqual(check_expr(BinOp(op, Num(1), Num(2)), Environment()), BOOL, op)
-            self.assertTypeError(BinOp("<", Str("a"), Str("b"), 5, 13), "'<'", "Str", "line 5, col 13")
-            self.assertEqual(check_expr(BinOp("==", Str("a"), Str("b")), Environment()), BOOL,
-                             "two Strs may be compared with ==")
-            self.assertTypeError(BinOp("!=", Num(1), Str("a"), 6, 13), "'!='", "Num", "Str")
-            self.assertEqual(check_expr(BinOp("==", Var("y"), Num(1)), Environment()), BOOL,
-                             "an unknown operand skips the check")
-
-    def test_11_conditions(self):
-        """The condition of an if or a while must be Bool."""
-        with todo(self):
-            body = Block([Print(Var("x"))])
-            check(Program([let("x", NUM, Num(0)),
-                           While(BinOp("<", Var("x"), Num(3)), body),
-                           If(BoolLit(True), body, body)]))           # well typed: no error
-            self.assertTypeError(Program([While(Num(1, 2, 7), body)]),
-                                 "while", "Num", "line 2, col 7")
-            self.assertTypeError(Program([If(Str("yes", 3, 4), body)]), "if", "Str")
-            check(Program([If(Var("never_declared"), body)]))         # unknown: no error
-
-
-# ---------------------------------------------------------------------------
 # Step 1.4: the three-nested-block trace program, one call per numbered step.
 # Run with:  python3 test_scope_lab.py --trace
 # ---------------------------------------------------------------------------
@@ -324,5 +232,5 @@ if __name__ == "__main__":
         if not part1_broken:
             run_trace()
         else:
-            print("Finish Part 1 (tests 1 to 6) before running the trace program.")
+            print("Finish the scope table (tests 1 to 6) before running the trace program.")
     sys.exit(0 if result.wasSuccessful() else 1)
