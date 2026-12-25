@@ -221,7 +221,7 @@ for l, op, r in [(3.0, "+", 4.0), ("ab", "+", "cd"), (3.0, "+", "cd"),
   3.0 / 0.0 -> ZeroDivisionError: division by zero
 ```
 
-The checker you wrote in Part 2 produces the same kind of message, with two differences: it names a line and column, and it fires before the program runs rather than while it runs.
+A static checker produces the same kind of message, with two differences: it names a line and column, and it fires before the program runs rather than while it runs.
 
 `type_name` turns a Python type into the name the error messages print.  The first `if` in `eval_binop` handles arithmetic: it allows string concatenation, refuses booleans, computes on two floats, and refuses everything else.  The second `if` handles comparisons, which require both sides to have the same type.
 
@@ -346,7 +346,7 @@ An interpreter with dynamic (runtime) checking evaluates `(3.0 + 4.0) < ("a" + 1
 
 Type inference is the trick where the checker works out every variable's type from context alone: you write `let a = 2` and it deduces `a: int` without you saying so.  Mechanically, it is a tree walk.  Visit each node, compute the type it must produce, and pass that type upward.  When two branches disagree (for example, adding an `int` to a `str`), the checker reports an error *at that node*, which can be far from the actual mistake.
 
-The script below is a miniature of bottom-up type inference: it works out each `let` binding's type from its initializer, with no annotations.  It is not full Hindley-Milner inference, which adds type variables and unification so that it can also infer the types of function parameters; here every expression's type is fixed by its parts, so a single bottom-up walk is enough.  Each `if kind == ...` branch of `infer` is one typing rule, and the `let` branch is where the type environment grows.  This is the closest model to what you built in Part 2: your checker walks the same way and keeps the same kind of environment, but reads the type from the annotation on each `let` instead of deducing it from the initializer.
+The script below is a miniature of bottom-up type inference: it works out each `let` binding's type from its initializer, with no annotations.  It is not full Hindley-Milner inference, which adds type variables and unification so that it can also infer the types of function parameters; here every expression's type is fixed by its parts, so a single bottom-up walk is enough.  Each `if kind == ...` branch of `infer` is one typing rule, and the `let` branch is where the type environment grows.  This is the closest model to a static checker: it walks the same way and keeps the same kind of environment, but reads the type from the annotation on each `let` instead of deducing it from the initializer.
 
 **You write:** `model3_infer.py` - the script below, pasted as is.  It is not submitted.
 **You run:** `python3 model3_infer.py`
@@ -523,7 +523,7 @@ In a weakly typed language, `"19.99" + 5.0` yields `"19.995"` and `"19.995" * 1.
 
 ### Extension D: The Remaining Type Rules
 
-The checker in Part 2 handles literals, variables, binary operators, and conditions.  The class language has three more constructs, and the starter's AST already includes their node classes: `Assign`, `LogicOp`, and `UnaryOp`.  Right now `check_stmt` and `check_expr` raise `NotImplementedError` for them.  Each rule below follows the same unknown-type rule as Part 2: when a type it compares is `None`, it skips the check.
+A static checker handles literals, variables, binary operators, and conditions.  The class language has three more constructs, and the starter's AST already includes their node classes: `Assign`, `LogicOp`, and `UnaryOp`.  Right now `check_stmt` and `check_expr` raise `NotImplementedError` for them.  Each rule below follows the same unknown-type rule: when a type it compares is `None`, it skips the check.
 
 **You write:** `scope_lab.py` - an `Assign` branch in `check_stmt`, and `LogicOp` and `UnaryOp` branches in `check_expr`.
 
@@ -551,7 +551,7 @@ A unary operator has only one operand, so "both types" in its message means the 
 
 ### Extension E: Run the Checker on Real Source Files
 
-Part 2 checked trees built by hand.  This extension connects the checker to your own lexer and parser, so it can read a program from a file.  Copy your AST, parser, and lexer files into `cs374-scopes`.  Then replace the AST section of `scope_lab.py` with `from ast_nodes import *`, so the checker sees your parser's node classes.  Finish Extension D first, because two of the twelve programs use `Assign` and unary minus.
+The *Type Systems* activity checked trees built by hand.  This extension connects the checker to your own lexer and parser, so it can read a program from a file.  Copy your AST, parser, and lexer files into `cs374-scopes`.  Then replace the AST section of `scope_lab.py` with `from ast_nodes import *`, so the checker sees your parser's node classes.  Finish Extension D first, because two of the twelve programs use `Assign` and unary minus.
 
 Add this file driver to the bottom of `scope_lab.py`, adjusting the import names if your parser's differ:
 
