@@ -384,16 +384,14 @@ schedule:
     rlink: "Tutorials/PythonForLanguageWork#generators-and-yield"
 - week: "6"
   date: "0"
-  title: "Abstract Syntax Trees"
+  title: "Abstract Syntax Trees, Day 1"
   link: "Activities/liascript-ast.md"
   liapage: true
   readings:
   - rtitle: "Allison, Ch. 6 §6.2: Expression Trees, Operator Precedence, and Associativity"
 - week: "7"
   date: "1"
-  title: "Recursive Descent Parsing: From Grammar to Code"
-  link: "Activities/liascript-recursivedescent.md"
-  liapage: true
+  title: "Abstract Syntax Trees, Day 2"
   deliverables:
   - dtitle: "Programming Assignment: Regular Expressions Due"
     dlink: "Assignments/Regex"
@@ -415,27 +413,91 @@ schedule:
     dlink: "Assignments/Interview"
     points: 0
   readings:
+  - rtitle: "Allison, Ch. 6 §6.1-6.2: Context-Free Grammars, Derivation Trees, and Expression Trees"
+- week: "8"
+  date: "0"
+  title: "Recursive Descent Parsing, Day 1"
+  link: "Activities/liascript-recursivedescent.md"
+  liapage: true
+  readings:
   - rtitle: "Tutorial: Parser Combinators (Parsers as First-Class Values)"
     rlink: "Tutorials/ParserCombinators"
 - week: "8"
-  date: "0"
-  title: "Abstract Syntax Trees"
-  readings:
-  - rtitle: "Allison, Ch. 6 §6.1-6.2: Context-Free Grammars, Derivation Trees, and Expression Trees"
-- week: "8"
   date: "1"
-  title: "Recursive Descent Parsing: From Grammar to Code"
+  title: "Recursive Descent Parsing, Day 2"
   deliverables:
   - dtitle: "Lab: NFA Simulator and Thompson's Construction Due"
     dlink: "Assignments/AutomataNFA"
     points: "8"
     rubricpath: "_pages/Assignments/lab-automata-nfa.md"
+  - dtitle: "Team Language Project Handed Out"
+    dlink: "Projects/TeamLanguage"
+    points: "100"
+    rubricpath: "_pages/Projects/proj-teamlanguage.md"
   readings:
   - rtitle: "Tutorial: Python for Language Work: generators and yield"
     rlink: "Tutorials/PythonForLanguageWork#generators-and-yield"
   - rtitle: "Tutorial: PLY Lexer and Parser in Python"
     rlink: "Tutorials/PLYLexerAndParser"
+  - rtitle: "Tutorial: The Project Language Guide"
+    rlink: "Tutorials/ProjectLanguageGuide"
+  - rtitle: "Tutorial: Shell Skills for Language Development"
+    rlink: "Tutorials/ShellForLanguageDev"
+  - rtitle: "Tutorial: Publishing Your Language (pip, npm, and Docker)"
+    rlink: "Tutorials/PublishingYourLanguage"
 - week: "9"
+  date: "0"
+  title: "Parsing Expressions, Part 1: Left Factoring and Precedence"
+  link: "Activities/liascript-parsingexpressions.md"
+  liapage: true
+  readings:
+  - rtitle: "Allison, Ch. 5: Pushdown Automata, Adding a Stack to Finite Automata"
+  - rtitle: "Allison, Ch. 6 §6.3: Equivalence of PDAs and Context-Free Grammars"
+- week: "9"
+  date: "1"
+  title: "Parsing, Part 2, Day 1: LR Tables"
+  link: "Activities/liascript-parsing2.md"
+  liapage: true
+  deliverables:
+  - dtitle: "Programming Assignment: Build a Lexer Due"
+    dlink: "Assignments/Lexer"
+    points: "100"
+    rubricpath: "_pages/Assignments/asmt-lexer.md"
+  - dtitle: "Programming Assignment: Parser Handed Out"
+    dlink: "Assignments/Parser"
+    points: "100"
+    rubricpath: "_pages/Assignments/asmt-parser.md"
+  readings:
+  - rtitle: "Tutorial: Building an LR Parser from the Grammar Up"
+    rlink: "Tutorials/LRConstruction"
+  - rtitle: "Tutorial: Flex and Bison from Zero to a Working Language"
+    rlink: "Tutorials/FlexAndBison"
+- week: "10"
+  date: "0"
+  title: "Parsing, Part 2, Day 2: Conflicts, Flex and Bison"
+  readings:
+  - rtitle: "Tutorial: Flex and Bison from Zero to a Working Language"
+    rlink: "Tutorials/FlexAndBison"
+- week: "10"
+  date: "1"
+  title: "Calculator with Variables"
+  link: "Activities/liascript-calculator-variables.md"
+  liapage: true
+  deliverables:
+  - dtitle: "Team Language Project: Proposal Due"
+    dlink: "Projects/TeamLanguage"
+    points: "28"
+    rubricpath: "_pages/Projects/proj-teamlanguage.md"
+  - dtitle: "Team Language Project: First Draft Handed Out"
+    dlink: "Projects/TeamLanguage"
+    points: "10"
+    rubricpath: "_pages/Projects/proj-teamlanguage.md"
+  readings:
+  - rtitle: "Tutorial: C for Flex and Bison: structs, pointers, strings, linked lists, and Make"
+    rlink: "Tutorials/CForFlexAndBison"
+  - rtitle: "Tutorial: Parser Combinators"
+    rlink: "Tutorials/ParserCombinators"
+- week: "11"
   date: "0"
   title: "Tree-Walking Interpretation with Control Flow"
   link: "Activities/liascript-interpretation.md"
@@ -448,56 +510,18 @@ schedule:
     rlink: "Tutorials/PropertyBasedTesting"
   - rtitle: "CI and TDD for Interpreters"
     rlink: "Tutorials/CITDDForInterpreters"
-- week: "9"
+- week: "11"
   date: "1"
   title: "Binding and Scope"
   link: "Activities/liascript-bindingscope.md"
   liapage: true
-  deliverables:
-  - dtitle: "Programming Assignment: Build a Lexer Due"
-    dlink: "Assignments/Lexer"
-    points: "100"
-    rubricpath: "_pages/Assignments/asmt-lexer.md"
-  - dtitle: "Programming Assignment: Parser Handed Out"
-    dlink: "Assignments/Parser"
-    points: "100"
-    rubricpath: "_pages/Assignments/asmt-parser.md"
   readings:
   - rtitle: "Krishnamurthi, PLAI (3rd ed.): the Stacker, the SMoL Tutor, and the chapters on functions, scope, and environments"
     rlink: "https://www.plai.org/"
-- week: "10"
+- week: "12"
   date: "0"
-  title: "Recursive Descent Parsing: From Grammar to Code"
-  deliverables:
-  - dtitle: "Team Language Project Handed Out"
-    dlink: "Projects/TeamLanguage"
-    points: "100"
-    rubricpath: "_pages/Projects/proj-teamlanguage.md"
-  - dtitle: "Team Language Project: First Draft Handed Out"
-    dlink: "Projects/TeamLanguage"
-    points: "10"
-    rubricpath: "_pages/Projects/proj-teamlanguage.md"
-  readings:
-  - rtitle: "Tutorial: PLY Lexer and Parser in Python"
-    rlink: "Tutorials/PLYLexerAndParser"
-  - rtitle: "Tutorial: The Project Language Guide"
-    rlink: "Tutorials/ProjectLanguageGuide"
-  - rtitle: "Tutorial: Shell Skills for Language Development"
-    rlink: "Tutorials/ShellForLanguageDev"
-  - rtitle: "Tutorial: Publishing Your Language (pip, npm, and Docker)"
-    rlink: "Tutorials/PublishingYourLanguage"
-- week: "10"
-  date: "1"
-  title: "Parsing Expressions, Part 1: Left Factoring and Precedence"
-  link: "Activities/liascript-parsingexpressions.md"
-  liapage: true
-  readings:
-  - rtitle: "Allison, Ch. 5: Pushdown Automata, Adding a Stack to Finite Automata"
-  - rtitle: "Allison, Ch. 6 §6.3: Equivalence of PDAs and Context-Free Grammars"
-- week: "11"
-  date: "0"
-  title: "Parsing, Part 2: LR Tables, Conflicts, and Flex and Bison"
-  link: "Activities/liascript-parsing2.md"
+  title: "Environments and Closures"
+  link: "Activities/liascript-scope-chains.md"
   liapage: true
   deliverables:
   - dtitle: "Lab: Environments and Scope Handed Out"
@@ -505,45 +529,20 @@ schedule:
     points: "15"
     rubricpath: "_pages/Assignments/lab-environments.md"
   readings:
-  - rtitle: "Tutorial: Building an LR Parser from the Grammar Up"
-    rlink: "Tutorials/LRConstruction"
-  - rtitle: "Tutorial: Flex and Bison from Zero to a Working Language"
-    rlink: "Tutorials/FlexAndBison"
-- week: "11"
-  date: "1"
-  title: "Calculator with Variables"
-  link: "Activities/liascript-calculator-variables.md"
-  liapage: true
-  readings:
-  - rtitle: "Tutorial: C for Flex and Bison: structs, pointers, strings, linked lists, and Make"
-    rlink: "Tutorials/CForFlexAndBison"
-  - rtitle: "Tutorial: Parser Combinators"
-    rlink: "Tutorials/ParserCombinators"
-- week: "12"
-  date: "0"
-  title: "Parsing, Part 2: LR Tables, Conflicts, and Flex and Bison"
-  deliverables:
-  - dtitle: "Programming Assignment: Parser Due"
-    dlink: "Assignments/Parser"
-    points: "100"
-    rubricpath: "_pages/Assignments/asmt-parser.md"
-  - dtitle: "Lab: Environments and Scope Due"
-    dlink: "Assignments/EnvironmentsLab"
-    points: "15"
-    rubricpath: "_pages/Assignments/lab-environments.md"
-  readings:
-  - rtitle: "Tutorial: Flex and Bison from Zero to a Working Language"
-    rlink: "Tutorials/FlexAndBison"
+  - rtitle: "Environments and Scope lab"
+    rlink: "Assignments/EnvironmentsLab"
+  - rtitle: "Tutorial: Garbage Collection (Implementing Memory Management)"
+    rlink: "Tutorials/GarbageCollection"
 - week: "12"
   date: "1"
   title: "Lambda Calculus I: Syntax and Beta Reduction"
   link: "Activities/liascript-lambdacalculus1.md"
   liapage: true
   deliverables:
-  - dtitle: "Team Language Project: Proposal Due"
-    dlink: "Projects/TeamLanguage"
-    points: "28"
-    rubricpath: "_pages/Projects/proj-teamlanguage.md"
+  - dtitle: "Programming Assignment: Parser Due"
+    dlink: "Assignments/Parser"
+    points: "100"
+    rubricpath: "_pages/Assignments/asmt-parser.md"
   readings:
   - rtitle: "Lambda Calculus I: Practice and Going Further (after class)"
     rlink: "Activities/liascript-lambdacalculus1-practice.md"
@@ -559,6 +558,10 @@ schedule:
   link: "Activities/liascript-lambdacalculus2.md"
   liapage: true
   deliverables:
+  - dtitle: "Lab: Environments and Scope Due"
+    dlink: "Assignments/EnvironmentsLab"
+    points: "15"
+    rubricpath: "_pages/Assignments/lab-environments.md"
   - dtitle: "Lab: Lambda Calculus Handed Out"
     dlink: "Assignments/LambdaCalculusLab"
     points: "15"
@@ -575,16 +578,14 @@ schedule:
     rlink: "Tutorials/LambdaCalculusReducer"
   - rtitle: "Tutorial: Flex and Bison from Zero to a Working Language"
     rlink: "Tutorials/FlexAndBison"
+  - rtitle: "Lambda Calculus II, finished: exact derivations from Church numerals to factorial"
+    rlink: "Activities/liascript-lambdacalculus2.md"
+    liapage: true
 - week: "14"
   date: "0"
   title: "From Calculator to Scheme, and the Mock Technical Interview"
   link: "Activities/liascript-calculator-to-scheme.md"
   liapage: true
-  deliverables:
-  - dtitle: "Lab: Lambda Calculus Due"
-    dlink: "Assignments/LambdaCalculusLab"
-    points: "15"
-    rubricpath: "_pages/Assignments/lab-lambdacalculus.md"
   readings:
   - rtitle: "Demo Day Guide: The Mock Technical Interview (the last 25 minutes of this session)"
     rlink: "Tutorials/DemoDayGuide"
@@ -598,31 +599,15 @@ schedule:
     rlink: "Tutorials/CITDDForInterpreters"
 - week: "14"
   date: "1"
-  title: "Environments and Closures"
-  link: "Activities/liascript-scope-chains.md"
-  liapage: true
-  readings:
-  - rtitle: "Environments and Scope lab"
-    rlink: "Assignments/EnvironmentsLab"
-  - rtitle: "Tutorial: Garbage Collection (Implementing Memory Management)"
-    rlink: "Tutorials/GarbageCollection"
-- week: "15"
-  date: "0"
-  title: "Type Systems (Class Switch Day: follows a Thursday schedule)"
+  title: "Type Systems"
   link: "Activities/liascript-types.md"
   liapage: true
   deliverables:
-  - dtitle: "Team Language Project: Demo Day Presentations Due"
-    dlink: "Projects/TeamLanguage"
-    points: "62"
-    rubricpath: "_pages/Projects/proj-teamlanguage.md"
+  - dtitle: "Lab: Lambda Calculus Due"
+    dlink: "Assignments/LambdaCalculusLab"
+    points: "15"
+    rubricpath: "_pages/Assignments/lab-lambdacalculus.md"
   readings:
-  - rtitle: "Lambda Calculus II, finished: exact derivations from Church numerals to factorial"
-    rlink: "Activities/liascript-lambdacalculus2.md"
-    liapage: true
-  - rtitle: "Memory Management: Ownership in Rust and Smart Pointers in C++"
-    rlink: "Activities/liascript-memory-ownership.md"
-    liapage: true
   - rtitle: "Tutorial: Typing Disciplines"
     rlink: "Tutorials/TypingDisciplines"
   - rtitle: "The same buggy snippet under mypy and TypeScript"
@@ -631,6 +616,16 @@ schedule:
     rlink: "Tutorials/TypeInference"
   - rtitle: "Tutorial: Advanced C++ for Language Implementers"
     rlink: "Tutorials/AdvancedCpp"
+- week: "15"
+  date: "0"
+  title: "Memory Management: Ownership and Smart Pointers (Class Switch Day: follows a Thursday schedule)"
+  link: "Activities/liascript-memory-ownership.md"
+  liapage: true
+  deliverables:
+  - dtitle: "Team Language Project: Demo Day Presentations Due"
+    dlink: "Projects/TeamLanguage"
+    points: "62"
+    rubricpath: "_pages/Projects/proj-teamlanguage.md"
 ---
 
 This semester is a build.  By December, your team will have designed and implemented a programming language of your own, built in team sprints on what each assignment teaches.  The sections below explain how the pieces fit together, including how the course gives you choices, how to read an assignment, how to prepare for each class, and how I value and evaluate the day-to-day work of participating.  Please read them once now, and come back to the participation and preparation guides throughout the term.
