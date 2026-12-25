@@ -165,33 +165,11 @@ On Windows in PowerShell, the command is `python --version`, since Windows Pytho
 
 #### Installing Python and pip
 
-Only do this section if Step 1 came up short.  It applies to Route B, and to Route A only for what runs on your host: the `uv` step in Part 1.5 (which brings its own Python) and the `python -m venv` fallback there (which does not).
+Only do this if Step 1 came up short.  Install **Python 3.11 or later** (3.10 is the hard floor, because the course uses `match`/`case`); pip comes with it.  The [Development Environment tutorial]({{ site.baseurl }}/Tutorials/DevEnvironment) has the per-system commands: `brew install python@3.12` on macOS with Homebrew, the [python.org](https://www.python.org/downloads/) installer otherwise (check the **Add Python to PATH** box on Windows), or `sudo apt install python3 python3-pip python3-venv` on Ubuntu or WSL2.  Then open a new terminal and rerun `python3 --version` and `python3 -m pip --version` (PowerShell: `python` and `python -m pip`).
 
-**Do this.**  Check both halves first, Python and its package installer, pip:
-
-```bash
-python3 --version
-python3 -m pip --version
-```
-
-In PowerShell, spell them `python --version` and `python -m pip --version`.  If both print a version and the first is 3.10 or later, skip to Step 2.  Otherwise, install Python for your system from the row below.  Install **3.11 or later** to match the container; 3.10 is the hard floor, because the starter script and the whole build use `match`/`case`.  Every row brings pip with it.
-
-| System | How to install Python (pip comes with it) | Then |
-|---|---|---|
-| **macOS, with Homebrew** | `brew install python@3.12`.  If you do not have [Homebrew](https://brew.sh/), install it first with the one-line command on its home page; it is also the easiest way to install uv in Part 1.5 | Open a new terminal window |
-| **macOS, without Homebrew** | Download the macOS installer from [python.org/downloads](https://www.python.org/downloads/) and run it | Open a new terminal window |
-| **Windows, PowerShell** | Download the Windows installer from [python.org/downloads](https://www.python.org/downloads/), run it, and on its first screen check the box that adds Python to `PATH` before you click **Install Now**.  Or, in PowerShell, `winget install --id Python.Python.3.12 -e` | Open a new PowerShell window, so the updated `PATH` loads |
-| **WSL2 Ubuntu, or Linux** | `sudo apt update && sudo apt install python3 python3-pip python3-venv`.  Ubuntu ships Python 3 but not pip or `venv`, which is why all three packages are named.  If that Python is older than 3.10, `sudo apt install python3.12` adds a newer one alongside it, invoked as `python3.12` | Nothing; the commands work in the same window |
-
-> **What pip is, and why every pip command on this page starts with `python3 -m`.**  pip is Python's package installer, the tool that fetches libraries such as `pytest` from the [Python Package Index](https://pypi.org/) and puts them where `import` can find them.  It has shipped inside Python since version 3.4, so installing Python installs pip.  A machine can hold several Pythons, though (Apple's developer tools add one, Homebrew adds another, and each `uv` environment has its own), and a bare `pip install` may target a different one than the `python3` you run scripts with.  `python3 -m pip install pytest` runs pip *from inside* the Python you name, so the library lands where that Python will look for it.  That is the entire reason the page writes it this way.  Natively, pip also belongs inside a *virtual environment*, a per-project copy of the library folder; the pip row of the table in Part 1.5, Step 4 shows how to make and activate one, and every native `pip install` on this page assumes you have.
-
-**What you should see.**  In a new terminal, `python3 --version` prints `Python 3.12.x` (or whatever you installed), and `python3 -m pip --version` prints a pip version followed by the path of the Python it belongs to.  Check that the path points at the Python you just installed.
+Always write `python3 -m pip` rather than a bare `pip`: a machine can hold several Pythons, and this form runs pip from inside the one you name, so the library lands where that Python looks for it.
 
 > **Paste into your submission:** both version lines, with your Step 1 transcript.
-
-**If it goes wrong.**  `python3: command not found` (or `'python' is not recognized`) right after installing means the terminal predates the install; open a new one.  On Windows, if typing `python` opens the Microsoft Store, Python is not installed yet: close the Store and run the installer above, and if the Store keeps opening afterwards, open **Manage app execution aliases** from the Start menu and turn off the `python.exe` and `python3.exe` entries.  `No module named pip` means pip was skipped: `python3 -m ensurepip --upgrade` restores it on macOS and Windows, and `sudo apt install python3-pip` does on Ubuntu.  On a fresh Mac, typing `python3` may offer to install Apple's Command Line Tools instead; that copy of Python 3 is several versions old and may be below the 3.10 floor, so install a current one from the table anyway.  If Homebrew complains that your macOS version is unsupported or a pre-release, run `brew update` first and retry.  `error: externally-managed-environment` from `pip install` on Ubuntu or Debian is handled in Part 1.5, Step 4.  The Stage 1 rows of the Troubleshooting table collect all of these.
-
-> **A note on uv.**  `uv`, which Part 1.5 installs, can also fetch a Python of its own (`uv python install 3.12`) and run scripts with it (`uv run python warmup_check.py`).  Install a system Python first anyway, so that `python3` works in every terminal and every editor, and so that the `python -m venv` fallback has something to run.
 
 ### Step 2: Saving and running the starter script
 
@@ -497,13 +475,7 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
 
 Confirm the install with `uv --version`.
 
-> **pip, pipx, or uv?**  All three install packages from the [Python Package Index](https://pypi.org/), and they divide the work cleanly.  **pip** installs a library into one particular Python, for that Python's scripts to import.  **pipx** installs a *program* written in Python (uv, `ruff`, `black`, `jupyter`) into a private environment of its own and puts its command on your `PATH`, so tools never fight over versions.  **uv** does both jobs per project, and pins what it installed in `pyproject.toml` so a teammate can rebuild the same environment; that reproducibility is why the course standardizes on it.  `pytest` is the instructive case, because it is both a library your tests import and a program you run:
->
-> | Tool | The command | What it does, and when to use it |
-> |---|---|---|
-> | **pip, inside a virtual environment** | macOS, Linux, or WSL2: `cd ~/cs374`, `python3 -m venv .venv`, `source .venv/bin/activate`, then `python3 -m pip install pytest`.  PowerShell: `cd ~/cs374`, `python -m venv .venv`, `.\.venv\Scripts\Activate.ps1`, then `python -m pip install pytest` | A virtual environment is a private copy of Python's library folder for one project, kept in `.venv`, so that the library lands there rather than in the system Python.  Activating it (the prompt gains a `(.venv)` prefix) makes `python3` and `pip` mean that copy for the rest of the terminal session, so activate it again in every new terminal.  Installing without one works on macOS and Windows but is a habit to unlearn: it stops with `error: externally-managed-environment` on Ubuntu, Debian, and a fresh WSL2 Ubuntu, and it mixes every project's libraries together.  If PowerShell refuses to run the activation script, run `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser` once, then retry.  This is the documented fallback if uv will not install |
-> | **uv** | `cd ~/cs374`, `uv init`, `uv add pytest`, then `uv run pytest` | Creates the project's own environment in `~/cs374/.venv`, records `pytest` in `pyproject.toml`, and runs it there, where it can import your interpreter's modules.  This is the course way, and it is what the commands below do |
-> | **pipx** | `pipx install pytest` | Works, because pytest is a program, but installs it into a private environment that cannot see your project's code or libraries, so your test suite's imports fail.  Right for a standalone tool such as uv, wrong for a project's test runner |
+> **Why uv?**  `uv` creates the project's own environment in `.venv`, records each dependency in `pyproject.toml`, and runs it there, so a teammate can rebuild the same environment; that reproducibility is why the course standardizes on it.
 
 Then, in your `~/cs374` directory, create a project and an environment, and add `pytest`, because you will write test suites all semester:
 
@@ -578,28 +550,17 @@ Work down this table before you post in the course channel.  The Stage column ma
 
 | Stage | Symptom | Likely cause | Fix |
 |---|---|---|---|
-| 1 | `python3: command not found` or `'python3' is not recognized` on Windows | Windows Python installs as `python` | Use `python` wherever this page says `python3` |
-| 1 | `python3 --version` prints 3.9 or earlier | An older Python is first on your PATH | Install 3.10 or later as in *Installing Python and pip*, open a new terminal, and check `which python3` (PowerShell: `Get-Command python`) |
-| 1 | `python3: command not found` on macOS or Linux, or `python` opens the Microsoft Store on Windows | Python is not installed, or the terminal window predates the install | Install it from *Installing Python and pip*, then open a new terminal.  On Windows, if the Store keeps opening afterwards, turn off the `python.exe` and `python3.exe` entries under **Manage app execution aliases** |
-| 1 | `No module named pip` | Python was installed without its package installer | `python3 -m ensurepip --upgrade` on macOS and Windows; `sudo apt install python3-pip` on Ubuntu and WSL2 |
-| 1 | `python3 -m pip --version` names a different Python than the one you just installed | Several Pythons on the machine, and `PATH` finds an older one first | `which python3` (PowerShell: `Get-Command python`) shows which one wins; open a new terminal after the install, and always write `python3 -m pip` rather than a bare `pip` |
-| 1 | On a Mac, Homebrew says your macOS version is unsupported or a pre-release, and `brew install` fails | Your copy of Homebrew predates your macOS upgrade | `brew update`, then rerun the install.  Homebrew needs macOS Sonoma (14) or later |
-| 1 | `cd ~/cs374` says the path does not exist, or lands somewhere odd | You are in the old Windows Command Prompt, where `~` is not your home folder | Open PowerShell or Ubuntu instead, or use `cd %USERPROFILE%\cs374` there |
-| 1 | `Cannot connect to the Docker daemon`, or `docker` is not a command inside Ubuntu | Docker Desktop is not running, or its WSL integration is off | Start Docker Desktop; on Windows, **Settings -> Resources -> WSL Integration**, switch **Ubuntu** on, **Apply & Restart**; the tutorial's Step 10 has the rest |
-| 2 | `can't open file 'warmup_check.py': No such file or directory` | You are running from a different folder than the one you saved into | `pwd` (or `cd` alone in Command Prompt) shows where you are; `ls` shows what is there; `cd` to the folder that has the file |
+| 1 | `python3: command not found`, or `python` opens the Microsoft Store on Windows | Python is not installed, or the terminal predates the install | Install it as in *Installing Python and pip*, then open a new terminal.  On Windows, use `python` wherever this page says `python3`, and if the Store keeps opening, turn off the `python.exe` and `python3.exe` entries under **Manage app execution aliases** |
+| 1 | `python3 --version` prints 3.9 or earlier | An older Python is first on your PATH | Install 3.11 or later as in *Installing Python and pip*, open a new terminal, and check `which python3` (PowerShell: `Get-Command python`) |
+| 2 | `can't open file 'warmup_check.py': No such file or directory` | You are running from a different folder than the one you saved into | `pwd` shows where you are; `ls` shows what is there; `cd` to the folder that has the file |
 | 2 | `SyntaxError` at the line `match x:` | The Python that ran is older than 3.10, whatever another window said | Run `python3 --version` in the *same* terminal, and fix Step 1 there |
-| 2 | The banner's check marks print as odd characters | A Windows console encoding | Run with `PYTHONIOENCODING=utf-8`, or read the `OK`/`FAIL` words instead |
 | 4 | `grep` or `printf` is not recognized | You are in native PowerShell, where these are Unix commands | Use `Set-Content` and `Select-String` as Step 1 shows, or run the commands from WSL2 or Git Bash |
-| 5 | `ssh-keygen` is not recognized on Windows | OpenSSH is not installed, or the window predates it | Open a new PowerShell window; if it persists, install GitHub Desktop (which bundles Git for Windows) or the GitHub CLI and use the alternative after Step 3 |
-| 5 | `git@github.com: Permission denied (publickey)` | The key is not loaded in the agent, or its public half was never added to GitHub | `ssh-add -l` lists loaded keys and `ssh-add ~/.ssh/id_ed25519` loads yours; confirm the contents of `id_ed25519.pub` appear under Settings -> SSH and GPG keys; then retest with `ssh -T git@github.com` |
-| 6 | `git push` asks for a password, then rejects it | The remote is the HTTPS address rather than the SSH one | `git remote set-url origin git@github.com:YOURUSERNAME/REPO.git`, then `git remote -v` to confirm, then push again |
-| 6 | `git push` says `src refspec main does not match any` | Your default branch has another name, or nothing is committed yet | `git branch -M main`, confirm `git log --oneline` shows a commit, then push again |
-| 6 | `git commit` opened an editor and you cannot get out | You omitted `-m`, and the editor is `vim` | Press **Esc**, type `:q!`, press **Enter**, then rerun `git commit -m "first commit"` |
-| 7 | `uv: command not found` | Not installed, or not on `PATH` yet | Install it from the table in Part 1.5, Step 4 (`brew install uv` on a Mac with Homebrew, the `curl` or PowerShell installer elsewhere), then open a new terminal or run `source $HOME/.local/bin/env`; if it still fails, use the documented `python -m venv` fallback and say so |
-| 7 | `brew install uv` says your macOS version is unsupported | Homebrew is older than your macOS | `brew update`, then rerun `brew install uv` |
-| 7 | `error: externally-managed-environment` from `pip install` | Ubuntu and Debian protect the system Python from pip, and you installed outside a virtual environment | `python3 -m venv ~/cs374/.venv`, `source ~/cs374/.venv/bin/activate`, then rerun the install in that terminal; or use `uv add`, which never touches the system Python |
-| 7 | PowerShell: `Activate.ps1 cannot be loaded because running scripts is disabled on this system` | The default execution policy blocks the activation script | `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser` once, then rerun `.\.venv\Scripts\Activate.ps1` |
-| 7 | `uv add` complains that no `pyproject.toml` was found | You skipped `uv init` | Run `uv init` in the same directory, then rerun `uv add pytest` |
+| 5 | [EMAIL]: Permission denied (publickey) | The key is not loaded in the agent, or its public half was never added to GitHub | `ssh-add -l` lists loaded keys and `ssh-add` loads yours; confirm the public half appears under Settings -> SSH and GPG keys; then retest |
+| 6 | `git push` asks for a password, then rejects it | The remote is the HTTPS address rather than the SSH one | `git remote set-url origin [EMAIL]:YOURUSERNAME/REPO.git`, then `git remote -v` to confirm, then push again |
+| 7 | `uv: command not found` | Not installed, or not on `PATH` yet | Install it from the table in Part 1.5, Step 4, then open a new terminal or run `source $HOME/.local/bin/env`; if it still fails, use the documented `python -m venv` fallback and say so |
+| 7 | `error: externally-managed-environment` from `pip install` | Ubuntu and Debian protect the system Python from pip, and you installed outside a virtual environment | Use `uv add`, which never touches the system Python; or `python3 -m venv ~/cs374/.venv` and `source ~/cs374/.venv/bin/activate` first |
+
+Rarer issues (Homebrew on an older macOS, pip naming a different Python, Docker daemon connection, PowerShell execution policy) are covered in the [Development Environment tutorial]({{ site.baseurl }}/Tutorials/DevEnvironment) and [Shell Skills for Language Development]({{ site.baseurl }}/Tutorials/ShellForLanguageDev).
 
 ---
 

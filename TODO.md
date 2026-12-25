@@ -22,8 +22,6 @@
 
 - [ ] Make the project more defined and project-based, and more practical for groups to execute: clearer coordination (who does what, by when) and a focus on group accountability.
 
-- [ ] Simplify the Overview assignment and streamline its software setup.
-
 - [ ] Refine the rubrics and the assignment steps: make each rubric row match what the assignment steps ask students to do, and make each step concrete enough to check.
 
 - [ ] Add more on typing: type systems beyond the current Type Systems session (for example static and dynamic typing, type inference, and gradual typing), with examples students can run. (added 2026-11-16)
