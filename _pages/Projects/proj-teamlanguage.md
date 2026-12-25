@@ -30,14 +30,14 @@ info:
       preemerging: No draft is handed in, or it does not run from a fresh clone
       beginning: The draft runs the core of the language on one sample program, but the README or SEMANTICS.md is missing, or the list of what is missing is absent
       progressing: The draft runs from a fresh clone on one sample program, with the README and SEMANTICS.md started and a list of what is missing, but one of the three is thin
-      proficient: The draft runs from a fresh clone, shows the core of the language on one sample program, starts the README and SEMANTICS.md, and lists what is missing; the final report says in half a page what the team changed because of the feedback
-    - weight: 19
+      proficient: The draft runs from a fresh clone, shows the core of the language on one sample program, starts the README and SEMANTICS.md, and lists what is missing
+    - weight: 14
       description: Language Design and Documentation
       preemerging: The language has no documented grammar or semantics, or the design is the starter language unchanged
       beginning: A grammar exists but diverges from the implementation, and semantics documentation is generic or incomplete
       progressing: The grammar and SEMANTICS.md are complete and largely match the implementation, with a stated niche and scorecard, and minor gaps
       proficient: The niche, scorecard, EBNF grammar, node inventory, and exhaustive SEMANTICS.md are complete, current, and verified against the implementation, with a decision log recording contested choices and their rationales
-    - weight: 9
+    - weight: 14
       description: Implementation Correctness and Integration
       preemerging: The implementation fails to run the sample programs
       beginning: The implementation runs but fails on several sample or test programs due to one or more minor issues
@@ -124,7 +124,7 @@ It ships with a REPL, a file-runner, at least five sample programs (one that sho
 
 Teams are three members each, formed in the design phase from your standing POGIL groups.  The project uses four rotating roles, defined in the team charter you hand in with the proposal.  Roles rotate at every sprint boundary so that every member holds every role.  Your report's contribution statements must show the rotation.
 
-Teams pass through recognizable stages (Tuckman, 1965; the fifth, *adjourning*, added by Tuckman and Jensen, 1977): forming, storming, norming, performing, and adjourning.  The design phase is the stormy part; run the charter's conflict-repair process and keep going.
+If you get stuck as a team, use your charter's lines on late work, silence and ties, and talk to me early.
 
 **Where you start.**  Most teams should start from the [small working language]({{ site.baseurl }}/files/starters/teamlanguage/README.md).  You may instead choose Direction C, [Extend the Interpreter]({{ site.baseurl }}/Projects/TeamLanguage#direction-c-extend-the-interpreter), as your final project, or use the Make-a-Lisp option under Direction A.  You may use your own code or a teammate's instead, as long as the project README says which.  I grade the language you design and build on top, and I do not care where you started.  Spend your sprint time on the design and the distinctive feature.
 
@@ -348,7 +348,7 @@ The hand-out opens a design phase that runs outside class.  There is no class se
 > 2. Put a team meeting on the calendar, early in the design phase.  Pick one external communication channel (Discord, text, or email) and use it from now on.
 > 3. At the meeting, discuss who would use your language and what they would use it for. Read Choose Your Direction above and decide which direction best fits your idea.
 
-> **Why this matters.**  This is the stormy part.  The argument over which niche to serve is productive conflict.  Have it now, in person, while nothing is graded yet.
+> **Why this matters.**  The argument over which niche to serve is productive conflict.  Have it now, in person, while nothing is graded yet.
 
 ### The Niche and the Design Scorecard
 
@@ -399,13 +399,13 @@ Signed: ____________________  Date: ____________________
 
 ### The First Draft (10 points)
 
-The first draft is handed out with the proposal and due about two weeks before the final submission (see the course schedule).  It is a checkpoint, not a polished product, and it is complete or it is not.
+The first draft is handed out with the proposal and due about two weeks before the final submission (see the course schedule).  It is a checkpoint, not a polished product.  I grade whether it is complete, not whether it is polished.
 
-Hand in a fresh clone of the team repository that:
+Hand in the link to your team repository.  From a fresh clone it must:
 
-- runs the core of the language on one sample program;
-- starts the README and `SEMANTICS.md`;
-- lists what is missing.
+- run the core of the language on one sample program;
+- start the README and `SEMANTICS.md`;
+- list what is missing.
 
 You get written feedback from me.  The final report says in half a page what the team changed because of it.
 

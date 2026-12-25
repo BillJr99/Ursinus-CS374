@@ -484,7 +484,7 @@ schedule:
   link: "Activities/liascript-calculator-variables.md"
   liapage: true
   deliverables:
-  - dtitle: "Team Language Project: Proposal Due"
+  - dtitle: "Team Language Project: Proposal and Team Charter Due"
     dlink: "Projects/TeamLanguage"
     points: "28"
     rubricpath: "_pages/Projects/proj-teamlanguage.md"
