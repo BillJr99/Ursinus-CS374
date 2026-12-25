@@ -65,7 +65,8 @@ Start with `1 + 2 * 3`. Your calculator returns `7`. What tells the parser to fi
 2. Build the same calculator in Flex and Bison. Bison builds the tables from your grammar.
 3. Add variable assignment and lookup to both calculators.
 
-**Hand in:** a ZIP of your `cs374-parser` folder (see Deliverables).
+**Hand in:** a ZIP of your `cs374-parser` folder (see Deliverables).  See the course
+schedule for when this is assigned and due.
 
 **Run and test:** every check below runs inside the folder named with it. Run the Part 1 checks first and leave Part 3 until you reach it.
 
