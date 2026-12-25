@@ -238,7 +238,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-0366c95f1817
 DTSTAMP:20261105T000000Z
 DTSTART;VALUE=DATE:20261105
-SUMMARY:CS374 Principles of Programming Languages: Team Language Project: Proposal Due
+SUMMARY:CS374 Principles of Programming Languages: Team Language Project: Proposal and Team Charter Due
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
