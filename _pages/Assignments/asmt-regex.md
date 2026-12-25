@@ -9,25 +9,25 @@ info:
   tilt:
     task: "Work through three parts: the re API and backtracking, a tested ten-pattern library built on the check() harness, and a text transformer and log parser."
     criteria: "I grade this on your Part 1 write-ups and on the correctness of your patterns, transformer, and log parser.  The rubric below spells out each row."
-  points: 100
+  points: 75
   goals:
     - To use Python's re API deliberately, knowing what search, match, findall, sub, and finditer each return, and to explain backtracking as a search over decision points
     - To write and test a library of regular expressions for real-world data patterns against positive and negative cases
     - To apply regular expressions to realistic log-parsing and data-extraction tasks
   rubric:
-    - weight: 19
+    - weight: 25
       description: "The re API and Backtracking (Goal 1)"
       preemerging: The cells were not run, or the written answers restate the documentation without evidence from output
       beginning: The cells were run but the findall shape experiment is unanswered, or the answers do not distinguish group(0) from group(1)
       progressing: The questions are answered from real output and the traces are correct, but the finditer rewrite does not report positions
       proficient: Every question is answered from output you produced, the findall shape rule is stated in one sentence you would trust on an exam, and the finditer rewrite prints full text, capture, and start position for each match
-    - weight: 30
+    - weight: 40
       description: "Pattern Library and the check() Harness (Goal 2)"
       preemerging: The harness does not run, or fewer than five patterns are provided
       beginning: The harness runs but several patterns fail on edge cases, such as missing anchors that allow partial matches, or character classes that are too broad or too narrow
       progressing: All ten patterns pass the provided positive and negative test cases, but two or more would fail on hidden inputs, for example by permitting leading zeros in an integer or by leaving a pattern unanchored that should be anchored
       proficient: All ten patterns pass all provided and hidden test cases; every pattern is a raw string; each is named, carries a one-sentence explanation of each non-trivial construct, and is tested with at least three positive and two negative cases through the check() harness
-    - weight: 26
+    - weight: 35
       description: "Text Transformer and Log Parser (Goals 2, 3)"
       preemerging: Neither the transformer nor the log parser is implemented, or both produce clearly wrong output
       beginning: One of the two is implemented but produces incorrect output on several provided inputs, for example a date conversion using the wrong group references, or a log parser that drops records
@@ -611,7 +611,7 @@ ERROR lines written to errors.txt
 
 ---
 
-Twenty-five of the 100 points are the [written problems]({{ site.baseurl }}/Assignments/RegexProblems), six paper questions, due with this assignment.
+This assignment is 75 points and the [written problems]({{ site.baseurl }}/Assignments/RegexProblems) are 25 points: 100 in all. The problems are six paper questions, due with this assignment.
 
 ## Deliverables
 

@@ -9,7 +9,7 @@ info:
   tilt:
     task: "Specify an ordered token grammar.  Build a reusable Lexer component with peek/advance/expect, string escapes, and a configurable token specification, either hand-rolled in Python or in the generator-toolchain direction (Flex or PLY).  Then add positioned error reporting and a full test suite."
     criteria: "I assess your work on a correctly ordered token spec, an idempotent side-effect-free Lexer interface, and precise error reporting with a full test suite.  The rubric applies the same way to whichever direction you choose.  The full breakdown is in the rubric below."
-  points: 100
+  points: 75
   goals:
     - To specify a complete token grammar for the project language using ordered regular-expression rules
     - To harden the class tokenizer into a reusable Lexer component with peek, advance, and expect interface methods
@@ -17,25 +17,25 @@ info:
     - To report lexical errors with precise line and column positions and support both fail-fast and collect-all error modes
     - To deliver a fully tested component that other code can import unchanged
   rubric:
-    - weight: 8
+    - weight: 10
       description: "Part 0: Before You Start - Tokens and Scanning"
       preemerging: The line is not tokenized and no token-class patterns are written
       beginning: The line is tokenized but tokens carry no types, or the awkward cases are not addressed
       progressing: The line is hand-tokenized with types and values and three patterns are written, but no overlapping pair is identified, or the 12foo and == cases are answered without reasoning
       proficient: x = 12 + foo(3) is hand-tokenized with a type and value per token; 12foo and = = versus == are each answered with a defended position; three token-class patterns are written and one overlapping pair is identified with a statement of which rule wins and why order matters
-    - weight: 20
+    - weight: 27
       description: "Token Specification (Goal 1: specify a complete token grammar using ordered regular-expression rules)"
       preemerging: Fewer than half the token types in the specification table are defined, or the patterns are so incorrect that the lexer cannot tokenize even simple programs
       beginning: Most token types are defined but several patterns are wrong (e.g., keywords not prioritized over identifiers, or operators missing from the spec)
       progressing: All required token types are defined with correct patterns, but the specification has a minor ordering or coverage gap (e.g., multi-character operators not listed before single-character ones)
       proficient: Every token type in the specification table is defined in the correct priority order (keywords before IDENT, multi-character operators before their single-character prefixes, whitespace and comments skipped), showing command of ordered regular-expression rules; the spec is externalized in a loadable JSON file (or, in the generator-toolchain direction, expressed as an ordered Flex/PLY rule specification); and the lexing theory questions (Step 1d) are answered with mechanism-level reasoning about maximal munch, keyword handling, and the lexer/parser division of labor
-    - weight: 27
+    - weight: 36
       description: "Lexer Implementation (Goal 2: harden the tokenizer into a reusable Lexer component with peek, advance, and expect)"
       preemerging: The Lexer class does not exist or the peek/advance interface is fundamentally broken
       beginning: The Lexer class exists with peek and advance, but one or both are incorrect (e.g., peek consumes input, or advance skips tokens)
       progressing: peek and advance work correctly for most inputs, but edge cases fail (e.g., repeated peek calls return different tokens, or EOF is not handled gracefully)
       proficient: The Lexer class implements peek, advance, and expect correctly; peek is idempotent, both return an EOF token at end of input, and expect raises a located LexError on mismatch, showing that the component is ready to be imported unchanged by the parser; the lexer has no side effects at import time
-    - weight: 20
+    - weight: 27
       description: "Error Handling, Positions, and Test Suite (Goals 3-5: escape sequences, precise error positions, collect-all mode, and a fully tested deliverable)"
       preemerging: Lexical errors crash Python with an unhandled exception, positions are absent, and no test suite exists
       beginning: Errors are caught and reported, but positions are missing or incorrect, and the test suite covers only a handful of token types
@@ -63,7 +63,7 @@ You turn the class tokenizer into a **component**: a module that other code impo
 - **Build:** Parts 1-3 step by step (hand-rolled direction), or the same component from a generator specification.
 - **Hand in:** one ZIP with `lexer.py`, `token_spec.json`, `token_spec_alt.json`, `test_lexer.py`, `test_output.txt`, and `readme.md`.  See [Deliverables](#deliverables).
 - **Run and test:** `python3 test_lexer.py`, from your project folder, after each test class.
-- **Graded on:** the token spec (27 points), the `Lexer` class (36 points), errors, positions, and the test suite (27 points), and the warm-up below (10 points).
+- **Graded on:** 75 points in all: the token spec (27 points), the `Lexer` class (36 points), errors, positions, and the test suite (27 points), and the warm-up below (10 points). Another 25 points are the [written problems]({{ site.baseurl }}/Assignments/LexerProblems).
 
 Build one direction; skip the other.
 
@@ -858,7 +858,7 @@ Flex pairs with Bison (or PLY's `yacc` module); that half is out of scope here. 
 
 ---
 
-Twenty-five of the 100 points are the [written problems]({{ site.baseurl }}/Assignments/LexerProblems), six paper questions, due with this assignment.
+This assignment is 75 points and the [written problems]({{ site.baseurl }}/Assignments/LexerProblems) are 25 points: 100 in all. The problems are six paper questions, due with this assignment.
 
 ## Deliverables
 

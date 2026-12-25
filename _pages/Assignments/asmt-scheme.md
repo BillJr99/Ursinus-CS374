@@ -8,7 +8,7 @@ info:
   tilt:
     task: "Rewrite one of your own loops in a functional style, install Scheme (or open a browser REPL), work the four guided examples, then write the exercises and an evaluator for nested-list arithmetic expressions, submitting real transcripts of each running."
     criteria: "I grade this on a defended functional rewrite of a loop you wrote, a working environment with evidence, correct recursive list functions with their empty-list cases handled, correct use of functions as values including a closure, and a working expression evaluator that handles an unknown operator and is explained, weighted according to the rubric below."
-  points: 100
+  points: 75
   goals:
     - To rewrite a loop you already know how to write into map, filter, and reduce, and to say honestly which version reads better and why
     - To install and run a Scheme implementation, or run one in a browser, and to read its error messages
@@ -18,31 +18,31 @@ info:
     - To read and write let, association lists, and assq before you need them in the evaluator
     - To write a recursive evaluator over a nested-list expression tree, the same structure the parser you write later in this course produces
   rubric:
-    - weight: 8
+    - weight: 10
       description: "Part 0: The Functional Rewrite (Goal 1)"
       preemerging: "No rewrite is submitted, or the original loop is not shown"
       beginning: "A rewrite is submitted but it does not run, or it still uses an explicit loop"
       progressing: "The rewrite runs and is equivalent to the original, but the write-up asserts a preference without arguing for it"
       proficient: "Both versions are shown and run; the rewrite uses map, filter, and reduce appropriately; and the write-up argues which is more readable and separates what is about the code from what is about your own habits"
-    - weight: 13
+    - weight: 18
       description: "Setup and the Guided Examples (Goal 2)"
       preemerging: "No environment is running and no transcript is submitted"
       beginning: "A REPL is running but the transcripts are retyped by hand rather than captured, or several examples were not run"
       progressing: "All four guided examples run and are captured, but the write-up does not say which route was used or what went wrong along the way"
       proficient: "Every guided example is captured as a real transcript, the write-up names the route taken (local install or browser) with its version, and it reports at least one error you hit and how you read the message"
-    - weight: 24
+    - weight: 32
       description: "List Recursion (Goal 3)"
       preemerging: "The recursive functions are missing, or none returns a correct answer on a nonempty list"
       beginning: "Some functions work on typical lists but every one of them errors or loops forever on the empty list"
       progressing: "All functions are correct on nonempty lists and most handle the empty list, but at least one empty-list decision is undocumented or inconsistent with the others"
       proficient: "czr, reverse, count, and the improved largest are all correct; every one has a documented, defended answer for the empty list using pair? or null?; and the improvement to largest is explained in terms of how many recursive calls it makes rather than asserted"
-    - weight: 14
+    - weight: 18
       description: "Functions as Values (Goals 4, 5)"
       preemerging: "No function takes or returns another function"
       beginning: "The operator fold works for addition only, or the counter is written with a global rather than a captured binding"
       progressing: "The fold works for several operators and the counter increments, but two counters share state or the write-up does not say what was captured"
       proficient: "The fold takes its operator as a parameter and is demonstrated on at least three operators including one you define yourself; two independently created counters count independently; and the write-up names exactly what each closure captured and where it lives"
-    - weight: 16
+    - weight: 22
       description: "The Expression Evaluator (Goal 6)"
       preemerging: "No evaluator is submitted, or it does not run"
       beginning: "The evaluator handles a flat expression such as (+ 1 2) but fails on a nested one, or the operator symbol is never resolved to a procedure"
@@ -676,7 +676,7 @@ In `writeup.md`:
 
 ---
 
-Twenty-five of the 100 points are the [written problems]({{ site.baseurl }}/Assignments/SchemeProblems), six paper questions, due with this assignment.
+This assignment is 75 points and the [written problems]({{ site.baseurl }}/Assignments/SchemeProblems) are 25 points: 100 in all. The problems are six paper questions, due with this assignment.
 
 ## Deliverables
 

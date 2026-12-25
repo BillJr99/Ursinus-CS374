@@ -40,7 +40,7 @@ tags:
 
 ---
 
-This set is 25 of the 100 points of the [Functional Programming with Scheme]({{ site.baseurl }}/Assignments/Scheme) assignment. Work alone, in writing, about 90 minutes. Write the steps, not only the answer: for each problem, add one sentence saying why a step is allowed. Typed or handwritten, both fine. Nothing here runs.
+The Functional Programming with Scheme assignment is 75 points and this set is 25 points: 100 in all. Work alone, in writing, about 90 minutes. Write the steps, not only the answer: for each problem, add one sentence saying why a step is allowed. Typed or handwritten, both fine. Nothing here runs.
 
 **Tools.** Work alone, no AI for the answers. I may ask you to explain one in the [one-on-one interview]({{ site.baseurl }}/Assignments/Interview).
 
