@@ -571,6 +571,9 @@ Four classes, in this order:
 
 ### What you build
 
+This direction is optional.  It carries the same deliverables and the same rubric as the
+hand-rolled route above; only the vehicle changes.
+
 Same component, built with a lexer generator instead of a hand-rolled `re` loop.  Part 0 and Set Up apply as written, with your rule file in place of `TOKEN_SPEC`; Part 1 becomes a rule specification, Part 2 a wrapper around the generated scanner, and Part 3 applies unchanged.  You still submit a `test_lexer.py`, a `test_output.txt`, and a readme; the readme also records your toolchain versions and explains the keyword-table idiom.
 
 ### Part 1 equivalent: the rule specification
