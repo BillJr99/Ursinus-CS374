@@ -892,6 +892,7 @@ show("Standard precedence (left assoc)", PREC_STANDARD, tokens2)
 
 ### Critical Thinking Questions
 
+{:start="4"}
 4.  The standard table gives `2 + 3 * 4 = 14`; the flat table gives `20`.  Trace exactly which fold step differs between the two tables for these five tokens.
 5.  The flat table makes all operators equal in precedence and left-associative.  What value does `6 - 2 - 1` produce under flat precedence?  Is it the same as under standard precedence?  Explain why or why not.
 6.  APL evaluates all binary operators right-to-left at equal precedence.  Test that claim for `6 - 2 - 1` with `PREC_FLAT` by changing the fold direction in `fold_left`.  What value do you expect, and does it match?
@@ -1005,6 +1006,7 @@ for expr in ["2+3*4", "2*3+4", "(2+3)*4", "7-2-1", "-3*2", "1+2+3+4"]:
 
 ### Critical Thinking Questions
 
+{:start="8"}
 8.  Trace `2 + 3 * 4` through the parser call by call: list every function invoked in order and what tuple each returns.  Confirm that `parse_muldiv` is called *by* `parse_addsub`, so `3 * 4` is resolved before the `+` node is built.
 9. `parse_unary` calls itself for `--3`.  Is that left recursion?  Explain why it terminates here but `E -> E + T` would loop infinitely in a naive recursive descent.
 10. `parse_primary`'s parenthesis branch calls `parse_expr`, the top of the chain.  Explain why this single call makes parentheses override every precedence level, and identify the matching production in the grammar comments above each method.
@@ -1160,6 +1162,7 @@ for t in tests:
 
 ### Critical Thinking Questions
 
+{:start="11"}
 11.  Both parsers produce identical ASTs for `2 + 3 * 4 - 1`.  Now trace just the Pratt parser's `expression` calls for this input: what is the `rbp` argument on each call, and when does the `while` loop stop consuming?
 12.  In the recursive descent parser, adding a new precedence tier requires a new function.  In the Pratt parser, what is the equivalent change?  Which approach do you find easier to extend, and why?
 13.  Change `LBP["+"]` and `LBP["-"]` to `20` (equal to `*` and `/`).  Predict what tree `2 + 3 * 4` produces under this change before running.  Verify, then explain what "all equal precedence, left associative" means for expression evaluation.

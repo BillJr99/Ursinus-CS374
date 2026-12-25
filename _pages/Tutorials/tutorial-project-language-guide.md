@@ -2204,6 +2204,7 @@ print("  Each True flag = at minimum one new grammar rule + one new AST node.")
 
 ### Critical Thinking Questions
 
+{:start="5"}
 5.  Set `functions = True` and run.  Count how many new grammar rules appear.  Each new rule is a parser function your Builder must write.  How does this inform Sprint 1's scope estimate?
 6.  The niche feature `dice_roll` appears in both `statement` and `primary`.  Is `3d6` a statement (roll and discard), an expression (roll and use the value), or both?  How should the grammar reflect this distinction?
 7.  The expression ladder encodes precedence by nesting: `or_expr` calls `and_expr` which calls `not_expr`.  Add `**` (exponentiation) to the ladder with higher precedence than `*`.  Write the new rule and its position in the ladder.
@@ -2539,6 +2540,7 @@ Expected output: a Markdown table and a count of nodes wired end to end.  Paste 
 
 ### Critical Thinking Questions
 
+{:start="8"}
 8.  Count the TODO rows.  Each TODO is a task.  Assume each evaluator method takes roughly 45 minutes to implement and test, and estimate the total hours for Sprint 1 (core nodes only).  Is this realistic for one sprint?
 9. `LogicOp` is separate from `BinOp` even though `and`/`or` look like binary operators.  What property of their evaluation requires a distinct node class?  (Hint: what must *not* happen when the left operand is false for `and`?)
 10. `Call` has `callee: str`: it stores the function *name* as a string, not the function value.  What would need to change to support first-class functions (functions stored in variables and passed as arguments)?  Write the new field type.
@@ -2605,6 +2607,7 @@ for i, goal in enumerate(sprint1_goals, 1):
 
 ### Critical Thinking Questions
 
+{:start="11"}
 11.  The highest-scoring risk is a merge conflict at the parser level.  Why is the parser (not the lexer or evaluator) the most collision-prone component?  (Think about what two team members are both editing at the same time.)
 12.  "Write 3 failing tests before any sprint" is a red-green discipline.  What does a *failing* test (written before the code exists) prove that a passing test cannot?  Why is it more valuable to write tests before the code?
 13.  The mitigation for "Demo Day: sample programs not ready" is "1 sample program per sprint."  Rewrite this as a Definition of Done criterion: one sentence that Sprint Review will use to decide whether the sprint succeeded.
@@ -2847,6 +2850,7 @@ Expected output as written: the first two rows agree, and the last two report `D
 
 ### Critical Thinking Questions
 
+{:start="5"}
 5.  The `evaluate` function uses `case Num(value=n)` to match a namedtuple.  What does Python check to decide that this pattern matches: the type, the field name, the value, or all three?  Contrast this with a plain `isinstance` check.
 6.  The `case _:` wildcard arm raises a `TypeError`.  Remove it and run the `Call` test.  What does Python return silently?  Explain why an ML compiler's exhaustiveness check is a stronger reliability guarantee than Python's run-time behavior.
 7.  The `Let` arm creates `new_env = {**env, name: ...}`.  Why does it use a *copy* of the environment rather than mutating `env` directly?  Connect this to the distinction between static and dynamic scope.
@@ -3098,6 +3102,7 @@ print("ensuring no Token or ASTNode can exist in an invalid state.")
 
 ### Critical Thinking Questions
 
+{:start="9"}
 9. `@dataclass` generates `__init__` from the annotated fields.  What is the advantage of having the generated `__init__` call `__post_init__` rather than placing validation in a separate `validate()` method that you call by hand?
 10. `@dataclass(frozen=True)` makes instances immutable and generates `__hash__`.  Explain why mutability and hashability conflict, and name a use case in your CS374 project where an immutable, hashable AST node would be useful.
 11.  The `NumNode.__post_init__` coerces `self.value` to `float`.  This is a *type coercion* at construction time.  Compare this to a statically typed language where the field type annotation would prevent a non-float from being passed at all.  Which approach is more *writable*?  Which is more *reliable*?
@@ -3243,6 +3248,7 @@ with parse_session("bad $ input") as s:
 
 ### Critical Thinking Questions
 
+{:start="13"}
 13.  The return type annotation `Generator[tuple[str, str], None, None]` has three type parameters.  Look up what each means (yield type, send type, return type).  Why is the send type `None` for a tokenizer, and when would a non-`None` send type be useful?
 14.  Compare `tokenize` (returns a list) with `tokenize_lazy` (yields tokens).  For a 1 GB source file, which is preferable, and why?  Identify the specific trade-off between memory usage and random access.
 15.  The `@contextmanager` decorator wraps a generator function that has a single `yield`.  The code *before* `yield` is `__enter__`; the code *after* is `__exit__`.  Rewrite `parse_session` as a class with explicit `__enter__` and `__exit__` methods.  Which form is more readable, and which is more explicit about the resource lifecycle?

@@ -787,6 +787,7 @@ for tok in lex(src):
 
 ### Critical Thinking Questions
 
+{:start="5"}
 5.  The master pattern joins all specs with `|`.  Why must multi-character operators like `>=` appear before single-character `>`?  What happens to `>=` if you swap their order?
 6.  The `KEYWORD` pattern uses `\b` word boundaries.  What would happen to the identifier `iffy` if keywords were matched without `\b`?
 7.  The `ERROR` catch-all `.` matches any single character not matched by earlier patterns.  Why is this the *last* pattern rather than the first?  What role does it play in error reporting?
