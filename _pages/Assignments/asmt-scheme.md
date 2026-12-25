@@ -8,7 +8,7 @@ info:
   tilt:
     task: "Rewrite one of your own loops in a functional style, install Scheme (or open a browser REPL), work the four guided examples, then write the exercises and an evaluator for nested-list arithmetic expressions, submitting real transcripts of each running."
     criteria: "I grade this on a defended functional rewrite of a loop you wrote, a working environment with evidence, correct recursive list functions with their empty-list cases handled, correct use of functions as values including a closure, and a working expression evaluator that handles an unknown operator and is explained, weighted according to the rubric below."
-  points: 100
+  points: 75
   goals:
     - To rewrite a loop you already know how to write into map, filter, and reduce, and to say honestly which version reads better and why
     - To install and run a Scheme implementation, or run one in a browser, and to read its error messages
@@ -675,6 +675,8 @@ In `writeup.md`:
 - If you used `let` or `assq` anywhere in `evaluate.scm` or `lookup-op`, say where and why; if you did not use them at all, say what you used instead.
 
 ---
+
+This assignment is 75 points and the [written problems]({{ site.baseurl }}/Assignments/SchemeProblems) are 25 points: 100 in all. The problems are six paper questions, due with this assignment.
 
 ## Deliverables
 

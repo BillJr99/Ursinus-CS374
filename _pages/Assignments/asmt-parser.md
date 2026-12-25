@@ -9,7 +9,7 @@ info:
   tilt:
     task: "Build an LR(1) calculator in Python from a given grammar and lexer.  Build the same calculator in Flex and Bison.  Then add variable assignment and lookup to both."
     criteria: "I grade this on closure and goto that handle lookaheads correctly, tables your code generates with no conflicts, a driver that computes correct answers from those tables, a Flex and Bison calculator with no conflicts, and variables that work in both versions.  The rubric below breaks this down in full."
-  points: 100
+  points: 75
   goals:
     - To implement LR(1) items, FIRST sets, closure, goto, and tables for a given grammar
     - To drive a shift-reduce parse from those tables, computing a value on each reduction
@@ -1043,6 +1043,8 @@ printf 'x = 3\ny = x * 2 + 1\ny\nx = x + 1\nx * y\na = b = 2\na + b\nz\n' | ./ca
 The values go to standard output and the error goes to standard error. When the two streams are shown together, buffering can put the error before the values.
 
 ---
+
+This assignment is 75 points and the [written problems]({{ site.baseurl }}/Assignments/ParserProblems) are 25 points: 100 in all. The problems are six paper questions, due with this assignment.
 
 ## Deliverables
 

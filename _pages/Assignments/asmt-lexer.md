@@ -9,7 +9,7 @@ info:
   tilt:
     task: "Specify an ordered token grammar.  Build a reusable Lexer component with peek/advance/expect, string escapes, and a configurable token specification, either hand-rolled in Python or in the generator-toolchain direction (Flex or PLY).  Then add positioned error reporting and a full test suite."
     criteria: "I assess your work on a correctly ordered token spec, an idempotent side-effect-free Lexer interface, and precise error reporting with a full test suite.  The rubric applies the same way to whichever direction you choose.  The full breakdown is in the rubric below."
-  points: 100
+  points: 75
   goals:
     - To specify a complete token grammar for the project language using ordered regular-expression rules
     - To harden the class tokenizer into a reusable Lexer component with peek, advance, and expect interface methods
@@ -63,7 +63,7 @@ You turn the class tokenizer into a **component**: a module that other code impo
 - **Build:** Parts 1-3 step by step (hand-rolled direction), or the same component from a generator specification.
 - **Hand in:** one ZIP with `lexer.py`, `token_spec.json`, `token_spec_alt.json`, `test_lexer.py`, `test_output.txt`, and `readme.md`.  See [Deliverables](#deliverables).
 - **Run and test:** `python3 test_lexer.py`, from your project folder, after each test class.
-- **Graded on:** the token spec (27 points), the `Lexer` class (36 points), errors, positions, and the test suite (27 points), and the warm-up below (10 points).
+- **Graded on:** 75 points in all: the token spec (27 points), the `Lexer` class (36 points), errors, positions, and the test suite (27 points), and the warm-up below (10 points). Another 25 points are the [written problems]({{ site.baseurl }}/Assignments/LexerProblems).
 
 Build one direction; skip the other.
 
@@ -857,6 +857,8 @@ Extend this for your scanner: add your remaining token types, rules, and the Par
 Flex pairs with Bison (or PLY's `yacc` module); that half is out of scope here.  The Team Language Project's Interpreter route shows the two working together.
 
 ---
+
+This assignment is 75 points and the [written problems]({{ site.baseurl }}/Assignments/LexerProblems) are 25 points: 100 in all. The problems are six paper questions, due with this assignment.
 
 ## Deliverables
 
