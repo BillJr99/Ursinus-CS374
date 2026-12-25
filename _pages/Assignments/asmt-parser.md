@@ -67,7 +67,7 @@ Start with `1 + 2 * 3`. Your calculator returns `7`. What tells the parser to fi
 
 **Hand in:** a ZIP of your `cs374-parser` folder (see Deliverables).
 
-**Run and test:** every check below runs inside the folder named with it. Leave the Part 3 TODOs inactive until you reach Part 3.
+**Run and test:** every check below runs inside the folder named with it. Run the Part 1 checks first and leave Part 3 until you reach it.
 
 **Graded on:** the rubric in the front matter, which carries the points and levels for each goal.
 
