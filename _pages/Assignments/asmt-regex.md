@@ -122,7 +122,9 @@ Seven functions carry almost all the work.  The first three differ only in *wher
 
 Each function also takes `flags=`: this assignment uses `re.IGNORECASE` (either case) and `re.MULTILINE` (`^` and `$` match at every line break).
 
-### Step 1.1: The walkthrough
+### Step 1.1: Two walkthroughs, and the `findall` shape experiment
+
+Both scripts go in `cs374-regex`.  Run each one and read what it prints, then change something and run it again.  That loop (edit, run, read the output) is the whole method for this part.
 
 > **Do this.**
 > 1. Create `five_verbs.py` in `cs374-regex` and paste the code below into it.
@@ -176,7 +178,7 @@ Order #1042 shipped 2026-09-18 to Collegeville, PA [ZIP]; order #1043 pending.
 | `m.group(0)` (or `m.group()`) | The whole matched text | `#1042` |
 | `m.group(1)`, `m.group(2)`, ... | The text captured by the first, second, ... parenthesized group, counting open parentheses from the left | `1042` from `#(\d+)` |
 | `m.groups()` | A tuple of every capture at once | `('2026', '09', '18')` from the date pattern |
-| `m.group("name")`, `m.groupdict()` | A named group's text, or a dictionary of all of them (Steps 3.0 and 3.2) | `m.group("year")` |
+| `m.group("name")`, `m.groupdict()` | A named group's text, or a dictionary of all of them (Steps 3.1 and 3.3) | `m.group("year")` |
 | `m.start()`, `m.end()` | The index where the match begins, and the index just past where it ends | `0` and `5` for the first `Order` |
 | `m.span()` | Both at once, as `(start, end)` | `(0, 5)` |
 
@@ -189,8 +191,6 @@ Order #1042 shipped 2026-09-18 to Collegeville, PA [ZIP]; order #1043 pending.
 | Two or more | A list of tuples, one tuple per match | `r"#(\d)(\d+)"` gives `[('1', '042'), ('1', '043')]` |
 
 Two more details.  `\b` matches a position, not a character, so without it `\d{5}` matches the first five digits of a longer number.  And `finditer` yields match objects with positions, which is why a lexer is built on `finditer` rather than `findall`.
-
-### Step 1.2: Now you: the `findall` shape experiment
 
 Four nearly identical patterns give four different shapes.  Predict first, then run.
 
@@ -228,7 +228,7 @@ for pattern, label in experiments:
   one capturing, one non-capturing   findall -> ['374', '111', '173']
 ```
 
-### Step 1.3: What to write up
+### Step 1.2: What to write up
 
 Answer these questions in `writeups.md`, using output you produced.  The Reflection Prompts go in the same file.
 
@@ -240,9 +240,7 @@ Answer these questions in `writeups.md`, using output you produced.  The Reflect
 
 Complete the `TODO` in `findall_shapes.py` and include the file.
 
----
-
-### Watching the engine backtrack
+### Step 1.3: Tracing the backtrack by hand, then narrating it in code
 
 Matching is not a single left-to-right sweep.  Whenever the pattern offers a choice, the engine takes the greedy choice first and remembers the decision point; if the rest of the pattern later fails, it backtracks to the most recent decision and tries the next alternative.
 
@@ -254,8 +252,6 @@ Matching is not a single left-to-right sweep.  Whenever the pattern offers a cho
 | 2 | `"aa"` (gave one back) | `ab` | `"ab"` | `ab` = `ab` -> **MATCH** |
 
 Two attempts, one backtrack.  Now trace the same pattern against `"ab"` on paper before you run anything.
-
-### Step 1.4: The walkthrough
 
 This script implements `a*ab` as an explicit search that narrates every decision.
 
@@ -327,7 +323,7 @@ Pattern a*ab vs 'aaa':
 
 A test harness runs your pattern against strings with known answers and reports every disagreement.  `check()` uses `fullmatch`: a pattern matching only the front of `42abc` is too permissive, and `fullmatch` exposes it without handwritten `^` and `$`.
 
-### Step 2.1: The walkthrough: one pattern through the harness
+### Step 2.1: One pattern through the harness
 
 > **Do this.**
 > 1. Paste the code below at the top of `patterns.py`.
@@ -367,7 +363,7 @@ check("COURSE_CODE", COURSE_CODE,
 PASS COURSE_CODE (3 positive, 2 negative)
 ```
 
-### Step 2.2: Write the Ten Required Patterns
+### Step 2.2: The Ten Required Patterns
 
 > **Do this.** For each of P1 through P10, add this block to `patterns.py` below the harness, in the shape of P1 in Step 2.1, and run `python3 patterns.py` after each one:
 > 1. A comment with one sentence per non-trivial construct in the pattern (a lookahead, a bounded repeat, an alternation).  The rubric asks for this sentence.
@@ -444,11 +440,11 @@ PASS MARKDOWN_LINK (3 positive, 3 negative)
 
 ## Part 3: Regex-Based Text Transformer and Log Parser
 
-### Step 3.0: Groups and Group References
+### Step 3.1: Groups and Group References
 
-A *capture group* `(...)` remembers its text, and a *group reference* such as `\1` puts it back.  Work through [Capture Groups and Group References]({{ site.baseurl }}/Tutorials/PythonForLanguageWork#capture-groups-and-group-references) before Step 3.1; the [activity's Part III](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-regex.md#21) has more worked examples.
+A *capture group* `(...)` remembers its text, and a *group reference* such as `\1` puts it back.  Work through [Capture Groups and Group References]({{ site.baseurl }}/Tutorials/PythonForLanguageWork#capture-groups-and-group-references) before Step 3.2; the [activity's Part III](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-regex.md#21) has more worked examples.
 
-### Step 3.1: Text Transformer
+### Step 3.2: Text Transformer
 
 In `transformer.py`, write a `transform(text: str) -> str` function that applies these three substitutions, in this order:
 
@@ -456,7 +452,7 @@ In `transformer.py`, write a `transform(text: str) -> str` function that applies
 2.  Normalize dates: convert `MM/DD/YYYY` dates to ISO `YYYY-MM-DD`, capturing month, day, and year as groups and reordering them with group references.
 3.  Redact phone numbers: replace US phone numbers (P6 from Part 2) with `[PHONE]`.
 
-> **Contract for the date step.** Work it on its own first, with the self-test below, before you wire it into `transform`.  `US_DATE` matches `MM/DD/YYYY` with a valid month and day, as three capture groups in month/day/year order with `\b` at both ends; `DATE_ISO` is the replacement string that reorders those groups into `YYYY-MM-DD`.  Step 3.0 shows every piece this needs (grouped alternations, numbering, `\b`, replacement strings).
+> **Contract for the date step.** Work it on its own first, with the self-test below, before you wire it into `transform`.  `US_DATE` matches `MM/DD/YYYY` with a valid month and day, as three capture groups in month/day/year order with `\b` at both ends; `DATE_ISO` is the replacement string that reorders those groups into `YYYY-MM-DD`.  Step 3.1 shows every piece this needs (grouped alternations, numbering, `\b`, replacement strings).
 
 Paste this self-test below the skeleton in `transformer.py`.  Every line prints `ok` once `US_DATE` and `DATE_ISO` are right.  The last three cases must come through *unchanged*.
 
@@ -483,7 +479,7 @@ for given, expected in DATE_CASES:
 import re
 
 EMAIL = r"..."      # TODO: P5 from Part 2, without anchors
-US_DATE = r"..."    # TODO: MM/DD/YYYY, with month, day, and year as three capture groups (see Step 3.0)
+US_DATE = r"..."    # TODO: MM/DD/YYYY, with month, day, and year as three capture groups (see Step 3.1)
 DATE_ISO = r"..."   # TODO: replacement string that reorders the groups into YYYY-MM-DD
 US_PHONE = r"..."   # TODO: P6 from Part 2, without anchors
 
@@ -517,7 +513,7 @@ A second contact: [EMAIL], deadline 2026-12-15.
 > - `13/01/2026` or `109/01/20265` gets rewritten: the month range or `\b` boundaries are missing (see the contract above).
 > - Phone number survives: escape its parentheses so `(` matches a literal `(`.
 
-### Step 3.2: Log Parser
+### Step 3.3: Log Parser
 
 In `log_parser.py`, write a `parse_log(log_path: str, config_path: str)` function for the provided server log, [server.log]({{ site.baseurl }}/files/starters/regex/server.log).  Each line looks like `2026-09-04 08:10:22 WARN disk usage 91% on /dev/sda1`.  The function must:
 
@@ -578,6 +574,8 @@ ERROR lines written to errors.txt
 ---
 
 This assignment is 75 points and the [written problems]({{ site.baseurl }}/Assignments/RegexProblems) are 25 points: 100 in all. The problems are six paper questions, due with this assignment.
+
+---
 
 ## Deliverables
 
