@@ -80,10 +80,6 @@ This code is the seed of your Lexer assignment and of your project.
 
 ---
 
-## Named Groups in One Line
-
-A plain group `(...)` captures text you can read back by number.  A named group, `(?P<name>...)`, captures the same text and lets you read it back by name.  Every name used below has a job: `group("key")` reads one capture, `groupdict()` returns every capture as a dictionary, and `lastgroup` names the last group that matched.
-
 <!-- run: id=cs374-liascript-tokensscanning-1 viz=env -->
 ```python
 import re
@@ -102,18 +98,6 @@ except Exception as e:
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-tokensscanning-1) <!-- code-viz link -->
-
-You should see:
-
-```text
-port | 8080 | value
-{'key': 'port', 'value': '8080'}
-```
-
-Here both groups match, so `lastgroup` is the last one, `value`.  The lexer below puts each token type in its own named group and joins them with `|`.  At any position only one alternative matches, so `lastgroup` names the token type that fired.
-
----
-
 ## Code Cell
 
 The lexer below turns the hand rules from Model 1 into Python.  It joins every token regex into one big alternation with `|`.  Python's regex engine then scans the source in a single left-to-right pass: at each position it tries the alternatives in order, takes the first one that matches, and moves on.  The order of entries in `TOKEN_SPEC` decides priority, and nothing else does.
@@ -179,38 +163,6 @@ for tok in tokenize(code):
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-tokensscanning-2) <!-- code-viz link -->
-
-### Reading the Code
-
-- `TOKEN_SPEC` is an ordered list, and that order is the priority rule from Part I in
-  executable form.  `KEYWORD` comes before `IDENT`, so `if` is a keyword.  `GE`, `LE`,
-  `EQEQ`, and `NE` come before `EQ`, `GT`, and `LT`, so `>=` is one token rather than two.
-  `FLOAT` comes before `INT` for the same reason: listed after it, `3.14` would lex as `INT 3`
-  and leave `.14` behind.
-- `MASTER` joins every pattern into one alternation with named groups.  Python's
-  alternation is first-match, not longest-match.  The engine does not measure lengths
-  for you, so you get maximal munch here by ordering the patterns.  Put `LT` before
-  `LE` and `<=` quietly becomes two tokens.
-- `m.lastgroup` names the alternative that fired.  That one attribute is the entire
-  type dispatch of the lexer.
-- `line` and `line_start` are the only mutable state.  The code computes `col` as
-  `m.start() - line_start + 1`, which is why the column resets at every newline.
-  Track this yourself and you get error messages a person can act on.
-- `tokenize` is a generator: it yields tokens one at a time instead of building a
-  list.  The parser can start work before the whole file is scanned, and a syntax
-  error can stop the scan early.  The next slide, What `yield` Does, shows how.
-- `MISMATCH` is last and matches `.`, so the scanner always makes progress and always
-  has something specific to complain about.
-
-> **Watch out!**  If a token pattern needs a helper group, such as an optional
-> fraction `\d+(\.\d+)?`, the plain `(...)` is an *unnamed* capture.  It happens to
-> work with `m.lastgroup`, which reports the last *named* group, but nesting an extra
-> capture inside a named alternative is a habit that will bite you later.  Write
-> `(?:\.\d+)?` instead, and keep every helper group non-capturing.
-
-- The token names match the Lexer assignment: `EQ` is `=`, `EQEQ` is `==`, `SEMICOLON`
-  is `;`, and numbers are `INT` or `FLOAT`.  This deck folds every keyword into one
-  `KEYWORD` type for brevity; the Lexer assignment gives each keyword its own type.
 
 ### What `yield` Does
 
@@ -351,10 +303,6 @@ The lexer runs.  Now read it as a system and connect each design decision back t
 
 8.  The `MISMATCH` catch-all turns unknown characters into a `SyntaxError` with line and column.  Feed the lexer a `$` and verify the message.  Why is reporting *position* a kindness worth the bookkeeping?
 
-### Check Your Answer: Order Is Priority
-
-Answer CTQ 6 and CTQ 7 before you run this.  The cell below runs both experiments: the same input through two specs that differ only in order, and the same input through two keyword patterns that differ only in the `\b` anchors.
-
 <!-- run: id=cs374-liascript-tokensscanning-5 viz=env -->
 ```python
 import re
@@ -376,24 +324,6 @@ except Exception as e:
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-tokensscanning-5) <!-- code-viz link -->
-
-You should see:
-
-```text
-GE first [('IDENT', 'x'), ('GE', '>='), ('INT', '5')]
-GT first [('IDENT', 'x'), ('GT', '>'), ('EQ', '='), ('INT', '5')]
-no \b [('KEYWORD', 'if'), ('IDENT', 'fy')]
-with \b [('IDENT', 'iffy')]
-```
-
-### Reading the Code
-
-- `GOOD` and `BAD` hold the same six patterns.  Only the order of `GE` and `GT` differs, and that alone splits `>=` into `GT` then `EQ`.  The engine tried `GT` first, it matched, and `GE` never got a turn.
-- Without `\b`, `KEYWORD` matches the first two letters of `iffy` and `IDENT` picks up the leftover `fy`.  The anchors demand a word boundary after the keyword, so the keyword alternative fails at position 0 and `IDENT` takes all four characters.
-- Each experiment holds everything fixed except the one thing under test.  That is the shape of a good answer to CTQ 6.
-
----
-
 ## Model 3: Peek/Advance Lexer Interface
 
 The raw `tokenize()` generator is fine for printing, but a parser needs more control.  It must look at the next token before it decides whether to consume it.  A parser therefore never calls `tokenize()` directly.  It uses three operations: **peek** returns the next token without consuming it, **advance** consumes the next token and returns it, and **expect** consumes the next token and raises an error if its type is not the one the parser asked for.  The `Lexer` class below wraps the generator and buffers exactly one token to provide these three methods.  The parser will use only this interface, and the generator becomes an implementation detail.
@@ -683,13 +613,7 @@ mkdir cs374-lexer
 cd cs374-lexer
 ```
 
-Here is how to read each step:
-
-- **The first comment in a code block is a direction, not code.**  It names the file and says where the lines go, such as `# lexer.py: add just above the line with ...`.  Do not type that comment.  Type everything under it.
-- **A blank such as `____1____` is yours to work out.**  It stands for one or more lines that you write.  Try it first, and then compare with **Lexer Build: Blanks** in the Answer Key at the end of this page.
-- **These blocks have no run button.**  Each one depends on the file you have built so far, and only your machine has that file.  Run the commands in your terminal.  On some machines the command is `python` rather than `python3`.
-- **`scratch.py` is for checks only.**  Replace its contents at each check.  You do not submit it.
-- **Stop when a check does not match.**  Each check tests only what its step added, so the bug is almost always in the lines you just typed.
+How to read each step: the first comment in a code block is a direction, not code, so do not type it.  A blank such as `____1____` is yours to work out; compare it with **Lexer Build: Blanks** in the Answer Key.  These blocks have no run button: they depend on the file you have built so far, so run the commands in your terminal.  `scratch.py` is for checks only, and you do not submit it.  Stop when a check does not match: each one tests only what its step added, so the bug is almost always in the lines you just typed.
 
 Your component uses the assignment's names, so a few things change from the Part II demo:
 
@@ -1067,6 +991,21 @@ continued ['IDENT', 'EOF']
 
 22. Suppose you kept Part II's single `KEYWORD` type.  What would the parser have to do with each keyword token that `expect("LET")` lets it skip?
 
+<!-- run: id=cs374-liascript-tokensscanning-9 viz=env -->
+```python
+("WHILE",      r"while(?!\w)"),
+("PRINT",      r"print(?!\w)"),
+("TRUE",       r"true(?!\w)"),
+("FALSE",      r"false(?!\w)"),
+("AND",        r"and(?!\w)"),
+("OR",         r"or(?!\w)"),
+("NOT",        r"not(?!\w)"),
+("FUN",        r"fun(?!\w)"),
+("BREAK",      r"break(?!\w)"),
+("CONTINUE",   r"continue(?!\w)"),
+```
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-tokensscanning-9) <!-- code-viz link -->
+
 ### Build Step 9: Two-Character Operators
 
 Python's alternation and your loop both take the first rule that matches, so a longer operator must come before any shorter operator it starts with.  These five go above `EQ`, and the next step adds the one-character operators below them.  Blank 6 stands for the rules for `!=` and `->`, named `NEQ` and `ARROW`.
@@ -1203,11 +1142,9 @@ EOF '' 3 10
 
 ### Build Step 12: The Lexer Class, from Model 3
 
-Model 3 already gave you the idea: wrap the generator, buffer one token, and let the parser use `peek`, `advance`, and `expect`.  Your class keeps that design and makes these changes for the assignment's contract:
+Model 3 gave you the idea: wrap the generator, buffer one token, and let the parser use `peek`, `advance`, and `expect`.  Three changes for the assignment's contract:
 
-- **The buffer fills on demand.**  Model 3 filled its buffer in `__init__` and refilled it right after each consume.  Here `None` means empty, and `_fill` asks the generator only when a caller needs a token.
-- **`EOF` comes from the generator.**  Model 3 used a fixed `EOF_TOKEN` at line -1.  Your generator already yields one with a real position.
-- **`expect` takes one type and consumes nothing on a mismatch.**  You write it in Build Step 14.
+the buffer fills on demand (`None` means empty, so Model 3's refill-after-consume is gone), `EOF` comes from the generator rather than a fixed token, and `expect` takes one type and consumes nothing on a mismatch.  You write `expect` in Build Step 14.
 - **`at_end` goes away.**  `peek().type == "EOF"` says the same thing, and the parser needs only the three methods.
 
 ```python
@@ -1743,7 +1680,7 @@ EOF '' 2 9
 
 ### Build Step 23: Two Error Modes
 
-A programmer with three typos should not have to run the lexer three times.  In `collect_all` mode the lexer records each error, keeps going, and raises them together at the end.  `fail_fast` stays the default.  This step adds the exception and passes the mode through.  The next step uses it.  Nothing changes in behavior yet, so your earlier checks still print what they printed.
+A programmer with three typos should not have to run the lexer three times.  In `collect_all` mode it records each error, keeps going, and raises them together at the end; `fail_fast` stays the default.  This step adds the exception and passes the mode through, so nothing changes yet.
 
 ```python
 # lexer.py: add just above the line with `TOKEN_SPEC = [`
@@ -2376,165 +2313,6 @@ Your lexer is finished, and you typed all of it.  To complete the Lexer assignme
 
 ---
 
-# Check Your Understanding
-
-A lexer's job, stated precisely, is to:
-
-[(X)] Turn a character stream into a token stream, discarding whitespace and comments
-[( )] Turn a token stream into a tree
-[( )] Check that the program is syntactically legal
-[( )] Resolve names to their declarations
-
----
-
-Given the input `12foo`, a lexer with patterns for INT and IDENT will most likely produce:
-
-[(X)] INT `12` followed by IDENT `foo`, because each match starts fresh at the current position
-[( )] A single IDENT `12foo`
-[( )] A lexical error, since the two patterns overlap
-[( )] A single INT `12`, discarding the rest
-
----
-
-Keywords like `if` and `while` are usually recognized by:
-
-[(X)] Matching them as identifiers first, then checking the lexeme against a keyword set
-[( )] Listing each keyword as its own regex before the identifier pattern, which also works but scales worse
-[( )] The parser rather than the lexer
-[( )] A separate pass over the token stream
-
----
-
-Lexers use regular grammars and parsers use context-free grammars because:
-
-[(X)] Token structure needs no nesting, and the weaker class buys a much faster recognizer
-[( )] Regular grammars are easier to write by hand
-[( )] Context-free grammars cannot describe identifiers
-[( )] It is a historical convention with no technical reason
-
----
-
-## 4.  Exercises
-
-1.  *String literals.*  Add a `STRING` token for double-quoted strings without escapes (`"hello"`), then extend it to allow `\"` inside.  Write two new spec lines and three tests for each.  Report which ordering pitfalls you hit.
-2.  *Peek and advance.*  Wrap the generator in a `Lexer` class that exposes `peek()` and `advance()` (hint: buffer one token).  Demonstrate it with a loop that prints the tokens two different ways and produces identical streams.
-3.  *Configurable spec.*  Move `TOKEN_SPEC` into a JSON file and load it at startup.  Add a configuration option for the comment character.  This externalization is a project requirement arriving early.
-4.  *Error recovery.*  Instead of raising on the first bad character, collect all lexical errors and report them together at the end.  Discuss in two sentences which behavior serves a programmer better, and when.
-5.  *Cross-language tourism.*  Run your mental lexer on a Python snippet.  What token must a Python-style lexer emit that ours never does?  (Indentation: INDENT and DEDENT tokens, manufactured from whitespace.)  Write one paragraph on how that bridges the lexer-parser divide.
-
----
-
-## Practice: Allison, Ch. 2 §2.4: Hand-Traced Tokenization
-
-These exercises build your confidence in the maximal munch rule and token ordering.  You tokenize real programs on paper before you write code, which connects the formal lexer model to the parsing pipeline you will build.
-
-> *Exercises adapted from topics covered in *Foundations of Computing* by Chuck Allison (Fresh Sources, Inc.), used under the [MIT License](https://github.com/chuckallison/foundations-of-computing/blob/main/LICENSE).*
-
-The lexer tries the patterns in TOKEN_SPEC order at each position.  For the input `x>=5`, if `IDENT` is listed before `GE` (`>=`) in TOKEN_SPEC, the result is:
-
-[(X)] `IDENT("x"), GE, INT(5)`: `IDENT` cannot match `>` at all, so its place relative to `GE` does not matter here
-[( )] `IDENT("x"), GT, EQ, INT(5)`: `>=` is never recognized because `IDENT` greedily consumed `x`
-[( )] Undefined behavior; the order doesn't matter
-[( )] A `LexError` because ambiguous input
-
-Python's `re` alternation takes the first alternative that matches at a position, not the longest.  For input `<=`, if `LT` (`<`) is listed before `LE` (`<=`) in TOKEN_SPEC:
-
-[(X)] The lexer emits `LT` for `<`: the order in TOKEN_SPEC decides, which is why two-character operators go first
-[( )] The lexer finds both `LT` and `LE` as possibilities and chooses `LE` (the longer match)
-[( )] The lexer raises an ambiguity error
-[( )] The lexer emits `LE`, because maximal munch is automatic
-
-1.  **Tokenize by hand (maximal munch rules).**
-   - Input: `x>=5+2`
-   - Rules (in order): `IDENT` matches `[a-z]+`, `GE` matches `>=`, `PLUS` matches `+`, `INT` matches `\d+`
-   - Trace through the lexer: at each position, which pattern matches?  Show the token stream produced.
-   - Verify: does `>=` get tokenized as one `GE` token or two (`GT, EQ`)?  Why?
-
-2.  **Operator ordering matters.**
-   - Suppose TOKEN_SPEC lists `EQEQ` (`==`) AFTER `EQ` (`=`).  Input: `x==5`
-   - Tokenize by hand using this bad ordering.  What goes wrong?
-   - Now reorder TOKEN_SPEC to list `EQEQ` BEFORE `EQ`, and re-tokenize.  Show the correct stream.
-   - Conclusion: explain in two sentences why longer operators must come first.
-
-3.  **String literals with escapes.**
-   - Input: `"hello\nworld"`
-   - Your STRING pattern is `"(?:[^"\\]|\\.)*"`.  Trace through each character:
-     - Position 0: `"`, starts the string
-     - Position 1-5: `hello`, match `[^"\\]` (not quote or backslash)
-     - Position 6-7: `\n`, match `\\.` (backslash followed by any char)
-     - Position 8-12: `world`, match `[^"\\]` again
-     - Position 13: `"`, end the string
-   - Confirm: the entire 14-character string is one STRING token, not broken up.
-
-4.  **Identifying token breaks.**
-   - Input: `let x = 42;`
-   - Tokenize by hand with TOKEN_SPEC: `LET`, `IDENT`, `EQ`, `INT`, `SEMICOLON`, `WHITESPACE` (skip)
-   - At each position, show which pattern matches and mark token boundaries.  Verify: `42` is one INT token, not two separate characters.
-
-5.  **Why comments are deleted, not tokenized.**
-   - Input: `x = 1 # this is a comment`
-   - Tokenize, showing: (a) the tokens produced (without the comment), (b) why the lexer never produces a COMMENT token (it matches and skips).
-   - Connect to Model 2 (the skipping logic): if a token's type is "COMMENT" or "WHITESPACE", the lexer silently discards it.  Why is this the right design?
-
----
-
-## Reflection Prompt
-
-In your notebook: the lexer absorbs whitespace and comments so later stages never see them.  What is the analogous role on a human team (the person whose filtering work is invisible exactly when done well), and what does the analogy suggest about how such work should be valued?
-
----
-
-## 5.  Further Reading
-
-- Douglas Thain.  *Introduction to Compilers and Language Design*, Chapter 3.
-- Robert Nystrom.  *Crafting Interpreters*, "Scanning" (online).
-- Python `re` documentation on named groups and `finditer`.
-
----
-
-Up next: the *Abstract Syntax Trees* activity builds the structure your parser will produce.  This lexer is the heart of the Lexer assignment.
-
-# Answer Key
-
-Work the models above with your team before reading these.  Each answer matches a Critical Thinking Question the session poses.  Seeing the answer first turns the exercise into transcription.
-
-### Worked Example: maximal munch, position by position
-
-Do CTQ 1 as a team before reading this.  Then check the boundaries.  The interesting rows are the ones where more than one pattern matches and the *longest* wins.
-
-Input: `count2 = count2 + 12 >= limit`
-
-| Pos | Remaining input | Patterns that match here | Longest wins | Token emitted |
-|-----|-----------------|--------------------------|--------------|---------------|
-| 0 | `count2 = ...` | `IDENT` -> `count2` (6 chars) | `count2` | `IDENT("count2")` |
-| 6 | `_= count2 ...` | `WHITESPACE` -> `' '` | `' '` | *(skipped)* |
-| 7 | `= count2 ...` | `EQ` -> `=` (1). `EQEQ` needs `==`, fails | `=` | `EQ("=")` |
-| 8 | `_count2 + ...` | `WHITESPACE` | `' '` | *(skipped)* |
-| 9 | `count2 + 12 ...` | `IDENT` -> `count2` (6) | `count2` | `IDENT("count2")` |
-| 15 | `_+ 12 ...` | `WHITESPACE` | `' '` | *(skipped)* |
-| 16 | `+ 12 >= ...` | `PLUS` -> `+` (1) | `+` | `PLUS("+")` |
-| 17 | `_12 >= ...` | `WHITESPACE` | `' '` | *(skipped)* |
-| 18 | `12 >= limit` | `INT` -> `12` (2). `FLOAT` needs a `.`, fails | `12` | `INT("12")` |
-| 20 | `_>= limit` | `WHITESPACE` | `' '` | *(skipped)* |
-| 21 | `>= limit` | **`GE` -> `>=` (2)** and `GT` -> `>` (1) | `>=` (longer) | `GE(">=")` |
-| 23 | `_limit` | `WHITESPACE` | `' '` | *(skipped)* |
-| 24 | `limit` | `IDENT` -> `limit` (5) | `limit` | `IDENT("limit")` |
-| 29 | *(end)* | - | - | `EOF` |
-
-**Seven tokens** plus `EOF`: `IDENT EQ IDENT PLUS INT GE IDENT`.
-
-Two rows carry the whole lesson:
-
-- Position 21 is maximal munch doing real work.  Both `GT` and `GE` match at that position.  Take the *longest*, and `>=` stays whole.  (The Part II lexer gets the same result a different way: Python's alternation takes the first pattern that matches, so `TOKEN_SPEC` lists `GE` before `GT`.)  This is CTQ 3.  Had the lexer emitted `GT` then `EQ`, the parser would see `a > = b`, which matches no production.  The error would surface as a confusing *parse* error several stages away from the real bug.  Fix errors where the information still exists.
-- Position 0 is CTQ 2.  The identifier pattern is `[A-Za-z_][A-Za-z0-9_]*`.  Its second half admits digits, so the match runs to the end of `count2`: six characters, not four.  The scanner never "notices" the `2` and stops, because stopping early would not be the longest match.  The same mechanism is why `iffy` is one `IDENT` and not `IF` followed by `IDENT("fy")`: `IDENT` matches four characters where `IF` matches only two.
-
-Notice what the table does *not* contain: any decision about meaning.  The scanner never asks whether `count2` was declared, or whether adding an `INT` to an `IDENT` type-checks.  It only asks "how far does a pattern reach from here?"  That is why a regular expression is enough to do this job, and why the next stage needs a grammar instead.
-
-
-> **Watch out!**  The maximal munch rule always takes the *longest* possible match at the current position.  So `>=` is always one token, never two, and `iffy` is always one identifier, never the keyword `if` followed by `fy`.  When you trace by hand, compare lengths.  When you write the regex lexer, Python's alternation takes the *first* pattern that matches, so you get maximal munch by listing longer patterns first (`GE` before `GT`) and anchoring keywords with `\b`.  If your hand tokenization ever splits a run of identifier-legal characters mid-stream, you have violated maximal munch.
-
----
-
 ### Lexer Build: Blanks
 
 These are the blanks from Build Steps 1 to 35.  Try each one first.  Your version may differ and still be right, as long as the step's check prints the same output.
@@ -2728,41 +2506,44 @@ with self.assertRaises(LexError):
     lx.peek()
 ```
 
-### Lexer Build: Critical Thinking Answers
 
-15. `a.col = 9` raises `dataclasses.FrozenInstanceError`.  Every caller of `peek()` gets the same object, so if one caller could edit it, the next caller would see a different token, and `peek` would no longer be idempotent.
-16. `.match(source, pos)` only tries at `pos`, and `pos` is always where the previous token ended.  The previous match took all the word characters it could, so a keyword cannot begin in the middle of a word.  Only the end can run on, as `let` does in `lets`.
-17. Positions drift.  Every newline lives in skipped whitespace, so every token after the first newline reports line 1, and every column counts from the wrong place.
-18. It would loop forever.  `a*` matches the empty string at `b`, so the position never moves, and `tokenize` asks again at the same spot.  `m.end() > pos` makes that rule count as no match, so the next rule gets its turn.
-19. It reads `line`, `col`, and `message`.  With only a formatted string, it would have to pick those values back out of the text, and any change to the wording would break it.
-20. The lexer can no longer forget its error case.  With a catch-all rule, a spec that omits it would make `finditer` skip the unmatched characters without a word.  Here the error lives in the code, so it applies to every spec the lexer loads.
-21. `LET` would report column 4, where the next token's space begins.  Each token would report where the next piece starts rather than where it starts itself.
-22. It would have to compare `tok.value` against the keyword text at every decision, as in `tok.type == "KEYWORD" and tok.value == "let"`.  The parser would be redoing lexical work, and `expect` could no longer say which keyword it wanted by type alone.
-23. `LE` and `LT`, `GE` and `GT`, `EQEQ` and `EQ`, `NEQ` and `BANG`, `ARROW` and `MINUS`.  In each pair, the longer operator starts with the shorter one, so the longer one goes first.
-24. `->` prints `['MINUS', 'GT']`.  A parser reading `fun f() -> Num { ... }` would find `MINUS` where the grammar allows only `ARROW` or a block, and it would report a syntax error at a line that is correct.
-25. `3.` lexes as `INT 3`, and then the `.` raises `unexpected character '.'`.  `.5` raises at the `.` right away.  Either choice is defensible if you can say why.  Requiring digits on both sides keeps the rule simple and makes these typos into errors, while accepting `3.` and `.5` is friendlier and matches Python.
-26. The refill inside `advance` runs into the `@` while it is fetching the next token, so `advance` raises and the parser never receives `let`.  The error is reported for a token the parser did not ask for yet.  With filling on demand, `advance` returns `let`, and the error comes when the parser next asks for a token.
-27. `_fill` changes the internal state only by moving a token from the generator into the buffer.  It consumes nothing that the parser can see: every call to `peek` returns the same token, and the following `advance` returns that token too.  What matters is what the parser can observe.
-28. The token is still there for the message.  The parser can report what it found and where, and a higher-level rule can peek at the same token and try something else.  When the token is already consumed, the parser has moved past the place where the problem happened.
-29. The `STRING` token is everything from the first quote through the opening quote on the next line: `"open`, a newline, and `let b = "`.  The first error then lands at the quote after the `x`, on a line that the programmer wrote correctly.  Excluding `\n` keeps the error on the line with the real mistake.
-30. A wrong answer here can only come from `decode` or `ESCAPES`.  Through `tokenize`, the same symptom could also come from the `STRING` rule, the slice that strips the quotes, or the `Token` field.  Checking the piece alone narrows the search to a few lines.
-31. The quotes and the backslash escapes would end up inside your string values, so `print "a\nb";` would print the quotes and a backslash and an `n`.  `tok.value` is useful where you want the source text exactly as written, such as in an error message that quotes the literal.
-32. The opening quote is where the string the programmer forgot to close begins.  The end of the line only tells them where the lexer gave up, and in a long file that can look like a different problem.
-33. The two copies drift.  `Lexer(source)` knows the new rule, and `Lexer(source, "token_spec.json")` does not.  `test_default_file_matches_builtin` in Build Step 32 catches this for the source it tests, so a good habit is to run `make_spec.py` whenever you edit the list.
-34. It could say only that the combined pattern failed to compile, with an offset into a very long string.  You would have to count your way back to the rule at fault.  Compiling each rule on its own means the `except` knows `name`.
-35. Only `Lexer(source, "token_spec.json")` sees it.  So edit the list first, and then regenerate the file, and the two runs will agree.
-36. `EQ` must sit above `COLON`, so that `:=` is not cut into `COLON` and a leftover `=`.  `COMMENT` must sit above `SLASH`, so that `//` is not two `SLASH` tokens.  Yes: `COMMENT` is first, and `EQ` comes before the block of one-character rules that holds `COLON`.  Your `alt_rules` keep that order, because they change only the patterns.
-37. The `COMMENT` rule does the work.  `comment_char` only records the choice for a person reading the file.  To make it control comments, `load_spec` would read it and build the `COMMENT` pattern with `re.escape(comment_char) + r"[^\n]*"`.  The dialect file would then state the comment marker once rather than twice.
-38. Not until the first `peek` or `advance`, because a generator's body does not start until someone asks for a value.  Even then, `tokenize` would need an explicit check, because any mode other than `fail_fast` would quietly act like `collect_all`.  Checking in `__init__` reports the typo on the line that made it.
-39. It raises `StopIteration`, because `next` runs on a finished generator.  The parser does not hit this because it stops at the first error it receives.  It does not catch a lexical error and then keep reading from the same lexer.  If you want the contract to hold here too, `_fill` can catch `StopIteration` the way Model 3 did.
-40. The parser will reach the lexer only through `peek` and `advance`, so a test through those methods covers the path the parser will use, including the buffer.  A bug in `Lexer` could hide from a test that calls only `tokenize`.
-41. Any edit that puts a shorter rule above its longer partner works.  For example, move `ARROW` below `MINUS`, and `test_munch_arrow` fails with `['MINUS', 'GT']`.  Moving `IDENT` above the keywords also works, but it breaks other tests instead, because `iffy` is an `IDENT` either way.  That is worth noticing: `test_munch_iffy` guards the boundary check, not this order.
-42. Without the `r`, Python puts a real tab into the source string before the lexer sees it.  The test still passes, because a real tab is an ordinary string character, but it no longer tests the escape at all.
-43. `@dataclass` writes `__eq__`, which compares the fields.  A plain class would compare object identity.  That would pass here, because `peek` returns the same object, but it would fail a comparison between two separately built lists, as in Build Step 31.
-44. The first helper would use up the tokens, and the second would see only `EOF`.  The comparison would then fail for a reason that has nothing to do with the lexer's contract.
-45. The newline bookkeeping in `advance_position`, or the line that calls it in `tokenize`.  If `line` never grows, every error reports line 1.
-46. A parser in `collect_all` mode sees good tokens first and hears about errors only at the end, so it may do work on a program that is already known to be bad.  In return, the tokens still come out one at a time, in the same order, and the same `peek` and `advance` calls work in both modes.
-47. A new dialect that only changes patterns is a new JSON file.  A new keyword or operator is one rule in the table plus a run of `make_spec.py`.  New Python is still needed when a token needs behavior beyond a pattern, as `STRING` needed `decode`, or when the lexer needs state, as significant indentation would.
+# Answer Key
+
+Work the models above with your team before reading these.  Each answer matches a Critical Thinking Question the session poses.  Seeing the answer first turns the exercise into transcription.
+
+### Worked Example: maximal munch, position by position
+
+Do CTQ 1 as a team before reading this.  Then check the boundaries.  The interesting rows are the ones where more than one pattern matches and the *longest* wins.
+
+Input: `count2 = count2 + 12 >= limit`
+
+| Pos | Remaining input | Patterns that match here | Longest wins | Token emitted |
+|-----|-----------------|--------------------------|--------------|---------------|
+| 0 | `count2 = ...` | `IDENT` -> `count2` (6 chars) | `count2` | `IDENT("count2")` |
+| 6 | `_= count2 ...` | `WHITESPACE` -> `' '` | `' '` | *(skipped)* |
+| 7 | `= count2 ...` | `EQ` -> `=` (1). `EQEQ` needs `==`, fails | `=` | `EQ("=")` |
+| 8 | `_count2 + ...` | `WHITESPACE` | `' '` | *(skipped)* |
+| 9 | `count2 + 12 ...` | `IDENT` -> `count2` (6) | `count2` | `IDENT("count2")` |
+| 15 | `_+ 12 ...` | `WHITESPACE` | `' '` | *(skipped)* |
+| 16 | `+ 12 >= ...` | `PLUS` -> `+` (1) | `+` | `PLUS("+")` |
+| 17 | `_12 >= ...` | `WHITESPACE` | `' '` | *(skipped)* |
+| 18 | `12 >= limit` | `INT` -> `12` (2). `FLOAT` needs a `.`, fails | `12` | `INT("12")` |
+| 20 | `_>= limit` | `WHITESPACE` | `' '` | *(skipped)* |
+| 21 | `>= limit` | **`GE` -> `>=` (2)** and `GT` -> `>` (1) | `>=` (longer) | `GE(">=")` |
+| 23 | `_limit` | `WHITESPACE` | `' '` | *(skipped)* |
+| 24 | `limit` | `IDENT` -> `limit` (5) | `limit` | `IDENT("limit")` |
+| 29 | *(end)* | - | - | `EOF` |
+
+**Seven tokens** plus `EOF`: `IDENT EQ IDENT PLUS INT GE IDENT`.
+
+Two rows carry the whole lesson:
+
+- Position 21 is maximal munch doing real work.  Both `GT` and `GE` match at that position.  Take the *longest*, and `>=` stays whole.  (The Part II lexer gets the same result a different way: Python's alternation takes the first pattern that matches, so `TOKEN_SPEC` lists `GE` before `GT`.)  This is CTQ 3.  Had the lexer emitted `GT` then `EQ`, the parser would see `a > = b`, which matches no production.  The error would surface as a confusing *parse* error several stages away from the real bug.  Fix errors where the information still exists.
+- Position 0 is CTQ 2.  The identifier pattern is `[A-Za-z_][A-Za-z0-9_]*`.  Its second half admits digits, so the match runs to the end of `count2`: six characters, not four.  The scanner never "notices" the `2` and stops, because stopping early would not be the longest match.  The same mechanism is why `iffy` is one `IDENT` and not `IF` followed by `IDENT("fy")`: `IDENT` matches four characters where `IF` matches only two.
+
+Notice what the table does *not* contain: any decision about meaning.  The scanner never asks whether `count2` was declared, or whether adding an `INT` to an `IDENT` type-checks.  It only asks "how far does a pattern reach from here?"  That is why a regular expression is enough to do this job, and why the next stage needs a grammar instead.
+
+
+> **Watch out!**  The maximal munch rule always takes the *longest* possible match at the current position.  So `>=` is always one token, never two, and `iffy` is always one identifier, never the keyword `if` followed by `fy`.  When you trace by hand, compare lengths.  When you write the regex lexer, Python's alternation takes the *first* pattern that matches, so you get maximal munch by listing longer patterns first (`GE` before `GT`) and anchoring keywords with `\b`.  If your hand tokenization ever splits a run of identifier-legal characters mid-stream, you have violated maximal munch.
 
 ---
-
