@@ -15,30 +15,24 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # Parsing, Part 2: LR Tables, Conflicts, and Flex and Bison
 
-Recursive descent is top-down: it predicts what must come next.  The industrial-strength alternative works **bottom-up**: an **LR parser** shifts tokens onto a stack and reduces them when a whole right-hand side is there, following a table.  You need this picture for the Parser assignment, which has you build that table for a calculator and then get the same machine from Flex and Bison.
+Recursive descent is top-down: it predicts what comes next.  The industrial alternative works **bottom-up**.  An **LR parser** shifts tokens onto a stack, and when a whole right-hand side sits on top it reduces them to one nonterminal, following a table.  You need this picture for the [Parser assignment](https://www.billmongan.com/Ursinus-CS374-Fall2026/Assignments/Parser), which asks you to build that table for a calculator and then get the same machine from Flex and Bison.
 
 ## Learning Goals
 
 By the end of this activity, you will be able to:
 
-- Execute a shift-reduce parse by hand, maintaining a stack-and-input table and selecting shift or reduce at each step from an ACTION/GOTO table
-- Explain why left-recursive grammar rules that defeat recursive descent are handled naturally by an LR parser
-- Identify shift-reduce and reduce-reduce conflicts in an LR grammar and describe the grammar restructuring or precedence declaration needed to resolve each
-- Determine which parsing strategy (hand-written descent or a table-driven generator) is appropriate for a given language design scenario
-- Read a Bison grammar, and connect its rules, actions, and conflict reports to the table you drove by hand
+1. Execute a shift-reduce parse by hand, and read ACTION/GOTO tables a generator produced from a grammar
+2. Explain why left-recursive rules that defeat recursive descent are natural to an LR parser
+3. Identify shift-reduce and reduce-reduce conflicts, and name the restructuring or precedence declaration that resolves each
+4. Choose between a hand-written descent parser and a generated table-driven one for a language design
 
-> **Before You Begin**, make sure you are comfortable with:
->
-> - The expression ladder from *Parsing Expressions, Part 1*
-> - What FIRST and FOLLOW sets are, at least informally: the tokens that can begin a phrase, and the tokens that can come right after one.  The worked LR table below uses FOLLOW sets, and an extension computes them.
->
-> Allison, Chapter 5 (pushdown automata) is the background reading: an LR parser is a pushdown automaton driven by a table.
+> **Before You Begin:** the expression ladder from *Parsing Expressions, Part 1*, and what FIRST and FOLLOW mean informally: the tokens that can begin a phrase, and the tokens that can come right after one.  Allison, Chapter 5 (pushdown automata) is the background reading; an LR parser is a pushdown automaton driven by a table.
 
 ---
 
 ## Directions and Group Roles
 
-Work in your POGIL team with your rotated roles (**Manager**, **Recorder**, **Presenter**, **Reflector**).  Think each model and question through on your own first, then talk it over with your group.
+Work in your POGIL team with your rotated roles (**Manager**, **Recorder**, **Presenter**, **Reflector**).  Think each model and question through on your own first, then talk it over.  The Recorder posts your answers to the Class Activity Questions discussion board, and the Presenter reports out wherever you disagreed.
 
 ---
 
@@ -46,22 +40,18 @@ Work in your POGIL team with your rotated roles (**Manager**, **Recorder**, **Pr
 
 | Segment | What your team does |
 |---------|---------------------|
-| Part I: The Shift-Reduce Idea | Read the bottom-up trace of `2 + 3`, follow the worked construction of the ACTION/GOTO table, then drive the machine in Model 3 and answer CTQs 3.1-3.4 |
-| Part II: Conflicts and Choices | Diagnose the dangling-else conflict, and fill the technology matrix in Model 4 |
-| Part III: From the Table to Flex and Bison | Read the small grammar below, build it, find one reduction's action in it, build it again with a Flex lexer, then remove `%left` and read the conflict (CTQs 5.1, 5.2, 5.5, and 5.6) |
-| Part IV: Canonical LR(1), Built in Full | Follow the worked construction (FIRST, closure, every GOTO, the table) in Model 8, read the pseudocode in Model 9, and see what LALR merges in Model 10, answering CTQs 8.1-10.4 |
+| Part I: the shift-reduce idea | Trace `2 + 3`, build the ACTION/GOTO table by hand, drive the machine (CTQs 3.1-3.4) |
+| Part II: conflicts and choices | Diagnose the dangling else and fill the technology matrix (CTQs 4.1-4.3) |
+| Part III: Flex and Bison | Build the small grammar, break `%left` on purpose, read the conflict report (CTQs 5.1-5.6) |
+| Part IV: canonical LR(1) | Follow FIRST, closure, every GOTO, the table (CTQs 8.1-10.4) |
 
 ---
 
 # Part I: The Shift-Reduce Idea
 
-The ladder you built last session works top-down.  Recursive descent builds a parse tree from the root downward, predicting what has to come next, and so does the binding-power loop.  Shift-reduce parsing does the opposite.  It reads tokens left to right, stacking them up until it recognizes a completed right-hand side, and then collapses that stack into the corresponding nonterminal.  The tree grows from the leaves upward, one reduction at a time.
+An LR parser keeps a stack and looks at one input token.  Each step consults a table and makes one of two moves: **shift** pushes the next token, **reduce** pops a complete right-hand side and pushes its left-hand nonterminal.  It accepts when the stack holds exactly the start symbol and the input is exhausted.  This is a rightmost derivation discovered backwards, so the tree grows from the leaves up.  That is why left recursion is not merely tolerated but preferred: the parser simply reduces `E + T` to `E` whenever the completed handle appears.
 
-## 4.  Bottom-Up in One Picture
-
-An LR parser maintains a stack and looks at one input token.  At each step it consults a table and performs one of two moves: **shift** (push the next input token onto the stack) or **reduce** (the top of the stack matches some production's right-hand side; pop it and push the production's left-hand nonterminal).  The parser accepts when the stack holds exactly the start symbol and the input is exhausted.  The parse is a *rightmost derivation discovered in reverse*: the tree grows from the leaves upward, which is why left-recursive rules like `E -> E + T` are not merely tolerable but natural; the parser simply reduces `E + T` to `E` whenever it sees one completed on the stack.
-
-Using the ladder grammar (`E -> E + T | T`, `T -> T * F | F`, `F -> num | ( E )`), the parse of `2 + 3`:
+Using the ladder (`E -> E + T | T`, `T -> T * F | F`, `F -> num | ( E )`), the parse of `2 + 3`:
 
 | Stack | Input | Action |
 |-------|-------|--------|
@@ -75,64 +65,17 @@ Using the ladder grammar (`E -> E + T | T`, `T -> T * F | F`, `F -> num | ( E )`
 | `E + T` | `$` | reduce `E -> E + T` |
 | `E` | `$` | **accept** |
 
-Check your reading of the table before moving on:
+The three reductions before the `+` are necessary because the production that will consume the `+` needs an `E` on the stack, not a bare `num`.
 
-In the trace above, the single token `2` is reduced through `F -> num`, `T -> F`, and `E -> T` *before* the `+` is shifted.  What makes those three reductions necessary?
+## Building the Table by Hand
 
-[( )] An LR parser must alternate one shift with one reduce
-[(X)] The production that will eventually consume the `+` is `E -> E + T`, which requires an `E` (not a bare `num`) on the stack to the left of the `+`
-[( )] The token `2` is ambiguous until it has been reduced
-[( )] Reductions shrink the stack so it cannot overflow
+A table is a finite automaton over **items**: a production with a dot showing how much of the right-hand side is already seen.  Augment the grammar with `0. E' -> E`, then apply two rules.
 
-In the second-to-last row, the stack `E + T` with input `$` is reduced using the production `E -> E +` [[T]], after which the stack holds only the start symbol and the parser accepts.
+**Closure.**  If the dot sits before a nonterminal, add every production for it with the dot at the front, until nothing new appears.  From `E' -> . E` this gives seven items, and they are state `I0`.  Standing at the start, the parser is simultaneously about to parse an `E`, a `T`, an `F`, a `num`, and a `(`; it commits to nothing until it sees a token.
 
----
+**GOTO.**  `GOTO(I, X)` advances the dot past `X` in every item with the dot before `X`, then closes.  `GOTO(I0, T)` advances `E -> . T` and `T -> . T * F` into `I2 = { E -> T . , T -> T . * F }`.  This one state decides precedence: it holds a completed item (reduce) and an item expecting `*` (shift), so the lookahead token chooses.
 
-## Worked Example: Building the Table by Hand
-
-The trace above used a table without saying where the table came from.  This section shows where it comes from: an LR parser is a stack plus a *table*, and that table is a finite automaton over **items** that you can build with a pencil.
-
-An **item** is a production with a dot marking how much of the right-hand side we have already seen. `T -> T . * F` means "we are partway through `T -> T * F`; we have the `T`, we expect a `*` next."
-
-First, **augment** the grammar with a new start production so acceptance is a single, unambiguous event:
-
-```
-0.  E' -> E
-1.  E  -> E + T
-2.  E  -> T
-3.  T  -> T * F
-4.  T  -> F
-5.  F  -> num
-6.  F  -> ( E )
-```
-
-### Step 1: closure of the start state
-
-Start from the single item `E' -> . E`.  The **closure** rule says: if the dot sits immediately before a non-terminal, add every production for that non-terminal with the dot at the front.  Repeat until nothing new appears.
-
-| Added because | Item |
-|---|---|
-| we start here | `E' -> . E` |
-| dot before `E` | `E -> . E + T` |
-| dot before `E` | `E -> . T` |
-| dot before `T` | `T -> . T * F` |
-| dot before `T` | `T -> . F` |
-| dot before `F` | `F -> . num` |
-| dot before `F` | `F -> . ( E )` |
-
-That set of seven items **is** state `I0`.  Notice what closure means: standing at the very beginning of the input, the parser is simultaneously "about to parse an E, and a T, and an F, and a num, and a `(`."  It commits to nothing until it sees a token.
-
-### Step 2: GOTO, one transition, worked
-
-`GOTO(I, X)` advances the dot past `X` in every item that has the dot before `X`, then takes the closure.  Take `GOTO(I0, T)`:
-
-- Items in `I0` with the dot before `T`: `E -> . T` and `T -> . T * F`
-- Advance the dot: `E -> T .` and `T -> T . * F`
-- Closure adds nothing (no dot sits before a non-terminal)
-
-So `I2 = { E -> T . , T -> T . * F }`.  **This one state decides precedence.**  It contains a completed item (`E -> T .`, meaning "reduce") *and* an item expecting more input (`T -> T . * F`, meaning "shift the `*`").  Which one fires depends entirely on the lookahead token, which is the shift-reduce decision CTQ 3.2 asks about.
-
-Repeating this for every state and every symbol gives twelve states.  Here are the nine you need for any input without parentheses, so this list and the table in Step 3 leave out the three parenthesis states and the `(` and `)` columns; the [Building an LR Parser from the Grammar Up](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/LRConstruction) tutorial carries the same construction through every state on a smaller grammar:
+Reading every transition gives twelve states; the nine you need without parentheses:
 
 | State | Items |
 |---|---|
@@ -146,11 +89,7 @@ Repeating this for every state and every symbol gives twelve states.  Here are t
 | `I8` | `E -> E + T .` , `T -> T . * F` |
 | `I9` | `T -> T * F .` |
 
-### Step 3: fill in ACTION and GOTO
-
-Now read the table straight off the states.  A dot before a **terminal** means *shift to the target state*.  A **completed** item (dot at the end) means *reduce by that production*, on every token in the FOLLOW set of its left-hand side. `E' -> E .` on `$` means *accept*.
-
-`FOLLOW(E) = { + ) $ }` and `FOLLOW(T) = FOLLOW(F) = { * + ) $ }`.
+Now read the table off the states: a dot before a terminal means *shift*; a completed item means *reduce by that production* on every token in FOLLOW of its left side; `E' -> E .` on `$` means accept.  With `FOLLOW(E) = { + ) $ }` and `FOLLOW(T) = FOLLOW(F) = { * + ) $ }`:
 
 | State | `num` | `*` | `+` | `$` | -> E | -> T | -> F |
 |---|---|---|---|---|---|---|---|
@@ -164,24 +103,11 @@ Now read the table straight off the states.  A dot before a **terminal** means *
 | 8 | | s7 | r1 | r1 | | | |
 | 9 | | r3 | r3 | r3 | | | |
 
-Look at **row 2**: on `*` the parser shifts, on `+` or `$` it reduces `E -> T`.  That single row is where `*` binds tighter than `+`.  Nobody decided it at parse time; it fell out of the item set.  Compare that to recursive descent, where the same precedence lives in the *shape of your function calls*.
+Row 2 is where `*` binds tighter than `+`: on `*` it shifts, on `+` or `$` it reduces `E -> T`.  Nobody decided that at run time; it fell out of the item set.  In recursive descent the same fact lives in the shape of your function calls.  The [LR construction tutorial](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/LRConstruction) carries the same construction through every state on a smaller grammar.
 
-> **Check yourself.**  In row 8 (`E -> E + T .` and `T -> T . * F`), why is there an `s7` under `*` rather than a reduce?  Because `T . * F` is still expecting a `*`; reducing `E -> E + T` first would build `(2+3)*4` instead of `2+(3*4)`.  That is CTQ 3.2's answer, visible in one table cell.
+## From FOLLOW to Lookaheads
 
----
-
-## From FOLLOW to Lookaheads: What LR(1) Changes
-
-The table above reduces on FOLLOW, which is SLR.  The Parser assignment builds **canonical LR(1)**, where each item carries the token that must come next.  Here is the difference on the small grammar from Section 12 of the [LR tutorial](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/LRConstruction):
-
-```text
-0  S' -> S
-1  S  -> X y x
-2  X  -> x X
-3  X  -> y
-```
-
-An LR(1) item such as `[X -> y . , y]` means: I have a complete `X`, and I reduce only if the next token is `y`.  The closure rule changes in one place.  From `[A -> w . B z, a]`, add `[B -> . r, b]` for each token `b` that can start `z`, or `a` if `z` is empty.  In the start state:
+The table above reduces on FOLLOW, which is **SLR**.  Canonical **LR(1)** puts a lookahead in every item: `[A -> w . B z, a]` means "inside `A -> w B z`, having seen `w`; once done, `a` comes next."  Closure adds `[B -> . r, b]` for every `b` in `FIRST(z a)`, or `a` itself when `z` is empty.  On `0 S' -> S`, `1 S -> X y x`, `2 X -> x X`, `3 X -> y`:
 
 ```text
 [S' -> . S, $]
@@ -190,46 +116,23 @@ An LR(1) item such as `[X -> y . , y]` means: I have a complete `X`, and I reduc
 [X  -> . y, y]
 ```
 
-This grammar keeps the same eight states.  Only the reduce rows change:
-
-| State | `x` | `y` | `$` | Without lookaheads |
-|---|---|---|---|---|
-| 4 | | r3 | | r3 in all three columns |
-| 6 | | r2 | | r2 in all three columns |
-| 7 | | | r1 | r1 in all three columns |
-
-Every cell that emptied was a place the parser used to keep going on bad input.  Run both tables on `xyx`, which is not in the language:
+This grammar keeps eight states; only the reduce cells change.  For this small grammar FOLLOW already gives the same cells as the lookaheads, so what we compare against below is **LR(0)** (reduce on every token), not SLR.  The lookaheads matter more in bigger grammars; Model 10 shows where.  Run both tables on `xyx`, which is not in the language:
 
 <!-- run: id=cs374-liascript-parsing2-1 viz=env -->
 ```python
 PROD = {1: ("S", ["X", "y", "x"]), 2: ("X", ["x", "X"]), 3: ("X", ["y"])}
-SHIFTS = {
-    (0, "x"): "s3", (0, "y"): "s4", (1, "$"): "acc", (2, "y"): "s5",
-    (3, "x"): "s3", (3, "y"): "s4", (5, "x"): "s7",
-}
 GOTO = {(0, "S"): 1, (0, "X"): 2, (3, "X"): 6}
 
-# With lookaheads: each reduce appears on one token.
-LR1 = dict(SHIFTS)
-LR1.update({(4, "y"): "r3", (6, "y"): "r2", (7, "$"): "r1"})
-
-# Without lookaheads: each reduce appears on every token.
-LR0 = dict(SHIFTS)
-for state, action in ((4, "r3"), (6, "r2"), (7, "r1")):
-    for tok in "xy$":
-        LR0[(state, tok)] = action
-
-def parse(text, table):
-    tokens = list(text) + ["$"]
-    stack, pos = [0], 0
+def parse(text, action):
+    """Shift-reduce driven by ACTION only; GOTO picks the state after a reduce."""
+    tokens, stack, pos = list(text) + ["$"], [0], 0
     while True:
         state, tok = stack[-1], tokens[pos]
-        act = table.get((state, tok))
-        print(f"{str(stack):<34} next {tok}  {act or 'ERROR'}")
+        act = action.get((state, tok))
         if act is None:
-            return False
+            return f"reject at state {state}, token {tok}"
         if act == "acc":
-            return True
+            return "accept"
         if act[0] == "s":
             stack += [tok, int(act[1:])]
             pos += 1
@@ -238,499 +141,109 @@ def parse(text, table):
             del stack[-2 * len(rhs):]
             stack += [lhs, GOTO[(stack[-1], lhs)]]
 
-print("=== xyyx, with lookaheads ===")
-print(parse("xyyx", LR1))
-print("\n=== xyx, with lookaheads ===")
-print(parse("xyx", LR1))
-print("\n=== xyx, without lookaheads ===")
-print(parse("xyx", LR0))
+# Canonical LR(1): each completed item reduces on its own lookahead.
+LR1 = {
+    (0, "x"): "s3", (0, "y"): "s4", (1, "$"): "acc", (2, "y"): "s5",
+    (3, "x"): "s3", (3, "y"): "s4", (4, "y"): "r3", (5, "x"): "s7",
+    (6, "y"): "r2", (7, "$"): "r1",
+}
+
+# LR(0): a completed item reduces on every token. Here that lets states 4, 6 and 7 reduce on
+# x, y and $, which are the cells that emptied.
+LR0 = dict(LR1)
+LR0.update({(4, "x"): "r3", (4, "$"): "r3", (6, "x"): "r2", (6, "$"): "r2",
+            (7, "x"): "r1", (7, "y"): "r1"})
+
+print("FIRST(X) = FIRST(S) = {x, y};  FOLLOW(X) = {y};  FOLLOW(S) = {$}")
+for text in ["xxyyx", "xyx"]:
+    print(f"{text!r}:  LR(0) says {parse(text, LR0):<39}  LR(1) says {parse(text, LR1)}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-parsing2-1) <!-- code-viz link -->
 
-> **You should see.**  Both tables reject `xyx`.  With lookaheads, the parser stops at the first `x` it cannot use, and without them it makes two more reductions first.
+Every cell that emptied was a place the parser used to keep going on bad input.
 
-On a harder grammar, LR(1) also splits states.  The tutorial's `S -> C C` grammar has ten LR(1) states, because after the first `C` another must come, and after the second only `$` can.
-
----
-
-### LR(1) Parse Table Generator: From Grammar to ACTION/GOTO
-
-This generator builds a **canonical LR(1)** table.  Each item `[A -> alpha . beta, a]` carries a lookahead `a`.  A completed item reduces only in that lookahead's column.  The builder keeps all actions in a conflicting cell and reports the conflict.
-
-```text
-INPUT: grammar G, start symbol S
-OUTPUT: canonical LR(1) item sets C, ACTION, GOTO, conflicts
-
-augment G with fresh start symbol S' and production (0) S' -> S
-number all productions 0..m
-terminals := terminals(G) union {$}
-nonterminals := nonterminals(G) excluding S'
-
-FIRST_SEQUENCE(sequence):
-    result := empty set
-    for each symbol X in sequence:
-        add FIRST(X) except epsilon to result
-        if epsilon is not in FIRST(X): return result
-    add epsilon to result
-    return result
-
-FIRST(t) := {t} for each terminal t
-FIRST(A) := empty set for each nonterminal A, including S'
-repeat:
-    for each production A -> gamma:
-        add FIRST_SEQUENCE(gamma) to FIRST(A)
-until no FIRST set changes
-
-CLOSURE(items):
-    result := set(items)
-    repeat:
-        old_size := size(result)
-        for each [A -> alpha . B beta, a] in snapshot(result):
-            if B is a nonterminal:
-                for each b in FIRST_SEQUENCE(beta followed by a):
-                    for each production (p) B -> gamma:
-                        insert [B -> . gamma, b] labeled p into result
-    until size(result) = old_size
-    return result
-
-GOTO_ITEMS(I, X):
-    moved := { [A -> alpha X . beta, a]
-               for [A -> alpha . X beta, a] in I }
-    return CLOSURE(moved) if moved is nonempty, else empty set
-
-C := [CLOSURE({[S' -> . S, $]})]
-transitions := empty map
-for each unprocessed state I_i in C:
-    for each grammar symbol X except $, in a fixed order:
-        J := GOTO_ITEMS(I_i, X)
-        if J is nonempty:
-            if J is new, append it to C
-            transitions[i, X] := index(J)
-
-ACTION, GOTO := empty tables
-conflicts := empty list
-
-PUT_ACTION(i, terminal, action):
-    cell := ACTION[i, terminal], initially an empty set
-    if action is not in cell:
-        add action to cell
-        if size(cell) > 1: record (i, terminal, copy(cell)) in conflicts
-
-for each state I_i in C:
-    for each terminal t with transitions[i, t] = j:
-        PUT_ACTION(i, t, shift j)
-    for each completed item [A -> alpha ., a] with production number p:
-        if A = S' and a = $:
-            PUT_ACTION(i, $, accept)
-        else if A is not S':
-            PUT_ACTION(i, a, reduce p)
-    for each nonterminal A other than S':
-        if transitions[i, A] = j:
-            GOTO[i, A] := j
-
-report every conflict; do not declare a conflicted table deterministic
-return C, ACTION, GOTO, conflicts
-```
-
-**Driver reminder.** Shift a terminal and its destination state. To reduce `A -> beta`, pop `|beta|` symbols and the same number of states, then push `A` and `GOTO[top_state_after_popping, A]`. The input pointer does not advance during a reduction. Accept only on `[S' -> S ., $]`.
-
-
-## Interactive LR(1): Step Through `x x y y x`
-
-Use **Next step**, **Previous**, and **Restart** to follow every table lookup. The example uses the same Section 12 eight-state grammar as the companion tutorial. Enter any string of `x` and `y` symbols and choose **Load input** to trace valid or invalid strings. The trace is generated by the ACTION/GOTO table, not prewritten for one input.
-
-```text
-(0) S' -> S
-(1) S  -> X y x
-(2) X  -> x X
-(3) X  -> y
-```
-
-| State | x | y | $ | GOTO(S) | GOTO(X) |
-|---|---|---|---|---|---|
-| 0 | s3 | s4 | | 1 | 2 |
-| 1 | | | acc | | |
-| 2 | | s5 | | | |
-| 3 | s3 | s4 | | | 6 |
-| 4 | | r3 | | | |
-| 5 | s7 | | | | |
-| 6 | | r2 | | | |
-| 7 | | | r1 | | |
-
-**How a reduce pops, and how GOTO picks the next state.**  The parser keeps two stacks that move together: a state stack, which starts as `0`, and a symbol stack, which starts empty, so the state stack always has one more entry.  A shift pushes the token onto the symbol stack and the shift's target state onto the state stack, and it consumes the token.  A reduce by `A -> beta` does three things, in this order, and consumes nothing:
-
-1.  Pop `|beta|` entries from *both* stacks, one for each symbol on the production's right side.
-2.  Look at the state now on top of the state stack (the state that was exposed by the pops) and read `GOTO[that state, A]`.
-3.  Push `A` onto the symbol stack and that GOTO state onto the state stack.
-
-The lookahead is not used in step 2.  It already did its work when it chose the reduce.  GOTO is read from the state that was active *before* the parser began reading `beta`, which is why the pops must come first: the state on top before the pops (the one that held the completed item) is not the one GOTO needs.
-
-Here is `x x y y x` on the table above, one move per row:
-
-| Move | Rule | Pop | Exposed state | GOTO | State stack after | Symbol stack after |
-|---|---|---|---|---|---|---|
-| shift `x` | | | | | `0 3` | `x` |
-| shift `x` | | | | | `0 3 3` | `x x` |
-| shift `y` | | | | | `0 3 3 4` | `x x y` |
-| reduce on `y` | (3) `X -> y` | 1 | 3 | `GOTO[3, X] = 6` | `0 3 3 6` | `x x X` |
-| reduce on `y` | (2) `X -> x X` | 2 | 3 | `GOTO[3, X] = 6` | `0 3 6` | `x X` |
-| reduce on `y` | (2) `X -> x X` | 2 | 0 | `GOTO[0, X] = 2` | `0 2` | `X` |
-| shift `y` | | | | | `0 2 5` | `X y` |
-| shift `x` | | | | | `0 2 5 7` | `X y x` |
-| reduce on `$` | (1) `S -> X y x` | 3 | 0 | `GOTO[0, S] = 1` | `0 1` | `S` |
-| accept on `$` | | | | | | |
-
-The two reduces by `X -> x X` show why the exposed state matters: the same rule leads to state 6 the first time and state 2 the second, because the pops expose state 3 and then state 0.
-
-**Two meanings of GOTO.**  While the table is being *built*, `GOTO(I, X)` is an operation on item sets: move the dot past `X` in every item of state `I` and close the result, which gives the state the parser enters on `X`.  While the parser *runs*, `GOTO[s, A]` is a lookup in the table's non-terminal columns, which were filled from those same transitions.  The construction computes the transitions once; the driver only looks them up, and only after a reduce.
-
-> **Read the two stacks together.** On a reduction, first pop the symbols and their states. Only then use the newly exposed state in GOTO. An LR(1) reduce action occupies only its item's lookahead column.  If that cell is empty, reject the input without reducing.
-
-```html
-<section id="cs374-lr1-tracer" style="font-family:system-ui,sans-serif;max-width:760px;margin:auto;border:1px solid #bccbdc;border-radius:12px;padding:16px;color:#17283e;background:#fff">
-  <label for="lr1-input"><strong>Input string</strong> (x and y only)</label>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
-    <input id="lr1-input" value="x x y y x" aria-label="LR(1) input tokens" style="flex:1;min-width:150px;padding:8px;border:1px solid #7b8fa6;border-radius:6px"/>
-    <button id="lr1-load" type="button">Load input</button>
-  </div>
-  <p id="lr1-progress" aria-live="polite" style="font-weight:600"></p>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-    <div style="background:#eef4fb;padding:10px;border-radius:7px"><small>State stack</small><pre id="lr1-states" style="white-space:pre-wrap;font-size:1.05em"></pre></div>
-    <div style="background:#eef4fb;padding:10px;border-radius:7px"><small>Symbol stack</small><pre id="lr1-symbols" style="white-space:pre-wrap;font-size:1.05em"></pre></div>
-  </div>
-  <p><small>Remaining input</small><br/><strong id="lr1-remaining" style="font-family:monospace"></strong></p>
-  <div style="border-top:1px solid #bccbdc;padding-top:10px">
-    <strong id="lr1-action"></strong>
-    <p id="lr1-why" aria-live="polite"></p>
-  </div>
-  <div style="display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap">
-    <button id="lr1-prev" type="button">Previous</button>
-    <button id="lr1-reset" type="button">Restart</button>
-    <button id="lr1-next" type="button">Next step</button>
-  </div>
-</section>
-```
-```javascript
-(function () {
-  "use strict";
-  const root = document.getElementById("cs374-lr1-tracer");
-  if (!root) return;
-  const el = (id) => root.querySelector("#" + id);
-  function buildLR1(grammar, start, symbolOrder) {
-    const nonterminals = new Set(grammar.map(p => p.lhs));
-    let augmented = start + "'";
-    while (nonterminals.has(augmented)) augmented += "'";
-    const productions = [{lhs: augmented, rhs: [start]}].concat(grammar);
-    nonterminals.add(augmented);
-    const terminals = new Set(["$"]);
-    grammar.forEach(p => p.rhs.forEach(x => {
-      if (!nonterminals.has(x)) terminals.add(x);
-    }));
-    const first = new Map();
-    terminals.forEach(t => first.set(t, new Set([t])));
-    nonterminals.forEach(n => first.set(n, new Set()));
-    // null denotes epsilon, including FIRST of an empty sequence.
-    function firstSequence(sequence) {
-      const result = new Set();
-      for (const x of sequence) {
-        for (const t of first.get(x)) if (t !== null) result.add(t);
-        if (!first.get(x).has(null)) return result;
-      }
-      result.add(null);
-      return result;
-    }
-    let changed;
-    do {
-      changed = false;
-      for (const p of productions) {
-        for (const t of firstSequence(p.rhs)) {
-          if (!first.get(p.lhs).has(t)) {
-            first.get(p.lhs).add(t); changed = true;
-          }
-        }
-      }
-    } while (changed);
-    const itemKey = item => JSON.stringify(item);
-    function closure(items) {
-      const result = new Map(items.map(item => [itemKey(item), item]));
-      do {
-        changed = false;
-        for (const [number, dot, lookahead] of Array.from(result.values())) {
-          const p = productions[number], next = p.rhs[dot];
-          if (!nonterminals.has(next)) continue;
-          const following = firstSequence(p.rhs.slice(dot + 1).concat(lookahead));
-          productions.forEach((q, index) => {
-            if (q.lhs !== next) return;
-            for (const token of following) {
-              const item = [index, 0, token], key = itemKey(item);
-              if (!result.has(key)) { result.set(key, item); changed = true; }
-            }
-          });
-        }
-      } while (changed);
-      return Array.from(result.values()).sort((a, b) =>
-        a[0] - b[0] || a[1] - b[1] || a[2].localeCompare(b[2]));
-    }
-    function gotoItems(items, symbol) {
-      return closure(items.filter(([n, dot]) => productions[n].rhs[dot] === symbol)
-        .map(([n, dot, token]) => [n, dot + 1, token]));
-    }
-    const symbols = symbolOrder || Array.from(nonterminals).filter(n => n !== augmented)
-      .concat(Array.from(terminals).filter(t => t !== "$"));
-    const states = [closure([[0, 0, "$"]])];
-    const numbers = new Map([[JSON.stringify(states[0]), 0]]);
-    const transitions = {};
-    for (let i = 0; i < states.length; i++) {
-      for (const symbol of symbols) {
-        const target = gotoItems(states[i], symbol);
-        if (!target.length) continue;
-        const key = JSON.stringify(target);
-        if (!numbers.has(key)) { numbers.set(key, states.length); states.push(target); }
-        transitions[i + "," + symbol] = numbers.get(key);
-      }
-    }
-    const action = {}, go = {}, conflicts = [];
-    function putAction(state, terminal, entry) {
-      const key = state + "," + terminal, cell = action[key] || (action[key] = []);
-      if (cell.includes(entry)) return;
-      cell.push(entry);
-      if (cell.length > 1) conflicts.push({state, terminal, actions: cell.slice()});
-    }
-    states.forEach((items, i) => {
-      for (const t of terminals) {
-        const target = transitions[i + "," + t];
-        if (target !== undefined) putAction(i, t, "s" + target);
-      }
-      for (const [n, dot, token] of items) {
-        if (dot !== productions[n].rhs.length) continue;
-        if (n === 0 && token === "$") putAction(i, "$", "acc");
-        else if (n !== 0) putAction(i, token, "r" + n);
-      }
-      for (const n of nonterminals) {
-        const target = transitions[i + "," + n];
-        if (n !== augmented && target !== undefined) go[i + "," + n] = target;
-      }
-    });
-    return {productions, first, states, action, go, conflicts};
-  }
-  // This symbol order gives the same breadth-first numbering as the deck.
-  const table = buildLR1([
-    {lhs: "S", rhs: ["X", "y", "x"]},
-    {lhs: "X", rhs: ["x", "X"]},
-    {lhs: "X", rhs: ["y"]}
-  ], "S", ["S", "X", "x", "y"]);
-  const {productions, action, go} = table;
-  let trace = [], current = 0;
-  function build(source) {
-    if (!/^[xy\s]*$/.test(source)) throw new Error("Use x and y only, separated by optional spaces.");
-    const tokens = source.replace(/\s+/g, "").split("").filter(Boolean).concat("$");
-    let states = [0], symbols = [], pos = 0;
-    const result = [];
-    for (let counter = 0; counter < 1000; counter++) {
-      const state = states[states.length - 1], lookahead = tokens[pos];
-      const cell = action[String(state) + "," + lookahead] || [];
-      const entry = cell[0];
-      const snap = (title, why, terminal) => result.push({
-        states: states.slice(), symbols: symbols.slice(),
-        remaining: tokens.slice(pos).join(" "), title: title, why: why,
-        terminal: !!terminal
-      });
-      if (cell.length > 1) {
-        snap("Conflict", "ACTION[" + state + ", " + lookahead + "] contains " + cell.join(" / ") + ". Resolve the grammar before parsing.", true);
-        return result;
-      }
-      if (!entry) {
-        snap("Syntax error", "No ACTION[" + state + ", " + lookahead + "] entry. The parser rejects this input.", true);
-        return result;
-      }
-      if (entry === "acc") {
-        snap("Accept", "ACTION[1, $] = accept. The entire string reduced to S.", true);
-        return result;
-      }
-      if (entry[0] === "s") {
-        const target = Number(entry.slice(1));
-        snap("Shift " + lookahead + " → state " + target,
-             "ACTION[" + state + ", " + lookahead + "] = " + entry +
-             ". Push the token and state " + target + "; advance the input.", false);
-        symbols.push(lookahead);
-        states.push(target);
-        pos++;
-      } else {
-        const p = productions[Number(entry.slice(1))], len = p.rhs.length;
-        const popped = len ? symbols.slice(-len).join(" ") : "";
-        const exposed = states[states.length - 1 - len];
-        const target = go[String(exposed) + "," + p.lhs];
-        if (target === undefined) throw new Error("Missing GOTO[" + exposed + ", " + p.lhs + "]");
-        snap("Reduce " + entry + ": " + p.lhs + " → " + p.rhs.join(" "),
-             "ACTION[" + state + ", " + lookahead + "] = " + entry +
-             ". Pop " + len + " symbol(s) (" + popped + ") and " + len +
-             " state(s); exposed state " + exposed + ". GOTO[" + exposed +
-             ", " + p.lhs + "] = " + target + ". The input does not advance.", false);
-        symbols.splice(symbols.length - len, len);
-        states.splice(states.length - len, len);
-        symbols.push(p.lhs);
-        states.push(target);
-      }
-    }
-    throw new Error("Step limit reached");
-  }
-  function render() {
-    const step = trace[current];
-    el("lr1-progress").textContent = "Step " + (current + 1) + " of " + trace.length;
-    el("lr1-states").textContent = step.states.join(" ");
-    el("lr1-symbols").textContent = step.symbols.join(" ") || "∅";
-    el("lr1-remaining").textContent = step.remaining || "(empty)";
-    el("lr1-action").textContent = step.title;
-    el("lr1-why").textContent = step.why;
-    el("lr1-prev").disabled = current === 0;
-    el("lr1-next").disabled = current === trace.length - 1;
-  }
-  el("lr1-next").addEventListener("click", function () {
-    current = Math.min(current + 1, trace.length - 1); render();
-  });
-  el("lr1-prev").addEventListener("click", function () {
-    current = Math.max(0, current - 1); render();
-  });
-  el("lr1-reset").addEventListener("click", function () {
-    current = 0; render();
-  });
-  el("lr1-load").addEventListener("click", function () {
-    try {
-      trace = build(el("lr1-input").value); current = 0; render();
-    } catch (e) {
-      console.error("LR(1) tracer load:", e);
-      el("lr1-progress").textContent = "Input error: " + e.message;
-    }
-  });
-  trace = build(el("lr1-input").value);
-  render();
-}());
-```
-@WebDev.HTML_JS
-
-**Try:** After tracing `x x y y x`, load `x y x`. The LR(1) table rejects it in state 4 on lookahead `x`, before any reduction, because ACTION[4, x] is empty.  In LR(0), state 4 could reduce on `x` and reject later.  Explain why the item's lookahead prevents that reduction.
-
-
----
-
-## Model 3: Drive the Machine
-
-The example above walked through `2 + 3` step by step.  Now your team will execute the same algorithm on a slightly more complex input and confront a key decision: when two tokens compete for precedence, the lookahead token is what breaks the tie.  The table already encodes that decision; your job here is to discover *why* the lookahead is necessary by watching what goes wrong without it.
-
-### Critical Thinking Questions
+### Model 3: Drive the Machine
 
 **CTQ 3.1** Execute the shift-reduce parse of `2 * 3 + 4` as a team, producing the full stack-input-action table.  The Recorder keeps the official copy; expect 12 to 14 rows.
 
-**CTQ 3.2** At the configuration stack `E + T`, input `* 4 $` (during a parse of `2 + 3 * 4`), the parser must NOT reduce `E -> E + T` yet.  Explain what would go wrong with precedence if it did, and what the parser does instead.  (The table encodes this choice; you just discovered why the table needs the lookahead token.)
+**CTQ 3.2** At stack `E + T` with input `* 4 $` during a parse of `2 + 3 * 4`, the parser must NOT reduce `E -> E + T` yet.  Explain what would go wrong with precedence if it did, and what it does instead.
 
-**CTQ 3.3** Identify, in your CTQ 3.1 table, the exact row where the tree for `2 * 3` finished forming.  Bottom-up means the subtree existed before its parent; point to the evidence.
+**CTQ 3.3** In your CTQ 3.1 table, identify the exact row where the subtree for `2 * 3` finished forming.  Bottom-up means the subtree existed before its parent; point to the evidence.
 
-**CTQ 3.4** Recursive descent could not run `E -> E + T`; the LR machine prefers it.  In one sentence each, say where the "memory of the left context" lives in each technique (the call stack versus the explicit stack).  Then say where Model 2's binding-power loop keeps it.
+**CTQ 3.4** Recursive descent could not run `E -> E + T`; the LR machine prefers it.  One sentence each: where the memory of the left context lives in each technique.  Then say where Model 2's binding-power loop keeps it.
 
-> **Watch out!**  LR parsers read left-to-right but reduce from the right end of the stack; this confuses students about which "direction" they should be thinking.  A reduction always fires on the *top* of the stack (the rightmost symbols currently seen), not on the leftmost.  "LR" means Left-to-right scan, Rightmost derivation in reverse: the tree you are building is a rightmost derivation discovered backwards, bottom-up.
-
-### Run the Machine
-
-The table above is data.  Below it is wired to a driver of about twenty lines, so you can check the parse you just did by hand against what the algorithm actually does, and watch the precedence decision from row 2 happen in real time.
+A reduction always fires on the *top* of the stack, not the leftmost symbols.  "LR" means Left-to-right scan, Rightmost derivation in reverse.
 
 <!-- run: id=cs374-liascript-parsing2-2 viz=env -->
 ```python
 # The ACTION/GOTO table transcribed EXACTLY from the table above.
-#   ("s", n) = shift and go to state n
-#   ("r", n) = reduce by production n
-#   ("acc",) = accept
-PRODUCTIONS = {                   # number: (lhs, length of rhs)
-    1: ("E", 3),                  # E -> E + T
-    2: ("E", 1),                  # E -> T
-    3: ("T", 3),                  # T -> T * F
-    4: ("T", 1),                  # T -> F
-    5: ("F", 1),                  # F -> num
-}
+PRODUCTIONS = {1: ("E", 3), 2: ("E", 1), 3: ("T", 3), 4: ("T", 1), 5: ("F", 1)}
 RHS_TEXT = {1: "E + T", 2: "T", 3: "T * F", 4: "F", 5: "num"}
-
 ACTION = {
     (0, "num"): ("s", 4),
-    (1, "+"):   ("s", 6),   (1, "$"): ("acc",),
-    (2, "*"):   ("s", 7),   (2, "+"): ("r", 2),  (2, "$"): ("r", 2),
-    (3, "*"):   ("r", 4),   (3, "+"): ("r", 4),  (3, "$"): ("r", 4),
-    (4, "*"):   ("r", 5),   (4, "+"): ("r", 5),  (4, "$"): ("r", 5),
+    (1, "+"): ("s", 6),   (1, "$"): ("acc",),
+    (2, "*"): ("s", 7),   (2, "+"): ("r", 2),  (2, "$"): ("r", 2),
+    (3, "*"): ("r", 4),   (3, "+"): ("r", 4),  (3, "$"): ("r", 4),
+    (4, "*"): ("r", 5),   (4, "+"): ("r", 5),  (4, "$"): ("r", 5),
     (6, "num"): ("s", 4),
     (7, "num"): ("s", 4),
-    (8, "*"):   ("s", 7),   (8, "+"): ("r", 1),  (8, "$"): ("r", 1),
-    (9, "*"):   ("r", 3),   (9, "+"): ("r", 3),  (9, "$"): ("r", 3),
+    (8, "*"): ("s", 7),   (8, "+"): ("r", 1),  (8, "$"): ("r", 1),
+    (9, "*"): ("r", 3),   (9, "+"): ("r", 3),  (9, "$"): ("r", 3),
 }
-GOTO = {
-    (0, "E"): 1, (0, "T"): 2, (0, "F"): 3,
-    (6, "T"): 8, (6, "F"): 3,
-    (7, "F"): 9,
-}
+GOTO = {(0, "E"): 1, (0, "T"): 2, (0, "F"): 3, (6, "T"): 8, (6, "F"): 3, (7, "F"): 9}
 
-def parse(tokens, trace=True):
-    tokens = list(tokens) + ["$"]
-    states  = [0]          # the state stack
-    symbols = []           # the symbol stack, for display
-    pos = 0
-    step = 0
-    if trace:
-        print(f"  {'step':>4}  {'stack':<20} {'input':<14} action")
-    while True:
-        step += 1
-        state = states[-1]
-        tok   = tokens[pos]
-        entry = ACTION.get((state, tok))
-        stack_str = " ".join(symbols) or "-"
-        input_str = " ".join(tokens[pos:])
-        if entry is None:
-            if trace:
-                print(f"  {step:>4}  {stack_str:<20} {input_str:<14} ERROR: no action for "
-                      f"state {state} on {tok!r}")
-            return None
-        if entry[0] == "acc":
-            if trace:
-                print(f"  {step:>4}  {stack_str:<20} {input_str:<14} accept")
-            return symbols[-1]
-        if entry[0] == "s":
-            if trace:
-                print(f"  {step:>4}  {stack_str:<20} {input_str:<14} shift -> s{entry[1]}")
-            symbols.append(tok); states.append(entry[1]); pos += 1
+def parse(text, verbose=True):
+    # the table's terminal is "num"; a run of digits is one token
+    raw = text.replace(" ", "")
+    tokens, i = [], 0
+    while i < len(raw):
+        if raw[i].isdigit():
+            j = i
+            while j < len(raw) and raw[j].isdigit():
+                j += 1
+            tokens.append("num"); i = j
         else:
-            n = entry[1]
-            lhs, length = PRODUCTIONS[n]
-            del states[-length:]
-            del symbols[-length:]
-            symbols.append(lhs)
-            states.append(GOTO[(states[-1], lhs)])
-            if trace:
-                print(f"  {step:>4}  {stack_str:<20} {input_str:<14} "
-                      f"reduce r{n}: {lhs} -> {RHS_TEXT[n]}")
+            tokens.append(raw[i]); i += 1
+    tokens.append("$")
+    stack, pos = [0], 0
+    rows = []
+    while True:
+        state, tok = stack[-1], tokens[pos]
+        act = ACTION.get((state, tok))
+        rows.append((" ".join(str(s) for s in stack), " ".join(tokens[pos:]), act))
+        if act is None:
+            if verbose:
+                for n, (st, inp, a) in enumerate(rows, 1):
+                    print(f"{n:2d}.  stack {st:<18} input {inp:<14} {a or 'ERROR'}")
+            return False
+        if act == ("acc",):
+            if verbose:
+                for n, (st, inp, a) in enumerate(rows, 1):
+                    print(f"{n:2d}.  stack {st:<18} input {inp:<14} {a}")
+                print("accepted")
+            return True
+        if act[0] == "s":
+            stack += [tok, int(act[1])]
+            pos += 1
+        else:
+            lhs, rhs = PRODUCTIONS[int(act[1])]
+            del stack[-2 * rhs:]
+            stack += [lhs, GOTO[(stack[-1], lhs)]]
 
-print("=== 2 + 3, the parse worked by hand above ===")
-parse(["num", "+", "num"])
-
-print("\n=== 2 * 3 + 4, CTQ 3.1's parse ===")
-parse(["num", "*", "num", "+", "num"])
-
-print("\n=== 2 + 3 * 4: watch state 8 refuse to reduce on '*' ===")
-parse(["num", "+", "num", "*", "num"])
-
-print("\n=== And an input the table rejects ===")
-parse(["num", "+", "+"])
+print("=== 2 * 3 + 4, CTQ 3.1 ===")
+parse("2 * 3 + 4")
+print("\n=== 2 + 3 * 4, where the shift in row 8 matters ===")
+parse("2 + 3 * 4")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-parsing2-2) <!-- code-viz link -->
 
-### Reading the Code
+Look for the step where the stack is `E + T` and the input begins with `*`: the table says `s7`, not reduce.  That is CTQ 3.2's answer as a line of output.
 
-- `ACTION` and `GOTO` are the two tables from the worked example, transcribed with no interpretation added.  The driver never looks at the grammar; it only looks these up.  That is what "table-driven" means, and it is why a generator like yacc can emit these tables and reuse one driver for every language.
-- The whole algorithm is four cases: shift, reduce, accept, error.  There is no recursion and no per-nonterminal function, which is the structural opposite of recursive descent.
-- The reduce case pops `length` entries from *both* stacks and then consults `GOTO` with the state now on top.  Popping the right number of symbols is the only bookkeeping in the entire parser.
-- In the third parse, look for the step where the stack is `E + T` and the input begins with `*`.  The table says `s7`, not reduce, which is precedence happening: reducing there would have built `(2+3)*4`.  That is CTQ 3.2's answer as a line of output.
-- The last parse ends in `ERROR: no action for state ... on '+'`.  A table-driven parser detects an error the instant it reaches an empty cell, which is one of LR's real advantages: errors are found at the earliest possible token.
+### Try It Yourself: Break the Table
 
-### Try It Yourself
-
-Use the driver to find where the tree is built, and then break the table on purpose.
+Run the same driver on two reduction sequences, then edit one cell and see what changes.
 
 <!-- run: id=cs374-liascript-parsing2-3 viz=env -->
 ```python
@@ -790,1156 +303,38 @@ for src in [["num","+","num","*","num"], ["num","*","num","+","num"]]:
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-parsing2-3) <!-- code-viz link -->
 
-Expected output: the two reduction sequences, each ending in `E + T -> E`.  For TODO 2, changing that single cell makes the parser reduce `2 + 3` to `E` before it has seen `* 4`, which is the first step toward the tree for `(2 + 3) * 4`, the same wrong grouping the ambiguous grammar produced back in *Derivations, Parse Trees, Ambiguity, and Precedence*.  This grammar has no way to finish that tree, though: the parser lands in state 1 with `*` next, finds an empty cell, and reports `ERROR at '*'`.
-
 ---
 
 # Part II: Conflicts and Choices
 
-A parsing table cell with two entries is a conflict: the grammar gave the parser two equally valid moves at the same point, and it cannot choose without additional information.  Conflicts are not crashes; they are diagnostic messages telling you that the grammar (or the language) is ambiguous or requires more lookahead than the parser class provides.
+A table cell with two entries is a **conflict**: the grammar offered two equally valid moves at the same point.  Conflicts are diagnostics, not crashes.  A **shift-reduce** conflict means extend the phrase or close it (the dangling else); a **reduce-reduce** conflict means two completed productions match the same stack top.
 
-## 5.  When the Table Cannot Decide
+A generator reports a shift-reduce conflict on a grammar at `else`.  The most informative response is to recognize the dangling-else ambiguity and either restructure the grammar or accept the tool's default of shifting, documenting the choice.  Any cell with more than one entry means the grammar is outside the class the table was built for.  Diagnose why, never pick an entry at random.
 
-A grammar produces a conflict when some table cell needs two actions.  A **shift-reduce conflict** arises when the parser could either extend the current phrase or close it (the dangling else is the canonical case: shift the `else` or reduce the bare `if`); a **reduce-reduce conflict** arises when two completed productions match the same stack top.  Conflicts are the LR world's version of the descent world's non-LL(1) alternations: a sign the grammar (or the language) is ambiguous or needs more lookahead.  Tools resolve some conflicts with declared precedence; the rest demand grammar surgery, the same surgery skills you built in the ambiguity module.
+## Two Small Grammars
 
-A parser generator reports a shift-reduce conflict on the team's grammar at the token `else`.  The most informative first response is:
+**Shift-reduce.**  `E -> E + E | E * E | id` parses `id + id * id` two ways: reducing gives `(id + id) * id`, shifting gives `id + (id * id)`.  The fix gives each precedence level its own nonterminal (`E -> E + T | T`, `T -> T * F | F`, `F -> id`), so only one tree exists.
 
-[( )] Increase the parser's stack size
-[( )] Switch to recursive descent, which has no tables
-[(X)] Recognize the dangling else ambiguity and either restructure the grammar or accept the tool's default of shifting, documenting the choice
-[( )] Delete the else construct
+**Reduce-reduce.**  `S -> A B | C D` with `A, B, C, D` each deriving `id` cannot tell whether the first `id` closed an `A` or a `C`.  Make the next token decide: `A -> id_a`, `C -> id_c`, `B -> id_b`, `D -> id_d`.
 
-> **Watch out!**  A conflict in the parsing table (whether LL(1) or LR) means the grammar is not in the class the table was built for.  For LL(1) tables specifically, any cell with more than one entry means the grammar is not LL(1) and the table-driven parser is undefined for that grammar.  The right response is always to diagnose *why* the conflict arose (ambiguity? left recursion? missing factoring?) rather than picking an entry arbitrarily.
-
-> **Going deeper:** why more lookahead extends LL but never LR, and the containments among the grammar classes, are the subject of the extension *What More Lookahead Buys, and What It Does Not* at the end of this page.
-
-### Two Small Grammars, Two Conflicts
-
-Each kind of conflict shows up in a grammar small enough to hold in your head.
-
-**Shift-reduce.**  Take `E -> E + E | E * E | id`, and parse `id + id * id`.  After `id + id`, the stack holds `E + E` and the next token is `*`.  The parser can reduce, which treats the addition as done and gives `(id + id) * id`, or it can shift, which gives `id + (id * id)`.  The grammar allows both trees, so it never says which one it means.  The fix is to give each precedence level its own nonterminal, so that only one tree exists:
+The conflicting items, in the form the generator records them:
 
 ```text
-E -> E + T | T
-T -> T * F | F
-F -> id
+shift/reduce, after E + E on '+':
+    [E -> E + E ., +]   (reduce)
+    [E -> E . + E, +]   (shift)
+
+reduce/reduce, after id on '$':
+    [A -> id ., $]
+    [B -> id ., $]
 ```
 
-Now a `*` can only appear inside a `T`, and the parser has one move at every step.
+The first is an associativity choice; the second needs a grammar change.  The [LR tutorial](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/LRConstruction) runs both through Bison.
 
-**Reduce-reduce.**  Take `S -> A B | C D`, with `A`, `B`, `C`, and `D` each deriving `id`, and parse `id id`.  After the first `id`, the parser has finished a phrase, but it cannot tell whether that phrase is an `A` or a `C`, because both are followed by something that starts with `id`.  Both reductions are complete and neither is wrong.  The fix is to change the language so that the next token decides, here with four different tokens:
-
-```text
-S -> A B | C D
-A -> id_a
-C -> id_c
-B -> id_b
-D -> id_d
-```
-
-The [LR construction tutorial](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/LRConstruction) runs both grammars through Bison, so you can read the reports it prints.
 
 ---
 
-### Conflict Diagnosis at the Item-Set Level (LR(1))
-
-When two candidate actions target the same ACTION cell, the **LR(1) table generator records both** rather than silently choosing one. These two small examples show the conflicting dotted items and their lookaheads.
-
-**Shift/reduce conflict.**
-
-```text
-S' -> S
-S  -> E
-E  -> E + E
-E  -> id
-
-Reachable state after E + E:
-    [E -> E + E ., +]   (reduce by E -> E + E on '+')
-    [E -> E . + E, +]   (shift on '+')
-
-Input: id + id + id
-Reduce first: (id + id) + id
-Shift first:  id + (id + id)
-```
-
-The same state proposes both a shift and a reduce on `+`. Associativity can resolve this ambiguity, or the grammar can be rewritten.
-
-**Reduce/reduce conflict.**
-
-```text
-S' -> S
-S  -> A | B
-A  -> id
-B  -> id
-
-Reachable state after id:
-    [A -> id ., $]    (reduce by A -> id on '$')
-    [B -> id ., $]    (reduce by B -> id on '$')
-
-On '$', both reductions are available.
-```
-
-The two derivations recognize the same input `id`. Both completed LR(1) items carry `$`, so canonical LR(1) still records a reduce/reduce conflict in that column. Merge the redundant nonterminals or add distinguishing syntax.
-
-**CTQ.** Identify the conflicting completed and incomplete items in the first example, and the two completed items in the second. Which problem is an associativity choice, and which requires a change in grammar design?
-
----
-## Model 4: Technology Selection
-
-Now that you have seen how the machinery works, the practical question is whether to build it yourself or let a generator do it.  This is not a trivial decision: the choice affects error messages, grammar expressiveness, and how much work it takes to change the language later.  Production compilers have landed on both sides of this debate.
-
-Your project must choose its parsing technology; most teams hand-write recursive descent, and you should know what you are declining.
-
-Your project grammar contains the left-recursive list rule `args -> args "," expr | expr`.  Which statement about the two technologies is correct?
-
-[( )] Both require rewriting the rule before they can parse it
-[(X)] A generated LR parser handles the rule as written; a hand-written recursive descent parser requires rewriting it as `args -> expr { "," expr }`
-[( )] Recursive descent handles it as written; LR requires the rewrite
-[( )] Neither technology can parse comma-separated lists
-
-### Critical Thinking Questions
-
-**CTQ 4.1** Compare hand-written descent versus a generated LR parser on four axes: error message quality you control, grammar restrictions (left recursion, factoring), effort to change the grammar mid-project, and what you learn by writing it.  Fill the matrix as a team.
-
-**CTQ 4.2** Python's own parser moved in 2020 from pgen, the LL(1) parser generator it had used for decades, to a new PEG-based generator; major C compilers use hand-written descent for error-message control.  What do these production choices suggest about the matrix you just filled?
-
-**CTQ 4.3** Write your team's one-paragraph technology decision for the project, citing two cells of your matrix.  File it with your design documents.
-
----
-
-# Part III: From the Table to Flex and Bison
-
-You built that table by hand because a table is simple enough to understand.  Nobody builds one by hand for a real language, because Bison builds it from the grammar.  Flex does the same for tokens.  Here is the smallest useful example: `+` and `*` over numbers.
-
-```
-%{
-#include <stdio.h>
-#include <ctype.h>
-int yylex(void);
-void yyerror(const char *s) { fprintf(stderr, "error: %s\n", s); }
-%}
-%token NUM
-%left '+'
-%left '*'
-%%
-input: /* nothing */ | input expr '\n' { printf("%d\n", $2); } ;
-expr:  expr '+' expr  { $$ = $1 + $3; }
-     | expr '*' expr  { $$ = $1 * $3; }
-     | NUM            { $$ = $1; }
-     ;
-%%
-int yylex(void) {
-    int c = getchar();
-    while (c == ' ') c = getchar();
-    if (isdigit(c)) { ungetc(c, stdin); scanf("%d", &yylval); return NUM; }
-    return c == EOF ? 0 : c;
-}
-int main(void) { return yyparse(); }
-```
-
-Read it from the top.  The `%left` lines settle precedence, so this grammar can stay short and ambiguous on purpose: the later line binds tighter.  Each rule's action runs at the moment the parser reduces by that rule, and `$1` and `$3` are the values already sitting on the stack.  That is why no tree is needed here: the value is computed bottom-up, reduction by reduction.
-
-Save it as `tiny.y`, and build and run it:
-
-```bash
-bison -d -v tiny.y
-gcc tiny.tab.c -o tiny
-printf '2 + 3 * 4\n' | ./tiny
-```
-
-> **You should see.** `14`.  Then open `tiny.output`, which Bison wrote because of `-v`.  It lists every state and its actions, the same ACTION table you drove by hand in Model 3.
-
-Try the second input too: `printf '2 + 3 * 4\n2*3+4\n' | ./tiny` prints `14` and then `10`.
-
-### The Same Grammar, with the Lexer Broken Out
-
-The `yylex` at the bottom of `tiny.y` is a lexer written by hand: it skips spaces, reads a number with `scanf` and returns `NUM`, and returns any other character as its own token code.  Bison's `yyparse` calls `yylex` every time it needs the next token, one token per call, so there is never a list of tokens.  Flex can write that `yylex` for us.  Move it into a Flex file, [`tiny.l`](https://www.billmongan.com/Ursinus-CS374-Fall2026/files/examples/tiny/two-file/tiny.l):
-
-```
-%{
-/* tiny.l - the scanner for tiny.y, written in flex instead of by hand */
-#include <stdio.h>
-#include <stdlib.h>
-#include "tiny.tab.h"
-%}
-%option noyywrap noinput nounput
-%%
-[0-9]+     { yylval = atoi(yytext); return NUM; }
-[+*\n]     { return yytext[0]; }
-[ \t]+     { /* skip blanks */ }
-.          { fprintf(stderr, "unexpected character: %s\n", yytext); }
-%%
-```
-
-The grammar file keeps everything down to the second `%%` and loses its hand-written `yylex` (and the `#include <ctype.h>` that only `yylex` needed).  The complete [two-file `tiny.y`](https://www.billmongan.com/Ursinus-CS374-Fall2026/files/examples/tiny/two-file/tiny.y) is:
-
-```
-%{
-/* tiny.y - the same grammar as the course's tiny.y, with yylex now coming from tiny.l */
-#include <stdio.h>
-int yylex(void);
-void yyerror(const char *s) { fprintf(stderr, "error: %s\n", s); }
-%}
-%token NUM
-%left '+'
-%left '*'
-%%
-input: /* nothing */ | input expr '\n' { printf("%d\n", $2); } ;
-expr:  expr '+' expr  { $$ = $1 + $3; }
-     | expr '*' expr  { $$ = $1 * $3; }
-     | NUM            { $$ = $1; }
-     ;
-%%
-int main(void) { return yyparse(); }
-```
-
-Run Bison first, because `tiny.l` includes the header that `bison -d` writes:
-
-```bash
-bison -d -v tiny.y
-flex tiny.l
-gcc -o tiny tiny.tab.c lex.yy.c
-printf '2 + 3 * 4\n2*3+4\n' | ./tiny
-```
-
-> **You should see** `14` and then `10`, the same as the one-file version, with no warnings from any of the three build commands.
-
-These lines of the generated `tiny.tab.h` join the two files.  Named tokens are numbered from 258 up, so they never collide with a single character's code, and the token's value travels in the global `yylval`:
-
-```c
-    YYEOF = 0,                     /* "end of file"  */
-    NUM = 258                      /* NUM  */
-extern YYSTYPE yylval;
-```
-
-The rule `[0-9]+ { yylval = atoi(yytext); return NUM; }` carries the handoff: the value goes in `yylval`, and the token code is the return value.  That value is the `$1` in `expr: NUM { $$ = $1; }`.
-
-### Taking Out `%left`
-
-**Take the `%left` lines out** and run Bison again.  It reports shift/reduce conflicts, the same undecidable table cells from Part II, and it resolves each by shifting.  Run `2 * 3 + 4` both ways and compare: with the `%left` lines it prints `10`, and without them it prints `14`, because shifting makes the `+` bind tighter there.
-
-In the two-file version, delete exactly these two lines from `tiny.y` (this is `diff` of the original against the edited copy), leave `tiny.l` alone, and rebuild with the same commands:
-
-```text
-8,9d7
-< %left '+'
-< %left '*'
-```
-
-Bison warns but still builds the parser, and the second answer changes:
-
-```text
-tiny.y: warning: 4 shift/reduce conflicts [-Wconflicts-sr]
-tiny.y: note: rerun with option '-Wcounterexamples' to generate conflict counterexamples
-14
-14
-```
-
-On `2*3+4`, the stack holds `expr(2) * expr(3)` when the `+` arrives, and the parser shifts the `+` instead of reducing.  At the newline, `3 + 4` reduces to `7`, and then `2 * 7` gives `14`: the parser computed `2*(3+4)`.  The first `14` is right only by luck, because shifting is what `*` needed there.  `grep -n conflict tiny.output` points to the two states with conflicts:
-
-```text
-1:State 8 conflicts: 2 shift/reduce
-2:State 9 conflicts: 2 shift/reduce
-```
-
-> **You should see,** with the `%left` lines gone, `4 shift/reduce conflicts`, and this state in `tiny.output`.  The bracketed lines are the moves Bison threw away, so this is one table cell with two entries:
-
-```text
-State 8
-
-    3 expr: expr . '+' expr
-    3     | expr '+' expr .
-    4     | expr . '*' expr
-
-    '+'  shift, and go to state 6
-    '*'  shift, and go to state 7
-
-    '+'       [reduce using rule 3 (expr)]
-    '*'       [reduce using rule 3 (expr)]
-    $default  reduce using rule 3 (expr)
-```
-
-Read State 8 one line at a time:
-
-| Line | What it says |
-|---|---|
-| `State 8` | The state the parser is in after it has seen `expr + expr`. |
-| `3 expr: expr . '+' expr` | The dot is after the first `expr`: if a `+` comes next, this could start a longer sum, so this item wants to shift `+`. |
-| `3     \| expr '+' expr .` | The dot is at the far right: a complete handle, so this item wants to reduce by rule 3. |
-| `4     \| expr . '*' expr` | The second `expr` might be the left side of a product, so this item wants to shift `*`. |
-| `'+'  shift, and go to state 6` and `'*'  shift, and go to state 7` | The moves Bison kept: shift on both tokens. |
-| `'+'       [reduce using rule 3 (expr)]` and the `'*'` line below it | In brackets, the reductions Bison threw away.  Two legal moves on one token in one state is the conflict, and this state has two of them. |
-| `$default  reduce using rule 3 (expr)` | Any other token (here, the newline): reduce. |
-
-State 9 is the same situation after `expr * expr`, with rule 4, and accounts for the other two conflicts.  Its `'+'` row is why `2*3+4` printed `14`.  For contrast, here is State 8 with the `%left` lines put back (Bison numbers the successor states a little differently, so `*` now goes to state 6):
-
-```text
-State 8
-
-    3 expr: expr . '+' expr
-    3     | expr '+' expr .
-    4     | expr . '*' expr
-
-    '*'  shift, and go to state 6
-
-    $default  reduce using rule 3 (expr)
-```
-
-There is one shift, on `*`, and every other token reduces.  There are no brackets, so there is no conflict.
-
-> **CTQ 5.1** In `tiny.output`, find a state that has both `shift` and `reduce` on the same token when the `%left` lines are gone.  Which grammar rule is it deciding about?
-
-> **CTQ 5.2** Where does the fact "`*` binds tighter than `+`" live in this file?  Where did it live in the ladder from Part 1?
-
-> **CTQ 5.5** `tiny.l` returns `yytext[0]` for `+`, `*`, and the newline, and `tiny.y` never declares those three with `%token`.  How does the parser still know which token it received?  What would go wrong if `tiny.l` skipped the newline the way it skips blanks?
-
-> **CTQ 5.6** Without the `%left` lines, `2 + 3 * 4` still printed `14`, the right answer.  Why did Bison's shift default happen to work for that input but not for `2*3+4`?  What does that tell you about testing a grammar that has conflict warnings?
-
-The [Flex and Bison tutorial](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/FlexAndBison) adds Flex, and the Parser assignment has you write a layered grammar like the ladder, so that you can see both ways of getting precedence.
-
----
-
-# Part IV: Canonical LR(1), Built in Full
-
-Part I built an SLR table: every reduce went on every token in FOLLOW.  The Parser assignment builds **canonical LR(1)** tables, where each item carries its own lookahead, and it grades the construction itself: FIRST by fixed point, closure with lookaheads, GOTO, the states in a fixed order, and a table with no conflicts.  This part works that construction from start to finish on the four-production grammar from *From FOLLOW to Lookaheads*, writes each algorithm as pseudocode, and then looks at the LALR tables that Bison actually builds.
-
-```text
-0  S' -> S
-1  S  -> X y x
-2  X  -> x X
-3  X  -> y
-```
-
-## Model 8: The Construction, Worked in Full
-
-### Step 1: FIRST, by fixed point
-
-`FIRST(A)` is the set of tokens that can begin something derived from `A`.  No production here is empty, so only the first symbol of each right-hand side matters.  Start every set empty and sweep the productions in order, adding the first symbol (if it is a token) or the FIRST set of that symbol (if it is a non-terminal), until a whole sweep changes nothing.
-
-| Sweep | `S' -> S` | `S -> X y x` | `X -> x X` | `X -> y` | Changed? |
-|---|---|---|---|---|---|
-| 1 | FIRST(S) is empty, so nothing | FIRST(X) is empty, so nothing | add `x` to FIRST(X) | add `y` to FIRST(X) | yes |
-| 2 | FIRST(S) is still empty | add FIRST(X) = `{x, y}` to FIRST(S) | nothing new | nothing new | yes |
-| 3 | add FIRST(S) = `{x, y}` to FIRST(S') | nothing new | nothing new | nothing new | yes |
-| 4 | nothing new | nothing new | nothing new | nothing new | no: stop |
-
-So `FIRST(X) = FIRST(S) = FIRST(S') = {x, y}`.  Information flowed backwards one production per sweep, which is why one sweep is never enough in general.
-
-### Step 2: the closure of the start state, with lookaheads
-
-An LR(1) item `[A -> w . B z, a]` says: "I am inside `A -> w B z`, I have seen `w`, and once the whole production is done, `a` comes next."  The closure rule adds, for every production `B -> r`, the item `[B -> . r, b]` for each token `b` in `FIRST(z a)`: whatever can start `z`, or `a` itself when `z` is empty.
-
-| Added because | Item |
-|---|---|
-| we start here | `[S' -> . S, $]` |
-| dot before `S`; nothing follows `S`, so the lookahead stays `$` | `[S -> . X y x, $]` |
-| dot before `X`; `y x` follows, and `FIRST(y x) = {y}` | `[X -> . x X, y]` |
-| the same, for the other `X` production | `[X -> . y, y]` |
-
-No item has its dot before a non-terminal that has not been closed, so state `I0` is these four items.  Notice that the `X` items get lookahead `y`, not `$`: an `X` at the start of the input is always followed by the `y` of `S -> X y x`.
-
-### Step 3: every GOTO
-
-`GOTO(I, s)` moves the dot past `s` in every item of `I` that has the dot before `s`, keeps each lookahead, drops every other item, and closes the result.  Try the symbols in the order `S, X, x, y`, and number each new state the first time it appears, exploring the states in the order they were numbered.
-
-| From | On | Items after moving the dot | Added by closure | Result |
-|---|---|---|---|---|
-| `I0` | `S` | `[S' -> S ., $]` | nothing | new state `I1` |
-| `I0` | `X` | `[S -> X . y x, $]` | nothing (the dot is before a token) | new state `I2` |
-| `I0` | `x` | `[X -> x . X, y]` | `[X -> . x X, y]`, `[X -> . y, y]` (nothing follows `X`, so the lookahead `y` is kept) | new state `I3` |
-| `I0` | `y` | `[X -> y ., y]` | nothing | new state `I4` |
-| `I1` | any | no item can move | | no edge |
-| `I2` | `y` | `[S -> X y . x, $]` | nothing | new state `I5` |
-| `I3` | `X` | `[X -> x X ., y]` | nothing | new state `I6` |
-| `I3` | `x` | `[X -> x . X, y]` | the same two items as before | the same set as `I3`, so the edge loops back to `I3` |
-| `I3` | `y` | `[X -> y ., y]` | nothing | the same set as `I4` |
-| `I4` | any | no item can move | | no edge |
-| `I5` | `x` | `[S -> X y x ., $]` | nothing | new state `I7` |
-| `I6`, `I7` | any | no item can move | | no edge |
-
-Eight states and nine edges.  The whole collection:
-
-| State | Items |
-|---|---|
-| `I0` | `[S' -> . S, $]`  `[S -> . X y x, $]`  `[X -> . x X, y]`  `[X -> . y, y]` |
-| `I1` | `[S' -> S ., $]` |
-| `I2` | `[S -> X . y x, $]` |
-| `I3` | `[X -> x . X, y]`  `[X -> . x X, y]`  `[X -> . y, y]` |
-| `I4` | `[X -> y ., y]` |
-| `I5` | `[S -> X y . x, $]` |
-| `I6` | `[X -> x X ., y]` |
-| `I7` | `[S -> X y x ., $]` |
-
-### Step 4: read ACTION and GOTO off the states
-
-For every item in state `i`: a dot before a token `t` means *shift* `t` and go where the edge on `t` leads; a completed item `[A -> w ., a]` means *reduce by that production, on `a` only*; and `[S' -> S ., $]` means *accept*.  Each edge on a non-terminal is a GOTO entry.
-
-| State | `x` | `y` | `$` | GOTO `S` | GOTO `X` |
-|---|---|---|---|---|---|
-| 0 | s3 | s4 | | 1 | 2 |
-| 1 | | | acc | | |
-| 2 | | s5 | | | |
-| 3 | s3 | s4 | | | 6 |
-| 4 | | r3 | | | |
-| 5 | s7 | | | | |
-| 6 | | r2 | | | |
-| 7 | | | r1 | | |
-
-This is the table the cell in *From FOLLOW to Lookaheads* typed in as `SHIFTS`, `GOTO` and `LR1`, now derived instead of transcribed.  Every cell holds at most one action, so the grammar is LR(1).
-
-### Watch the states while the table runs
-
-The driver below is the same one as before.  This time it also prints the items of the state on top of the stack, so you can see which item each action came from.
-
-<!-- run: id=cs374-liascript-parsing2-lr1-states viz=env -->
-```python
-PROD = {1: ("S", ["X", "y", "x"]), 2: ("X", ["x", "X"]), 3: ("X", ["y"])}
-ITEMS = {
-    0: "[S' -> . S, $]  [S -> . X y x, $]  [X -> . x X, y]  [X -> . y, y]",
-    1: "[S' -> S ., $]",
-    2: "[S -> X . y x, $]",
-    3: "[X -> x . X, y]  [X -> . x X, y]  [X -> . y, y]",
-    4: "[X -> y ., y]",
-    5: "[S -> X y . x, $]",
-    6: "[X -> x X ., y]",
-    7: "[S -> X y x ., $]",
-}
-ACTION = {
-    (0, "x"): "s3", (0, "y"): "s4", (1, "$"): "acc", (2, "y"): "s5",
-    (3, "x"): "s3", (3, "y"): "s4", (4, "y"): "r3", (5, "x"): "s7",
-    (6, "y"): "r2", (7, "$"): "r1",
-}
-GOTO = {(0, "S"): 1, (0, "X"): 2, (3, "X"): 6}
-
-def parse(text):
-    tokens = list(text) + ["$"]
-    stack, pos = [0], 0
-    while True:
-        state, tok = stack[-1], tokens[pos]
-        act = ACTION.get((state, tok))
-        print(f"state {state}: {ITEMS[state]}")
-        print(f"    next {tok}  ->  {act or 'ERROR: no item expects ' + tok}")
-        if act is None:
-            return False
-        if act == "acc":
-            return True
-        if act[0] == "s":
-            stack += [tok, int(act[1:])]
-            pos += 1
-        else:
-            lhs, rhs = PROD[int(act[1:])]
-            del stack[-2 * len(rhs):]
-            stack += [lhs, GOTO[(stack[-1], lhs)]]
-
-for text in ["xxyyx", "xyx"]:
-    print(f"=== {text} ===")
-    print("accepted" if parse(text) else "rejected")
-    print()
-```
-@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-parsing2-lr1-states) <!-- code-viz link -->
-
-### Critical Thinking Questions
-
-**CTQ 8.1** In `I0`, why do `[X -> . x X]` and `[X -> . y]` get the lookahead `y` and not `$`?  Point to the item and the part of it that decided.
-
-**CTQ 8.2** `GOTO(I3, x)` is `I3` again.  What about the items makes the edge loop, and which inputs make the parser go around that loop more than once?
-
-**CTQ 8.3** State 4 reduces `X -> y` only on `y`.  In the `xyx` run, where does the parser stop, and what would an LR(0) row 4 (reduce on every token) have done there instead?
-
-**CTQ 8.4** This grammar has the same eight states with or without lookaheads.  Why did no core split into two LR(1) states here?  (The LR tutorial's `S -> C C` grammar does split: seven states without lookaheads, ten with them.  What is different about where its `C` can appear?)
-
----
-
-## Model 9: The Algorithms, as Pseudocode
-
-These are the five procedures behind Model 8.  The Parser assignment asks you to turn each into Python for its calculator grammar, so the Python is yours to write; the pseudocode says exactly what each one must do.  An item is a triple `(production, dot, lookahead)`, and a state is a set of items, frozen so that it can be a dictionary key.
-
-**FIRST, by fixed point.**  No production in our grammars is empty; a grammar with empty productions also tracks which non-terminals can vanish, and keeps reading past them.
-
-```text
-first_sets():
-    first[A] = { } for every non-terminal A
-    repeat:
-        changed = false
-        for each production A -> X ...:
-            add = { X } if X is a token, else first[X]
-            if add has anything not already in first[A]:
-                first[A] = first[A] + add
-                changed = true
-    until changed is false
-    return first
-```
-
-**The lookaheads of a new item.**  For `[A -> w . B z, a]`, the tokens that can follow `B` are `FIRST(z a)`:
-
-```text
-lookaheads(z, a):
-    if z is empty:                  return { a }
-    if z starts with a token t:     return { t }
-    otherwise:                      return first[z[0]]
-```
-
-**CLOSURE, with lookaheads.**  This is a fixed point too.  Adding an item can put a dot before a new non-terminal, or give a non-terminal a lookahead it did not have, so loop until a pass adds nothing.  Collect into `new` rather than changing the set you are walking.
-
-```text
-closure(items):
-    result = items
-    repeat:
-        new = { }
-        for each item (p, dot, a) in result:
-            if the symbol after the dot in production p is a non-terminal B:
-                z = the symbols after B in production p
-                for each b in lookaheads(z, a):
-                    for each production q whose left side is B:
-                        add (q, 0, b) to new
-        if every item in new is already in result: return result
-        result = result + new
-```
-
-**GOTO.**  Lookaheads ride along unchanged; only closure creates new ones.
-
-```text
-goto(state, s):
-    moved = { (p, dot + 1, a) for each (p, dot, a) in state
-              where the symbol after the dot in production p is s }
-    if moved is empty: return no state
-    return closure(moved)
-```
-
-**The canonical collection.**  A first-in, first-out worklist and a fixed symbol order make the numbering the same for everyone, which is how a grader can ask for "state 4".
-
-```text
-build_states(symbols):
-    states = [ closure({ (0, 0, $) }) ]
-    number = { states[0]: 0 }
-    worklist = [ 0 ]
-    while worklist is not empty:
-        i = remove the FRONT of worklist
-        for each s in symbols, in order:
-            g = goto(states[i], s)
-            if there is no g: skip s
-            if g is not in number:
-                number[g] = the length of states
-                append g to states
-                append number[g] to the BACK of worklist
-            transitions[(i, s)] = number[g]
-    return states, transitions
-```
-
-**Table filling, with conflict detection.**  Never overwrite a cell.  A second, different action in the same cell is a conflict, and a builder that overwrites hides an ambiguous grammar from you.
-
-```text
-build_tables(states, transitions):
-    for each state i, and each item (p, dot, a) in states[i]:
-        if the symbol after the dot is a token t:   put (i, t, shift transitions[(i, t)])
-        else if the dot is at the end and p is 0:  put (i, $, accept)
-        else if the dot is at the end:             put (i, a, reduce p)
-    for each (i, s) -> j in transitions where s is a non-terminal:
-        goto_table[i][s] = j
-
-put(i, t, act):
-    if action[i][t] is empty:        action[i][t] = act
-    else if action[i][t] is not act: record the conflict (i, t, action[i][t], act)
-```
-
-### Critical Thinking Questions
-
-**CTQ 9.1** In the calculator grammar (`E -> E + T | E - T | T`, ...), closing `[S' -> . E, $]` needs more than one pass even though no new non-terminal appears in the second pass.  What does the second pass add, and which item causes it?
-
-**CTQ 9.2** Why must `build_states` take states from the *front* of the worklist and try symbols in a fixed order?  What would still be correct, and what would change, if two students used different orders?
-
-**CTQ 9.3** The table builder puts a reduce on the item's lookahead `a`.  An SLR builder puts it on every token in `FOLLOW(A)`.  Which pseudocode line would change, and why can the LR(1) version never put more reduces in a row than the SLR one?
-
-**CTQ 9.4** How many times does `build_states` call `goto` for a grammar with `n` states and `k` symbols?  For the Parser assignment's grammar (30 states, 10 symbols), estimate it, and say which of the five procedures does most of the work.
-
----
-
-## Model 10: LALR(1), and What Bison Builds
-
-Two LR(1) states have the same **core** when they hold the same items once you ignore the lookaheads.  Canonical LR(1) keeps them apart, so a large grammar can have many more states than its LR(0) automaton.  **LALR(1)** merges every group of states with the same core into one, taking the union of the lookaheads.  The result has exactly as many states as the LR(0) automaton (the SLR state count), but keeps most of LR(1)'s precision, because each reduce still goes only on the lookaheads that really reached it, not on all of FOLLOW.
-
-| Grammar | LR(1) states | LALR(1) and SLR states |
-|---|---|---|
-| Model 8: `S -> X y x`, `X -> x X`, `X -> y` | 8 | 8 (no two states share a core) |
-| the Parser assignment's calculator | 30 | 16 |
-
-**Bison builds LALR(1) by default.**  That is why its tables stay small for real languages.  The `%define lr.type` declaration selects the other constructions: `ielr` (LALR-sized when that is safe) and `canonical-lr` (the construction in Model 8).
-
-**What merging can break.**  Merging never creates a new shift-reduce conflict, because the shift items in a state do not depend on lookaheads.  It can create a **reduce-reduce** conflict.  Here is a grammar that is LR(1) but not LALR(1):
-
-```text
-S -> a A d | b B d | a B e | b A e
-A -> c
-B -> c
-```
-
-After reading `a c`, the LR(1) state is `[A -> c ., d]  [B -> c ., e]`: reduce to `A` on `d`, to `B` on `e`, no conflict.  After `b c`, it is `[A -> c ., e]  [B -> c ., d]`, also no conflict.  The two states have the same core, so LALR merges them into `[A -> c ., d/e]  [B -> c ., d/e]`, and now both reductions want both `d` and `e`.  Bison 3.8.2 on that grammar, first with its default and then with `%define lr.type canonical-lr` at the top:
-
-```text
-lalr.y: warning: 2 reduce/reduce conflicts [-Wconflicts-rr]
-lalr.y:5.4: warning: rule useless in parser due to conflicts [-Wother]
-```
-
-With `canonical-lr`, Bison reports no conflicts at all.
-
-The cell below takes those two LR(1) states as data, merges states that share a core, and checks each merged state for two reductions on one token:
-
-<!-- run: id=cs374-liascript-parsing2-lalr-merge viz=env -->
-```python
-# Each item is (left side, right side, dot, lookahead).
-STATE_AFTER_A_C = {("A", "c", 1, "d"), ("B", "c", 1, "e")}
-STATE_AFTER_B_C = {("A", "c", 1, "e"), ("B", "c", 1, "d")}
-
-def core(state):
-    return frozenset((lhs, rhs, dot) for lhs, rhs, dot, _ in state)
-
-def reduce_conflicts(state):
-    wants = {}
-    for lhs, rhs, dot, look in state:
-        if dot == len(rhs.split()):
-            wants.setdefault(look, set()).add(f"{lhs} -> {rhs}")
-    return {look: sorted(r) for look, r in wants.items() if len(r) > 1}
-
-for name, st in [("after a c", STATE_AFTER_A_C), ("after b c", STATE_AFTER_B_C)]:
-    print(f"LR(1) state {name}: conflicts {reduce_conflicts(st) or 'none'}")
-
-print("same core?", core(STATE_AFTER_A_C) == core(STATE_AFTER_B_C))
-merged = STATE_AFTER_A_C | STATE_AFTER_B_C
-print("LALR(1) merged state: conflicts", reduce_conflicts(merged))
-```
-@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-parsing2-lalr-merge) <!-- code-viz link -->
-
-### Critical Thinking Questions
-
-**CTQ 10.1** Why does merging two states with the same core never add a shift-reduce conflict, but can add a reduce-reduce conflict?  Use the items of the merged state above.
-
-**CTQ 10.2** The calculator grammar has 30 LR(1) states but 16 LALR(1) states.  Find one pair of LR(1) states that LALR would merge.  (Hint: follow `num` from the top level and from inside parentheses, as the Parser assignment's Step 1.5 does.)
-
-**CTQ 10.3** Run `bison -v` on `tiny.y` from Part III and count the states in `tiny.output`.  Is that the LR(0) count or a canonical LR(1) count, and how do you know without building both?
-
-**CTQ 10.4** Your team's language will be parsed by Bison.  When would you change `lr.type`, and what would you check in the `.output` file before and after?
-
----
-
-**In-class work stops here.**  Everything below is homework and going-deeper material: attempt the exercises before the Parser assignment, whose LR(1) construction is Part IV, worked in full.
-
----
-
-# Check Your Understanding
-
-"Table-driven" parsing means:
-
-[(X)] One fixed driver algorithm reads ACTION/GOTO tables that a generator produced from the grammar
-[( )] The parser consults a precedence table at each operator
-[( )] The grammar is stored as a table instead of as rules
-[( )] Each nonterminal has a table of its alternatives
-
----
-
-In the parse of `2 + 3 * 4`, the stack reaches `E + T` with `*` next and the table says shift, not reduce. That cell is where:
-
-[(X)] `*` binds tighter than `+`; reducing there would have built `(2+3)*4`
-[( )] The parser recovers from an error
-[( )] The grammar's ambiguity is detected
-[( )] Associativity is decided
-
----
-
-A shift-reduce conflict means:
-
-[(X)] Some table cell has both a shift and a reduce available, so the grammar is not LR(1) as written
-[( )] The input contains a syntax error
-[( )] The stack and the input disagree
-[( )] Two productions have the same right-hand side
-
----
-
-Recursive descent cannot use `E -> E + T` but an LR parser prefers it. The difference is where the left context is remembered:
-
-[(X)] Recursive descent keeps it on the call stack, which left recursion never gets to build; LR keeps it on an explicit stack it has already filled
-[( )] LR parsers have a larger recursion limit
-[( )] Recursive descent reads right-to-left
-[( )] LR parsers rewrite the grammar internally
-
----
-
-An LR parser reports an error the moment it reaches an empty table cell. That gives it:
-
-[(X)] The viable-prefix property: it never shifts a token that cannot start a legal continuation
-[( )] Faster parsing on legal input
-[( )] Better error messages by default
-[( )] The ability to parse ambiguous grammars
-
----
-
-## 6.  Exercises
-
-1.  *Full trace.*  Produce the complete shift-reduce table for `( 2 + 3 ) * 4`, marking the row where each reduction's subtree completes.  Compare the final tree with the AST your descent parser builds for the same input: they must match.
-2.  *Conflict construction.*  Write a three-rule grammar that has a reduce-reduce conflict, demonstrate the conflicting configuration with a concrete stack and lookahead, and repair the grammar.
-3.  *Dangling else, LR edition.*  Show the exact stack and input configuration where the dangling else forces the shift-or-reduce choice, and state which choice yields the conventional nearest-if binding.
-4.  *Generator field trip.*  (Optional, recommended.)  Feed the ladder grammar to an online ANTLR or lark playground, parse `2 + 3 * 4`, and compare the produced tree with your hand trace.  One paragraph: what did the tool hide, and was hiding it good?
-
----
-
-## Practice: Allison, Ch. 5: Pushdown Automata (Readings 5.1 and 5.2)
-
-These exercises cover pushdown automata (PDAs) and their relationship to context-free grammars.  PDAs are the theoretical model underlying LR and LL parsers; understanding them deepens your intuition for shift-reduce parsing.
-
-> *Exercises adapted from topics covered in *Foundations of Computing* by Chuck Allison (Fresh Sources, Inc.), used under the [MIT License](https://github.com/chuckallison/foundations-of-computing/blob/main/LICENSE).*
-
-A pushdown automaton (PDA) differs from a finite automaton primarily because:
-
-[( )] It reads input from right to left
-[( )] It has more than one start state
-[(X)] It has access to an unbounded stack in addition to finite states
-[( )] It can move without reading input (epsilon transitions only)
-
-The language a^n b^n (equal numbers of a's then b's) is recognized by a PDA because:
-
-[( )] It is a regular language, recognizable by any finite automaton
-[(X)] The PDA pushes 'a's onto the stack and pops one for each 'b', checking balance
-[( )] The PDA uses its states (not the stack) to count the a's
-[( )] The stack stores the entire input before processing begins
-
-The connection between PDAs and context-free grammars is:
-
-[( )] Every PDA can be converted to a regular expression
-[( )] PDAs recognize only a subset of context-free languages
-[(X)] PDAs and CFGs recognize exactly the same class of languages (the context-free languages)
-[( )] CFGs are strictly more powerful than PDAs
-
-In an LR(0) shift-reduce parser, the stack corresponds to:
-
-[( )] The remaining unconsumed input
-[(X)] The portion of the input already read, organized as a pushdown automaton's stack contents
-[( )] The set of all parse trees built so far
-[( )] The lookahead buffer
-
-1.  *PDA design.*  Design a PDA (state diagram or transition table) that accepts the language $\{a^n b^n \mid n \geq 0\}$. Your PDA should: push `a` onto the stack on input `a`, pop one stack symbol for each `b`, and accept by empty stack.  Trace it on `aabb` and `aaabbb`.
-
-2.  *PDA for balanced parentheses.*  Design a PDA for the language of properly nested parentheses (e.g., `()`, `(())`, `(()())`).  Trace it on `(())` and on the malformed input `(()`.
-
-3.  *PDA to CFG.* The language $\{ww^R \mid w \in \{a,b\}^*\}$ (even-length palindromes) is context-free.  Write a CFG for it, then describe how a PDA would recognize it.  What is the key operation the PDA performs at the midpoint?
-
-4.  *Shift-reduce as PDA.* A shift-reduce parser is a PDA in disguise.  For the simple grammar `E -> E + T | T` and `T -> id`, trace the shift-reduce actions on input `id + id`:
-   - List each action (SHIFT or REDUCE) and the stack contents after each step
-   - Identify the two "PDA states" (reading input vs. reducing)
-   - Explain what is pushed and popped at each reduction step
-
-5.  *Grammar to PDA.* Given a context-free grammar, there is a standard algorithm to construct a PDA that recognizes the same language (the "top-down PDA").  Apply it to the grammar `S -> aSb | ε`.  Write out the PDA's transition rules and trace it on `aabb`.
-
----
-
-## Reflection Prompt
-
-In your notebook: the LR table is compiled knowledge, decisions made once, ahead of time, then executed mindlessly and fast, while your descent parser decides everything live.  Where in your own work do you prefer compiled-ahead decisions (checklists, routines) versus live judgment, and what does each cost?
-
----
-
-## 7.  Further Reading
-
-- Douglas Thain.  *Introduction to Compilers and Language Design*, Chapter 4, and Chapter 5 for LR parsing.
-- Aho, Lam, Sethi, Ullman.  *Compilers*, sections 4.5 through 4.7, for the canonical LR(1) and LALR(1) table constructions that go beyond the SLR table we built by hand.
-- Donald Knuth.  "On the Translation of Languages from Left to Right."  (1965).  Where LR was born.
-- [Building an LR Parser from the Grammar Up](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/LRConstruction): closure, GOTO, the canonical collection, and SLR(1) tables built step by step with runnable code; a companion to the Parser assignment.
-- [Flex and Bison from Zero to a Working Language](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/FlexAndBison): installing Flex and Bison, a complete `.l`/`.y` walkthrough of a calculator language with variables, and an appendix on LR(0) item-set construction and how Yacc builds and resolves its parse tables.  The ready-to-build mini-notation scaffold is in the course examples at [files/examples/mininote/](https://www.billmongan.com/Ursinus-CS374-Fall2026/files/examples/mininote/).
-- [Building a Bytecode VM for Mini](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/BytecodeVM): compiling expressions to bytecode and executing them on a stack machine.
-- [From Source to Executable: Compiling, Linking, and the ELF Format](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/CompilingAndLinking): object files, symbol tables, static and dynamic linking, loaders, and the path from source to executable.
-
----
-
-# Extension: What More Lookahead Buys, and What It Does Not (self-paced)
-
-> Nothing in class assumes it.  Read it when a conflict report tempts you to reach for a larger grammar class.
-
-A conflict tells you that your grammar sits outside a class.  Before you reach for a larger class, learn what the classes are actually worth, because lookahead does not pay off the same way for LL and for LR.
-
-**More lookahead extends LL.  It does not extend LR.**  The LL($k$) *languages* form a strict infinite hierarchy: for every $k$, some language has an LL($k+1$) grammar and no LL($k$) grammar.  An LL parser must commit to a production before it has generated that production's body, so each extra token of lookahead genuinely extends how far it sees before committing.  LR behaves differently.  Knuth proved in 1965 that a language has an LR(1) grammar exactly when a deterministic pushdown automaton (a finite-state machine with a stack that never has more than one move to choose from) recognizes it, which makes the LR(1) languages precisely the **deterministic context-free languages**.  Every LR($k$) language is therefore already LR(1).  Extra lookahead may spare you the work of rewriting a particular grammar, but it never enlarges the set of languages you can parse.
-
-The commitment point explains the difference.  LL decides at the *top* of a production, having seen $k$ tokens of what that production will eventually produce.  LR decides at the *bottom*, having seen the entire right-hand side plus $k$ tokens.  Deciding later means deciding with more information.  That is also why left recursion is fatal to recursive descent while an LR table handles it comfortably, and even prefers it, since left recursion keeps the parse stack shallow.
-
-**The containments, for your design notes.**  Read the two blocks below separately.  The first compares *grammars*, and the second compares *languages*.
-
-``` text
-grammars:    LL(1)                  <  LR(1)  <  unambiguous CFGs  <  all CFGs
-             SLR(1)  <  LALR(1)     <  LR(1)
-
-languages:   regular  <  deterministic CFL  <  context-free
-                          ( = the LR(1) languages = the LALR(1) languages )
-```
-
-Every containment shown is strict.  The grammar block needs two rows rather than one chain, because LL(1) is not a rung on the SLR-to-LALR-to-LR ladder.  Left recursion shows why: an LALR(1) table handles left-recursive rules like `E -> E + T` without complaint (our expression grammar is one), while no left-recursive grammar is LL(1).  The language block is a single chain, and even-length palindromes $\{w w^R\}$ separate the deterministic context-free languages from the rest, because a deterministic machine cannot know where the middle of the string is.
-
-> **Watch out!**  Some context-free languages are *inherently ambiguous*, which means that no unambiguous grammar exists for them at all.  The standard example is $\{a^n b^n c^m d^m\} \cup \{a^n b^m c^m d^n\}$.  Its two halves overlap on the strings $a^n b^n c^n d^n$, and they pair those strings up in conflicting ways.  No such language is LR($k$) for any $k$, because every LR($k$) grammar is unambiguous.  These languages are the one place where our usual slogan, "ambiguity is a property of the grammar and not of the language," breaks down.  They never arise in expression syntax.  Take the practical lesson: when your project grammar is ambiguous, fix the grammar.  The language is not the problem.
-
----
-
-# Extension: FIRST, FOLLOW, and LL(1) Tables (self-paced)
-
-> Nothing in class assumes it.  Part I read FOLLOW sets off the page; these two models compute them, and then use them to build the top-down counterpart of the LR table: an LL(1) table and the explicit-stack parser that runs it.
-
-## Model 5: FIRST and FOLLOW Sets
-
-Before you can build a parse table, you need to know two things about every nonterminal: what tokens can start a phrase derived from it (FIRST), and what tokens can legally appear right after it in any sentential form, meaning any string of symbols the grammar can derive from the start symbol (FOLLOW).  The code below computes both sets automatically for a grammar you provide; run it, then use the output to answer the questions that follow.
-
-**FIRST(A)** is the set of terminals that can begin any string derived from A. **FOLLOW(A)** is the set of terminals (and `$`) that can appear immediately after A in some sentential form.  Together they power LL(1) table construction: the parse table entry for nonterminal A on lookahead token t is the production to use when t ∈ FIRST(RHS), or when ε is derivable from RHS and t ∈ FOLLOW(A).
-
-<!-- run: id=cs374-liascript-parsing2-4 viz=env -->
-```python
-# Compute FIRST and FOLLOW sets for a context-free grammar.
-# Grammar is represented as a dict: NT -> list of productions (lists of symbols).
-# Use '' (empty string) to represent epsilon.
-
-EPSILON = ''
-EOF     = '$'
-
-def compute_first(grammar):
-    """
-    Compute FIRST(X) for every symbol X in the grammar.
-    FIRST(terminal) = {terminal}
-    FIRST(NT)       = union over all productions of FIRST of each RHS
-    """
-    first = {}
-    # Initialize: terminals map to themselves, NTs start empty
-    all_symbols = set(grammar.keys())
-    for nt in grammar:
-        first[nt] = set()
-
-    changed = True
-    while changed:
-        changed = False
-        for nt, productions in grammar.items():
-            for prod in productions:
-                if prod == [EPSILON]:
-                    if EPSILON not in first[nt]:
-                        first[nt].add(EPSILON)
-                        changed = True
-                    continue
-                for sym in prod:
-                    if sym not in all_symbols:
-                        # sym is a terminal
-                        if sym not in first[nt]:
-                            first[nt].add(sym)
-                            changed = True
-                        break   # terminals don't derive epsilon
-                    else:
-                        # sym is a nonterminal: add FIRST(sym) - {epsilon}
-                        new = first[sym] - {EPSILON}
-                        if not new.issubset(first[nt]):
-                            first[nt] |= new
-                            changed = True
-                        if EPSILON not in first[sym]:
-                            break   # can't skip past sym
-                else:
-                    # All symbols can derive epsilon
-                    if EPSILON not in first[nt]:
-                        first[nt].add(EPSILON)
-                        changed = True
-    return first
-
-def first_of_string(symbols, first_sets, grammar_nts):
-    """Compute FIRST of a sequence of symbols."""
-    result = set()
-    for sym in symbols:
-        if sym == EPSILON:
-            result.add(EPSILON)
-            break
-        if sym not in grammar_nts:
-            result.add(sym)   # terminal
-            break
-        result |= (first_sets[sym] - {EPSILON})
-        if EPSILON not in first_sets[sym]:
-            break
-    else:
-        result.add(EPSILON)
-    return result
-
-def compute_follow(grammar, first):
-    """Compute FOLLOW(A) for each nonterminal A."""
-    nts = set(grammar.keys())
-    start = next(iter(grammar))   # first NT is the start symbol
-    follow = {nt: set() for nt in nts}
-    follow[start].add(EOF)
-
-    changed = True
-    while changed:
-        changed = False
-        for nt, productions in grammar.items():
-            for prod in productions:
-                if prod == [EPSILON]:
-                    continue
-                for i, sym in enumerate(prod):
-                    if sym not in nts:
-                        continue   # only track NTs
-                    beta = prod[i+1:]
-                    first_beta = first_of_string(beta, first, nts) if beta else {EPSILON}
-                    # Add FIRST(beta) - {epsilon} to FOLLOW(sym)
-                    new_terms = first_beta - {EPSILON}
-                    if not new_terms.issubset(follow[sym]):
-                        follow[sym] |= new_terms
-                        changed = True
-                    # If epsilon in FIRST(beta), add FOLLOW(nt) to FOLLOW(sym)
-                    if EPSILON in first_beta:
-                        if not follow[nt].issubset(follow[sym]):
-                            follow[sym] |= follow[nt]
-                            changed = True
-    return follow
-
-# Grammar: E -> E + T | T,  T -> T * F | F,  F -> ( E ) | num
-# (Left-recursive - fine for LR; LL(1) needs a rewritten version)
-# LL(1)-compatible version:
-#   E  -> T E'
-#   E' -> + T E' | epsilon
-#   T  -> F T'
-#   T' -> * F T' | epsilon
-#   F  -> ( E ) | num
-
-grammar = {
-    'E':  [['T', "E'"]],
-    "E'": [['+', 'T', "E'"], [EPSILON]],
-    'T':  [['F', "T'"]],
-    "T'": [['*', 'F', "T'"], [EPSILON]],
-    'F':  [['(', 'E', ')'], ['num']],
-}
-
-first  = compute_first(grammar)
-follow = compute_follow(grammar, first)
-
-print("FIRST sets:")
-for nt in grammar:
-    symbols = sorted(x if x else 'ε' for x in first[nt])
-    print(f"  FIRST({nt:<4}) = " + "{ " + ", ".join(symbols) + " }")
-
-print()
-print("FOLLOW sets:")
-for nt in grammar:
-    symbols = sorted(follow[nt])
-    print(f"  FOLLOW({nt:<4}) = " + "{ " + ", ".join(symbols) + " }")
-```
-@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-parsing2-4) <!-- code-viz link -->
-
-### Critical Thinking Questions
-
-**CTQ 5.1** `FIRST(E')` contains `+` and `ε`.  Explain *why* `ε` is in `FIRST(E')` by tracing the grammar rule for `E'`.  Then explain what a parser does when it sees a lookahead not in `FIRST(E')`: does it error immediately, or consult `FOLLOW`?
-
-**CTQ 5.2** `FOLLOW(E')` should equal `FOLLOW(E)`.  Verify this from the printed output and justify it from the grammar rule `E -> T E'`: when does the parser need to know what follows `E'`?
-
-**CTQ 5.3** The original left-recursive grammar (`E -> E + T | T`) cannot be used directly for LL(1) parsing.  Explain why, in terms of what the parser would have to do on the first token when predicting `E`.
-
-**CTQ 5.4** Add a new production `E' -> - T E'` (subtraction) to the grammar dict and re-run.  Predict before running: which FIRST set changes, which FOLLOW sets change, and whether an LL(1) conflict arises.
-
-> **Watch out!**  When a nonterminal A can derive ε (i.e., ε ∈ FIRST(A)), computing the parse table for any production that contains A requires you to also consult FOLLOW(A), not just FIRST(A).  Students commonly skip this step and then wonder why the table rejects valid inputs.  The rule is: if ε ∈ FIRST(α) for production `B -> α`, add that production to `table[B][t]` for every `t ∈ FOLLOW(B)` as well.
-
-## Model 6: LL(1) Parse Table Construction and Table-Driven Parser
-
-Armed with FIRST and FOLLOW, building the LL(1) table is a purely mechanical process: for each production `A -> α`, add it to table[A][t] for every `t ∈ FIRST(α) - {ε}`, and for every `t ∈ FOLLOW(A)` if `ε ∈ FIRST(α)`.  A conflict (two entries in one cell) means the grammar is not LL(1).  The table-driven parser then replaces the call stack of recursive descent with an explicit stack and a loop, same logic, different bookkeeping.
-
-<!-- run: id=cs374-liascript-parsing2-5 viz=env -->
-```python
-# Build the LL(1) parse table and run a table-driven LL(1) parser.
-
-EPSILON = ''
-EOF     = '$'
-
-# Reuse the grammar and set-computation functions from the previous cell.
-def compute_first(grammar):
-    first = {nt: set() for nt in grammar}
-    nts = set(grammar.keys())
-    changed = True
-    while changed:
-        changed = False
-        for nt, productions in grammar.items():
-            for prod in productions:
-                if prod == [EPSILON]:
-                    if EPSILON not in first[nt]:
-                        first[nt].add(EPSILON); changed = True
-                    continue
-                for sym in prod:
-                    if sym not in nts:
-                        if sym not in first[nt]:
-                            first[nt].add(sym); changed = True
-                        break
-                    else:
-                        new = first[sym] - {EPSILON}
-                        if not new.issubset(first[nt]):
-                            first[nt] |= new; changed = True
-                        if EPSILON not in first[sym]:
-                            break
-                else:
-                    if EPSILON not in first[nt]:
-                        first[nt].add(EPSILON); changed = True
-    return first
-
-def first_of_string(symbols, first_sets, nts):
-    result = set()
-    for sym in symbols:
-        if sym == EPSILON:
-            result.add(EPSILON); break
-        if sym not in nts:
-            result.add(sym); break
-        result |= (first_sets[sym] - {EPSILON})
-        if EPSILON not in first_sets[sym]:
-            break
-    else:
-        result.add(EPSILON)
-    return result
-
-def compute_follow(grammar, first):
-    nts = set(grammar.keys())
-    start = next(iter(grammar))
-    follow = {nt: set() for nt in nts}
-    follow[start].add(EOF)
-    changed = True
-    while changed:
-        changed = False
-        for nt, productions in grammar.items():
-            for prod in productions:
-                if prod == [EPSILON]: continue
-                for i, sym in enumerate(prod):
-                    if sym not in nts: continue
-                    beta = prod[i+1:]
-                    fb = first_of_string(beta, first, nts) if beta else {EPSILON}
-                    new = fb - {EPSILON}
-                    if not new.issubset(follow[sym]):
-                        follow[sym] |= new; changed = True
-                    if EPSILON in fb:
-                        if not follow[nt].issubset(follow[sym]):
-                            follow[sym] |= follow[nt]; changed = True
-    return follow
-
-def build_ll1_table(grammar, first, follow):
-    """
-    Build the LL(1) parse table.
-    Returns (table, conflicts) where table[NT][terminal] = production (list),
-    and conflicts is a list of (NT, terminal) cells with multiple entries.
-    """
-    nts = set(grammar.keys())
-    table = {nt: {} for nt in nts}
-    conflicts = []
-
-    for nt, productions in grammar.items():
-        for prod in productions:
-            if prod == [EPSILON]:
-                first_alpha = {EPSILON}
-            else:
-                first_alpha = first_of_string(prod, first, nts)
-
-            for t in first_alpha - {EPSILON}:
-                if t in table[nt]:
-                    conflicts.append((nt, t, table[nt][t], prod))
-                table[nt][t] = prod
-
-            if EPSILON in first_alpha:
-                for t in follow[nt]:
-                    if t in table[nt]:
-                        conflicts.append((nt, t, table[nt][t], [EPSILON]))
-                    table[nt][t] = [EPSILON]
-    return table, conflicts
-
-def ll1_parse(tokens, grammar, table, start='E'):
-    """
-    Table-driven LL(1) parser.
-    tokens: list of terminal strings, ending with '$'.
-    Returns a trace of (stack, input, action) triples.
-    """
-    nts = set(grammar.keys())
-    stack = [EOF, start]
-    pos = 0
-    trace = []
-
-    while stack:
-        top = stack[-1]
-        current = tokens[pos] if pos < len(tokens) else EOF
-        stack_str = ' '.join(reversed(stack))
-        input_str = ' '.join(tokens[pos:])
-
-        if top == EOF and current == EOF:
-            trace.append((stack_str, input_str, 'ACCEPT'))
-            return trace, True
-        elif top == current:
-            trace.append((stack_str, input_str, f'match {current!r}'))
-            stack.pop()
-            pos += 1
-        elif top in nts:
-            if current in table[top]:
-                production = table[top][current]
-                prod_str = ' '.join(production) if production != [EPSILON] else 'ε'
-                trace.append((stack_str, input_str, f'{top} -> {prod_str}'))
-                stack.pop()
-                if production != [EPSILON]:
-                    for sym in reversed(production):
-                        stack.append(sym)
-            else:
-                trace.append((stack_str, input_str, f'ERROR: no entry for {top} on {current!r}'))
-                return trace, False
-        else:
-            trace.append((stack_str, input_str, f'ERROR: expected {top!r}, got {current!r}'))
-            return trace, False
-
-    return trace, False
-
-grammar = {
-    'E':  [['T', "E'"]],
-    "E'": [['+', 'T', "E'"], [EPSILON]],
-    'T':  [['F', "T'"]],
-    "T'": [['*', 'F', "T'"], [EPSILON]],
-    'F':  [['(', 'E', ')'], ['num']],
-}
-
-first  = compute_first(grammar)
-follow = compute_follow(grammar, first)
-table, conflicts = build_ll1_table(grammar, first, follow)
-
-print("LL(1) Parse Table (non-empty cells):")
-for nt in grammar:
-    for term, prod in sorted(table[nt].items()):
-        prod_str = ' '.join(prod) if prod != [EPSILON] else 'ε'
-        print(f"  table[{nt}][{term!r}] = {prod_str}")
-
-if conflicts:
-    print("\nCONFLICTS (grammar is NOT LL(1)):")
-    for c in conflicts:
-        print(f"  {c}")
-else:
-    print("\nNo conflicts - grammar is LL(1).")
-
-# Run the parser on 'num + num * num $'
-tokens_input = ['num', '+', 'num', '*', 'num', '$']
-print(f"\nParsing: {' '.join(tokens_input[:-1])}")
-print(f"{'Stack':<35} {'Input':<25} Action")
-print("-" * 75)
-trace, accepted = ll1_parse(tokens_input, grammar, table)
-for stack, inp, action in trace:
-    print(f"{stack:<35} {inp:<25} {action}")
-print(f"\nResult: {'ACCEPTED' if accepted else 'REJECTED'}")
-```
-@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-parsing2-5) <!-- code-viz link -->
-
-### Critical Thinking Questions
-
-**CTQ 6.1** The table cell `table['E'']['num']` is empty (no entry).  Look at the FOLLOW set of `E'` and explain: what action should the parser take when the stack top is `E'` and the lookahead is something in `FOLLOW(E')` but not `FIRST(E')`?
-
-**CTQ 6.2** Trace the parse of `num + num * num` by hand using the printed table before running; predict the first five rows of the trace.  After running, compare with your prediction and identify any step you got wrong.
-
-**CTQ 6.3** An LL(1) grammar has *at most one* entry per table cell.  If you added the production `E' -> - T E'` to the grammar, which cell would it fill?  Would any cell now hold two entries?  Check your answer against your CTQ 5.4 prediction, and then describe what change to the grammar *would* put two entries in one cell.
-
-**CTQ 6.4** The table-driven parser and a recursive-descent parser for the same LL(1) grammar compute *identical* derivations.  The table version uses an explicit stack while descent uses the call stack.  Identify one practical engineering advantage of each approach.
-
----
-
-# Extension: Shift-Reduce Conflicts Explained (self-paced)
-
-> Nothing in class assumes it.  Part II named the two kinds of conflict; this model shows each one on a concrete grammar, and shows how a declared precedence resolves the first kind.
-
-## Model 7: Shift-Reduce Conflicts Explained
-
-You have seen what a conflict is in the abstract; now see concrete examples.  The code below simulates two classic conflict scenarios, the dangling else (shift-reduce) and indistinguishable nonterminals (reduce-reduce), and shows how declared operator precedence can resolve the first kind without restructuring the grammar.
-
-A **shift-reduce conflict** occurs when the LR parser, in some configuration (stack + lookahead), can either (a) shift the lookahead token onto the stack, or (b) reduce the stack top using a completed production.  The canonical example is the **dangling else**, but conflicts arise whenever a grammar is ambiguous or requires more than the available lookahead.
+### Watch the Two Conflicts
 
 <!-- run: id=cs374-liascript-parsing2-6 viz=env -->
 ```python
@@ -2052,81 +447,598 @@ for ctype, cause, example, fix in conflicts:
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-parsing2-6) <!-- code-viz link -->
 
-### Critical Thinking Questions
+---
+## Model 4: Technology Selection
 
-**CTQ 7.1** In the dangling-else conflict, both shift and reduce produce *syntactically valid* parse trees.  They differ only in *meaning*.  Write the two ASTs for `if a then if b then s1 else s2` corresponding to each choice, and state which one matches Python's behavior.
+Your project grammar contains the left-recursive list rule `args -> args "," expr | expr`.  A generated LR parser handles that rule as written; a hand-written recursive descent parser needs it rewritten as `args -> expr { "," expr }`.
 
-**CTQ 7.2** The reduce-reduce conflict arises because `A -> a b` and `B -> a b` have *identical* right-hand sides.  Explain why an LR(1) parser (which uses one token of lookahead *after* a reduction, not just before) still cannot resolve this conflict without grammar changes.
+**CTQ 4.1** Compare hand-written descent against a generated LR parser on four axes: error message quality you control, grammar restrictions, effort to change the grammar mid-project, and what you learn by writing it.  Fill the matrix as a team.
 
-**CTQ 7.3** Declared precedence (yacc's `%left`, `%right`, `%nonassoc`) resolves shift-reduce conflicts by turning the ambiguous grammar into a deterministic one *without* restructuring it.  Describe the trade-off: what is gained (writability of the grammar spec) and what is lost (clarity of the formal grammar)?
+**CTQ 4.2** Python moved in 2020 from pgen (LL(1)) to a PEG-based generator; major C compilers use hand-written descent for error-message control.  What do those production choices suggest about your matrix?
 
-**CTQ 7.4** Your CS374 recursive-descent parser handles precedence via *grammar structure* (the E/T/F ladder).  An LR parser can handle it via *declarations*.  Which approach would be easier to modify if your language added a new operator with a precedence between `+` and `*`?  Justify by describing the required changes in each approach.
+**CTQ 4.3** Write your team's one-paragraph technology decision for the project, citing two cells of the matrix.  File it with your design documents.
 
 ---
 
-# Extension: From Source to Running Program, Compile, Link, Load (self-paced)
+# Part III: From the Table to Flex and Bison
 
-> Nothing in class assumes it, but the *Type Systems* extension on the file boundary builds on its three stations, so read it before that session.
+Bison builds the table from the grammar; Flex writes the lexer.  Here is `+` and `*` over numbers, complete and runnable:
 
-## Model: Compile, Link, Load
-
-The generated parsers of Part I are one station on an industrial assembly line, and this model walks the rest of it.  Your interpreter runs programs directly from the tree; a compiled language like C takes three more steps between source text and running behavior:
-
-1.  **Compile.**  Each source file is translated *separately* into an **object file**: machine code plus a **symbol table** listing the names it defines (`main`, `parse_expr`) and the names it uses but cannot find (`printf`, `yylex`).  An object file is a puzzle piece with labeled tabs and labeled holes.  This station is itself several **passes** over the program, and you have already built most of them: scan, parse, walk the tree for semantic analysis, optimize, emit.  Recall from *Grammars and the Chomsky Hierarchy* that "every variable must be declared before use" could not be a grammar rule and had to move into a separate semantic pass; that is one of these.
-2.  **Link.**  The **linker** fits the pieces together: every "uses" hole must be filled by exactly one "defines" tab, drawn from your other object files or from libraries.  Two definitions of the same name is a *duplicate symbol* error; zero is the famous *undefined reference*.  **Static linking** copies library code into the executable; **dynamic linking** leaves a note to find it later.
-3.  **Load.**  When you run the program, the **loader** places the executable into memory, resolves the dynamic-library notes against `.so`/`.dll` files on the system, and jumps to the entry point.  Only now does behavior exist.
-
-The mini-notation scaffold you can build with flex and bison goes through exactly this pipeline: `flex` and `bison` generate C, the C compiler makes object files, the linker joins them with the C library, and the loader runs the result.
-
-> **Watch out!**  The linker matches a hole to a tab **by name, and by nothing else**.  A symbol-table entry carries a name, a size, and a binding, and that is all: there is no type in it.  The compiler knew the types and threw them away, because types are a *per-file* idea and the linker works *between* files.  Hold on to that sentence.  In *Type Systems* we will use it to build a C program that compiles without a warning, links without a warning, and prints a number that was never in the source.
-
-**CTQ (teams):** Your interpreter reports an undefined variable *while the program runs*; a C program reports an undefined function *before it ever runs*.  Which of the three stations above catches the C error, and what does that tell you about when each language *binds names*?
-
-    [[?]] Hint: the error message "undefined reference to `foo`" comes from the tool that matches tabs to holes.
-
-Which statement about the pipeline is correct?
-
-- [( )] The compiler must see the whole program at once, which is why C builds are slow
-- [(X)] Each file compiles separately; the linker is the first station that sees the whole program's names together
-- [( )] The loader recompiles the program each time it runs
-- [( )] Static and dynamic linking differ only in file size, never in behavior
-
----
-
-A C file calls `helper()` on line 10 and defines it on line 80.  The compiler reaches line 10 knowing nothing about `helper` yet.  What makes this work?
-
-- [( )] The compiler reads the file backwards to find definitions first
-- [(X)] The compiler makes more than one pass, so a later pass resolves what an earlier one only recorded
-- [( )] The loader patches the call when the program starts
-- [( )] Nothing works: C requires every function to be defined before it is called
-
-> **Going deeper:** the full story (object-file formats, symbol tables you can inspect with `nm`, linker maps, and dynamic loading) is the [From Source to Executable: Compiling, Linking, and the ELF Format](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/CompilingAndLinking) tutorial.
-
----
-
-# Extension: Multi-Pass Compilation and What the Linker Cannot Check (self-paced)
-
-> Nothing in class assumes it.  Read it if the compile/link/load model left you wanting the machinery, and read it before *Binding and Scope*, where the same `static` keyword shows up wearing a different hat.
-
-## Why a Compiler Makes More Than One Pass
-
-A **pass** is one complete traversal of the program.  The reason a compiler needs more than one is a single stubborn problem: the **forward reference**, a use of a name whose definition appears later in the file.
-
-```c
-void main(void) { helper(); }   /* line 1: helper is used here  */
-void helper(void) { ... }       /* line 2: helper is defined here */
+```
+%{
+#include <stdio.h>
+#include <ctype.h>
+int yylex(void);
+void yyerror(const char *s) { fprintf(stderr, "error: %s\n", s); }
+%}
+%token NUM
+%left '+'
+%left '*'
+%%
+input: /* nothing */ | input expr '\n' { printf("%d\n", $2); } ;
+expr:  expr '+' expr  { $$ = $1 + $3; }
+     | expr '*' expr  { $$ = $1 * $3; }
+     | NUM            { $$ = $1; }
+     ;
+%%
+int yylex(void) {
+    int c = getchar();
+    while (c == ' ') c = getchar();
+    if (isdigit(c)) { ungetc(c, stdin); scanf("%d", &yylval); return NUM; }
+    return c == EOF ? 0 : c;
+}
+int main(void) { return yyparse(); }
 ```
 
-Read left to right, once, and you reach `helper()` knowing nothing about it.  You cannot emit a call instruction, because you do not yet know the address to call.  You have exactly two ways out, and both have been shipped in real languages:
+Save it as `tiny.y`:
 
-1.  **Make the language forbid it.**  Early Pascal required every name to be declared before use, which made a one-pass compiler possible on a machine that could not hold the whole program in memory.  The cost landed on the programmer: mutually recursive procedures were impossible until Pascal added the `forward` keyword purely to buy the restriction back.  C's function prototypes exist for the same reason.
-2.  **Make the compiler take two passes.**  Pass 1 reads everything and records *where* each name lives.  Pass 2 reads it again and emits code, resolving every reference against what pass 1 learned.
+```bash
+bison -d -v tiny.y
+gcc tiny.tab.c -o tiny
+printf '2 + 3 * 4\n2*3+4\n' | ./tiny
+```
 
-That is a language-design decision, not an implementation detail: option 1 puts the cost on every programmer forever, and option 2 puts it on the compiler writer once.  Almost everything since Pascal has chosen option 2.
+> **You should see** `14` and then `10`.  Open `tiny.output`: it lists every state and action, the same ACTION table you drove by hand.
 
-## Model: The Two-Pass Assembler
+The `%left` lines settle precedence, so the grammar can stay short and ambiguous on purpose.  Each rule's action runs at the moment of reduction, and `$1`/`$3` are values already on the stack.  No tree is needed: the value is computed bottom-up.
 
-The clearest place to watch this happen is an assembler, where the "names" are jump labels and the "addresses" are instruction numbers.  Predict, before you run: which of the two `JMPZ` instructions can a single left-to-right pass resolve, and which one can it not?
+## Taking Out `%left`
+
+Delete the two `%left` lines and rebuild.  Bison warns but still builds, and it resolves every conflict by shifting:
+
+```text
+tiny.y: warning: 4 shift/reduce conflicts [-Wconflicts-sr]
+14
+14
+```
+
+On `2*3+4` the stack holds `expr(2) * expr(3)` when `+` arrives, so the parser shifts and computes `2*(3+4)`.  The first `14` was right by luck.  `grep -n conflict tiny.output` points at the two conflicted states, and State 8 shows one cell with two entries: `'*' shift, and go to state 6` next to `'*' [reduce using rule 3 (expr)]`.  State 9 is the mirror image after `expr * expr`.
+
+> **CTQ 5.1** Find a state with both `shift` and `reduce` on the same token without `%left`.  Which rule is it deciding about?
+>
+> **CTQ 5.2** Where does "`*` binds tighter than `+`" live in this file?  Where did it live in the ladder from Part 1?
+>
+> **CTQ 5.5** `tiny.l` returns `yytext[0]` for `+`, `*`, and the newline, and `tiny.y` never declares those three with `%token`.  How does the parser know which token it received, and what breaks if `tiny.l` skips the newline like blanks?
+>
+> **CTQ 5.6** Without `%left`, `2 + 3 * 4` still printed `14`.  Why did Bison's shift default work there but not for `2*3+4`?  What does that tell you about testing a grammar that has conflict warnings?
+
+The [Flex and Bison tutorial](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/FlexAndBison) walks the two-file version, and the Parser assignment has you write a layered grammar so you see both ways of getting precedence.
+
+---
+
+# Part IV: Canonical LR(1), Built in Full
+
+Part I reduced on FOLLOW, which is SLR.  The Parser assignment builds **canonical LR(1)**: FIRST by fixed point, closure with lookaheads, GOTO, the states in a fixed order, and a conflict-free table.  Work it on `0 S' -> S`, `1 S -> X y x`, `2 X -> x X`, `3 X -> y`.
+
+**FIRST, by fixed point.**  No production is empty, so only the first symbol of each right-hand side matters.  Sweep in production order, adding the first token or the FIRST set of the first nonterminal, until a sweep changes nothing:
+
+| Sweep | Result |
+|---|---|
+| 1 | `FIRST(X)` gains `x` and `y` |
+| 2 | `FIRST(S)` gains `{x, y}` from `FIRST(X)` |
+| 3 | `FIRST(S')` gains `{x, y}` |
+| 4 | nothing changes: stop |
+
+So `FIRST(X) = FIRST(S) = FIRST(S') = {x, y}`.  Information flows one production per sweep, which is why one pass is never enough.
+
+**Closure with lookaheads.**  `[A -> w . B z, a]` says "inside `A -> w B z`, having seen `w`; once done, `a` follows."  Add `[B -> . r, b]` for every `b` in `FIRST(z a)`, or `a` itself when `z` is empty:
+
+| Added because | Item |
+|---|---|
+| we start here | `[S' -> . S, $]` |
+| dot before `S`; nothing follows | `[S -> . X y x, $]` |
+| dot before `X`; `y x` follows | `[X -> . x X, y]`, `[X -> . y, y]` |
+
+The `X` items get `y`, not `$`: an `X` at the start of the input is always followed by the `y` of `S -> X y x`.  These four items are `I0`.
+
+**Every GOTO**, trying symbols in the order `S, X, x, y` and numbering each new state as it appears:
+
+| From | On | Result |
+|---|---|---|
+| `I0` | `S` | `I1` = `[S' -> S ., $]` |
+| `I0` | `X` | `I2` = `[S -> X . y x, $]` |
+| `I0` | `x` | `I3` = `[X -> x . X, y]` + closure |
+| `I0` | `y` | `I4` = `[X -> y ., y]` |
+| `I2` | `y` | `I5` = `[S -> X y . x, $]` |
+| `I3` | `X` | `I6` = `[X -> x X ., y]` |
+| `I3` | `x` | the same set as `I3`, so the edge loops |
+| `I3` | `y` | the same set as `I4` |
+| `I5` | `x` | `I7` = `[S -> X y x ., $]` |
+
+Eight states, nine edges.  Now fill the table: a dot before a token means shift; a completed item means reduce on its own lookahead only; `[S' -> S ., $]` means accept.
+
+| State | `x` | `y` | `$` | GOTO `S` | GOTO `X` |
+|---|---|---|---|---|---|
+| 0 | s3 | s4 | | 1 | 2 |
+| 1 | | | acc | | |
+| 2 | | s5 | | | |
+| 3 | s3 | s4 | | | 6 |
+| 4 | | r3 | | | |
+| 5 | s7 | | | | |
+| 6 | | r2 | | | |
+| 7 | | | r1 | | |
+
+Every cell holds at most one action, so the grammar is LR(1).
+
+<!-- run: id=cs374-liascript-parsing2-lr1-states viz=env -->
+```python
+PROD = {1: ("S", ["X", "y", "x"]), 2: ("X", ["x", "X"]), 3: ("X", ["y"])}
+ITEMS = {
+    0: "[S' -> . S, $]  [S -> . X y x, $]  [X -> . x X, y]  [X -> . y, y]",
+    1: "[S' -> S ., $]",
+    2: "[S -> X . y x, $]",
+    3: "[X -> x . X, y]  [X -> . x X, y]  [X -> . y, y]",
+    4: "[X -> y ., y]",
+    5: "[S -> X y . x, $]",
+    6: "[X -> x X ., y]",
+    7: "[S -> X y x ., $]",
+}
+ACTION = {
+    (0, "x"): "s3", (0, "y"): "s4", (1, "$"): "acc", (2, "y"): "s5",
+    (3, "x"): "s3", (3, "y"): "s4", (4, "y"): "r3", (5, "x"): "s7",
+    (6, "y"): "r2", (7, "$"): "r1",
+}
+GOTO = {(0, "S"): 1, (0, "X"): 2, (3, "X"): 6}
+
+def parse(text):
+    tokens = list(text) + ["$"]
+    stack, pos = [0], 0
+    while True:
+        state, tok = stack[-1], tokens[pos]
+        act = ACTION.get((state, tok))
+        print(f"state {state}: {ITEMS[state]}")
+        print(f"    next {tok}  ->  {act or 'ERROR: no item expects ' + tok}")
+        if act is None:
+            return False
+        if act == "acc":
+            return True
+        if act[0] == "s":
+            stack += [tok, int(act[1:])]
+            pos += 1
+        else:
+            lhs, rhs = PROD[int(act[1:])]
+            del stack[-2 * len(rhs):]
+            stack += [lhs, GOTO[(stack[-1], lhs)]]
+
+for text in ["xxyyx", "xyx"]:
+    print(f"=== {text} ===")
+    print("accepted" if parse(text) else "rejected")
+    print()
+```
+@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-parsing2-lr1-states) <!-- code-viz link -->
+
+**CTQ 8.1** In `I0`, why do the two `X` items get lookahead `y` and not `$`?  Point to the part of the item that decided it.
+
+**CTQ 8.2** `GOTO(I3, x)` is `I3` again.  What about the items makes the edge loop, and which inputs go around it more than once?
+
+**CTQ 8.3** State 4 reduces `X -> y` only on `y`.  In the `xyx` run, where does the parser stop, and what would an LR(0) row 4 (reduce on every token) have done instead?
+
+**CTQ 8.4** This grammar has the same eight states with or without lookaheads, so no core split.  The tutorial's `S -> C C` grammar does split (seven states without, ten with).  What is different about where its `C` can appear?
+
+## Model 9: The Five Procedures, as Pseudocode
+
+The Parser assignment turns each into Python.  An item is `(production, dot, lookahead)`; a state is a frozen set of items.
+
+```text
+first_sets():
+    first[A] = { } for every non-terminal A
+    repeat:
+        changed = false
+        for each production A -> X ...:
+            add = { X } if X is a token, else first[X]
+            if add has anything new for first[A]:
+                first[A] = first[A] + add ; changed = true
+    until changed is false
+
+lookaheads(z, a):                      # the tokens that can follow B in [A -> w . B z, a]
+    if z is empty:                  return { a }
+    if z starts with a token t:     return { t }
+    otherwise:                      return first[z[0]]
+
+closure(items):
+    result = items
+    repeat:
+        new = { }
+        for each (p, dot, a) in result:
+            if the symbol after the dot is a non-terminal B:
+                z = the symbols after B in p
+                for each b in lookaheads(z, a):
+                    for each production q whose left side is B:
+                        add (q, 0, b) to new
+        if every item in new is already in result: return result
+        result = result + new
+
+goto(state, s):
+    moved = { (p, dot + 1, a) for each (p, dot, a) in state
+              where the symbol after the dot in p is s }
+    return no state if moved is empty, else closure(moved)
+
+build_states(symbols):
+    states = [ closure({ (0, 0, $) }) ]
+    number = { states[0]: 0 }
+    worklist = [ 0 ]
+    while worklist is not empty:
+        i = remove the FRONT of worklist
+        for each s in symbols, in order:
+            g = goto(states[i], s)
+            if there is no g: skip s
+            if g is not in number:
+                number[g] = len(states); append g to states; append number[g] to the BACK
+            transitions[(i, s)] = number[g]
+    return states, transitions
+
+put(i, t, act):                        # never overwrite: a second move is a conflict
+    if action[i][t] is empty:          action[i][t] = act
+    else if action[i][t] is not act:   record the conflict
+
+build_tables(states, transitions):
+    for each (p, dot, a) in each state:
+        dot before a token t  -> put (i, t, shift transitions[(i, t)])
+        dot at the end, p = 0 -> put (i, $, accept)
+        dot at the end         -> put (i, a, reduce p)
+    for each (i, s) -> j where s is a non-terminal:  goto_table[i][s] = j
+```
+
+A first-in-first-out worklist and a fixed symbol order make the numbering identical for everyone, which is how a grader can ask for "state 4".
+
+**CTQ 9.1** Closing `[S' -> . E, $]` needs more than one pass even though no new nonterminal appears in the second.  What does the second pass add, and which item causes it?
+
+**CTQ 9.2** Why must `build_states` take states from the front and try symbols in a fixed order?  What stays correct, and what changes, if two students use different orders?
+
+**CTQ 9.3** The builder puts a reduce on the item's lookahead `a`; an SLR builder puts it on every token in `FOLLOW(A)`.  Which pseudocode line changes, and why can LR(1) never put more reduces in a row than SLR?
+
+**CTQ 9.4** How many times does `build_states` call `goto` for a grammar with `n` states and `k` symbols?  Estimate it for the Parser assignment's grammar (30 states, 10 symbols), and say which procedure does most of the work.
+
+## Model 10: LALR(1), and What Bison Builds
+
+Two LR(1) states share a **core** when their items match once you ignore lookaheads.  **LALR(1)** merges every group of same-core states and takes the union of their lookaheads, giving exactly the LR(0) state count with most of LR(1)'s precision: each reduce still fires only on the lookaheads that really reached it, not on all of FOLLOW.  Bison builds LALR(1) by default; `%define lr.type` selects `ielr` or `canonical-lr`.
+
+| Grammar | LR(1) states | LALR(1) and SLR states |
+|---|---|---|
+| Model 8: `S -> X y x`, `X -> x X`, `X -> y` | 8 | 8 |
+| the Parser assignment's calculator | 30 | 16 |
+
+Merging never creates a shift-reduce conflict, because shift items do not depend on lookaheads.  It can create a **reduce-reduce** conflict:
+
+```text
+S -> a A d | b B d | a B e | b A e
+A -> c
+B -> c
+```
+
+After `a c` the state is `[A -> c ., d]  [B -> c ., e]`, no conflict.  After `b c` it is `[A -> c ., e]  [B -> c ., d]`, also fine.  Same core, so LALR merges them and both reductions now want both `d` and `e`.
+
+<!-- run: id=cs374-liascript-parsing2-lalr-merge viz=env -->
+```python
+STATE_AFTER_A_C = {("A", "c", 1, "d"), ("B", "c", 1, "e")}
+STATE_AFTER_B_C = {("A", "c", 1, "e"), ("B", "c", 1, "d")}
+
+def core(state):
+    return frozenset((lhs, rhs, dot) for lhs, rhs, dot, _ in state)
+
+def reduce_conflicts(state):
+    wants = {}
+    for lhs, rhs, dot, look in state:
+        if dot == len(rhs.split()):
+            wants.setdefault(look, set()).add(f"{lhs} -> {rhs}")
+    return {look: sorted(r) for look, r in wants.items() if len(r) > 1}
+
+for name, st in [("after a c", STATE_AFTER_A_C), ("after b c", STATE_AFTER_B_C)]:
+    print(f"LR(1) state {name}: conflicts {reduce_conflicts(st) or 'none'}")
+
+print("same core?", core(STATE_AFTER_A_C) == core(STATE_AFTER_B_C))
+merged = STATE_AFTER_A_C | STATE_AFTER_B_C
+print("LALR(1) merged state: conflicts", reduce_conflicts(merged))
+```
+@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-parsing2-lalr-merge) <!-- code-viz link -->
+
+**CTQ 10.1** Why does merging same-core states never add a shift-reduce conflict but can add a reduce-reduce one?  Use the merged items above.
+
+**CTQ 10.2** Find one pair of the calculator's 30 LR(1) states that LALR would merge.  Hint: follow `num` from the top level and from inside parentheses, as the Parser assignment's Step 1.5 does.
+
+**CTQ 10.3** Run `bison -v` on `tiny.y` and count the states in `tiny.output`.  Is that the LR(0) count or a canonical LR(1) count, and how do you know without building both?
+
+**CTQ 10.4** Your team's language will be parsed by Bison.  When would you change `lr.type`, and what would you check in the `.output` file before and after?
+
+---
+
+**In-class work stops here.**  Everything below is homework and going-deeper material.  Attempt the exercises before the Parser assignment, whose LR(1) construction is Part IV.
+
+---
+
+# Check Your Understanding
+
+"Table-driven" parsing means:
+
+[(X)] One fixed driver algorithm reads ACTION/GOTO tables that a generator produced from the grammar
+[( )] The parser consults a precedence table at each operator
+[( )] The grammar is stored as a table instead of as rules
+[( )] Each nonterminal has a table of its alternatives
+
+In the parse of `2 + 3 * 4`, the stack reaches `E + T` with `*` next and the table says shift.  That cell is where:
+
+[(X)] `*` binds tighter than `+`; reducing there would have built `(2+3)*4`
+[( )] The parser recovers from an error
+[( )] The grammar's ambiguity is detected
+[( )] Associativity is decided
+
+A shift-reduce conflict means:
+
+[(X)] Some table cell has both a shift and a reduce available, so the grammar is not LR(1) as written
+[( )] The input contains a syntax error
+[( )] The stack and the input disagree
+[( )] Two productions have the same right-hand side
+
+An LR parser reports an error the moment it reaches an empty table cell.  That gives it:
+
+[(X)] The viable-prefix property: it never shifts a token that cannot start a legal continuation
+[( )] Faster parsing on legal input
+[( )] Better error messages by default
+[( )] The ability to parse ambiguous grammars
+
+## Exercises
+
+1.  *Full trace.*  Produce the complete shift-reduce table for `( 2 + 3 ) * 4`, marking the row where each reduction's subtree completes.  Compare the final tree with the AST your descent parser builds for the same input.
+2.  *Conflict construction.*  Write a three-rule grammar with a reduce-reduce conflict, demonstrate it with a concrete stack and lookahead, and repair the grammar.
+3.  *Dangling else, LR edition.*  Show the exact stack and input configuration where the dangling else forces the shift-or-reduce choice, and state which choice gives nearest-if binding.
+4.  *Generator field trip* (optional).  Feed the ladder grammar to an online ANTLR or lark playground, parse `2 + 3 * 4`, and compare the tree with your hand trace.  One paragraph: what did the tool hide, and was hiding it good?
+
+## Practice: Pushdown Automata (Allison, Ch. 5.1 and 5.2)
+
+A pushdown automaton (PDA) differs from a finite automaton primarily because:
+
+[(X)] It has access to an unbounded stack in addition to finite states
+[( )] It reads input from right to left
+[( )] It can move without reading input
+
+The connection between PDAs and context-free grammars is:
+
+[(X)] They recognize exactly the same class of languages
+[( )] Every PDA can be converted to a regular expression
+[( )] CFGs are strictly more powerful than PDAs
+
+In an LR(0) shift-reduce parser, the stack corresponds to:
+
+[(X)] The portion of the input already read, organized as a PDA's stack contents
+[( )] The remaining unconsumed input
+[( )] The lookahead buffer
+
+1.  *PDA design.*  Design a PDA for $\{a^n b^n \mid n \geq 0\}$: push `a`, pop one for each `b`, accept by empty stack.  Trace `aabb` and `aaabbb`.
+2.  *Balanced parentheses.*  Design a PDA for properly nested parentheses and trace `(())` and `(()`.
+3.  *Shift-reduce as PDA.*  For `E -> E + T | T`, `T -> id`, list every SHIFT and REDUCE with the stack after each, identify the two phases, and say what a reduction pushes and pops.
+
+> *Exercises adapted from topics covered in *Foundations of Computing* by Chuck Allison (Fresh Sources, Inc.), used under the [MIT License](https://github.com/chuckallison/foundations-of-computing/blob/main/LICENSE).*
+
+## Reflection Prompt
+
+In your notebook: the LR table is compiled knowledge, decisions made once ahead of time, then executed mindlessly and fast, while your descent parser decides everything live.  Where in your own work do you prefer compiled-ahead decisions (checklists, routines) over live judgment, and what does each cost?
+
+## Further Reading
+
+- Douglas Thain.  *Introduction to Compilers and Language Design*, Chapters 4 and 5.
+- Aho, Lam, Sethi, Ullman.  *Compilers*, sections 4.5 through 4.7, for canonical LR(1) and LALR(1).
+- [Building an LR Parser from the Grammar Up](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/LRConstruction): closure, GOTO, the canonical collection, and SLR(1) tables built step by step with runnable code; the companion to the Parser assignment.
+- [Flex and Bison from Zero to a Working Language](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/FlexAndBison): a complete `.l`/`.y` walkthrough with variables, plus an appendix on how Yacc builds and resolves its tables.
+
+---
+
+# Extension: More Lookahead Extends LL, Never LR (self-paced)
+
+Nothing in class assumes this.  Read it when a conflict report tempts you to reach for a larger grammar class.
+
+The LL($k$) *languages* form a strict infinite hierarchy: for every $k$, some language has an LL($k+1$) grammar and no LL($k$) grammar, because an LL parser commits to a production before it has generated that production's body.  LR behaves differently.  Knuth proved in 1965 that a language has an LR(1) grammar exactly when a deterministic pushdown automaton recognizes it, so the LR(1) languages are precisely the deterministic context-free languages.  Every LR($k$) language is therefore already LR(1).  Extra lookahead may spare you the work of rewriting a particular grammar, but it never enlarges the set of languages you can parse.
+
+The commitment point explains it: LL decides at the *top* of a production, having seen $k$ tokens of what it will produce; LR decides at the *bottom*, having seen the entire right-hand side plus $k$ tokens.  Deciding later means deciding with more information.  That is also why left recursion is fatal to recursive descent while an LR table handles it comfortably, and even prefers it, since left recursion keeps the parse stack shallow.
+
+Two containments, kept separate.  Among *grammars*, for a fixed $k$: LL($k$) $\subset$ LR($k$), and LALR(1) $\subset$ LR(1).  Among *languages*: the LR($k$) languages are all LR(1), while the LL($k$) languages keep growing with $k$.
+
+---
+
+# Extension: FIRST, FOLLOW, and LL(1) Tables (self-paced)
+
+Useful if you want to see the LL side built the same way, since the Parser assignment also grades the construction.  Build FIRST and FOLLOW for the grammar, then an LL(1) table, then a table-driven parser, and read what the sets buy you.
+
+<!-- run: id=cs374-liascript-parsing2-4 viz=env -->
+```python
+EPSILON = ''
+EOF = '$'
+
+def compute_first(grammar):
+    """FIRST(X): terminals map to themselves, NTs accumulate."""
+    first = {nt: set() for nt in grammar}
+    changed = True
+    while changed:
+        changed = False
+        for nt, productions in grammar.items():
+            for prod in productions:
+                if prod == [EPSILON]:
+                    if EPSILON not in first[nt]:
+                        first[nt].add(EPSILON); changed = True
+                    continue
+                for sym in prod:
+                    if sym not in grammar:
+                        if sym not in first[nt]:
+                            first[nt].add(sym); changed = True
+                        break
+                    new = first[sym] - {EPSILON}
+                    if not new.issubset(first[nt]):
+                        first[nt] |= new; changed = True
+                    if EPSILON not in first[sym]:
+                        break
+                else:
+                    if EPSILON not in first[nt]:
+                        first[nt].add(EPSILON); changed = True
+    return first
+
+def first_of_string(symbols, first_sets, nts):
+    result = set()
+    for sym in symbols:
+        if sym == EPSILON:
+            result.add(EPSILON); break
+        if sym not in nts:
+            result.add(sym); break
+        result |= first_sets[sym] - {EPSILON}
+        if EPSILON not in first_sets[sym]:
+            break
+    else:
+        result.add(EPSILON)
+    return result
+
+def compute_follow(grammar, first):
+    nts = set(grammar)
+    start = next(iter(grammar))
+    follow = {nt: set() for nt in nts}
+    follow[start].add(EOF)
+    changed = True
+    while changed:
+        changed = False
+        for nt, productions in grammar.items():
+            for prod in productions:
+                if prod == [EPSILON]:
+                    continue
+                for i, sym in enumerate(prod):
+                    if sym not in nts:
+                        continue
+                    beta = prod[i+1:]
+                    first_beta = first_of_string(beta, first, nts) if beta else {EPSILON}
+                    new_terms = first_beta - {EPSILON}
+                    if not new_terms.issubset(follow[sym]):
+                        follow[sym] |= new_terms; changed = True
+                    if EPSILON in first_beta and not follow[nt].issubset(follow[sym]):
+                        follow[sym] |= follow[nt]; changed = True
+    return follow
+
+# LL(1)-compatible rewrite of the ladder: E -> T E', E' -> + T E' | epsilon, ...
+GRAMMAR = {
+    "E":  [["T", "Ep"]],
+    "Ep": [["+", "T", "Ep"], [EPSILON]],
+    "T":  [["F", "Tp"]],
+    "Tp": [["*", "F", "Tp"], [EPSILON]],
+    "F":  [["(", "E", ")"], ["num"]],
+}
+
+first = compute_first(GRAMMAR)
+follow = compute_follow(GRAMMAR, first)
+for nt in GRAMMAR:
+    print(f"FIRST({nt}) = {sorted(first[nt])}")
+    print(f"FOLLOW({nt}) = {sorted(follow[nt])}")
+```
+@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-parsing2-4) <!-- code-viz link -->
+
+**CTQ 5.1** `FIRST(E')` contains `+` and `ε`.  Why is `ε` there?  What does the parser do on a lookahead in neither set?
+
+**CTQ 5.2** Verify `FOLLOW(E') = FOLLOW(E)` from the output and justify it from `E -> T E'`.
+
+**CTQ 5.3** Why can't the original `E -> E + T | T` be used for LL(1), in terms of the first token?
+
+<!-- run: id=cs374-liascript-parsing2-5 viz=env -->
+```python
+# Run the previous cell first: this one uses its GRAMMAR, first, follow and
+# first_of_string. Then build the LL(1) table from those sets.
+from collections import defaultdict
+
+def build_ll_table(grammar, first, follow):
+    table = defaultdict(dict)
+    for nt, productions in grammar.items():
+        for prod in productions:
+            first_prod = first_of_string(prod, first, set(grammar))
+            for term in first_prod - {EPSILON}:
+                table[nt][term] = prod
+            if EPSILON in first_prod:
+                for term in follow[nt]:
+                    table[nt][term] = prod
+    return table
+
+table = build_ll_table(GRAMMAR, first, follow)
+print("LL(1) table:")
+for nt in GRAMMAR:
+    for term, prod in sorted(table[nt].items(), key=lambda kv: kv[0]):
+        print(f"  [{nt}, {term}] -> {' '.join(prod) if prod != [EPSILON] else 'epsilon'}")
+
+def parse_ll(tokens, grammar, table):
+    start = next(iter(grammar))
+    stack, pos = [EOF, start], 0
+    steps = []
+    while stack:
+        top, tok = stack[-1], tokens[pos]
+        if top == tok == EOF:
+            return steps, True
+        if top == tok:
+            stack.pop(); pos += 1
+        elif top in grammar:
+            prod = table.get(top, {}).get(tok)
+            if prod is None:
+                return steps, False
+            stack.pop()
+            for sym in reversed(prod):
+                if sym != EPSILON:
+                    stack.append(sym)
+            steps.append(f"{top} -> {' '.join(prod) or 'epsilon'}")
+        else:
+            return steps, False
+    return steps, False
+
+# the grammar's terminal is "num", so a run of digits is one token
+raw = "num + num * num".split()
+tokens = raw + [EOF]
+steps, ok = parse_ll(tokens, GRAMMAR, table)
+print("\n".join(steps))
+print("accepted" if ok else "rejected")
+```
+@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-parsing2-5) <!-- code-viz link -->
+
+**CTQ 6.1** `table['E']['num']` is empty.  Given `FOLLOW(E')`, what should the parser do when the stack top is `E'` and the lookahead is in `FOLLOW(E')` but not `FIRST(E')`?
+
+**CTQ 6.2** Trace `num + num * num` by hand before running, then compare.
+
+**CTQ 6.3** An LL(1) grammar has at most one entry per cell.  Which cell would `E' -> - T E'` fill, and would any cell hold two entries?
+
+---
+
+
+---
+
+# Extension: Compile, Link, Load (self-paced)
+
+Nothing in class assumes this.  Read it before *Type Systems*, whose file-boundary extension builds on these three stations.
+
+Source becomes a running program through three stations after the parser:
+
+1. **Compile.**  Each source file becomes an object file with a symbol table: the names it defines (`main`, `parse_expr`) and the names it uses but cannot find (`printf`, `yylex`).  This station is itself several passes: scan, parse, semantic analysis, optimize, emit.
+2. **Link.**  The linker fills every "uses" hole with exactly one "defines" tab from your other files or libraries.  Two definitions of one name is a duplicate-symbol error; zero is an undefined reference.  Static linking copies library code in; dynamic linking leaves a note to find it later.
+3. **Load.**  The loader places the executable in memory, resolves the dynamic-library notes against `.so`/`.dll` files, and jumps to the entry point.
+
+The linker matches a hole to a tab **by name, and nothing else**.  A symbol-table entry carries a name, a size, and a binding, and no type, because types are a per-file idea and the linker works between files.  That sentence is what the *Type Systems* extension turns into a C program that compiles and links without a warning yet prints a number that was never in the source.
+
+> **CTQ (teams):** Your interpreter reports an undefined variable while the program runs; a C program reports an undefined function before it ever runs.  Which station catches the C error, and what does that say about when each language binds names?
+
+## Why a Compiler Needs More Than One Pass
+
+A **pass** is one traversal of the program, and the reason for more than one is the forward reference: a use of a name whose definition appears later.  An assembler shows it plainly with jump labels, so predict first which of the two `JMPZ` instructions one left-to-right pass can resolve:
 
 <!-- run: id=cs374-liascript-parsing2-7 viz=env -->
 ```python
@@ -2214,22 +1126,8 @@ for line in SOURCE:
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-parsing2-7) <!-- code-viz link -->
 
-### Reading the Code
 
-- Pass 1 never emits anything.  Its whole job is the **symbol table**: `start -> 0`, `done -> 4`.  It has to count instructions as it goes, which is why it still has to look at every line.
-- Pass 2 does the same walk with the answers already in hand, so `JMPZ x done` becomes `JMPZ x 4` with no guessing.
-- The one-pass version resolves the *backward* jump to `start` perfectly and stalls on the *forward* jump to `done`.  That difference is the reason for two passes: a backward reference is already known, and a forward reference is not.
-- Real assemblers do exactly this, and real linkers do it one level up, with object files in place of lines.
-
-### Critical Thinking Questions
-
-1.  A one-pass assembler could still handle forward references by emitting a placeholder and keeping a list of holes to fill in at the end.  That is called **backpatching**.  Is that genuinely one pass?  Argue both sides, then say what you think "number of passes" should count.
-2.  Pass 1 has to know how many words each instruction occupies so it can compute addresses.  On a machine with variable-length instructions, how does that complicate pass 1, and what would you have to do about it?
-3.  Your CS374 interpreter walks the AST once and evaluates as it goes.  Where would it break if the language allowed a function to be *called* textually before it is *defined*?  What is the smallest change that would fix it?  (Hint: it is a pass.)
-
-## Model: A Linker You Can Run
-
-The linker plays the same game with a coarser board.  Each object file publishes what it **defines** and what it **uses**; the linker matches holes to tabs across the whole program.  Predict each of the three outcomes before running.
+The same problem, one station later.  Three simulated object files each record what they define and what they use:
 
 <!-- run: id=cs374-liascript-parsing2-8 viz=env -->
 ```python
@@ -2293,106 +1191,17 @@ report("3.  Both files say 'static int counter;'",
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-parsing2-8) <!-- code-viz link -->
 
-### Reading the Code
 
-- Scenario 1 is a **duplicate symbol**: two tabs with the same label, and the linker has no basis for preferring one.
-- Scenario 2 is the famous **undefined reference**: a hole with no tab.  Note that it is reported once per user, not once per missing name, which is why real link errors are so repetitive.
-- Scenario 3 is the interesting one.  `static` at file scope sets the binding to LOCAL, and the `continue` in `link` skips it entirely.  Each file keeps a private `counter` that the linker never learns about, so there is nothing to collide.
-
-## `static` at File Scope: the Keyword's Other Job
-
-Here are all three terms, in three lines of C:
-
-```c
-int counter;            /* definition, GLOBAL: offered to the linker      */
-static int counter;     /* definition, LOCAL:  hidden from the linker     */
-extern int counter;     /* declaration only:   "trust me, it is elsewhere" */
-```
-
-Run `nm` on the object file and you can see the difference directly: a global `counter` prints as an uppercase `B` or `D`, and a `static` one prints as a **lowercase** `b` or `d`.  Uppercase means global, lowercase means local, and lowercase symbols are invisible to every other file in the program.
-
-This is the single most useful thing `static` does in C, and it is the language's answer to a question your project language will also have to answer: **how does a module keep something private?**  C has no `private`, no module system, and no namespaces.  It has `static`, which says "this name stops at the edge of this file."
-
-> **Watch out!**  `static` in C does two unrelated jobs depending on where you write it.  Inside a function it changes **lifetime**: the variable survives between calls, while its scope stays the same tiny block.  At file scope it changes **linkage**: the lifetime was already the whole program, and what changes is *visibility* to the linker.  Same keyword, two different questions.  *Binding and Scope* takes apart exactly why lifetime and visibility are separate axes.
-
-## Tentative Definitions: Why `int counter;` in Two Files Used to Compile
-
-Now the historical accident.  Suppose two files each write, at file scope, with no `static` and no `extern`:
-
-```c
-/* a.c */                        /* b.c */
-#include <stdio.h>               #include <stdio.h>
-int counter;                     int counter;
-int main(void) {                 void show(void) {
-    counter = 5;                     printf("b sees %d\n", counter);
-    show();                          counter = 99;
-    printf("a sees %d\n", counter);
-    return 0;
-}                                }
-```
-
-Each of those `int counter;` lines is a **tentative definition**: C says a file-scope declaration with no initializer *might* be a definition, and the decision is deferred.  For decades, the default (`-fcommon`) let the linker quietly merge every tentative definition of a name into **one shared variable**.  Compile and run the pair above that way and it prints:
-
-```
-b sees 5
-a sees 99
-```
-
-Two files that never agreed to share anything are now writing to the same memory.  Nothing warned anybody.  Each file compiles clean, because each file is internally consistent, and the merge happens at a station that never sees your source code.
-
-GCC 10 changed the default to `-fno-common`, and the same two files now stop at the link step:
-
-```
-/usr/bin/ld: (.bss+0x0): multiple definition of `counter'; first defined here
-```
-
-Add `static` to both and the program is correct and boring: each file has its own `counter`, `b` prints `0` because its copy was never touched, and `a` prints `5`.
-
-> **Watch out!**  The bug here was never in anybody's source code.  It was in a **default**, and the fix was to change the default.  Keep that in the design notebook: the defaults your language picks are language design, and they decide what happens to the programmer who did not think about the question at all.
-
-### Critical Thinking Questions
-
-4.  Under `-fcommon`, the two-file program above is a data race waiting to happen and compiles silently.  Which of the three stations, compile, link, or load, was in the best position to catch it, and what information would it have needed that it did not have?
-5.  `static` solves the collision by hiding the name.  A module system solves it by *qualifying* the name (`a.counter` and `b.counter` can coexist).  Compare the two on the language-evaluation criteria: which is more writable, which is more readable, which is more reliable?
-6.  C decides "definition or declaration?" from whether an initializer is present, a rule most programmers cannot state correctly.  Propose a syntax that makes the distinction impossible to get wrong, and name what your syntax costs.
-7.  Your project language will need an answer for names that cross file boundaries.  Write the rule in two sentences for `SEMANTICS.md`: can a name be defined in two files, what happens if it is, and how does a file keep something private?
-
-### Try It Yourself
-
-The `link` function above matches purely on names.  Real symbol entries also carry a **size**, and some linkers warn when two definitions of a name disagree about it.
-
-```python
-# Paste the obj/link/report definitions from the Model above this line.
-
-# TODO 1: add a size to every symbol, so 'defines' entries look like
-#         ("counter", "GLOBAL", 4). Then make link() report a warning when a
-#         'uses' hole and its matching 'defines' tab disagree about size.
-#
-# TODO 2: now try to catch a 'float' in one file declared as an 'int' in
-#         another. Both are 4 bytes. Show that your size check cannot see it,
-#         and say what a symbol entry would have to carry in order to.
-#
-# TODO 3: 'static' hid a name from the linker entirely. Add a fourth scenario
-#         where a.o marks 'counter' LOCAL but b.o says it uses 'counter'.
-#         What should the linker do, and what does your link() actually do?
-```
-@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-
-TODO 2 is the door into *Type Systems*.  A size check is the *most* a linker can do, and it is not enough: `float` and `int` are both four bytes, so the two files can disagree about the type of the same variable and every tool in the pipeline will pass it through without a word.  The *Type Systems* extension on the file boundary picks that up and runs the program.
-
-> **Going deeper:** object-file formats, symbol tables under `nm`, linker maps, and dynamic loading are all in the [From Source to Executable: Compiling, Linking, and the ELF Format](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/CompilingAndLinking) tutorial.
+**CTQ.** Which symbol would the linker report if `helper.o` defined `helper` twice?  Why does the linker not notice that one of them takes an `int` and the other a `float`?
 
 ---
-
-**Up next:** *Calculator with Variables* gives the calculator names, and the Parser assignment has you generate this same kind of table for a given grammar.
-
 # Answer Key
 
-Work the models above with your team before reading these.  Each entry answers a Critical Thinking Question from the session; reading the answer first turns the exercise into transcription.
+Work the models above with your team before reading these.  Reading an answer first turns the exercise into transcription.
 
-### Worked Example: Model 3, CTQ 3.1, the full parse of `2 * 3 + 4`
+### CTQ 3.1, the full parse of `2 * 3 + 4`
 
-Attempt this as a team **before** you read it.  Fourteen rows, using the ACTION/GOTO table you built above.  Stack entries are written `symbol(state)`; state 0 is always at the bottom.
+Fourteen rows, using the ACTION/GOTO table.  Stack entries are written `symbol(state)`; state 0 is at the bottom.
 
 | # | Stack | Input | Action |
 |---|-------|-------|--------|
@@ -2411,6 +1220,4 @@ Attempt this as a team **before** you read it.  Fourteen rows, using the ACTION/
 | 13 | `0 E(1) +(6) T(8)` | `$` | reduce `E -> E + T`, goto 1 |
 | 14 | `0 E(1)` | `$` | **accept** |
 
-**CTQ 3.3 answered from this table:** the subtree for `2 * 3` finishes at **row 7**, where `T -> T * F` reduces three stack symbols into one `T`.  Everything above row 7 is that subtree being built; everything below is it being used.  The parent `E -> E + T` does not reduce until row 13, six rows *after* its own child existed.  That is what "bottom-up" means, and the row numbers are the evidence.
-
-**Contrast with row 4.**  At `0 T(2)` with `*` next, the parser shifts instead of reducing `E -> T`.  Had it reduced, `2` would have become a complete `E` and the parser would have landed in state 1 with `*` next.  Row 1 has no entry under `*`, because this grammar never lets `*` follow an `E`, so the parse would have died with an error.  Shifting keeps `2` waiting as a `T` so that `2 * 3` can become one `T` first.  Precedence is decided in exactly one table cell.
+**CTQ 3.3 answered from this table:** the subtree for `2 * 3` finishes at **row 7**, where `T -> T * F` collapses three symbols into one `T`.  The parent `E -> E + T` does not reduce until row 13, six rows after its child existed.  **Contrast row 4:** had the parser reduced `E -> T` there, `2` would be a complete `E`, landing in state 1 with `*` next, and row 1 has no entry under `*`.  Shifting keeps `2` waiting as a `T` so `2 * 3` becomes one `T` first.  Precedence is decided in one cell.

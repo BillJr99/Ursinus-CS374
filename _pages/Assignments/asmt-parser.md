@@ -311,7 +311,7 @@ Trace this grammar on paper first, in `notes.md`.  Every function you write does
 2  E  -> n
 ```
 
-Items, closure, and lookaheads are worked on a smaller grammar in [LR(1) items, by hand]({{ site.baseurl }}/Tutorials/LRConstruction#lr1-items-by-hand), and the shift-reduce idea in [Bottom-Up in One Picture](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-parsing2.md#6).
+Items, closure, and lookaheads are worked on a smaller grammar in [LR(1) items, by hand]({{ site.baseurl }}/Tutorials/LRConstruction#lr1-items-by-hand), and the shift-reduce idea in [Bottom-Up in One Picture](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-parsing2.md#5).
 
 An **LR(1) item** is a production, a dot showing how much of it the parser has seen, and a lookahead: the token that must come next once the production is complete.  `[E -> E . + n, $]` means "I have seen an `E`, I expect `+ n`, and after that I expect `$`."
 
@@ -756,7 +756,7 @@ A rule's action runs on reduction. In `expr '+' term`, `$1` is the value of `exp
 2. **2.2**, in `term`: keep `factor` as the base case. The new rules take a `term` on the left and a `factor` on the right, so the actions again read the first and third values. `8 / 2 / 2` prints `2`; `1 + 2 * 3` prints `7` because multiplication belongs to `term`.
 3. **2.3**, in `factor`: the numeric value comes from `$2`, the `expr` between the literal parentheses. The parentheses affect how the parser groups the input but contribute no numeric value. `(1 + 2) * 3` prints `9`. Leave the `T_ID` alternative inactive until Part 3.
 
-[Flex and Bison]({{ site.baseurl }}/Tutorials/FlexAndBison) has more examples. [From the Table to Flex and Bison](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-parsing2.md#21) connects Bison's work to Part 1.
+[Flex and Bison]({{ site.baseurl }}/Tutorials/FlexAndBison) has more examples. [From the Table to Flex and Bison](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-parsing2.md#14) connects Bison's work to Part 1.
 
 ```bash
 make
