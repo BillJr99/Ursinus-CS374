@@ -1,7 +1,7 @@
 {
  "course": "cs374",
  "site": "https://billjr99.github.io/Ursinus-CS374",
- "built": "2026-12-26 08:49",
+ "built": "2026-12-26 09:20",
  "examples": [
   {
    "id": "cs374-liascript-ast-1",
@@ -1555,7 +1555,7 @@
    "viz": "lambda",
    "lang": "lambda",
    "page": "_pages/Activities/liascript-lambdacalculus2.md",
-   "line": 282,
+   "line": 252,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Activities/liascript-lambdacalculus2",
    "error": null,
    "steps": 4,
@@ -1569,24 +1569,10 @@
    "viz": "lambda",
    "lang": "lambda",
    "page": "_pages/Activities/liascript-lambdacalculus2.md",
-   "line": 302,
+   "line": 272,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Activities/liascript-lambdacalculus2",
    "error": null,
    "steps": 5,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-lambdacalculus2-1",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-lambdacalculus2.md",
-   "line": 402,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374/Activities/liascript-lambdacalculus2",
-   "error": null,
-   "steps": 18,
    "modes": [
     "run",
     "explain"
@@ -1597,24 +1583,10 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-lambdacalculus2.md",
-   "line": 420,
+   "line": 294,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Activities/liascript-lambdacalculus2",
    "error": null,
    "steps": 90,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-lambdacalculus2-3",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-lambdacalculus2.md",
-   "line": 529,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374/Activities/liascript-lambdacalculus2",
-   "error": null,
-   "steps": 335,
    "modes": [
     "run",
     "explain"
@@ -1625,7 +1597,7 @@
    "viz": "lambda",
    "lang": "lambda",
    "page": "_pages/Activities/liascript-lambdacalculus2.md",
-   "line": 895,
+   "line": 502,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Activities/liascript-lambdacalculus2",
    "error": null,
    "steps": 4,
@@ -1639,7 +1611,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-lambdacalculus2.md",
-   "line": 1518,
+   "line": 584,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Activities/liascript-lambdacalculus2",
    "error": null,
    "steps": 49,
@@ -1653,24 +1625,10 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-lambdacalculus2.md",
-   "line": 1630,
+   "line": 607,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Activities/liascript-lambdacalculus2",
    "error": null,
    "steps": 424,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-lambdacalculus2-6",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-lambdacalculus2.md",
-   "line": 1694,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374/Activities/liascript-lambdacalculus2",
-   "error": null,
-   "steps": 243,
    "modes": [
     "run",
     "explain"
@@ -1681,10 +1639,52 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-lambdacalculus2.md",
-   "line": 1938,
+   "line": 797,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Activities/liascript-lambdacalculus2",
    "error": null,
    "steps": 800,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-liascript-lambdacalculus2-1",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Activities/liascript-lambdacalculus2.md",
+   "line": 973,
+   "page_url": "https://billjr99.github.io/Ursinus-CS374/Activities/liascript-lambdacalculus2",
+   "error": null,
+   "steps": 18,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-liascript-lambdacalculus2-3",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Activities/liascript-lambdacalculus2.md",
+   "line": 1065,
+   "page_url": "https://billjr99.github.io/Ursinus-CS374/Activities/liascript-lambdacalculus2",
+   "error": null,
+   "steps": 335,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-liascript-lambdacalculus2-6",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Activities/liascript-lambdacalculus2.md",
+   "line": 1893,
+   "page_url": "https://billjr99.github.io/Ursinus-CS374/Activities/liascript-lambdacalculus2",
+   "error": null,
+   "steps": 243,
    "modes": [
     "run",
     "explain"
@@ -1695,7 +1695,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-lambdacalculus2.md",
-   "line": 2130,
+   "line": 2106,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Activities/liascript-lambdacalculus2",
    "error": null,
    "steps": 800,
@@ -1709,7 +1709,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-lambdacalculus2.md",
-   "line": 2751,
+   "line": 2725,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Activities/liascript-lambdacalculus2",
    "error": null,
    "steps": 800,
@@ -1723,7 +1723,7 @@
    "viz": "env",
    "lang": "scheme",
    "page": "_pages/Activities/liascript-lambdacalculus2.md",
-   "line": 2796,
+   "line": 2770,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Activities/liascript-lambdacalculus2",
    "error": null,
    "steps": 40,
