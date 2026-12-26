@@ -106,36 +106,6 @@ assert to_bool(NOT(TRUE)) is False
 # AND TRUE FALSE ->> FALSE
 assert to_bool(AND(TRUE)(FALSE)) is False
 
-# --- church-py: discard-omega ---
-# AND FALSE Ω ->> FALSE and OR TRUE Ω ->> TRUE, with Ω passed as a thunk
-OMEGA = lambda: (lambda w: w(w))(lambda w: w(w))   # calling it recurses until Python stops it
-AND_LAZY = lambda p: lambda q: p(q)(lambda: p)()
-OR_LAZY  = lambda p: lambda q: p(lambda: p)(q)()
-assert to_bool(AND_LAZY(FALSE)(OMEGA)) is False
-assert to_bool(OR_LAZY(TRUE)(OMEGA)) is True
-
-# --- church-py: not-and-equals ---
-# NOT TRUE = FALSE, NOT FALSE = TRUE, and both EQUALS definitions give the truth table
-EQ_SELECT   = lambda p: lambda q: p(q)(NOT(q))
-EQ_RULE_OUT = lambda p: lambda q: AND(OR(p)(NOT(q)))(OR(NOT(p))(q))
-assert (to_bool(NOT(TRUE)), to_bool(NOT(FALSE))) == (False, True)
-assert [to_bool(EQ_SELECT(p)(q)) for p in (FALSE, TRUE) for q in (FALSE, TRUE)] == [True, False, False, True]
-assert [to_bool(EQ_RULE_OUT(p)(q)) for p in (FALSE, TRUE) for q in (FALSE, TRUE)] == [True, False, False, True]
-
-# --- church-py: if ---
-# IF TRUE u v ->> u and IF FALSE u v ->> v
-IF = lambda b: lambda t: lambda e: b(t)(e)
-assert IF(TRUE)("u")("v") == "u"
-assert IF(FALSE)("u")("v") == "v"
-
-# --- church-py: not-false ---
-# NOT FALSE ->> TRUE
-assert to_bool(NOT(FALSE)) is True
-
-# --- church-py: if-omega ---
-# IF TRUE a Ω ->> a, with both branches passed as thunks
-assert IF(TRUE)(lambda: "a")(OMEGA)() == "a"
-
 # --- church-py: numerals ---
 # ZERO through THREE, SUCC, PLUS (also called ADD) and MULT.  to_int counts the applications.
 ZERO  = lambda f: lambda x: x
@@ -180,6 +150,36 @@ assert SUCC(ONE)(g)("a") == TWO(g)("a") == "g(g(a))"
 # --- church-py: succ-two ---
 # SUCC TWO ->> THREE
 assert to_int(SUCC(TWO)) == 3
+
+# --- church-py: discard-omega ---
+# AND FALSE Ω ->> FALSE and OR TRUE Ω ->> TRUE, with Ω passed as a thunk
+OMEGA = lambda: (lambda w: w(w))(lambda w: w(w))   # calling it recurses until Python stops it
+AND_LAZY = lambda p: lambda q: p(q)(lambda: p)()
+OR_LAZY  = lambda p: lambda q: p(lambda: p)(q)()
+assert to_bool(AND_LAZY(FALSE)(OMEGA)) is False
+assert to_bool(OR_LAZY(TRUE)(OMEGA)) is True
+
+# --- church-py: not-and-equals ---
+# NOT TRUE = FALSE, NOT FALSE = TRUE, and both EQUALS definitions give the truth table
+EQ_SELECT   = lambda p: lambda q: p(q)(NOT(q))
+EQ_RULE_OUT = lambda p: lambda q: AND(OR(p)(NOT(q)))(OR(NOT(p))(q))
+assert (to_bool(NOT(TRUE)), to_bool(NOT(FALSE))) == (False, True)
+assert [to_bool(EQ_SELECT(p)(q)) for p in (FALSE, TRUE) for q in (FALSE, TRUE)] == [True, False, False, True]
+assert [to_bool(EQ_RULE_OUT(p)(q)) for p in (FALSE, TRUE) for q in (FALSE, TRUE)] == [True, False, False, True]
+
+# --- church-py: if ---
+# IF TRUE u v ->> u and IF FALSE u v ->> v
+IF = lambda b: lambda t: lambda e: b(t)(e)
+assert IF(TRUE)("u")("v") == "u"
+assert IF(FALSE)("u")("v") == "v"
+
+# --- church-py: not-false ---
+# NOT FALSE ->> TRUE
+assert to_bool(NOT(FALSE)) is True
+
+# --- church-py: if-omega ---
+# IF TRUE a Ω ->> a, with both branches passed as thunks
+assert IF(TRUE)(lambda: "a")(OMEGA)() == "a"
 
 # --- church-py: succ-three ---
 # SUCC = λn.λf.λx.f (n f x), and SUCC THREE ->> FOUR

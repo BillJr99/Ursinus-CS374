@@ -18,71 +18,69 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 By the end of this activity, you will be able to:
 
-- Define and reduce the named combinators I, K, KI, C, and S as pure lambda terms, and check their behavior by hand reduction and by running Python
-- Encode booleans as lambda terms (Church booleans) and write `AND`, `OR`, `NOT`, and `IF-THEN-ELSE` using only function application
-- Encode natural numbers as Church numerals and reduce successor, addition, multiplication, and exponentiation
-- Show that every combinator with no free variables can be given a permanent name, and connect this to referential transparency
-- Trace the full reduction of an arithmetic expression written in Church numeral notation to its normal form
-- Derive a fixed-point combinator twice: once by refactoring a self-applying factorial until the machinery separates from the logic, and once algebraically by solving $\textbf{Y}\, f = f\, (\textbf{Y}\, f)$ for a self-application
-- Put any recursive function into generator form, so it takes the rest of the recursion as a parameter instead of calling itself by name
+- Define and reduce I, K, KI, C, S by hand and in Python
+- Encode booleans as Church terms; write `AND`/`OR`/`NOT`/`IF-THEN-ELSE` with only application
+- Encode numbers as Church numerals; reduce successor, addition, multiplication, exponentiation
+- Name closed combinators permanently; connect to referential transparency
+- Trace a Church-notation expression to normal form
+- Derive a fixed-point combinator two ways: refactor a self-applying factorial until machinery separates from logic, and solve $\textbf{Y}\, f = f\, (\textbf{Y}\, f)$ algebraically
+- Put recursive functions in generator form, taking the rest of the recursion as a parameter
 
 > **Before You Begin**
 >
-> This activity builds directly on **Lambda Calculus I**.  Before you start, you should be comfortable with:
+> This activity builds on **Lambda Calculus I**:
 >
-> - Writing and reading lambda expressions (e.g., `λx.λy. x`)
-> - Performing beta reduction step by step
-> - Telling free variables from bound variables
-> - Applying multi-argument (curried) functions
-> - Reading and writing Python functions that define and return inner functions
+> - Read and write lambdas (e.g., `λx.λy. x`)
+> - Beta-reduce step by step
+> - Tell free from bound variables
+> - Apply curried functions
+> - Read/write Python functions returning inner functions
 >
-> If any of those feel shaky, review the [Lambda Calculus I activity](liascript-lambdacalculus1.md) before continuing.
+> Review [Lambda Calculus I](liascript-lambdacalculus1.md) first if shaky.
 
 ---
 
-Everything you need to compute can be built from functions alone.  The lambda calculus has no numbers, no booleans, and no if-statements.  Alonzo Church showed that you can encode all of them as pure lambda terms, and today you build that encoding from scratch in Python.  We follow the same path as Gabriel Lebec's talk "A Flock of Functions" (our companion reading, in JavaScript): named combinators, then Church booleans, then Church numerals and arithmetic, then recursion with no names at all.  You check each construction twice, once by hand and once by running it.
-
+The lambda calculus has no numbers, booleans, or if-statements, yet everything computable builds from functions alone.  Following Lebec's "A Flock of Functions" (our companion reading), build Church's encoding from scratch in Python: combinators, booleans, numerals and arithmetic, then recursion with no names; check each by hand and run it.
 
 ---
 
 ## Directions and Group Roles
 
-Work in your POGIL team with your rotated roles (**Manager**, **Recorder**, **Presenter**, **Reflector**).  Whiteboard day again: every claimed equality gets a stepwise reduction or a Python check, verified by a teammate.  The Recorder posts your answers to the Class Activity Questions discussion board, and the Presenter reports out wherever you disagreed or found another approach.  After class, please respond to the reflective prompt on your own in your notebook.
+Work in your POGIL team with rotated roles.  Whiteboard day: verify every equality.  The Recorder posts answers; the Presenter reports disagreements.  After class, answer the reflective prompt.
 
 ## How Today Runs
 
-The reductions happen on the whiteboard, and the Python checks stay quick.  Parts II and III are the material the Lambda Calculus lab asks you to reduce by hand, so make sure your team finishes them.
+Whiteboard reductions; keep Python checks quick; finish Parts II and III, the lab's hand reductions.
 
 | Segment | What your team does |
 |---------|---------------------|
 | Roles and whiteboard rules | Rotate roles; agree who verifies each reduction before it counts |
 | Parts I and II: Combinators and Church Booleans | Answer CTQ 1.1, run the boolean cell, and reduce CTQs 2.1-2.3 at the board |
-| Part III: Numbers as Repetition | Reduce `SUCC TWO` and `PLUS TWO THREE` together, run the encodings, and answer CTQs 3.1-3.3 |
+| Part III: Numbers as Repetition | Reduce `SUCC TWO` and `PLUS TWO THREE` together, run the encodings, and answer CTQs 3.1-3.3 (CTQ 3.3 uses the MULT cell below the line) |
 | Part IV: Recursion Without Names | Walk Steps 0 through 5, run Model 4, and answer CTQ 4.1 |
 | Parser check-in | Bring one question about Parts 2 and 3 of the Parser: Bison conflicts, `%left`, and variables |
 
-If the period runs short, the Try It Yourself blocks and CTQs 1.2, 1.4, 2.4, 3.4, and 4.2-4.3 move to homework.  The exercises after **In-class work stops here** are self-paced.  The two extensions after them, Church pairs and the predecessor, and the backwards derivation of $\textbf{Y}$ with why strictness matters, are where you finish the lambda calculus on your own after the meeting (see the next slide).  The pairs extension supplies the `PRED` that Part IV's factorial uses.
+If the period runs short, the Try It Yourself blocks and CTQs 1.2, 1.4, 2.4, 3.4, 4.2-4.3 move to homework.  Below **In-class work stops here**, the worked derivations (EQUALS, IF, second orders, MULT, ISZERO, POW, zero powers) stay in old order with questions.  The rest (exercises, two extensions, JavaScript and Python part) is self-paced.
 
 ## Finishing the Lambda Calculus: From Numerals to Factorial, Exactly
 
-We stopped partway through Church numerals.  After the meeting, finish this deck on your own by deriving each result below one beta step at a time, in this order.  In every derivation, the redex that fires next is marked ⟦ ⟧ on the line above the step, and the site checks re-reduce every block whenever the page changes.
+We stopped partway through Church numerals; after the meeting, finish this deck alone, one beta step at a time (firing redex marked ⟦ ⟧).
 
 | # | Result | Where it is in this deck |
 |---|--------|--------------------------|
 | 1 | `ZERO` through `THREE`, and `SUCC ONE = TWO`, `SUCC TWO = THREE` | Part III, section 3 |
-| 2 | `PLUS ONE TWO = THREE` | Part III, Worked: PLUS, ISZERO and MULT |
-| 3 | `ISZERO ZERO = TRUE`, `ISZERO ONE = FALSE`, `ISZERO TWO = FALSE` | Part III, same slide |
-| 4 | `MULT TWO THREE = SIX` | Part III, same slide |
+| 2 | `PLUS ONE TWO = THREE` | Today's worked derivations, below the line |
+| 3 | `ISZERO ZERO = TRUE`, `ISZERO ONE = FALSE`, `ISZERO TWO = FALSE` | Today's worked derivations, below the line |
+| 4 | `MULT TWO THREE = SIX` | Today's worked derivations, below the line |
 | 5 | `PRED ONE = ZERO`, `PRED TWO = ONE`, and `SUB TWO ONE = ONE` | Extension: Pairs and the Predecessor |
 | 6 | `Y g = g (Y g)`, and why `Y` loops under call-by-value while `Z` does not | Extension: Y from the Equation, sections 11 and 12 |
 | 7 | `FACT ZERO = ONE`, `FACT ONE = ONE`, `FACT TWO = TWO` | Extension: Y from the Equation, Worked: Recursion That Stops |
 
 How to read the derivations:
 
-- `=` rewrites a name as its definition, or a definition back as its name.
-- `->β` is exactly one beta step, with the substitution written on the right.
-- "thrown away" means the parameter does not occur in the body, so the argument disappears without being reduced.
-- `->>` replaces the marked subterm with a result we derived in full in another block (a lemma).
+- `=` unfolds or folds a name; `->β` is one beta step, substitution on the right.
+- "thrown away": unused parameter, so the argument disappears unreduced.
+- `->>`: cites a result proved fully in another block.
 
 ---
 
@@ -90,7 +88,7 @@ How to read the derivations:
 
 ## 1.  Combinators: Closed Terms with Names
 
-A **combinator** is a lambda expression with no free variables.  Because nothing inside it depends on the surrounding context, it means the same thing wherever you write it, so it can safely be given a name.  The famous combinators have bird names.  The names come from Raymond Smullyan's puzzle book, and Lebec's talk follows the same tradition:
+A **combinator** is a closed lambda term: same meaning everywhere, safe to name.  The famous ones have bird names, from Raymond Smullyan's puzzle book:
 
 $$
 \textbf{I} = \lambda x.\, x \quad \text{(Identity, the Idiot bird)}
@@ -98,7 +96,7 @@ $$
 $$
 \textbf{K} = \lambda x. \lambda y.\, x \quad \text{(the Kestrel: constant-maker)}
 $$
-**Build KI (the Kite) by applying K to I.** `K I` means `K` takes `I` as its first argument. On each `->β` line, contract only the application marked `⟦ ⟧` on the line above. The label gives the substitution. `=` unfolds or folds a name; `=α` renames bound variables without changing what they bind.
+**Build KI (the Kite) as K I** (contract only the marked `⟦ ⟧` per `->β` line).
 
 ```text
     K I
@@ -108,7 +106,7 @@ $$
 =   KI                     name the resulting selector
 ```
 
-The first remaining lambda ignores its input. It returns the identity function, which takes the second input and returns it:
+The remaining lambda ignores its input, returning the identity that returns the second input:
 
 ```text
     KI a b
@@ -117,25 +115,7 @@ The first remaining lambda ignores its input. It returns the identity function, 
 ->β b                  y := b
 ```
 
-In Python, `K(I)` returns a function. Does applying it to `a` give back the very same `I`? Check that before supplying `b`.
-
-```python
-I = lambda x: x
-K = lambda x: lambda y: x
-KI = K(I)
-a, b = "a", "b"
-
-print("K(I)(a) is I:", KI(a) is I)
-print("KI a b:", KI(a)(b))
-```
-@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-
-```text
-K(I)(a) is I: True
-KI a b: b
-```
-
-From here on, each derivation is followed by a Python block whose `assert` states the same result.  The blocks build on one another from top to bottom, and the same code is in [`files/examples/lambda/church.py`](https://www.billmongan.com/Ursinus-CS374-Fall2026/files/examples/lambda/church.py), so running that file checks every one.
+From here on, a Python `assert` follows each derivation (same code in [`files/examples/lambda/church.py`](https://www.billmongan.com/Ursinus-CS374-Fall2026/files/examples/lambda/church.py)).
 
 **In Python:**
 
@@ -156,13 +136,13 @@ $$
 \textbf{S} = \lambda f. \lambda g. \lambda x.\, f\, x\, (g\, x) \quad \text{(Starling: hands one argument to two functions)}
 $$
 
-`K` selects its first argument; `KI` selects its second. In Part II, we use those selectors as TRUE and FALSE.
+`K` selects first, `KI` second: in Part II they are TRUE and FALSE.
 
-**Why these shapes.**  A combinator's parameters are the arguments it will receive, and its body says what to do with them.  `K` takes two arguments because it must be ready to receive two, and its body uses only the first.  The second `λy` is present so that `K a` is a function waiting for one more argument, and `y` is absent from the body because that argument is thrown away.  `C = λf.λa.λb. f b a` takes three arguments: the function `f` and the two things to give it.  The body gives them to `f` in the opposite order, which is the whole job.  Each parameter is named in the body exactly as many times as it is used: `f`, `a`, and `b` once each.
+**Why these shapes.**  Parameters are the arguments a combinator receives; its body says what to do with them.  `K` takes two so `K a` still waits for one more.  `C` swaps a function and two arguments, each used as many times as it appears.
 
-**S** is the one that does real work.  It gives the same argument $x$ to both $f$ and $g$, then applies the first result to the second.  **S** and **K** together are *complete*: every closed lambda term can be rewritten using only those two, with no variables at all.  The other birds are conveniences.  Even **I** can be built from the pair, which CTQ 1.4 asks you to check.  The Cardinal is the one you use today, because flipping arguments is exactly how TRUE becomes FALSE.
+**S** gives the same $x$ to both $f$ and $g$, then applies the first result to the second.  **S** and **K** are *complete*: every closed term rewrites using only those two.  The other birds are conveniences (even **I**, CTQ 1.4).  You use the Cardinal today: flipping makes TRUE FALSE.
 
-`S = λf.λg.λx. f x (g x)` is the only one of these where a parameter is used twice.  Read the body from the left: `f x` gives `x` to `f`, and the result is then applied to `g x`, which gives the same `x` to `g`.  So `x` appears twice because the whole point of `S` is to share one argument between two functions.  Application is left-associative, so `f x (g x)` means `(f x) (g x)`, and the parentheses around `g x` are there so that `g x` is a single argument instead of three.
+Only `S` uses a parameter twice: `(f x) (g x)`.
 
 ---
 
@@ -170,15 +150,15 @@ $$
 
 ### Critical Thinking Questions
 
-> **CTQ 1.1** Verify by reduction that $\textbf{C}\, \textbf{K}\, A\, B$ behaves exactly like $\textbf{KI}\, A\, B$.  (The Cardinal of the Kestrel is the Kite: flipping "take the first" gives "take the second.")
+> **CTQ 1.1** Verify by reduction that $\textbf{C}\, \textbf{K}\, A\, B$ is $\textbf{KI}\, A\, B$ (the Cardinal of the Kestrel is the Kite).
 
-> **CTQ 1.2** Write each combinator as a Python lambda (`K = lambda x: lambda y: x`, and so on) and verify question 1 by running it with strings for $A$ and $B$.
+> **CTQ 1.2** Write each combinator as a Python lambda; verify question 1 running strings $A$ and $B$.
 
-> **CTQ 1.3** Why must a combinator have no free variables before it deserves a permanent name?  Connect your answer to purity from the functional module: a closed term can be replaced by its name anywhere without changing the meaning of the program, which is what referential transparency means.
+> **CTQ 1.3** Why must a combinator have no free variables to deserve a permanent name?  Connect to functional-module purity: a closed term can be replaced by its name anywhere without changing the program's meaning (referential transparency).
 
-> **CTQ 1.4** Reduce $\textbf{S}\, \textbf{K}\, \textbf{K}\, A$ step by step, and show that it behaves exactly like $\textbf{I}\, A$.  Then add `S` to your CTQ 1.2 lambdas and check it in Python.  What does this say about whether a language needs **I** as a built-in?
+> **CTQ 1.4** Reduce $\textbf{S}\, \textbf{K}\, \textbf{K}\, A$ to $\textbf{I}\, A$; add `S` to the CTQ 1.2 lambdas and check in Python.  Must a language build in **I**?
 
-After doing the hand reductions, compare the same inputs in Python. The output checks your result, not the steps that got you there.
+After the hand reductions, compare the same inputs in Python: the output checks results, not steps.
 
 ```python
 I = lambda x: x
@@ -209,23 +189,21 @@ assert C(K)("A")("B") == KI("A")("B") == "B"
 assert S(K)(K)("A") == I("A") == "A"
 ```
 
-Recap: a combinator is a closed lambda term, and closed terms can be named because they mean the same thing everywhere.  K selects its first argument and KI selects its second, and that pair of selectors is all we need for Part II.  C flips arguments, and S shares one argument between two functions; S and K alone can express every combinator.
-
 ---
 
 # Part II: Truth, Built from Selection
 
-> **Intuition before booleans:** An `if` does one job: it selects one of two things.  So we define the booleans as the selectors.  TRUE is `lambda x: lambda y: x`, which keeps the first argument, and FALSE is `lambda x: lambda y: y`, which keeps the second.  If/then/else is then application: write `b(then_branch)(else_branch)` and the boolean picks the branch itself.
+> **Intuition before booleans:** An `if` selects one of two, so booleans are selectors: TRUE keeps the first, FALSE the second.  If/then/else is application: `b(then)(else)` picks.
 
 ## 2.  Church Booleans
 
-A **Church boolean** is a truth value encoded as a function of two arguments that returns one of them.  You already have both selectors from Part I:
+A **Church boolean** is a truth value: a two-argument function returning one.  Both selectors are above:
 
 $$
 \textbf{TRUE} = \textbf{K} = \lambda x. \lambda y.\, x \qquad \textbf{FALSE} = \textbf{KI} = \lambda x. \lambda y.\, y
 $$
 
-With this encoding, `if b then t else e` is the application $b\, t\, e$. To build a logic operator, decide what the first boolean should select in each case:
+Here `if b then t else e` is $b\, t\, e$.  An operator decides the first boolean's selection:
 
 $$
 \textbf{NOT} = \lambda b.\, b\, \textbf{FALSE}\, \textbf{TRUE} \qquad
@@ -238,25 +216,17 @@ $$
 | `AND p q = p q p` | `q` | `p` (FALSE) |
 | `OR p q = p p q` | `p` (TRUE) | `q` |
 
-**Why these shapes.**  Start from what a boolean must do: choose one of two things.  A function can choose if it receives both candidates and returns one.  So a boolean needs exactly two parameters, one per candidate:
+**Why these shapes.**  A boolean chooses one of two.  The unused parameter is no mistake: both take the same two candidates; the discarded one stays out.
 
-```text
-λx.λy. ?         two parameters, one for each candidate
-λx.λy. x         TRUE: the body is x, so the first candidate is kept and y is never used
-λx.λy. y         FALSE: the body is y, so the second candidate is kept and x is never used
-```
+Every operator: write the first boolean's two candidates, then hand them over.
 
-The unused parameter is not a mistake.  It is present so that both booleans accept the same two arguments, and absent from the body because that candidate is the one being discarded.
+- **NOT** = $\lambda b.\, b\ \textbf{FALSE}\ \textbf{TRUE}$.  TRUE keeps FALSE, FALSE keeps TRUE.  No `λx.λy`; the answer exists.
+- **AND** = $\lambda p. \lambda q.\, p\ q\ p$.  Let `p` choose: TRUE gives `q`; FALSE gives FALSE, and `p` already is FALSE, so hand back `p`.
+- **OR** = $\lambda p. \lambda q.\, p\ p\ q$.  Mirrored: TRUE keeps `p`, FALSE keeps `q`.
 
-Every operator below is built the same way: write down the two candidates the first boolean should choose between, then hand them over.
+**Predict:** in `p q p` with `p` FALSE, which of `p`, `q` is never looked at?
 
-- **NOT** = $\lambda b.\, b\ \textbf{FALSE}\ \textbf{TRUE}$.  The boolean `b` is the chooser, and we give it the two answers in swapped order.  If `b` is TRUE it keeps the first thing we gave it, which is FALSE, and if `b` is FALSE it keeps the second, which is TRUE.  There is no `λx.λy` here because the answer is a boolean that already exists (FALSE or TRUE), so we do not have to build a new chooser.
-- **AND** = $\lambda p. \lambda q.\, p\ q\ p$.  Let `p` choose.  If `p` is TRUE, the answer is whatever `q` is, so `q` is the first candidate.  If `p` is FALSE, the answer is FALSE, and `p` is already FALSE in that case, so we hand back `p` itself as the second candidate.
-- **OR** = $\lambda p. \lambda q.\, p\ p\ q$.  The same idea mirrored.  If `p` is TRUE, the answer is TRUE, which is `p` itself, so `p` is the first candidate.  If `p` is FALSE, the answer is whatever `q` is, so `q` is the second candidate.
-
-**Predict:** in `AND p q = p q p`, which of `p` or `q` is never looked at when `p` is FALSE?
-
-    [[?]] Hint: `q`.  FALSE keeps its second candidate, which is `p`, and throws the first candidate `q` away without using it.
+    [[?]] Hint: `q` (FALSE keeps `p`).
 
 **In Python:**
 
@@ -274,7 +244,7 @@ assert [to_bool(AND(p)(q)) for p in (TRUE, FALSE) for q in (TRUE, FALSE)] == [Tr
 assert [to_bool(OR(p)(q)) for p in (TRUE, FALSE) for q in (TRUE, FALSE)] == [True, True, True, False]
 ```
 
-> **Watch out!**  A Python `lambda` returns a single expression.  For multi-argument Church terms, use curried lambdas: `lambda x: lambda y: x`, not `lambda x,y: x`.  The curried form is what makes `TRUE(a)(b)` work: the first call returns another function, and that function accepts `b`.
+> **Watch out!**  A Python `lambda` returns a single expression, so Church terms need currying (`lambda x: lambda y: x`, not `lambda x,y: x`): the first call returns a function taking `b`.
 
 **Step-by-step reduction: NOT TRUE**
 
@@ -316,6 +286,607 @@ AND TRUE FALSE
 ```python
 # AND TRUE FALSE ->> FALSE
 assert to_bool(AND(TRUE)(FALSE)) is False
+```
+
+### Church Booleans: Runnable
+
+<!-- run: id=cs374-liascript-lambdacalculus2-2 viz=env -->
+```python
+# Church booleans: TRUE selects first, FALSE selects second.
+TRUE  = lambda x: lambda y: x          # K  (Kestrel)
+FALSE = lambda x: lambda y: y          # KI (Kite)
+NOT   = lambda b: b(FALSE)(TRUE)
+AND   = lambda p: lambda q: p(q)(p)
+OR    = lambda p: lambda q: p(p)(q)
+
+# Decode helper: peek inside any Church boolean
+def church_to_bool(b):
+    return b(True)(False)
+
+show_bool = lambda b: b("TRUE")("FALSE")   # a boolean selects its own name
+
+print("=== Church Booleans ===")
+print("church_to_bool(TRUE)  =", church_to_bool(TRUE))
+print("church_to_bool(FALSE) =", church_to_bool(FALSE))
+print("NOT TRUE        =", show_bool(NOT(TRUE)))
+print("NOT FALSE       =", show_bool(NOT(FALSE)))
+print("AND TRUE FALSE  =", show_bool(AND(TRUE)(FALSE)))
+print("OR  TRUE FALSE  =", show_bool(OR(TRUE)(FALSE)))
+
+# if-then-else is just application: b(then)(else)
+print("\n=== Church if-then-else ===")
+print("if TRUE  then 'yes' else 'no' =", TRUE("yes")("no"))
+print("if FALSE then 'yes' else 'no' =", FALSE("yes")("no"))
+```
+@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus2-2) <!-- code-viz link -->
+
+---
+
+## Model 2: Prove the Logic
+
+### Critical Thinking Questions
+
+> **CTQ 2.1** Reduce $\textbf{NOT}\, \textbf{TRUE}$ to $\textbf{FALSE}$ (substitute, then let TRUE select).  The trace above is a guide; show every substitution in your own.
+
+> **CTQ 2.2** Reduce $\textbf{AND}\, \textbf{TRUE}\, \textbf{FALSE}$ (trace above).  In one sentence: when "whatever q is," and when "p itself"?
+
+> **CTQ 2.3** Under normal order, $\textbf{AND}$ never reduces $q$ when $p$ is FALSE.  Which Scheme `and` is that?  Would an ordinary call skip its second argument?
+
+> **CTQ 2.4** Does $\textbf{C}$ flip a Church boolean's selections?  Reduce $\textbf{C}\, \textbf{TRUE}\, A\, B$ against $\textbf{FALSE}\, A\, B$.
+
+Normal order discards arguments before they run. Python and Scheme evaluate both first, so wrap a delayed branch in a zero-argument function; call only the one returned.
+
+---
+
+# Part III: Numbers as Repetition
+
+> **Intuition before numerals:** zero is "apply `f` zero times"; one is "apply `f` once"; N is "apply `f` N times"; addition is "apply `f` m+n times": the number is the count; no digits are stored.
+
+## 3.  Church Numerals
+
+A **Church numeral** encodes the number $n$ as applying a function $n$ times:
+
+$$
+\textbf{0} = \lambda f. \lambda x.\, x \qquad
+\textbf{1} = \lambda f. \lambda x.\, f\, x \qquad
+\textbf{2} = \lambda f. \lambda x.\, f\, (f\, x) \qquad
+\textbf{3} = \lambda f. \lambda x.\, f\, (f\, (f\, x))
+$$
+
+Calculus I's `twice` was $\textbf{2}$; arithmetic composes repetitions:
+
+$$
+\textbf{SUCC} = \lambda n. \lambda f. \lambda x.\, f\, (n\, f\, x) \qquad
+\textbf{PLUS} = \lambda m. \lambda n. \lambda f. \lambda x.\, m\, f\, (n\, f\, x) \qquad
+\textbf{MULT} = \lambda m. \lambda n.\, m\, (\textbf{PLUS}\, n)\, \textbf{0}
+$$
+
+`ADD` is another name for `PLUS`: `f` `n` times to `x`, then `m` more (the lab challenge asks for a shorter multiplication).
+
+**In Python:**
+
+<!-- church-py: numerals -->
+```python
+# ZERO through THREE, SUCC, PLUS (also called ADD) and MULT.  to_int counts the applications.
+ZERO  = lambda f: lambda x: x
+ONE   = lambda f: lambda x: f(x)
+TWO   = lambda f: lambda x: f(f(x))
+THREE = lambda f: lambda x: f(f(f(x)))
+SUCC  = lambda n: lambda f: lambda x: f(n(f)(x))
+PLUS  = lambda m: lambda n: lambda f: lambda x: m(f)(n(f)(x))
+ADD   = PLUS
+MULT  = lambda m: lambda n: m(PLUS(n))(ZERO)
+to_int = lambda n: n(lambda k: k + 1)(0)
+assert [to_int(n) for n in (ZERO, ONE, TWO, THREE)] == [0, 1, 2, 3]
+```
+
+Hand a numeral `g` and start `a`: `ZERO` drops `g`, `TWO` applies it twice:
+
+```text
+    ZERO g a
+=   ⟦(λf.λx.x) g⟧ a   unfold ZERO
+->β ⟦(λx.x) a⟧        f := g, thrown away
+->β a                  x := a
+```
+
+```text
+    TWO g a
+=   ⟦(λf.λx.f (f x)) g⟧ a   unfold TWO
+->β ⟦(λx.g (g x)) a⟧        f := g
+->β g (g a)                  x := a
+```
+
+**In Python:**
+
+<!-- church-py: zero-and-two-applied -->
+```python
+# ZERO g a ->> a and TWO g a ->> g (g a)
+g = lambda s: "g(" + s + ")"     # a stand-in for the free g that shows each call
+assert ZERO(g)("a") == "a"
+assert TWO(g)("a") == "g(g(a))"
+```
+
+`church_to_int` hands the numeral "add one" and start `0`.
+
+### Reading a Numeral: Repeated Application and Currying
+
+Every numeral has shape $n = \lambda f.\lambda x.\, f^{n}(x)$: `THREE f x` is `(THREE f) x`, a function returning a function:
+
+| Expression | What it is | Python |
+|------------|------------|--------|
+| `THREE` | a function waiting for `f` | `THREE` |
+| `THREE f` | an intermediate function, $\lambda x.\, f^{3}(x)$, waiting for `x` | `THREE(increment)` |
+| `THREE f x` | a value, $f^{3}(x)$ | `THREE(increment)(0)` |
+
+Each call binds one parameter ([Calculus I](liascript-lambdacalculus1.md) warm-up `(λx.λy.x) 3`); a free `y` renames first, giving `λz.y`.
+
+<!-- church-py: curry-steps -->
+```python
+# Each call to a curried function binds exactly one parameter.
+increment = lambda x: x + 1
+keep_three = (lambda x: lambda y: x)(3)    # binds x := 3 and returns a function of y
+assert keep_three(99) == 3                  # binds y := 99; the body reads x, so the answer is 3
+three_incs = THREE(increment)               # binds f := increment; still a function of x
+assert callable(three_incs)
+assert three_incs(0) == 3                   # binds x := 0
+assert THREE(increment)(0) == 3
+```
+
+Partial application is the same idea: `ADD(TWO)` waits for its second numeral:
+
+<!-- church-py: partial-application -->
+```python
+# ADD(TWO) and MULT(THREE) are partial applications: each is still a function until it gets its second numeral.
+add_two = ADD(TWO)
+assert callable(add_two) and to_int(add_two(THREE)) == 5
+times_three = MULT(THREE)
+assert callable(times_three) and to_int(times_three(TWO)) == 6
+```
+
+**CTQ 3.0** (predict first).  `THREE(increment)`: number or function?  What does `ADD(TWO)` return, and what is still missing before it is a number?
+
+    [[?]] Hint: both are functions: `THREE(increment)` awaits a start, `ADD(TWO)` a second numeral.
+
+**Why a numeral takes `f` and `x`.**  A number is a count held by repeating: a function takes what it repeats and a start, then repeats.  Build `TWO` piece by piece:
+
+```text
+x                  the starting value, with nothing applied yet
+f x                apply f once
+f (f x)            apply f twice: the outer f receives the result of the inner f
+λx. f (f x)        x is the starting value, so it becomes a parameter
+λf.λx. f (f x)     f is the thing being repeated, so it becomes the outer parameter
+```
+
+`f` comes first: `TWO f` awaits a start meaning "do `f` twice"; `x` ends the chain.  Every numeral takes both, so `ZERO` keeps an unused `f`.
+
+**Building SUCC.**  The successor of `n` adds one `f`: the old chain, plus one link.
+
+```text
+n                      the numeral we start from
+n f x                  n given the same f and x: the old chain of n links ending in x
+f (n f x)              one more f wrapped around the outside: n + 1 links
+λx. f (n f x)          x is the starting value of the new chain
+λf.λx. f (n f x)       f is the thing being repeated
+λn.λf.λx. f (n f x)    n is the numeral we are adding one to
+```
+
+Three questions.  *Why `f` and `x`?*  The answer is a numeral: `λf.λx. ...`.  *Why does `n` get both?*  It idles until given both, reusing the same links.  *Why is the new `f` outside?*  $f^{n+1}(x) = f\,(f^{n}(x))$: one more than `n f x` (inside works too).
+
+The trace below checks it one beta step at a time.
+
+**SUCC ONE reduces to TWO.**  Unfold `ONE` with `g` and `y`, unlike `SUCC`'s `f` and `x`:
+
+```text
+    SUCC ONE
+=   ⟦(λn.λf.λx.f (n f x)) ONE⟧   unfold SUCC
+->β λf.λx.f (ONE f x)             n := ONE
+=   λf.λx.f (⟦(λg.λy.g y) f⟧ x)   unfold ONE with bound names g and y
+->β λf.λx.f ⟦(λy.f y) x⟧          g := f
+->β λf.λx.f (f x)                 y := x
+=   TWO                           fold TWO
+```
+
+**In Python:**
+
+<!-- church-py: succ-one -->
+```python
+# SUCC ONE ->> TWO
+assert to_int(SUCC(ONE)) == 2
+assert SUCC(ONE)(g)("a") == TWO(g)("a") == "g(g(a))"
+```
+
+**Step-by-step reduction: SUCC TWO reduces to THREE**
+
+<!-- run: id=cs374-liascript-lambdacalculus2-13 viz=lambda lang=lambda -->
+```
+SUCC TWO
+= (λn.λf.λx. f (n f x)) (λf.λx. f (f x))
+->β λf.λx. f ((λf.λx. f (f x)) f x)
+->β λf.λx. f ((λx. f (f x)) x)
+->β λf.λx. f (f (f x))
+= THREE  OK
+```
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus2-13) <!-- code-viz link -->
+
+The same trace with substitutions labeled:
+
+```text
+    SUCC TWO
+=   ⟦(λn.λf.λx.f (n f x)) TWO⟧                unfold SUCC
+->β λf.λx.f (TWO f x)                           n := TWO
+=   λf.λx.f (⟦(λg.λy.g (g y)) f⟧ x)           unfold TWO with bound names g and y
+->β λf.λx.f ⟦(λy.f (f y)) x⟧                   g := f
+->β λf.λx.f (f (f x))                           y := x
+=   THREE                                      fold THREE
+```
+
+**In Python:**
+
+<!-- church-py: succ-two -->
+```python
+# SUCC TWO ->> THREE
+assert to_int(SUCC(TWO)) == 3
+```
+
+**Why SUCC works:** `SUCC n` adds one `f` to `n`: $f^{n+1}(x) = f\,(n\, f\, x)$:
+
+```text
+THREE       f -> f -> f -> x          three links
+SUCC THREE  f -> f -> f -> f -> x     the same chain with one new f on the front
+```
+
+### Worked: PLUS, One Redex per Line
+
+**Building ADD.**  Join chains: `m` links atop `n` links.
+
+```text
+n f x                    the n links of the second numeral, ending at x
+m f (n f x)              m more links on top: m's chain starts from the end of n's chain
+λx. m f (n f x)          x is the starting value
+λf.λx. m f (n f x)       f is the thing being repeated
+λn.λf.λx. m f (n f x)    n is the second numeral
+λm.λn.λf.λx. m f (n f x) m is the first numeral
+```
+
+*Why `f` and `x`?*  `ADD` returns a numeral; numerals need both.  *Why does each numeral get the original `f`?*  The joined chain is all the same links.  *Why is `x` only innermost?*  One start: `n f x` starts `m`'s links.
+
+**Predict:** in `m f (n f x)`, `m`'s or `n`'s links sit closest to `x`?
+
+    [[?]] Hint: `n`'s (built first, on `x`).
+
+**Addition.** `ADD TWO THREE` gives `λf.λx.TWO f (THREE f x)`; reduce `TWO` first: two `f`s from `TWO` land around three from `THREE`:
+
+```text
+    ADD TWO THREE
+=   ⟦(λm.λn.λf.λx.m f (n f x)) TWO⟧ THREE   unfold ADD
+->β ⟦(λn.λf.λx.TWO f (n f x)) THREE⟧        m := TWO
+->β λf.λx.TWO f (THREE f x)                  n := THREE
+=   λf.λx.⟦(λg.λy.g (g y)) f⟧ (THREE f x)   unfold TWO
+->β λf.λx.⟦(λy.f (f y)) (THREE f x)⟧        g := f
+->β λf.λx.f (f (THREE f x))                  y := (THREE f x)
+=   λf.λx.f (f (⟦(λg.λy.g (g (g y))) f⟧ x))   unfold THREE
+->β λf.λx.f (f ⟦(λy.f (f (f y))) x⟧)          g := f
+->β λf.λx.f (f (f (f (f x))))                  y := x
+```
+
+**Why ADD works.**  Run `n`'s, then `m`'s ($f^{m+n}(x) = m\, f\, (n\, f\, x)$): both numerals get the original `f`, joining the chains:
+
+```text
+TWO    f -> f -> x
+THREE  f -> f -> f -> x
+ADD    f -> f -> f -> f -> f -> x     TWO's two f's sit on top of THREE's three
+```
+
+**Decode helper: peek inside a Church numeral.**
+
+<!-- run: id=cs374-liascript-lambdacalculus2-4 viz=env -->
+```python
+ZERO = lambda f: lambda x: x
+SUCC = lambda n: lambda f: lambda x: f(n(f)(x))
+
+def church_to_int(n):
+    return n(lambda x: x + 1)(0)
+
+ONE = SUCC(ZERO)
+TWO = SUCC(ONE)
+print("church_to_int(ZERO) =", church_to_int(ZERO))
+print("church_to_int(ONE)  =", church_to_int(ONE))
+print("church_to_int(TWO)  =", church_to_int(TWO))
+```
+@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus2-4) <!-- code-viz link -->
+
+The helper feeds the numeral Python's successor, seed 0.
+
+---
+
+## Church Encodings: Runnable
+
+<!-- run: id=cs374-liascript-lambdacalculus2-5 viz=env -->
+```python
+# Church encodings, executable. Python lambdas ARE lambda calculus terms.
+
+TRUE  = lambda x: lambda y: x          # K  (Kestrel)
+FALSE = lambda x: lambda y: y          # KI (Kite)
+NOT   = lambda b: b(FALSE)(TRUE)
+AND   = lambda p: lambda q: p(q)(p)
+OR    = lambda p: lambda q: p(p)(q)
+
+show_bool = lambda b: b("TRUE")("FALSE")    # a boolean selects its own name
+
+# Decode helpers
+def church_to_bool(b):
+    return b(True)(False)
+
+def church_to_int(n):
+    return n(lambda x: x + 1)(0)
+
+print("=== Church Numerals ===")
+ZERO  = lambda f: lambda x: x
+SUCC  = lambda n: lambda f: lambda x: f(n(f)(x))
+PLUS  = lambda m: lambda n: lambda f: lambda x: m(f)(n(f)(x))
+MULT  = lambda m: lambda n: m(PLUS(n))(ZERO)
+EXP   = lambda m: lambda n: n(m)    # m^n; shockingly simple
+
+ONE, TWO = SUCC(ZERO), SUCC(SUCC(ZERO))
+THREE    = PLUS(ONE)(TWO)
+SIX      = MULT(TWO)(THREE)
+EIGHT    = EXP(TWO)(THREE)   # 2^3
+
+print("church_to_int(ZERO)  =", church_to_int(ZERO))
+print("church_to_int(ONE)   =", church_to_int(ONE))
+print("church_to_int(TWO)   =", church_to_int(TWO))
+print("ONE, TWO, 1+2, 2*3  =", church_to_int(ONE), church_to_int(TWO), church_to_int(THREE), church_to_int(SIX))
+print("2^3 =", church_to_int(EIGHT))
+
+# if-then-else is just application: b(then)(else)
+print("\n=== Church if-then-else ===")
+print("if TRUE: 'yes'  =", TRUE("yes")("no"))
+print("if FALSE: 'yes' =", FALSE("yes")("no"))
+
+# ISZERO: apply (lambda x: FALSE) n times to TRUE. If n=0, never applied.
+ISZERO = lambda n: n(lambda _: FALSE)(TRUE)
+print("\n=== ISZERO ===")
+for n, val in [(ZERO, "ZERO"), (ONE, "ONE"), (TWO, "TWO")]:
+    print(f"ISZERO({val}) = {show_bool(ISZERO(n))}")
+```
+@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus2-5) <!-- code-viz link -->
+
+## Model 3: Interrogate the Encodings
+
+### Critical Thinking Questions
+
+> **CTQ 3.1** `church_to_int` hands a numeral the machine-integer successor and seed 0.  Why, in one sentence beginning "A Church numeral n is..."?
+
+> **CTQ 3.2** Reduce $\textbf{SUCC}\; \textbf{3}$ by hand to $\textbf{4}$ (two or three steps).  The `SUCC TWO` trace above is a model; repeat one numeral up.
+
+> **CTQ 3.3** Verify in code that $\textbf{MULT}\, \textbf{2}\, \textbf{3}$ and $\textbf{PLUS}\, \textbf{3}\, \textbf{3}$ decode equally.  Then explain this MULT: what is `PLUS(n)`, and what does `m` do to that?
+
+> **CTQ 3.4** Where is the data?  A Church numeral stores no digits.  Connect to homoiconicity week and "data is frozen behavior."
+
+Under Church encoding, `b(t)(e)` with Church boolean `b` implements if-then-else because:
+
+[( )] Python evaluates booleans specially
+[(X)] TRUE and FALSE are themselves selector functions returning their first and second arguments respectively
+[( )] The lambda calculus has a built-in conditional form
+[( )] t and e must be numerals
+
+---
+
+# Part IV: Recursion Without Names
+
+## 4.  The Problem: A Lambda Has No Name to Call
+
+A nameless lambda cannot call itself: `sumlist` recurses only because its name was bound before the body ran.  The pure calculus has no `define`.
+
+State the goal first: a **fixed point** of $f$ is $v$ with $f\, v = v$; we want a $\textbf{Y}$ finding one for every $f$:
+
+$$
+\textbf{Y}\, f \;=_\beta\; f\, (\textbf{Y}\, f)
+$$
+
+This is the **fixed-point equation**; a term satisfying it is a **fixed-point combinator**.  Read it as a promise: $f$, handed "the rest of the recursion," builds one more layer; $\textbf{Y}\, f$ is that definition unrolled.
+
+We build that term from an unwritable factorial, one problem at a time; an extension rederives it backwards in four lines, as a check.
+
+> **Watch out!**  Nothing here defines recursion via recursion: every step is beta reduction.  If a step feels circular, find the repeated subterm's source: substituted, never called by name.
+
+---
+
+## 5.  Deriving the Combinator One Step at a Time
+
+### Step 0: The Term You Cannot Write
+
+The factorial you want (Part III encodings, pairs extension's `PRED`):
+
+$$
+\text{FACT} = \lambda n.\, \text{IF}\, (\text{ISZERO}\, n)\, \overline{1}\, (\text{MULT}\, n\, (\;???\;(\text{PRED}\, n)))
+$$
+
+Piece by piece: `λn` is the target.  `IF (ISZERO n)` asks "are we at the bottom?" (`\overline{1}`, since $0! = 1$), else `MULT n (...)` recurses smaller via `PRED n`.
+
+The whole exercise is that box: Scheme's `define` puts `FACT` there first, but here nothing recurses, so a lambda reaches only its arguments.
+
+### Step 1: Hand the Function a Copy of Itself
+
+If a function cannot reach itself, hand it itself: add a parameter; pass the whole term in as an argument:
+
+$$
+F = \lambda \textit{self}.\, \lambda n.\, \text{IF}\, (\text{ISZERO}\, n)\, \overline{1}\, (\text{MULT}\, n\, ((\textit{self}\ \textit{self})\, (\text{PRED}\, n)))
+$$
+
+Note: the recursive call is $(\textit{self}\ \textit{self})$ ($\textit{self}$ still awaits its copy); start $F$ with $F\, F$, not a number.
+
+Watch recursion appear out of pure substitution:
+
+```
+F F 3
+= (λself. λn. IF (ISZERO n) 1 (MULT n ((self self) (PRED n)))) F 3
+->β (λn. IF (ISZERO n) 1 (MULT n ((F F) (PRED n)))) 3      <- self := F
+->β IF (ISZERO 3) 1 (MULT 3 ((F F) 2))
+->β MULT 3 ((F F) 2)                                        <- (F F) again: back where we began
+->β MULT 3 (MULT 2 ((F F) 1))
+->β MULT 3 (MULT 2 (MULT 1 ((F F) 0)))
+->β MULT 3 (MULT 2 (MULT 1 1))                              <- ISZERO 0 selects the base case
+=  6                                                        OK
+```
+
+Python evaluates every argument before calling, so each branch goes in as a thunk (`lambda: ...`) for `IF` to select.  Without thunks, `F(F)(THREE)` would recurse even at `ZERO` and never stop.
+
+That is a nameless working recursive factorial; the rest is refactoring.
+
+### Step 2: Hide the Self-Application Behind a Name
+
+The body of $F$ says $(\textit{self}\ \textit{self})$ where a reader wants "factorial of".  Bind the plumbing locally (`let` is only an applied lambda):
+
+$$
+F = \lambda \textit{self}.\, \underbrace{(\lambda \textit{rec}.\, \lambda n.\, \text{IF}\, (\text{ISZERO}\, n)\, \overline{1}\, (\text{MULT}\, n\, (\textit{rec}\, (\text{PRED}\, n))))}_{\text{clean: this is just factorial}}\, \underbrace{(\lambda v.\, ((\textit{self}\ \textit{self})\, v))}_{\text{the plumbing}}
+$$
+
+The underbraced left half reads like factorial with helper $\textit{rec}$; the right half is the self-application, wrapped in $\lambda v$ to travel instead of running.  Remember that wrapper: Step 5 throws it away (section 12 shows it mattered).
+
+### Step 3: Lift the Logic Out
+
+The clean half lacks $\textit{self}$; pull it out and name it:
+
+$$
+G = \lambda \textit{rec}.\, \lambda n.\, \text{IF}\, (\text{ISZERO}\, n)\, \overline{1}\, (\text{MULT}\, n\, (\textit{rec}\, (\text{PRED}\, n)))
+$$
+
+$$
+F = \lambda \textit{self}.\, G\, (\lambda v.\, ((\textit{self}\ \textit{self})\, v))
+\qquad\qquad
+\text{FACT} = F\, F
+$$
+
+$G$ is the **generator**: takes "the rest of the recursion", names nothing itself.  Not recursive, just calling what it is handed; every recursive function fits.
+
+### Step 4: Abstract Over the Generator
+
+$F$ mentions $G$ only because we typed it there.  Nothing about $F$ is factorial-specific: make $G$ a parameter, inline $F$ into $F\, F$:
+
+$$
+\textbf{Z} = \lambda f.\, (\lambda x.\, f\, (\lambda v.\, ((x\, x)\, v)))\, (\lambda x.\, f\, (\lambda v.\, ((x\, x)\, v)))
+$$
+
+Now $\text{FACT} = \textbf{Z}\, G$: hand this closed combinator any generator, get back its recursive function.
+
+Reading `Z` outside in: `f` is the generator; the two halves are the same function applied to itself (the $F\, F$ of Step 1).  `x` is `self`, rebuilding the machine each `x x`; `v` delays the number for `f`'s call.
+
+### Step 5: Strip the Delay
+
+Unexplained: $\lambda v.\, ((x\, x)\, v)$ passes its argument on.  When $v$ is not free in $M$, $\lambda v.\, (M\, v)$ and $M$ match: the **eta rule**, so delete the wrapper:
+
+$$
+\textbf{Y} = \lambda f.\, (\lambda x.\, f\, (x\, x))\, (\lambda x.\, f\, (x\, x))
+$$
+
+That is the Y combinator, left when the scaffolding came off: $\textbf{Y}$ is $\textbf{Z}$ minus one eta-expansion; section 12 covers where undoing it is a catastrophe.
+
+In Python, `Y` loops forever: call-by-value evaluates `x(x)` before `f` runs, needing `x(x)` again, until a `RecursionError` (section 12 explains why; `Z` does not).
+
+---
+
+## Model 4: The Five Steps, Running
+
+Every step above runs: watch the machinery separate from the factorial, one `print` each.
+
+<!-- run: id=cs374-liascript-lambdacalculus2-7 viz=env -->
+```python
+# The derivation, each step runnable, so you can watch the machinery
+# separate itself from the factorial one line at a time.
+
+# Step 0 does not appear here, because it cannot be written:
+#     lambda n: 1 if n == 0 else n * ???(n - 1)
+# There is no name to put where ??? is.
+
+# Step 1: hand the function a copy of itself, as an ordinary argument.
+step1 = lambda self, n: 1 if n == 0 else n * self(self, n - 1)
+print("step1 :", step1(step1, 5), "  called as step1(step1, 5)")
+
+# Step 1, curried, one argument at a time, as the calculus insists.
+# 'self' is a function you must apply to itself before you can use it.
+step1c = lambda self: lambda n: 1 if n == 0 else n * self(self)(n - 1)
+print("step1c:", step1c(step1c)(5), "  called as step1c(step1c)(5)")
+
+# Step 2: the body is ugly because self(self) is spelled out inside it.
+# Bind that self-application to a name so the body reads like factorial.
+step2 = lambda self: (
+    lambda rec: lambda n: 1 if n == 0 else n * rec(n - 1)
+)(lambda v: self(self)(v))
+print("step2 :", step2(step2)(5), "  the inner body now says rec(n - 1)")
+
+# Step 3: that inner body never mentions self, so lift it out.  fact_gen is
+# pure factorial logic: not recursive, no name of its own, calls what it gets.
+fact_gen = lambda rec: lambda n: 1 if n == 0 else n * rec(n - 1)
+step3 = lambda self: fact_gen(lambda v: self(self)(v))
+print("step3 :", step3(step3)(5), "  logic and machinery now separate")
+
+# Step 4: step3 mentions fact_gen only because we typed it there.  Abstract
+# over it and nothing about factorial is left.  What remains is a combinator.
+Z = lambda f: (lambda x: f(lambda v: (x(x))(v)))(
+               lambda x: f(lambda v: (x(x))(v)))
+print("step4 :", Z(fact_gen)(5), "  Z(fact_gen), and Z knows nothing of factorials")
+
+# Proof that nothing about factorial survived: hand Z other generators.
+fib_gen = lambda rec: lambda n: n if n < 2 else rec(n - 1) + rec(n - 2)
+sum_gen = lambda rec: lambda xs: 0 if not xs else xs[0] + rec(xs[1:])
+print()
+print("Z(fib_gen)(10)           =", Z(fib_gen)(10))
+print("Z(sum_gen)([1, 2, 3, 4]) =", Z(sum_gen)([1, 2, 3, 4]))
+
+# Expected output:
+# step1 : 120   called as step1(step1, 5)
+# step1c: 120   called as step1c(step1c)(5)
+# step2 : 120   the inner body now says rec(n - 1)
+# step3 : 120   logic and machinery now separate
+# step4 : 120   Z(fact_gen), and Z knows nothing of factorials
+#
+# Z(fib_gen)(10)           = 55
+# Z(sum_gen)([1, 2, 3, 4]) = 10
+```
+@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus2-7) <!-- code-viz link -->
+
+### Reading the Code
+
+- Every step prints `120`: steps 2–4 are pure refactoring; three-token step 1 holds all difficulty.
+- `step1` and `step1c` differ only in currying: Python allows the comma, but the calculus has none, so compare `(self self) (PRED n)` against the math.
+- `fact_gen` is worth memorizing: takes `rec`, calls `rec(n - 1)` where a recursive call belongs, not recursive itself.  Any recursive function bends into this shape.
+- `Z(fib_gen)` and `Z(sum_gen)` show step 4 done: `Z` holds no factorial.
+
+### Critical Thinking Questions
+
+> **CTQ 4.1** Continue Step 1's `F F 3` for `F F 4`, writing every substitution.  At which arrow does `(F F)` reappear, and what if `ISZERO` never selects?
+
+> **CTQ 4.2** Step 2's halves are "clean" and "plumbing."  Circle every $\textit{self}$ in Step 2's term.  How many in the clean half, and why does that allow Step 3?
+
+> **CTQ 4.3** Write `sum_gen` for Scheme lists like `fact_gen` (`null?`, `car`, `cdr`).  Then say in one sentence what `rec` stands in for.
+
+---
+
+**In-class work stops here.**  Everything below is homework and going-deeper material; attempt the exercises as you work on the lab.  The two extensions at the end (pairs and the predecessor, and Y from the equation) are yours to finish alone.
+
+### Today's worked derivations, moved below the line
+
+In Python, `K(I)` returns a function. Does applying it to `a` give back the very same `I`? Check that before supplying `b`.
+
+```python
+I = lambda x: x
+K = lambda x: lambda y: x
+KI = K(I)
+a, b = "a", "b"
+
+print("K(I)(a) is I:", KI(a) is I)
+print("KI a b:", KI(a)(b))
+```
+@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
+
+```text
+K(I)(a) is I: True
+KI a b: b
 ```
 
 **What happens when `q` is never needed?** Let `Ω` be the term from Part I that reduces to itself. In normal order, `AND FALSE` and `OR TRUE` both discard it. Follow which candidate each selector keeps:
@@ -413,41 +984,6 @@ print("church_to_bool(FALSE) =", church_to_bool(FALSE))
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus2-1) <!-- code-viz link -->
 
 The helper hands a Church boolean Python's built-in `True` and `False` as its two arguments.  TRUE selects its first argument, so it returns `True`; FALSE returns `False`.  This is your window into the encoding.
-
-### Church Booleans: Runnable
-
-<!-- run: id=cs374-liascript-lambdacalculus2-2 viz=env -->
-```python
-# Church booleans: TRUE selects first, FALSE selects second.
-TRUE  = lambda x: lambda y: x          # K  (Kestrel)
-FALSE = lambda x: lambda y: y          # KI (Kite)
-NOT   = lambda b: b(FALSE)(TRUE)
-AND   = lambda p: lambda q: p(q)(p)
-OR    = lambda p: lambda q: p(p)(q)
-
-# Decode helper: peek inside any Church boolean
-def church_to_bool(b):
-    return b(True)(False)
-
-show_bool = lambda b: b("TRUE")("FALSE")   # a boolean selects its own name
-
-print("=== Church Booleans ===")
-print("church_to_bool(TRUE)  =", church_to_bool(TRUE))
-print("church_to_bool(FALSE) =", church_to_bool(FALSE))
-print("NOT TRUE        =", show_bool(NOT(TRUE)))
-print("NOT FALSE       =", show_bool(NOT(FALSE)))
-print("AND TRUE FALSE  =", show_bool(AND(TRUE)(FALSE)))
-print("OR  TRUE FALSE  =", show_bool(OR(TRUE)(FALSE)))
-
-# if-then-else is just application: b(then)(else)
-print("\n=== Church if-then-else ===")
-print("if TRUE  then 'yes' else 'no' =", TRUE("yes")("no"))
-print("if FALSE then 'yes' else 'no' =", FALSE("yes")("no"))
-```
-@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus2-2) <!-- code-viz link -->
-
----
 
 **How to think about XOR.**  XOR is true when exactly one input is true.  You write it yourself in the Lambda Calculus lab, and you can reason it out the same way as the others:
 
@@ -589,7 +1125,6 @@ How to read these.  `=` means the same term written differently (a name such as 
 ->β v                              b := v
 ```
 
-
 **In Python:**
 
 <!-- church-py: if -->
@@ -675,145 +1210,6 @@ The same encodings in Scheme, one argument per call as in the calculus:
 (display (to-int ((PLUS ONE) TWO))) (newline)   ; 3
 ```
 
-## Model 2: Prove the Logic
-
-### Critical Thinking Questions
-
-> **CTQ 2.1** Reduce $\textbf{NOT}\, \textbf{TRUE}$ step by step to $\textbf{FALSE}$.  (Substitute, then let TRUE select.)  The trace above is a guide; write your own with every substitution made explicit.
-
-> **CTQ 2.2** Reduce $\textbf{AND}\, \textbf{TRUE}\, \textbf{FALSE}$, following the trace above.  Explain in one sentence why `p q p` works: when is the answer "whatever q is," and when is it "p itself"?
-
-> **CTQ 2.3** Under normal order, $\textbf{AND}$ never reduces $q$ when $p$ is FALSE. Which behavior of Scheme's built-in `and` does that match? Would an ordinary Scheme function call skip evaluation of its second argument?
-
-> **CTQ 2.4** Does applying $\textbf{C}$ to a Church boolean flip its selections?  Reduce $\textbf{C}\, \textbf{TRUE}\, A\, B$ and compare the result with $\textbf{FALSE}\, A\, B$.
-
-In normal order, the selector can discard an argument before it runs. In Python or Scheme, passing both branches as ordinary arguments evaluates both before selection. To delay a branch, wrap it in a zero-argument function and call only the one the boolean returns.
-
----
-
-# Part III: Numbers as Repetition
-
-> **Intuition before numerals:** Zero is "apply f zero times": `lambda f: lambda x: x`.  One is "apply f once": `lambda f: lambda x: f(x)`.  The number N is "apply f N times to x."  Addition is "apply f m+n times."  Multiplication is "apply (n copies of f) m times."  The number is the iteration count; no digits are stored anywhere.
-
-## 3.  Church Numerals
-
-A **Church numeral** encodes the number $n$ as the act of applying a function $n$ times:
-
-$$
-\textbf{0} = \lambda f. \lambda x.\, x \qquad
-\textbf{1} = \lambda f. \lambda x.\, f\, x \qquad
-\textbf{2} = \lambda f. \lambda x.\, f\, (f\, x) \qquad
-\textbf{3} = \lambda f. \lambda x.\, f\, (f\, (f\, x))
-$$
-
-You met $\textbf{2}$ in *Lambda Calculus I* as `twice`.  Arithmetic becomes composition of repetitions:
-
-$$
-\textbf{SUCC} = \lambda n. \lambda f. \lambda x.\, f\, (n\, f\, x) \qquad
-\textbf{PLUS} = \lambda m. \lambda n. \lambda f. \lambda x.\, m\, f\, (n\, f\, x) \qquad
-\textbf{MULT} = \lambda m. \lambda n.\, m\, (\textbf{PLUS}\, n)\, \textbf{0}
-$$
-
-`ADD` is another name for `PLUS`: apply `f` `n` times to `x`, then `m` more times. `MULT` starts at `ZERO` and applies `PLUS n` a total of `m` times. The optional challenge in the Lambda Calculus lab has you build a shorter formula for multiplication.
-
-**In Python:**
-
-<!-- church-py: numerals -->
-```python
-# ZERO through THREE, SUCC, PLUS (also called ADD) and MULT.  to_int counts the applications.
-ZERO  = lambda f: lambda x: x
-ONE   = lambda f: lambda x: f(x)
-TWO   = lambda f: lambda x: f(f(x))
-THREE = lambda f: lambda x: f(f(f(x)))
-SUCC  = lambda n: lambda f: lambda x: f(n(f)(x))
-PLUS  = lambda m: lambda n: lambda f: lambda x: m(f)(n(f)(x))
-ADD   = PLUS
-MULT  = lambda m: lambda n: m(PLUS(n))(ZERO)
-to_int = lambda n: n(lambda k: k + 1)(0)
-assert [to_int(n) for n in (ZERO, ONE, TWO, THREE)] == [0, 1, 2, 3]
-```
-
-Give a numeral a function `g` and a starting value `a`. `ZERO` ignores the function; `TWO` applies it to `a` and then again to the result:
-
-```text
-    ZERO g a
-=   ⟦(λf.λx.x) g⟧ a   unfold ZERO
-->β ⟦(λx.x) a⟧        f := g, thrown away
-->β a                  x := a
-```
-
-```text
-    TWO g a
-=   ⟦(λf.λx.f (f x)) g⟧ a   unfold TWO
-->β ⟦(λx.g (g x)) a⟧        f := g
-->β g (g a)                  x := a
-```
-
-**In Python:**
-
-<!-- church-py: zero-and-two-applied -->
-```python
-# ZERO g a ->> a and TWO g a ->> g (g a)
-g = lambda s: "g(" + s + ")"     # a stand-in for the free g that shows each call
-assert ZERO(g)("a") == "a"
-assert TWO(g)("a") == "g(g(a))"
-```
-
-`church_to_int` gives the numeral a function that adds one and a starting value of `0`. The result counts the applications of that function.
-
-### Reading a Numeral: Repeated Application and Currying
-
-Every Church numeral has one shape, $n = \lambda f.\lambda x.\, f^{n}(x)$.  The superscript counts repeated application.  It is not a numeric power of `f`: $f^{3}(x)$ means `f (f (f x))`, and $f^{0}(x)$ means `x`.
-
-Application is left-associative and every abstraction takes one argument, so `THREE f x` means `(THREE f) x`.  A numeral is a function that returns a function:
-
-| Expression | What it is | Python |
-|------------|------------|--------|
-| `THREE` | a function waiting for `f` | `THREE` |
-| `THREE f` | an intermediate function, $\lambda x.\, f^{3}(x)$, waiting for `x` | `THREE(increment)` |
-| `THREE f x` | a value, $f^{3}(x)$ | `THREE(increment)(0)` |
-
-This is the same two-step binding as the `(λx.λy.x) 3` warm-up in [Lambda Calculus I](liascript-lambdacalculus1.md).  The first call binds the first parameter and returns a function.  The second call, with `99` there and with `0` here, binds the next parameter and runs the body.  If the argument is itself a free `y`, as in `(λx.λy.x) y`, the bound `y` is renamed first, giving `λz.y`, so the free `y` is not captured.
-
-<!-- church-py: curry-steps -->
-```python
-# Each call to a curried function binds exactly one parameter.
-increment = lambda x: x + 1
-keep_three = (lambda x: lambda y: x)(3)    # binds x := 3 and returns a function of y
-assert keep_three(99) == 3                  # binds y := 99; the body reads x, so the answer is 3
-three_incs = THREE(increment)               # binds f := increment; still a function of x
-assert callable(three_incs)
-assert three_incs(0) == 3                   # binds x := 0
-assert THREE(increment)(0) == 3
-```
-
-Partial application is the same idea for arithmetic.  `ADD(TWO)` has its first numeral and waits for the second.  `MULT(THREE)` does too:
-
-<!-- church-py: partial-application -->
-```python
-# ADD(TWO) and MULT(THREE) are partial applications: each is still a function until it gets its second numeral.
-add_two = ADD(TWO)
-assert callable(add_two) and to_int(add_two(THREE)) == 5
-times_three = MULT(THREE)
-assert callable(times_three) and to_int(times_three(TWO)) == 6
-```
-
-**CTQ 3.0** (predict before you run it).  Is `THREE(increment)` a number or a function?  What does `ADD(TWO)` return, and what is still missing before it becomes a number?
-
-    [[?]] Hint: Both are functions.  `THREE(increment)` still waits for a starting value, and `THREE(increment)(0)` is 3.  `ADD(TWO)` still waits for the second numeral.
-
-**Why a numeral takes `f` and `x`.**  *Idea:* a number is a count, and a function can hold a count by remembering how many times it repeats something.  *The shape we need:* a function that takes the thing to repeat, takes a starting value, and does the repeating.  Build `TWO` one piece at a time:
-
-```text
-x                  the starting value, with nothing applied yet
-f x                apply f once
-f (f x)            apply f twice: the outer f receives the result of the inner f
-λx. f (f x)        x is the starting value, so it becomes a parameter
-λf.λx. f (f x)     f is the thing being repeated, so it becomes the outer parameter
-```
-
-`f` comes first because we want `TWO f` to mean "do `f` twice", a function that is still waiting for a starting value.  That is the intermediate function from the table above.  `x` comes second because it is the end of the chain: every `f` is applied to something, and the innermost one needs a starting value to apply to.  The numerals differ only in how many `f`s sit in the body.  `ZERO = λf.λx. x` applies `f` no times, so `f` is absent from its body but still a parameter, because `ZERO` has to accept the same two arguments as every other numeral.
-
 ```python
 f = lambda s: "f(" + s + ")"       # a stand-in for f that shows each call
 ZERO = lambda f: lambda x: x
@@ -836,19 +1232,6 @@ THREE f x = f(f(f(x)))   | n(f) is a function: True
 
     [[?]] Hint: `ZERO(f)` is the function `λx. x`, which is the identity.  Giving it `"x"` returns `"x"` unchanged, because `f` was thrown away.
 
-**Building SUCC.**  *Idea:* the successor of `n` is a numeral with one more `f` in its chain.  *The shape we need:* a numeral, which is `λf.λx. (a chain of f's ending in x)`, and the chain must be the old chain for `n` plus one link.
-
-```text
-n                      the numeral we start from
-n f x                  n given the same f and x: the old chain of n links ending in x
-f (n f x)              one more f wrapped around the outside: n + 1 links
-λx. f (n f x)          x is the starting value of the new chain
-λf.λx. f (n f x)       f is the thing being repeated
-λn.λf.λx. f (n f x)    n is the numeral we are adding one to
-```
-
-Three questions come up here.  *Why does `SUCC` have `f` and `x`?*  Its answer has to be a numeral, and every numeral is `λf.λx. ...`.  Without them, `f` and `x` in the body would be free variables that nobody supplies.  *Why does `n` receive `f` and `x`?*  `n` is a numeral, and a numeral does nothing until it is given a function and a starting value.  We give it the same `f` and `x` that the new numeral received, so the old chain is made of the same links.  *Why is the new `f` on the outside?*  It mirrors $f^{n+1}(x) = f\,(f^{n}(x))$.  Writing `n f (f x)` puts the extra link on the inside instead, and it also gives $n+1$ applications, because every link is the same `f`.  Both are correct successors, and the outside version is the one that reads as "one more than `n f x`".
-
 ```python
 f = lambda s: "f(" + s + ")"
 THREE = lambda f: lambda x: f(f(f(x)))
@@ -864,71 +1247,6 @@ print("SUCC THREE  =", SUCC(THREE)(f)("x"))
 n f x       = f(f(f(x)))
 f (n f x)   = f(f(f(f(x))))
 SUCC THREE  = f(f(f(f(x))))
-```
-
-The trace below checks the same result one beta step at a time.
-
-**SUCC ONE reduces to TWO.**  `SUCC` takes a numeral `n` and returns a numeral that applies `f` one more time than `n` does.  We unfold `ONE` with bound names `g` and `y`, so that they cannot be confused with `SUCC`'s own `f` and `x`:
-
-```text
-    SUCC ONE
-=   ⟦(λn.λf.λx.f (n f x)) ONE⟧   unfold SUCC
-->β λf.λx.f (ONE f x)             n := ONE
-=   λf.λx.f (⟦(λg.λy.g y) f⟧ x)   unfold ONE with bound names g and y
-->β λf.λx.f ⟦(λy.f y) x⟧          g := f
-->β λf.λx.f (f x)                 y := x
-=   TWO                           fold TWO
-```
-
-**In Python:**
-
-<!-- church-py: succ-one -->
-```python
-# SUCC ONE ->> TWO
-assert to_int(SUCC(ONE)) == 2
-assert SUCC(ONE)(g)("a") == TWO(g)("a") == "g(g(a))"
-```
-
-**Step-by-step reduction: SUCC TWO reduces to THREE**
-
-<!-- run: id=cs374-liascript-lambdacalculus2-13 viz=lambda lang=lambda -->
-```
-SUCC TWO
-= (λn.λf.λx. f (n f x)) (λf.λx. f (f x))
-->β λf.λx. f ((λf.λx. f (f x)) f x)
-->β λf.λx. f ((λx. f (f x)) x)
-->β λf.λx. f (f (f x))
-= THREE  OK
-```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus2-13) <!-- code-viz link -->
-
-In the same trace with substitutions labeled, unfold `TWO` with bound names `g` and `y` to distinguish them from the surrounding `f` and `x`. `SUCC` supplies the outermost `f` before we take any steps inside its argument:
-
-```text
-    SUCC TWO
-=   ⟦(λn.λf.λx.f (n f x)) TWO⟧                unfold SUCC
-->β λf.λx.f (TWO f x)                           n := TWO
-=   λf.λx.f (⟦(λg.λy.g (g y)) f⟧ x)           unfold TWO with bound names g and y
-->β λf.λx.f ⟦(λy.f (f y)) x⟧                   g := f
-->β λf.λx.f (f (f x))                           y := x
-=   THREE                                      fold THREE
-```
-
-**In Python:**
-
-<!-- church-py: succ-two -->
-```python
-# SUCC TWO ->> THREE
-assert to_int(SUCC(TWO)) == 3
-```
-
-Some references spell the same term with other letters.  [Cornell's CS 312 notes](http://www.cs.cornell.edu/courses/cs312/2008sp/recitations/rec26.html) write the successor as `λw.λy.λx. y (w y x)`, which is this `SUCC` with `n`, `f`, and `x` renamed, so the reduction is the same.
-
-**Why SUCC works.**  `SUCC n` must apply `f` one more time than `n` does: $f^{n+1}(x) = f\,(f^{n}(x)) = f\,(n\, f\, x)$.  Abstracting over `n`, `f`, and `x` gives $\lambda n.\lambda f.\lambda x.\, f\,(n\, f\, x)$.  The inner `n f x` is the old chain, and the outer `f` is the one new link.  Read the diagram left to right, from the outermost `f` to the starting `x`:
-
-```text
-THREE       f -> f -> f -> x          three links
-SUCC THREE  f -> f -> f -> f -> x     the same chain with one new f on the front
 ```
 
 **SUCC THREE reduces to FOUR.**  The bound names `g` and `y` of the unfolded `THREE` differ from `SUCC`'s own `f` and `x`, so nothing is captured:
@@ -953,26 +1271,6 @@ assert SUCC(THREE)(mark)("x") == "f(f(f(f(x))))"
 assert to_int(SUCC(ZERO)) == 1 and SUCC(ZERO)(mark)("x") == "f(x)"
 ```
 
-
-### Worked: PLUS, ISZERO and MULT, One Redex per Line
-
-**Building ADD.**  *Idea:* join two chains end to end.  `m` links go on top of `n` links.  *The shape we need:* a numeral, `λf.λx. (m + n links ending in x)`.
-
-```text
-n f x                    the n links of the second numeral, ending at x
-m f (n f x)              m more links on top: m's chain starts from the end of n's chain
-λx. m f (n f x)          x is the starting value
-λf.λx. m f (n f x)       f is the thing being repeated
-λn.λf.λx. m f (n f x)    n is the second numeral
-λm.λn.λf.λx. m f (n f x) m is the first numeral
-```
-
-*Why `f` and `x`?*  `ADD` returns a numeral, so it takes `f` and `x` like every numeral does, and it has to supply them to `m` and `n` because neither numeral can run without them.  *Why does each numeral get the original `f`?*  We want one long chain of the same links.  If `m` were given a different function, the result would not be a count of `f`s.  *Why is `x` only in the innermost place?*  A chain has one starting value, at the bottom.  The starting value for `m`'s links is the end of `n`'s links, which is `n f x`, so `x` appears once, inside `n f x`.  *Why not `m f x` and `n f x` side by side?*  They would be two separate results, and writing them next to each other would apply one result to the other, which is not addition.  Passing `n f x` as the starting value of `m` is what makes the chains join.
-
-**Predict:** in `m f (n f x)`, whose links sit closest to `x`, the links of `m` or of `n`?
-
-    [[?]] Hint: the links of `n`.  They are built first, directly on `x`, and `m`'s links are applied to that result afterwards.
-
 ```python
 f = lambda s: "f(" + s + ")"
 TWO = lambda f: lambda x: f(f(x))
@@ -986,21 +1284,6 @@ print("m f (n f x) =", TWO(f)(inner))
 ```text
 n f x       = f(f(f(x)))
 m f (n f x) = f(f(f(f(f(x)))))
-```
-
-**Addition.** In `ADD TWO THREE`, the first two substitutions give `λf.λx.TWO f (THREE f x)`. We reduce the application of `TWO` before reducing its argument. The final term has two `f`s from `TWO` around three from `THREE`:
-
-```text
-    ADD TWO THREE
-=   ⟦(λm.λn.λf.λx.m f (n f x)) TWO⟧ THREE   unfold ADD
-->β ⟦(λn.λf.λx.TWO f (n f x)) THREE⟧        m := TWO
-->β λf.λx.TWO f (THREE f x)                  n := THREE
-=   λf.λx.⟦(λg.λy.g (g y)) f⟧ (THREE f x)   unfold TWO
-->β λf.λx.⟦(λy.f (f y)) (THREE f x)⟧        g := f
-->β λf.λx.f (f (THREE f x))                  y := (THREE f x)
-=   λf.λx.f (f (⟦(λg.λy.g (g (g y))) f⟧ x))   unfold THREE
-->β λf.λx.f (f ⟦(λy.f (f (f y))) x⟧)          g := f
-->β λf.λx.f (f (f (f (f x))))                  y := x
 ```
 
 **Another order for the same sum.** `PLUS` and `ADD` name the same term. Start from the same `λf.λx.TWO f (THREE f x)`, but reduce `THREE f x` first. Then `TWO f` wraps two more applications around that result. This is a different choice of redex in a full beta reduction, not a second rule for addition.
@@ -1049,14 +1332,6 @@ assert PLUS(TWO)(THREE)(g)("x") == "g(g(g(g(g(x)))))"
 ```python
 # PLUS ONE TWO ->> THREE
 assert to_int(PLUS(ONE)(TWO)) == 3
-```
-
-**Why ADD works.**  Run `n`'s applications first, then put `m`'s on top: $f^{m+n}(x) = f^{m}(f^{n}(x)) = m\, f\, (n\, f\, x)$.  Abstracting gives $\lambda m.\lambda n.\lambda f.\lambda x.\, m\, f\, (n\, f\, x)$.  Both numerals receive the original `f`, because each one is a chain of `f`s and the chains are being joined end to end:
-
-```text
-TWO    f -> f -> x
-THREE  f -> f -> f -> x
-ADD    f -> f -> f -> f -> f -> x     TWO's two f's sit on top of THREE's three
 ```
 
 **A second way to add: repeat SUCC.**  `ADD_ALT` is $\lambda m.\lambda n.\, m\ \textbf{SUCC}\ n$.  The numeral `n` is the starting value, and `m` repeats `SUCC` on it $m$ times, so we add one $m$ times.
@@ -1512,27 +1787,6 @@ assert to_int(POW(ZERO)(THREE)) == 0
 
 **Contrast two powers.**  `TWO^THREE` is 8 and `THREE^TWO` is 9, so `POW` is not commutative.  `POW TWO THREE` is `THREE TWO`: `THREE` repeats the transformer `TWO` three times.  `POW THREE TWO` is `TWO THREE`: `TWO` repeats the transformer `THREE` twice.
 
-**Decode helper, "peek inside" a Church numeral:**
-
-<!-- run: id=cs374-liascript-lambdacalculus2-4 viz=env -->
-```python
-ZERO = lambda f: lambda x: x
-SUCC = lambda n: lambda f: lambda x: f(n(f)(x))
-
-def church_to_int(n):
-    return n(lambda x: x + 1)(0)
-
-ONE = SUCC(ZERO)
-TWO = SUCC(ONE)
-print("church_to_int(ZERO) =", church_to_int(ZERO))
-print("church_to_int(ONE)  =", church_to_int(ONE))
-print("church_to_int(TWO)  =", church_to_int(TWO))
-```
-@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus2-4) <!-- code-viz link -->
-
-The helper hands the numeral the successor function on Python ints and the seed 0.  If the numeral applies its function twice (as TWO does), you get `0 + 1 + 1 = 2`.  The number of applications is exactly the Church numeral's value.
-
 ### Common Misconceptions, and the Whole Hierarchy
 
 Five mistakes to look for in your own reductions:
@@ -1624,61 +1878,6 @@ POW TWO ZERO = 1
 
 ---
 
-## Church Encodings: Runnable
-
-<!-- run: id=cs374-liascript-lambdacalculus2-5 viz=env -->
-```python
-# Church encodings, executable. Python lambdas ARE lambda calculus terms.
-
-TRUE  = lambda x: lambda y: x          # K  (Kestrel)
-FALSE = lambda x: lambda y: y          # KI (Kite)
-NOT   = lambda b: b(FALSE)(TRUE)
-AND   = lambda p: lambda q: p(q)(p)
-OR    = lambda p: lambda q: p(p)(q)
-
-show_bool = lambda b: b("TRUE")("FALSE")    # a boolean selects its own name
-
-# Decode helpers
-def church_to_bool(b):
-    return b(True)(False)
-
-def church_to_int(n):
-    return n(lambda x: x + 1)(0)
-
-print("=== Church Numerals ===")
-ZERO  = lambda f: lambda x: x
-SUCC  = lambda n: lambda f: lambda x: f(n(f)(x))
-PLUS  = lambda m: lambda n: lambda f: lambda x: m(f)(n(f)(x))
-MULT  = lambda m: lambda n: m(PLUS(n))(ZERO)
-EXP   = lambda m: lambda n: n(m)    # m^n; shockingly simple
-
-ONE, TWO = SUCC(ZERO), SUCC(SUCC(ZERO))
-THREE    = PLUS(ONE)(TWO)
-SIX      = MULT(TWO)(THREE)
-EIGHT    = EXP(TWO)(THREE)   # 2^3
-
-print("church_to_int(ZERO)  =", church_to_int(ZERO))
-print("church_to_int(ONE)   =", church_to_int(ONE))
-print("church_to_int(TWO)   =", church_to_int(TWO))
-print("ONE, TWO, 1+2, 2*3  =", church_to_int(ONE), church_to_int(TWO), church_to_int(THREE), church_to_int(SIX))
-print("2^3 =", church_to_int(EIGHT))
-
-# if-then-else is just application: b(then)(else)
-print("\n=== Church if-then-else ===")
-print("if TRUE: 'yes'  =", TRUE("yes")("no"))
-print("if FALSE: 'yes' =", FALSE("yes")("no"))
-
-# ISZERO: apply (lambda x: FALSE) n times to TRUE. If n=0, never applied.
-ISZERO = lambda n: n(lambda _: FALSE)(TRUE)
-print("\n=== ISZERO ===")
-for n, val in [(ZERO, "ZERO"), (ONE, "ONE"), (TWO, "TWO")]:
-    print(f"ISZERO({val}) = {show_bool(ISZERO(n))}")
-```
-@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus2-5) <!-- code-viz link -->
-
----
-
 ### Reading the Code
 
 - Every "value" here is a function, and nothing else exists.  `TRUE` and `FALSE` are not booleans in disguise; they are selectors.  `IF` works by applying its condition to the two branches and letting the condition choose.
@@ -1740,93 +1939,6 @@ print("\n  to_int(POW(TWO)(THREE)) = " + str(to_int(POW(TWO)(THREE))) + "   (wan
 
 Expected output: the first three lines are 3, 5 and 6.  Your three booleans all print `True` because the stubs return `p`, and `POW` reports 2 instead of 8.  Fix the stubs and the wanted values appear.
 
-## Model 3: Interrogate the Encodings
-
-### Critical Thinking Questions
-
-> **CTQ 3.1** `church_to_int` decodes a numeral by handing it the successor function on machine integers and the seed 0.  Explain why this works in one sentence that begins "A Church numeral n is...".
-
-> **CTQ 3.2** Reduce $\textbf{SUCC}\; \textbf{3}$ by hand to confirm it is $\textbf{4}$ (expect two or three careful steps).  The trace for `SUCC TWO` above is a model; repeat the pattern one numeral up.
-
-> **CTQ 3.3** Verify in code that $\textbf{MULT}\, \textbf{2}\, \textbf{3}$ and $\textbf{PLUS}\, \textbf{3}\, \textbf{3}$ decode equally.  Then explain why this MULT works: what is `PLUS(n)`, and what does `m` do to that?
-
-> **CTQ 3.4** Where is the data?  A Church numeral stores no digits anywhere.  Connect this to the lesson from homoiconicity week, and to the claim "data is frozen behavior."
-
-Under Church encoding, the expression `b(t)(e)` where b is a Church boolean implements if-then-else because:
-
-[( )] Python evaluates booleans specially
-[(X)] TRUE and FALSE are themselves selector functions returning their first and second arguments respectively
-[( )] The lambda calculus has a built-in conditional form
-[( )] t and e must be numerals
-
-Each operation chooses a different function to repeat. `ADD` repeats `f` in two groups. `MULT` repeats the operation `PLUS n` starting at `ZERO`. `POW` repeats the base numeral itself, so each repetition multiplies the number of applications in the resulting function.
-
----
-
-# Part IV: Recursion Without Names
-
-## 4.  The Problem: A Lambda Has No Name to Call
-
-A lambda term has no name at the moment you write it, so it cannot call itself by name.  Every recursive function you have written before today worked because a name was bound before the body ran: `sumlist` calls `sumlist`, and `fact` calls `fact`.  The pure calculus has no `define`, so there is nothing to recurse through.
-
-Everything else on today's list survived the reduction to functions.  Booleans became selectors and numerals became repetition.  Repetition itself is the one thing that looks like it needs something the calculus does not have.
-
-State the goal precisely before pushing any symbols.  A **fixed point** of a function $f$ is a value $v$ with $f\, v = v$.  We want a term $\textbf{Y}$ that finds one for every $f$:
-
-$$
-\textbf{Y}\, f \;=_\beta\; f\, (\textbf{Y}\, f)
-$$
-
-This is the **fixed-point equation**, and a term that satisfies it is a **fixed-point combinator**.  Read it as a promise.  If $f$ is a function that, handed "the rest of the recursion," produces one more layer of a recursive definition, then $\textbf{Y}\, f$ is that definition unrolled as far as anyone ever asks for it.
-
-We build that term from a factorial that cannot be written, fixing one problem at a time until a combinator falls out.  An extension at the end of this page then derives the same term backwards from the equation above in four lines, as a check that the construction was not a lucky accident.
-
-> **Watch out!**  Nothing in this Part defines recursion in terms of recursion.  Every step is beta reduction, and the finished $\textbf{Y}$ is a closed term you could write on a whiteboard from memory.  If a step ever feels circular, find where the repeated subterm came from: it always came from substituting, never from calling something by name.
-
----
-
-## 5.  Deriving the Combinator One Step at a Time
-
-### Step 0: The Term You Cannot Write
-
-Here is factorial as you want to write it, using the encodings from Part III and the predecessor `PRED` built from pairs in the extension at the end of this page:
-
-$$
-\text{FACT} = \lambda n.\, \text{IF}\, (\text{ISZERO}\, n)\, \overline{1}\, (\text{MULT}\, n\, (\;???\;(\text{PRED}\, n)))
-$$
-
-Read this term piece by piece before looking for the missing name.  `λn` is the one parameter, the number whose factorial we want.  `IF (ISZERO n)` is the question "are we at the bottom?".  `\overline{1}` is the answer at the bottom, because $0! = 1$.  Otherwise the answer is `MULT n (...)`, because $n! = n \cdot (n-1)!$, and the parenthesized part is the recursive call, which has to be the factorial of something smaller.  `PRED n` is that smaller number, and without it the recursion would never reach the base case.
-
-The whole exercise is that box.  In Scheme, `define` puts `FACT` there before the body ever runs.  Here there is no `define`, the term has no name, and a term cannot refer to itself.  So stop reaching outward for a name, and ask instead what a lambda term can get at.
-
-It can get at its arguments.  That is the only thing it can get at.
-
-### Step 1: Hand the Function a Copy of Itself
-
-If a function cannot reach itself, hand it itself.  Add a parameter for it and pass the whole term in as an ordinary argument:
-
-$$
-F = \lambda \textit{self}.\, \lambda n.\, \text{IF}\, (\text{ISZERO}\, n)\, \overline{1}\, (\text{MULT}\, n\, ((\textit{self}\ \textit{self})\, (\text{PRED}\, n)))
-$$
-
-Two things to notice.  The recursive call is $(\textit{self}\ \textit{self})$ rather than $\textit{self}$, because $\textit{self}$ arrives as a function still waiting to be handed a copy of itself.  And you do not start $F$ by calling it on a number; you start it by applying it to itself, $F\, F$.
-
-Watch the recursion appear out of pure substitution:
-
-```
-F F 3
-= (λself. λn. IF (ISZERO n) 1 (MULT n ((self self) (PRED n)))) F 3
-->β (λn. IF (ISZERO n) 1 (MULT n ((F F) (PRED n)))) 3      <- self := F
-->β IF (ISZERO 3) 1 (MULT 3 ((F F) 2))
-->β MULT 3 ((F F) 2)                                        <- (F F) again: back where we began
-->β MULT 3 (MULT 2 ((F F) 1))
-->β MULT 3 (MULT 2 (MULT 1 ((F F) 0)))
-->β MULT 3 (MULT 2 (MULT 1 1))                              <- ISZERO 0 selects the base case
-=  6                                                        OK
-```
-
-Python evaluates every argument before it makes a call, so each branch goes in as a thunk (`lambda: ...`) and `IF` calls only the branch it selects.  Without the thunks, `F(F)(THREE)` would compute the recursive call even at `ZERO` and never stop.
-
 **In Python:**
 
 <!-- church-py: f-f-three -->
@@ -1841,34 +1953,6 @@ F = lambda self: lambda n: IF(ISZERO(n))(lambda: ONE)(lambda: MULT(n)(self(self)
 assert to_int(F(F)(THREE)) == 6
 ```
 
-That is a working recursive factorial with no name anywhere in it.  The problem is solved.  Everything after this point is refactoring, not new power; the goal is only to make the term tolerable to read.
-
-### Step 2: Hide the Self-Application Behind a Name
-
-The body of $F$ is unpleasant because it says $(\textit{self}\ \textit{self})$ where a reader wants to see "factorial of."  The plumbing has leaked into the arithmetic.  So bind the plumbing to a local name.  There are no `let` forms here either, but a `let` is only an applied lambda, so write it as one:
-
-$$
-F = \lambda \textit{self}.\, \underbrace{(\lambda \textit{rec}.\, \lambda n.\, \text{IF}\, (\text{ISZERO}\, n)\, \overline{1}\, (\text{MULT}\, n\, (\textit{rec}\, (\text{PRED}\, n))))}_{\text{clean: this is just factorial}}\, \underbrace{(\lambda v.\, ((\textit{self}\ \textit{self})\, v))}_{\text{the plumbing}}
-$$
-
-The underbraced left half now reads exactly like factorial written with a helper called $\textit{rec}$.  The right half is the self-application, wrapped in $\lambda v$ so that it is handed along as a function rather than run on the spot.  Remember that wrapper.  In Step 5 we throw it away, and in section 12 (an extension) we find out that it mattered after all.
-
-### Step 3: Lift the Logic Out
-
-The clean half no longer mentions $\textit{self}$, so nothing keeps it inside $F$.  Pull it out and give it a name of its own:
-
-$$
-G = \lambda \textit{rec}.\, \lambda n.\, \text{IF}\, (\text{ISZERO}\, n)\, \overline{1}\, (\text{MULT}\, n\, (\textit{rec}\, (\text{PRED}\, n)))
-$$
-
-$$
-F = \lambda \textit{self}.\, G\, (\lambda v.\, ((\textit{self}\ \textit{self})\, v))
-\qquad\qquad
-\text{FACT} = F\, F
-$$
-
-$G$ is the **generator**: a function that takes "the rest of the recursion" as a parameter and never names itself.  It is not recursive.  It has no name of its own, so it cannot mention one.  It is an ordinary function of one argument that calls whatever it is handed, and every recursive function you will ever write can be put in this shape.
-
 **In Python:**
 
 <!-- church-py: generator -->
@@ -1879,18 +1963,6 @@ F = lambda self: G(lambda v: self(self)(v))
 assert to_int(F(F)(THREE)) == 6
 ```
 
-### Step 4: Abstract Over the Generator
-
-$F$ mentions $G$ only because we typed $G$ there.  Nothing about $F$ is specific to factorial, so make $G$ a parameter and inline $F$ into $F\, F$:
-
-$$
-\textbf{Z} = \lambda f.\, (\lambda x.\, f\, (\lambda v.\, ((x\, x)\, v)))\, (\lambda x.\, f\, (\lambda v.\, ((x\, x)\, v)))
-$$
-
-Now $\text{FACT} = \textbf{Z}\, G$.  This is a combinator: closed, generic, and finished.  Hand it any generator and it hands you back the recursive function that generator describes.  Nothing about factorials survives in it.
-
-Reading `Z` from the outside in.  `f` is the generator, the one thing we hand it.  The two halves `(λx. f (λv. (x x) v))` are the same function, and the term applies one to the other, which is the $F\, F$ of Step 1.  `x` is the `self` parameter: whenever `x x` runs, it rebuilds the whole machine, ready for one more layer.  `v` is the number that the wrapper delays, so that `x x` is not run until `f` actually asks for the recursive call.
-
 **In Python:**
 
 <!-- church-py: z -->
@@ -1899,20 +1971,6 @@ Reading `Z` from the outside in.  `f` is the generator, the one thing we hand it
 Z = lambda f: (lambda x: f(lambda v: x(x)(v)))(lambda x: f(lambda v: x(x)(v)))
 assert to_int(Z(G)(THREE)) == 6
 ```
-
-### Step 5: Strip the Delay
-
-One piece is still unexplained.  What is $\lambda v.\, ((x\, x)\, v)$ doing?  It takes an argument and passes it straight to $(x\, x)$, unchanged.  It computes nothing.
-
-In the pure calculus, $\lambda v.\, (M\, v)$ and $M$ are interchangeable whenever $v$ is not free in $M$.  That is the **eta rule**.  So delete the wrapper:
-
-$$
-\textbf{Y} = \lambda f.\, (\lambda x.\, f\, (x\, x))\, (\lambda x.\, f\, (x\, x))
-$$
-
-That is the Y combinator, the classic fixed-point combinator.  Notice how it arrived: nobody invented it, and it was left behind when the last piece of scaffolding was removed.  $\textbf{Y}$ is $\textbf{Z}$ with one eta-expansion undone.  Remember that, because section 12 is about the one situation in which undoing it is a catastrophe.
-
-In Python, `Y` loops forever: call-by-value evaluates `x(x)` before `f` runs, that evaluation needs `x(x)` again, and so on until Python gives up with a `RecursionError`.  Section 12 explains why, and why `Z` does not loop.
 
 **In Python:**
 
@@ -1927,88 +1985,6 @@ except RecursionError:
     y_returned = False
 assert y_returned is False
 ```
-
----
-
-## Model 4: The Five Steps, Running
-
-Every step above is executable.  Run the cell and watch the machinery separate itself from the factorial one line at a time.  Each `print` corresponds to one numbered step.
-
-<!-- run: id=cs374-liascript-lambdacalculus2-7 viz=env -->
-```python
-# The derivation, each step runnable, so you can watch the machinery
-# separate itself from the factorial one line at a time.
-
-# Step 0 does not appear here, because it cannot be written:
-#     lambda n: 1 if n == 0 else n * ???(n - 1)
-# There is no name to put where ??? is.
-
-# Step 1: hand the function a copy of itself, as an ordinary argument.
-step1 = lambda self, n: 1 if n == 0 else n * self(self, n - 1)
-print("step1 :", step1(step1, 5), "  called as step1(step1, 5)")
-
-# Step 1, curried, one argument at a time, as the calculus insists.
-# 'self' is a function you must apply to itself before you can use it.
-step1c = lambda self: lambda n: 1 if n == 0 else n * self(self)(n - 1)
-print("step1c:", step1c(step1c)(5), "  called as step1c(step1c)(5)")
-
-# Step 2: the body is ugly because self(self) is spelled out inside it.
-# Bind that self-application to a name so the body reads like factorial.
-step2 = lambda self: (
-    lambda rec: lambda n: 1 if n == 0 else n * rec(n - 1)
-)(lambda v: self(self)(v))
-print("step2 :", step2(step2)(5), "  the inner body now says rec(n - 1)")
-
-# Step 3: that inner body never mentions self, so lift it out.  fact_gen is
-# pure factorial logic: not recursive, no name of its own, calls what it gets.
-fact_gen = lambda rec: lambda n: 1 if n == 0 else n * rec(n - 1)
-step3 = lambda self: fact_gen(lambda v: self(self)(v))
-print("step3 :", step3(step3)(5), "  logic and machinery now separate")
-
-# Step 4: step3 mentions fact_gen only because we typed it there.  Abstract
-# over it and nothing about factorial is left.  What remains is a combinator.
-Z = lambda f: (lambda x: f(lambda v: (x(x))(v)))(
-               lambda x: f(lambda v: (x(x))(v)))
-print("step4 :", Z(fact_gen)(5), "  Z(fact_gen), and Z knows nothing of factorials")
-
-# Proof that nothing about factorial survived: hand Z other generators.
-fib_gen = lambda rec: lambda n: n if n < 2 else rec(n - 1) + rec(n - 2)
-sum_gen = lambda rec: lambda xs: 0 if not xs else xs[0] + rec(xs[1:])
-print()
-print("Z(fib_gen)(10)           =", Z(fib_gen)(10))
-print("Z(sum_gen)([1, 2, 3, 4]) =", Z(sum_gen)([1, 2, 3, 4]))
-
-# Expected output:
-# step1 : 120   called as step1(step1, 5)
-# step1c: 120   called as step1c(step1c)(5)
-# step2 : 120   the inner body now says rec(n - 1)
-# step3 : 120   logic and machinery now separate
-# step4 : 120   Z(fact_gen), and Z knows nothing of factorials
-#
-# Z(fib_gen)(10)           = 55
-# Z(sum_gen)([1, 2, 3, 4]) = 10
-```
-@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus2-7) <!-- code-viz link -->
-
-### Reading the Code
-
-- Every step prints `120`.  No step adds power, and steps 2 through 4 are refactoring.  All the difficulty lives in step 1, and step 1 is three tokens long.
-- `step1` and `step1c` differ only in currying.  Python lets you write `self(self, n - 1)` with a comma.  The calculus has no commas, so `(self self) (PRED n)` is the honest spelling, and `step1c` is the one to compare against the math.
-- `fact_gen` is the shape worth memorizing.  It takes `rec`, calls `rec(n - 1)` exactly where a recursive call belongs, and is not recursive itself.  You can bend any recursive function into this shape mechanically.
-- `Z(fib_gen)` and `Z(sum_gen)` show that step 4 finished the job.  If any trace of factorial had survived in `Z`, those two lines could not work.
-
-### Critical Thinking Questions
-
-> **CTQ 4.1** Take the reduction of `F F 3` in Step 1 and continue it for `F F 4`, writing every substitution.  At which arrow does the term `(F F)` reappear, and what would happen to the reduction if `ISZERO` never selected the base case?
-
-> **CTQ 4.2** Step 2 claims the two halves are "clean" and "plumbing."  Circle every occurrence of $\textit{self}$ in Step 2's term.  How many are in the clean half?  Why does that number make Step 3 possible?
-
-> **CTQ 4.3** Write `sum_gen` for Scheme lists rather than Python lists, in the same shape as `fact_gen`, using `null?`, `car`, and `cdr`.  Then say in one sentence what `rec` stands in for.
-
----
-
-**In-class work stops here.**  Everything below is homework and going-deeper material; attempt the exercises as you work on the Lambda Calculus lab.  The two extensions at the end (pairs and the predecessor, and Y from the equation) are yours to finish on your own.
 
 ---
 
@@ -2266,7 +2242,6 @@ How to read these.  `=` means the same term written differently (a name such as 
 ->β v                              b := v
 ```
 
-
 **In Python:**
 
 <!-- church-py: fst-snd -->
@@ -2366,7 +2341,6 @@ assert to_int(PRED(ONE)) == 0
 ->β λf.λx.f ⟦(λy.y) x⟧                                                        g := f, thrown away
 ->β λf.λx.f x                                                                 y := x
 ```
-
 
 **In Python:**
 
@@ -2876,7 +2850,6 @@ Recap: a recursive function becomes a generator when it takes the rest of the re
 ---
 
 Up next: the Lambda Calculus lab puts today's ideas to work, and *From Calculator to Scheme* builds a language that can use all of this.
-
 
 ---
 
