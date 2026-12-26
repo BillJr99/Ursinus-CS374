@@ -240,6 +240,68 @@ parse("2 + 3 * 4")
 
 Look for the step where the stack is `E + T` and the input begins with `*`: the table says `s7`, not reduce.  That is CTQ 3.2's answer as a line of output.
 
+### Try It Yourself: Break the Table
+
+Run the same driver on two reduction sequences, then edit one cell and see what changes.
+
+<!-- run: id=cs374-liascript-parsing2-3 viz=env -->
+```python
+PRODUCTIONS = {1: ("E", 3), 2: ("E", 1), 3: ("T", 3), 4: ("T", 1), 5: ("F", 1)}
+RHS_TEXT    = {1: "E + T", 2: "T", 3: "T * F", 4: "F", 5: "num"}
+ACTION = {
+    (0, "num"): ("s", 4),
+    (1, "+"):   ("s", 6),   (1, "$"): ("acc",),
+    (2, "*"):   ("s", 7),   (2, "+"): ("r", 2),  (2, "$"): ("r", 2),
+    (3, "*"):   ("r", 4),   (3, "+"): ("r", 4),  (3, "$"): ("r", 4),
+    (4, "*"):   ("r", 5),   (4, "+"): ("r", 5),  (4, "$"): ("r", 5),
+    (6, "num"): ("s", 4),
+    (7, "num"): ("s", 4),
+    (8, "*"):   ("s", 7),   (8, "+"): ("r", 1),  (8, "$"): ("r", 1),
+    (9, "*"):   ("r", 3),   (9, "+"): ("r", 3),  (9, "$"): ("r", 3),
+}
+GOTO = {(0,"E"):1, (0,"T"):2, (0,"F"):3, (6,"T"):8, (6,"F"):3, (7,"F"):9}
+
+def parse(tokens, action=ACTION, quiet=False):
+    tokens = list(tokens) + ["$"]
+    states, symbols, pos, reductions = [0], [], 0, []
+    while True:
+        entry = action.get((states[-1], tokens[pos]))
+        if entry is None:
+            if not quiet: print(f"    ERROR at {tokens[pos]!r}")
+            return None, reductions
+        if entry[0] == "acc":
+            return symbols[-1], reductions
+        if entry[0] == "s":
+            symbols.append(tokens[pos]); states.append(entry[1]); pos += 1
+        else:
+            lhs, length = PRODUCTIONS[entry[1]]
+            reductions.append(RHS_TEXT[entry[1]] + " -> " + lhs)
+            del states[-length:]; del symbols[-length:]
+            symbols.append(lhs); states.append(GOTO[(states[-1], lhs)])
+
+print("=== The reduction sequence IS the derivation, backwards ===")
+for src in [["num","+","num","*","num"], ["num","*","num","+","num"]]:
+    _, reds = parse(src)
+    print(f"  {' '.join(src)}")
+    for i, r in enumerate(reds, 1):
+        print(f"      {i}. {r}")
+    print()
+
+# TODO 1: in the first parse, which reduction number built the subtree for
+#         3 * 4? Bottom-up means the subtree existed before its parent --
+#         point at the line that proves it. (This is CTQ 3.3.)
+
+# TODO 2: break precedence on purpose. Copy ACTION, change (8, "*") from
+#         ("s", 7) to ("r", 1), and reparse "num + num * num". What tree
+#         does the reduction sequence describe now, and which arithmetic
+#         answer would it produce?
+
+# TODO 3: that one cell is where * binds tighter than +. Compare with
+#         recursive descent: where does the same fact live there?
+```
+@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-parsing2-3) <!-- code-viz link -->
+
 ---
 
 # Part II: Conflicts and Choices
@@ -268,6 +330,123 @@ reduce/reduce, after id on '$':
 
 The first is an associativity choice; the second needs a grammar change.  The [LR tutorial](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/LRConstruction) runs both through Bison.
 
+
+---
+
+### Watch the Two Conflicts
+
+<!-- run: id=cs374-liascript-parsing2-6 viz=env -->
+```python
+# Illustrate shift-reduce and reduce-reduce conflicts by simulating
+# a simplified LR(0) conflict detector on small grammars.
+
+def find_lr0_conflicts(grammar_str):
+    """
+    Very simplified LR(0) conflict detector.
+    grammar_str: list of productions as strings like "E -> E + T"
+    We look for grammars where the same RHS suffix appears in both
+    a 'can reduce' and a 'can shift' context.
+    
+    This is a pedagogical simulator, not a full LR table builder.
+    It demonstrates the CONCEPT of conflicts, not full LR(0) construction.
+    """
+    productions = []
+    for line in grammar_str:
+        lhs, rhs_str = line.split(' -> ')
+        for rhs in rhs_str.split(' | '):
+            productions.append((lhs.strip(), rhs.strip().split()))
+
+    print("Productions:")
+    for i, (lhs, rhs) in enumerate(productions):
+        print(f"  [{i}] {lhs} -> {' '.join(rhs)}")
+    print()
+    return productions
+
+# Dangling else grammar (ambiguous)
+print("=== Dangling Else Grammar (ambiguous) ===")
+dangling_else = [
+    "S -> if E then S",
+    "S -> if E then S else S",
+    "S -> other",
+    "E -> cond",
+]
+prods = find_lr0_conflicts(dangling_else)
+
+print("Configuration demonstrating the conflict:")
+print("  Stack: ... if E then S")
+print("  Input: else ...")
+print()
+print("  Option 1: REDUCE using [S -> if E then S]")
+print("            => The 'else' will attach to an outer 'if' (if one exists)")
+print()
+print("  Option 2: SHIFT 'else'")
+print("            => The 'else' will attach to the INNER 'if' (nearest-if rule)")
+print()
+print("  Convention: shift wins (YACC/Bison default) = nearest 'if' binding.")
+print("  This is the RIGHT behavior for most languages but requires a CHOICE,")
+print("  meaning the grammar is AMBIGUOUS.")
+print()
+
+# Reduce-reduce conflict grammar
+print("=== Reduce-Reduce Conflict Grammar ===")
+rr_grammar = [
+    "S -> A c",
+    "S -> B c",
+    "A -> a b",
+    "B -> a b",
+]
+find_lr0_conflicts(rr_grammar)
+
+print("Configuration demonstrating the conflict:")
+print("  Stack: ... a b")
+print("  Input: c ...")
+print()
+print("  Option 1: REDUCE using [A -> a b]")
+print("  Option 2: REDUCE using [B -> a b]")
+print()
+print("  The parser cannot distinguish A from B using only 'a b' on the stack!")
+print("  This grammar is ambiguous; A and B are indistinguishable.")
+print("  Fix: merge A and B into a single nonterminal, or change their RHS.")
+print()
+
+# Demonstrate precedence as conflict resolution
+print("=== Precedence as Conflict Resolution ===")
+print("""
+Grammar:  E -> E + E | E * E | num   (ambiguous)
+
+Config 1:  Stack: E + E   Input: + ...
+  Conflict: reduce [E -> E + E]  OR  shift '+'
+  Resolution via precedence: both '+' have equal precedence, LEFT assoc
+  => REDUCE (left associativity: 1+2+3 = (1+2)+3)
+
+Config 2:  Stack: E + E   Input: * ...
+  Conflict: reduce [E -> E + E]  OR  shift '*'
+  Resolution via precedence: '*' has higher precedence than '+'
+  => SHIFT (let '*' bind more tightly: 1+2*3 = 1+(2*3))
+
+Declared precedence rules in yacc/bison translate directly into
+conflict-resolution entries in the parse table, replacing ambiguity
+with a documented, predictable choice.
+""")
+
+print("=== Summary of Conflict Types ===")
+conflicts = [
+    ("Shift-Reduce", "Can extend OR close the current phrase",
+     "Dangling else, operator precedence",
+     "Declare precedence/associativity, or restructure grammar"),
+    ("Reduce-Reduce", "Two completed productions match the stack top",
+     "Indistinguishable nonterminals, over-general grammar",
+     "Merge nonterminals, add distinguishing tokens, use LR(1)"),
+]
+print(f"{'Type':<18} {'Cause':<40} {'Example':<30} Fix")
+print("-" * 120)
+for ctype, cause, example, fix in conflicts:
+    print(f"{ctype:<18} {cause:<40} {example:<30} {fix}")
+```
+@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-parsing2-6) <!-- code-viz link -->
+
+---
 ## Model 4: Technology Selection
 
 Your project grammar contains the left-recursive list rule `args -> args "," expr | expr`.  A generated LR parser handles that rule as written; a hand-written recursive descent parser needs it rewritten as `args -> expr { "," expr }`.
@@ -839,6 +1018,182 @@ print("accepted" if ok else "rejected")
 
 ---
 
+
+---
+
+# Extension: Compile, Link, Load (self-paced)
+
+Nothing in class assumes this.  Read it before *Type Systems*, whose file-boundary extension builds on these three stations.
+
+Source becomes a running program through three stations after the parser:
+
+1. **Compile.**  Each source file becomes an object file with a symbol table: the names it defines (`main`, `parse_expr`) and the names it uses but cannot find (`printf`, `yylex`).  This station is itself several passes: scan, parse, semantic analysis, optimize, emit.
+2. **Link.**  The linker fills every "uses" hole with exactly one "defines" tab from your other files or libraries.  Two definitions of one name is a duplicate-symbol error; zero is an undefined reference.  Static linking copies library code in; dynamic linking leaves a note to find it later.
+3. **Load.**  The loader places the executable in memory, resolves the dynamic-library notes against `.so`/`.dll` files, and jumps to the entry point.
+
+The linker matches a hole to a tab **by name, and nothing else**.  A symbol-table entry carries a name, a size, and a binding, and no type, because types are a per-file idea and the linker works between files.  That sentence is what the *Type Systems* extension turns into a C program that compiles and links without a warning yet prints a number that was never in the source.
+
+> **CTQ (teams):** Your interpreter reports an undefined variable while the program runs; a C program reports an undefined function before it ever runs.  Which station catches the C error, and what does that say about when each language binds names?
+
+## Why a Compiler Needs More Than One Pass
+
+A **pass** is one traversal of the program, and the reason for more than one is the forward reference: a use of a name whose definition appears later.  An assembler shows it plainly with jump labels, so predict first which of the two `JMPZ` instructions one left-to-right pass can resolve:
+
+<!-- run: id=cs374-liascript-parsing2-7 viz=env -->
+```python
+# A two-pass assembler.  The machine has four instructions, one word each:
+#     SET  r n    put the number n into register r
+#     ADD  r s    r = r + s
+#     JMPZ r L    if r is zero, jump to the instruction labelled L
+#     HALT
+# A label is a name followed by ':' at the start of a line.
+
+SOURCE = [
+    "start:  SET  x 0",
+    "        JMPZ x done",     # FORWARD reference: 'done' is defined below
+    "        ADD  x x",
+    "        JMPZ x start",    # BACKWARD reference: 'start' is already known
+    "done:   HALT",
+]
+
+def split_label(line):
+    """Return (label_or_None, instruction_text)."""
+    if ":" in line:
+        label, rest = line.split(":", 1)
+        return label.strip(), rest.strip()
+    return None, line.strip()
+
+# --- PASS 1: walk the source and record the address of every label. ---------
+def pass1(source):
+    labels, address = {}, 0
+    for line in source:
+        label, instruction = split_label(line)
+        if label:
+            labels[label] = address
+        if instruction:
+            address += 1
+    return labels
+
+# --- PASS 2: walk it AGAIN, emitting code with every label resolved. --------
+def pass2(source, labels):
+    code, address = [], 0
+    for line in source:
+        _, instruction = split_label(line)
+        if not instruction:
+            continue
+        parts = instruction.split()
+        if parts[0] == "JMPZ":
+            parts[2] = str(labels[parts[2]])   # known, because pass 1 found it
+        code.append((address, " ".join(parts)))
+        address += 1
+    return code
+
+labels = pass1(SOURCE)
+print("PASS 1 built the symbol table:")
+for name in sorted(labels, key=labels.get):
+    print("   " + name + " -> address " + str(labels[name]))
+
+print()
+print("PASS 2 emitted code with every jump target filled in:")
+for address, instruction in pass2(SOURCE, labels):
+    print("   " + str(address) + "   " + instruction)
+
+# --- The one-pass attempt: resolve as you go, with no advance knowledge. ----
+print()
+print("The SAME job in ONE pass, resolving each label as it is reached:")
+seen, address = {}, 0
+for line in SOURCE:
+    label, instruction = split_label(line)
+    if label:
+        seen[label] = address
+    if not instruction:
+        continue
+    parts = instruction.split()
+    if parts[0] == "JMPZ":
+        target = parts[2]
+        if target in seen:
+            print("   " + str(address) + "   JMPZ " + parts[1] + " "
+                  + str(seen[target]) + "      (backward, resolved)")
+        else:
+            print("   " + str(address) + "   JMPZ " + parts[1]
+                  + " ???     <-- FORWARD reference to '" + target
+                  + "', not defined yet")
+    else:
+        print("   " + str(address) + "   " + " ".join(parts))
+    address += 1
+```
+@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-parsing2-7) <!-- code-viz link -->
+
+
+The same problem, one station later.  Three simulated object files each record what they define and what they use:
+
+<!-- run: id=cs374-liascript-parsing2-8 viz=env -->
+```python
+# Three "object files".  Each records what it DEFINES and what it USES.
+# A real ELF symbol entry carries a name, a size, and a binding
+# (GLOBAL or LOCAL).  Notice what it does not carry: a type.
+
+def obj(name, defines, uses):
+    return {"name": name, "defines": defines, "uses": uses}
+
+LIBC = obj("libc", [("printf", "GLOBAL")], [])
+
+def link(objects):
+    """Fill every 'uses' hole with exactly one GLOBAL 'defines' tab."""
+    table, errors = {}, []
+    for o in objects:
+        for name, binding in o["defines"]:
+            if binding == "LOCAL":
+                continue          # 'static': never offered to the linker at all
+            if name in table:
+                errors.append("duplicate symbol '" + name + "': defined in "
+                              + table[name] + " and again in " + o["name"])
+            else:
+                table[name] = o["name"]
+    for o in objects:
+        for name in o["uses"]:
+            if name not in table:
+                errors.append("undefined reference to '" + name
+                              + "' from " + o["name"])
+    return table, errors
+
+def report(title, objects):
+    table, errors = link(objects)
+    print(title)
+    if errors:
+        for e in errors:
+            print("   ld: " + e)
+    else:
+        print("   link succeeded; global symbol table:")
+        for name in sorted(table):
+            print("      " + name + "  <- " + table[name])
+    print()
+
+# Scenario 1: both files define a GLOBAL 'counter'.
+report("1.  Two files each define 'int counter;'",
+       [obj("a.o", [("main", "GLOBAL"), ("counter", "GLOBAL")], ["printf", "show"]),
+        obj("b.o", [("show", "GLOBAL"), ("counter", "GLOBAL")], ["printf"]),
+        LIBC])
+
+# Scenario 2: nobody supplies printf, because libc was left off the command line.
+report("2.  The same files, but libc is missing from the link",
+       [obj("a.o", [("main", "GLOBAL")], ["printf", "show"]),
+        obj("b.o", [("show", "GLOBAL")], ["printf"])])
+
+# Scenario 3: 'static int counter;' makes each copy LOCAL to its own file.
+report("3.  Both files say 'static int counter;'",
+       [obj("a.o", [("main", "GLOBAL"), ("counter", "LOCAL")], ["printf", "show"]),
+        obj("b.o", [("show", "GLOBAL"), ("counter", "LOCAL")], ["printf"]),
+        LIBC])
+```
+@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-parsing2-8) <!-- code-viz link -->
+
+
+**CTQ.** Which symbol would the linker report if `helper.o` defined `helper` twice?  Why does the linker not notice that one of them takes an `int` and the other a `float`?
+
+---
 # Answer Key
 
 Work the models above with your team before reading these.  Reading an answer first turns the exercise into transcription.
