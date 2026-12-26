@@ -2343,20 +2343,6 @@ line, col = advance_position(text, line, col)
 
 **Blank 5 (Build Step 8).**  These are the other ten keywords, in the same shape as `IF`.
 
-<!-- run: id=cs374-liascript-tokensscanning-9 viz=env -->
-```python
-("WHILE",      r"while(?!\w)"),
-("PRINT",      r"print(?!\w)"),
-("TRUE",       r"true(?!\w)"),
-("FALSE",      r"false(?!\w)"),
-("AND",        r"and(?!\w)"),
-("OR",         r"or(?!\w)"),
-("NOT",        r"not(?!\w)"),
-("FUN",        r"fun(?!\w)"),
-("BREAK",      r"break(?!\w)"),
-("CONTINUE",   r"continue(?!\w)"),
-```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-tokensscanning-9) <!-- code-viz link -->
 
 **Blank 6 (Build Step 9).**  Neither `!` nor `-` means anything special at this position in a regex.
 
