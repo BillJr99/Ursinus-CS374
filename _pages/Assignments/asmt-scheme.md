@@ -59,6 +59,8 @@ You have seen most of these ideas at the board and in the activity decks. Now yo
 
 Work it in order. Part 0 is a short warmup in a language you already know, and you should do it before you start Part 1. Part 1 gets Scheme running and walks four examples with you. Part 2 is built directly on those examples.
 
+> **Time budget.** About 4 to 5 hours: Part 0 about 0.5, Part 1 about 1 to 1.5 (the install is the step that can eat time), Part 2 about 2, and the write-up about 0.5.
+
 - **Build:** `part0.md`, `setup.md`, and `recursion.scm`.
 - **Hand in:** a ZIP with those three files and their captured output (see Deliverables).
 - **Graded on:** the functional rewrite, the setup and guided examples, and the list recursion (weights 17/30/53).

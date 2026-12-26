@@ -44,6 +44,8 @@ tags:
 
 The Regular Expressions assignment is 75 points and this set is 25 points: 100 in all. Work alone, in writing, about 90 minutes. Write the steps, not only the answer: for each problem, add one sentence saying why a step is allowed. Typed or handwritten, both fine. Nothing here runs.
 
+> **Time budget.** About 90 minutes: six paper questions, roughly 15 minutes each.
+
 **Tools.** Work alone, no AI for the answers. I may ask you to explain one in the [one-on-one interview]({{ site.baseurl }}/Assignments/Interview).
 
 ---

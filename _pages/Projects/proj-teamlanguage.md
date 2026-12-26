@@ -152,7 +152,7 @@ Python 3.11.2
 
 Any version 3.10 or newer is fine.  If the command is not found, follow the dev environment page before continuing.
 
-> **Time budget.**  The project runs about six weeks from the hand-out to Demo Day.  The project has no in-class studio sessions, so budget one team meeting of your own early in the design phase, well before the proposal is due.  Budget about 4 hours in Sprint 3 for the ShipIt checks (cold clone-to-run, packaging, README).
+> **Time budget.**  The project runs about six weeks from the hand-out to Demo Day, and it is about 3 hours per person each week across those six weeks.  The project has no in-class studio sessions, so budget one team meeting of your own early in the design phase, well before the proposal is due.  Budget about 4 hours in Sprint 3 for the ShipIt checks (cold clone-to-run, packaging, README).
 
 ---
 

@@ -54,6 +54,8 @@ In this assignment you learn Python's regex library by running it, then build a 
 
 Work the parts in order: each part uses what the one before it built.  Every code block here runs as it stands.  Write every pattern as a raw string (`r"..."`).
 
+> **Time budget.** About 5 to 6 hours, plus 90 minutes for the [written problems]({{ site.baseurl }}/Assignments/RegexProblems): Part 1 about 1.5, Part 2 about 2 to 2.5, Part 3 about 1.5, and the write-up about 0.5.
+
 **Pair policy.**  Parts 1 and 2 may be done in pairs, with driver and navigator at one screen and a swap at the start of Part 2.  If you pair, you each submit the same files for those parts and name the other in your readme.  You may also work alone.  Part 3 is individual work.
 
 ---

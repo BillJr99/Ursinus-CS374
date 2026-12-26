@@ -45,6 +45,8 @@ In this lab you build one data structure: a **scope table**, a class named `Envi
 
 You start from `scope_lab.py`.  Everything is written except three method bodies marked `TODO`; the test file has six tests that turn from `FAIL` to `ok`.
 
+> **Time budget.** About 1.5 to 2 hours: the three method bodies about 1 to 1.5, and the six tests and reflection about 0.5.
+
 **Pair policy.**  You may work in pairs (both submit the same files, name each other, and earn the same grade) or alone.
 
 ---

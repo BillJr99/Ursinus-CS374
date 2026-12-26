@@ -21,6 +21,8 @@ tags:
 
 The purpose of this assignment is to get us set up for the course, both by getting to know each other better and by getting you connected to the tools we will use all semester.
 
+> **Time budget.** About 1 hour: the survey about half an hour, and the syllabus quiz about half an hour.
+
 The Warmup is the onboarding survey and syllabus quiz, submitted in Canvas; the Overview is the technical setup + Language Autobiography; they are separate deliverables.
 
 ## Personal Survey (5 Pts)

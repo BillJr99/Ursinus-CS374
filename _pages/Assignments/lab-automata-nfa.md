@@ -51,6 +51,8 @@ This lab continues the DFA lab: you extend the simulator you built there to NFAs
 - **Run and test:** `python3 simulator.py <machine.json> <string> [--trace]`, plus one-line checks.  Every run below is a test your code must pass.
 - **Graded on:** the Part 2 NFA simulator and design and the Part 3 Thompson NFA (weights 67/33 on this page).
 
+> **Time budget.** About 2 to 3 hours: Part 2 about 1.5 to 2, and the Part 3 Thompson construction and write-up about 1.  It needs the DFA lab simulator running first.
+
 > **If your DFA simulator does not run yet.** Rerun its checks until the good file passes silently and both bad files raise; this lab needs a working loader and `main`.  Bring a traceback to office hours if you are stuck.
 
 **Pair policy.**  You may work in pairs or alone.  A pair can share one screen, or split the halves and review each other's work.  Both partners submit the same ZIP, name each other in the writeup, and earn the same grade.  This lab needs no individual-work certification.  The reflection asks who did what instead.

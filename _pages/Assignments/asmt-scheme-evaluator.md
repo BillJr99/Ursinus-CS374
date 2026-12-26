@@ -48,6 +48,8 @@ It needs two things from Scheme 1: your `square` from Part 1, Example 2, and the
 
 Work it in order. Part 3 is the higher-order exercises, then the primer introduces four forms the evaluator needs, then Part 4 is the evaluator itself, and it is the part I most want to read.
 
+> **Time budget.** About 4 to 5 hours, plus 90 minutes for the [written problems]({{ site.baseurl }}/Assignments/SchemeProblems): Part 3 about 1.5 to 2, the tools primer about 0.5, Part 4 about 2, and the write-up about 0.5.
+
 - **Build:** `higher_order.scm`, then `evaluate.scm`.
 - **Hand in:** a ZIP with those two files and a `writeup.md` (see Deliverables).
 - **Graded on:** the functions as values and the expression evaluator (weights 45/55).

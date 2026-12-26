@@ -125,7 +125,7 @@ cd cs374-automata
 | `machines/*.json` | one file per machine (provided, broken, and designed) |
 | `writeup.md` | Part 0 work, test strings, state annotations, reflection |
 
-> **Time budget.** Plan about three hours for Parts 1 and 2 and an hour for Parts 0 and 3; write the reflection as you go.  See the course schedule for the assigned dates, the midpoint check, and the due date.
+> **Time budget.** About 4 to 5 hours: Part 0 about 0.5, Parts 1 and 2 about 3, Part 3 about 1, and the reflection as you go.  The loader and simulator are the steps that can eat time.  See the course schedule for the assigned dates, the midpoint check, and the due date.
 
 ---
 

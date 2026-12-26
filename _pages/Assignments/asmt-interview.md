@@ -20,6 +20,8 @@ tags:
 
 ---
 
+
+> **Time budget.** About 15 minutes: 5 to sign up and get there, and the 10-minute conversation itself.
 This is a short one-on-one conversation about your work and your progress. It is not graded, and nothing you say affects your grade. I use it to learn what is going well, what is hard, and what I can change.
 
 ## What to Do

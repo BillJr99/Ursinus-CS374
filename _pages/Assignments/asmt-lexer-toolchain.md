@@ -26,6 +26,8 @@ This is the **generator-toolchain** direction through the [Lexer assignment]({{ 
 
 Part 0 and Set Up apply as written on the main page, with your rule file in place of `TOKEN_SPEC`; Part 1 becomes a rule specification, Part 2 a wrapper around the generated scanner, and Part 3 applies unchanged. You still submit a `test_lexer.py`, a `test_output.txt`, and a readme; the readme also records your toolchain versions and explains the keyword-table idiom.
 
+> **Time budget.** The whole assignment carries one budget on the [main Lexer page]({{ site.baseurl }}/Assignments/Lexer).  This route differs in two places: installing flex and a C compiler costs up to half an hour, and the wrapper around the generated scanner takes about the same time as Part 2 by hand.
+
 ---
 
 ## The Generator-Toolchain Direction (Flex or PLY)

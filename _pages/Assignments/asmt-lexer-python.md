@@ -26,6 +26,8 @@ This is the **hand-rolled Python** direction, the core path through the [Lexer a
 
 You need Python 3.10 or newer with only the standard library, your class tokenizer and its tested Regex patterns, and a terminal and an editor (see the [dev environment]({{ site.baseurl }}/Tutorials/DevEnvironment) and [shell primer]({{ site.baseurl }}/Tutorials/ShellForLanguageDev) pages if either is new to you). Make one folder (`mkdir cs374-lexer`, then `cd cs374-lexer`) and run every command from inside it.
 
+> **Time budget.** The whole assignment carries one budget on the [main Lexer page]({{ site.baseurl }}/Assignments/Lexer); this route spends its hours in Parts 1, 2, and 3 as broken out there.
+
 Do Part 0 from the main page first; it takes about twenty minutes on paper and the `12foo` answer comes to class.
 
 ---
