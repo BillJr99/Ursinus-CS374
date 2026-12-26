@@ -14,13 +14,13 @@ info:
     - To implement LR(1) items, FIRST sets, closure, goto, and tables for a given grammar
     - To drive a shift-reduce parse from those tables, computing a value on each reduction
   rubric:
-    - weight: 19
+    - weight: 50
       description: "Items, FIRST, Closure, and Goto (Goal 1)"
       preemerging: closure and goto are missing or do not run
       beginning: Items carry no lookaheads, or closure makes a single pass
       progressing: closure reaches a fixed point, but lookaheads are wrong in some case, or goto does not close its result
       proficient: The hand trace is complete; FIRST is computed by a fixed point; closure adds each item with the lookaheads that can follow its non-terminal and yields the thirty-five-item start state; and goto advances the dot and closes the result
-    - weight: 19
+    - weight: 50
       description: "Tables and the Driver (Goal 2)"
       preemerging: No state construction, table, or driver is produced
       beginning: States are built, but tables or the driver are missing, or the state count is wrong
@@ -46,10 +46,9 @@ Start with `1 + 2 * 3`. Your calculator should return `7`. What tells the parser
 
 You can start here without completing an earlier assignment. Both calculators compute values during reductions; neither builds a syntax tree.
 
-- **Estimated time:** about ten hours.
 - **Build:** `python/calculator.py` and `notes.md` inside `cs374-parser`.
 - **Hand in:** a ZIP of those two files (see Deliverables).
-- **Graded on:** items, FIRST, closure, and goto, and the tables and driver (weights 19/19).
+- **Graded on:** items, FIRST, closure, and goto, and the tables and driver (weights 50/50).
 
 **This is individual work.** Talk to each other about ideas and error messages as much as you like; the code and the write-up are yours.
 
@@ -67,7 +66,7 @@ Make a folder named `cs374-parser`, and inside it a `python` folder. Copy the `p
 
 **You write:** the Part 1 TODOs in [`calculator.py`]({{ site.baseurl }}/files/starters/parser/python/calculator.py), plus a hand trace in `notes.md`.
 
-**You run:** the check after each step, from inside `python`. Leave the Part 3 TODOs inactive while you work on arithmetic.
+**You run:** the check after each step, from inside `python`. Leave the Part 3 TODOs inactive; you fill them in during Parser 2.
 
 The supplied [`lexer.py`]({{ site.baseurl }}/files/starters/parser/python/lexer.py) turns source text into a list of `Token` objects. `tokenize` tries `RULES` at the current position, skips spaces and tabs, classifies numbers and names, and uses the punctuation itself as the type of a punctuation token. `Token.type` is what the grammar sees; `Token.value` is the original text and `Token.col` is the one-based column. For `12 + 3`, the types are `num`, `+`, `num`, `$`, and the first token has value `'12'` at column 1. The lexer adds `$` for end of input; you don't type it. An unrecognized character raises `LexError`. The lexer needs no edits in either Python part.
 

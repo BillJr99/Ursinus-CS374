@@ -40,7 +40,7 @@ tags:
 
 ---
 
-The Functional Programming with Scheme assignment is 75 points and this set is 25 points: 100 in all. Work alone, in writing, about 90 minutes. Write the steps, not only the answer: for each problem, add one sentence saying why a step is allowed. Typed or handwritten, both fine. Nothing here runs.
+Scheme 1: List Recursion is 45 points and Scheme 2: Functions as Values and an Evaluator is 30 points; this set is 25 points, due with Scheme 2: 100 in all. Work alone, in writing, about 90 minutes. Write the steps, not only the answer: for each problem, add one sentence saying why a step is allowed. Typed or handwritten, both fine. Nothing here runs.
 
 **Tools.** Work alone, no AI for the answers. I may ask you to explain one in the [one-on-one interview]({{ site.baseurl }}/Assignments/Interview).
 

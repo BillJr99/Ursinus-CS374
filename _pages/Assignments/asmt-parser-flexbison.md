@@ -14,13 +14,13 @@ info:
     - To write the same calculator in Flex and Bison
     - To add variable assignment and lookup with a symbol table, in both versions
   rubric:
-    - weight: 19
+    - weight: 50
       description: "Flex and Bison Calculator (Goal 1)"
       preemerging: The calculator does not build
       beginning: It builds, but most operators are missing or compute wrong answers
       progressing: Most operators work, but one rule is wrong, such as parentheses or subtraction
       proficient: The calculator builds with the Makefile and no conflict warnings, and it computes correct answers for all four operators and parentheses, with each action computing its value directly
-    - weight: 18
+    - weight: 50
       description: "Variables in Both (Goal 2)"
       preemerging: No variables are added
       beginning: Variables work in only one version, or assignment or lookup is missing
@@ -41,10 +41,9 @@ This is the second half of the Parser assignment: **Parser 2: Flex, Bison, and V
 
 Part 2 gets the same calculator from Flex and Bison, so Bison builds the tables from your grammar instead of your code. Part 3 adds variable assignment and lookup to both, and Step 3.1 extends the Python calculator you wrote in Parser 1. If a check there failed, fix it from the feedback first; the Python edits below assume that file runs. There are no solution files for either half.
 
-- **Estimated time:** about nine hours.
 - **Build:** `flexbison/calc.l` and `flexbison/calc.y`, plus the Part 3 edits to `python/calculator.py`.
 - **Hand in:** a ZIP of those three files (see Deliverables).
-- **Graded on:** the Flex and Bison calculator, and variables in both versions (weights 19/18).
+- **Graded on:** the Flex and Bison calculator, and variables in both versions (weights 50/50).
 - **With this half:** the [written problems]({{ site.baseurl }}/Assignments/ParserProblems) (25 points), due the same day.
 
 **This is individual work.** Talk to each other about ideas and error messages as much as you like; the code and the write-up are yours.

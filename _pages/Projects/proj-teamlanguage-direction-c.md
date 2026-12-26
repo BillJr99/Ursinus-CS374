@@ -8,7 +8,7 @@ info:
   points: 100
   purpose: "To extend the provided small Scheme in Flex, Bison, and C into a language of your own, and to submit that language as the Team Language Project."
   goals:
-    - To read and change the the provided interpreter and its scanner, grammar, and evaluator
+    - To read and change the provided interpreter and its scanner, grammar, and evaluator
     - To add a primitive, new syntax, and a special form, and explain each
     - To carry the project milestones, the proposal, the first draft, and Demo Day
   readings:
@@ -29,7 +29,7 @@ tags:
   - team
 ---
 
-This page is **Direction C** of the [Team Language Project]({{ site.baseurl }}/Projects/TeamLanguage): extend the provided small Scheme in Flex, Bison, and C. It used to be an anchor on the main page; it now has its own permalink at `/Projects/TeamLanguageDirectionC`, and the main page links here. The milestone timeline, the required scope, how your team works, the proposal and its charter, the sprints, the rubric, Demo Day, and the extensions menu all live on the main page.
+This page is **Direction C** of the [Team Language Project]({{ site.baseurl }}/Projects/TeamLanguage): extend the provided small Scheme in Flex, Bison, and C. The milestone timeline, the required scope, how your team works, the proposal and its charter, the sprints, the rubric, Demo Day, and the extensions menu all live on the main page.
 
 ---
 
