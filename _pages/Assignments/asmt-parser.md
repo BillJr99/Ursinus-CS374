@@ -44,7 +44,7 @@ This is the first half of the Parser assignment: **Parser 1: An LR(1) Calculator
 
 Start with `1 + 2 * 3`. Your calculator should return `7`. What tells the parser to finish the multiplication before it adds? In this half you build the LR(1) tables that make that decision, then run them with a small parser driver.
 
-> **Time budget.** About 7 to 9 hours: Steps 1.1 and 1.2 about 1.5, Steps 1.3 through 1.5 about 2, Steps 1.6 and 1.7 about 2 to 3, Step 1.8 about 1, and the hand trace about 0.5.  No install beyond Python.
+> **Time budget.** About 7 to 8 hours: Steps 1.1 and 1.2 about 1.5, Steps 1.3 through 1.5 about 2, Steps 1.6 and 1.7 about 2 to 3, Step 1.8 about 1, and the hand trace about 0.5.  No install beyond Python.
 
 You can start here without completing an earlier assignment. Both calculators compute values during reductions; neither builds a syntax tree.
 

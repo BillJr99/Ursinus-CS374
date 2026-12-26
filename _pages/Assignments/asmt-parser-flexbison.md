@@ -41,7 +41,7 @@ This is the second half of the Parser assignment: **Parser 2: Flex, Bison, and V
 
 Part 2 gets the same calculator from Flex and Bison, so Bison builds the tables from your grammar instead of your code. Part 3 adds variable assignment and lookup to both, and Step 3.1 extends the Python calculator you wrote in Parser 1. If a check there failed, fix it from the feedback first; the Python edits below assume that file runs. There are no solution files for either half.
 
-> **Time budget.** About 6 hours, plus 90 minutes for the [written problems]({{ site.baseurl }}/Assignments/ParserProblems): the flex, bison, gcc, and make install about 0.5 (the step that can eat time), Part 2 about 2, Part 3 about 2.5, and the write-up about 0.5.
+> **Time budget.** About 5 to 6 hours, plus 90 minutes for the [written problems]({{ site.baseurl }}/Assignments/ParserProblems): the flex, bison, gcc, and make install about 0.5 (the step that can eat time), Part 2 about 2, Part 3 about 2.5, and the write-up about 0.5.
 
 - **Build:** `flexbison/calc.l` and `flexbison/calc.y`, plus the Part 3 edits to `python/calculator.py`.
 - **Hand in:** a ZIP of those three files (see Deliverables).

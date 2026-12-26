@@ -64,7 +64,7 @@ You turn the class tokenizer into a **component**: a module that other code impo
 - **Run and test:** `python3 test_lexer.py`, from your project folder, after each test class.
 - **Graded on:** 75 points in all: the token spec (27 points), the `Lexer` class (36 points), errors, positions, and the test suite (27 points), and the warm-up below (10 points). Another 25 points are the [written problems]({{ site.baseurl }}/Assignments/LexerProblems).
 
-> **Time budget.** About 8 to 10 hours, plus 90 minutes for the [written problems]({{ site.baseurl }}/Assignments/LexerProblems): Set Up and Part 0 about 1, the token specification about 2, the Lexer component about 3 to 4, errors and the test suite about 2, and the readme about 0.5.  This is the largest budget on the schedule, and the ten patterns are where it goes.
+> **Time budget.** About 8 to 10 hours, plus 90 minutes for the [written problems]({{ site.baseurl }}/Assignments/LexerProblems): Set Up and Part 0 about 1, the token specification about 2, the Lexer component about 3 to 4, errors and the test suite about 2, and the readme about 0.5.
 
 Build one direction; skip the other.
 
