@@ -100,7 +100,7 @@ except Exception as e:
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-tokensscanning-1) <!-- code-viz link -->
 ## Code Cell
 
-A named group, `(?P<name>…)`, captures what a plain group captures and lets you read it back by name: `group("key")` reads one capture, `groupdict()` returns every capture, and `lastgroup` names the last group that matched.
+A named group, `(?P<name>…)`, captures what a plain group captures and lets you read it back by name: `group("key")` reads one capture, `groupdict()` returns every capture, and `lastgroup` gives the name of the alternative that matched.
 
 
 The lexer below turns the hand rules from Model 1 into Python.  It joins every token regex into one big alternation with `|`.  Python's regex engine then scans the source in a single left-to-right pass: at each position it tries the alternatives in order, takes the first one that matches, and moves on.  The order of entries in `TOKEN_SPEC` decides priority, and nothing else does.
@@ -176,7 +176,7 @@ for tok in tokenize(code):
 - `tokenize` is a generator: it yields one token at a time, so the parser can start before the file is scanned and a syntax error can stop the scan early.
 - `MISMATCH` is last and matches `.`, so the scanner always makes progress and always has something specific to complain about.
 
-> **Watch out!**  A helper group inside a token pattern is an *unnamed* capture when it is plain `(...)`. It happens to work with `m.lastgroup`, which reports the last *named* group, but an extra capture nested inside a named alternative is a habit that will bite you later.  Write `(?:…)?` instead, and keep every helper group non-capturing.
+> **Watch out!**  A helper group written as plain `(...)` is a capture too.  In `(?P<NUM>\d+(\.\d+)?)` it does no harm, because the named group closes last and `m.lastgroup` still says `NUM`.  Put the same group *after* the named one, as in `(?P<NUM>\d+)(\.\d+)?`, and `m.lastgroup` is `None`, so the token has no type.  Write helper groups as `(?:…)` and the question never comes up.
 
 
 ### What `yield` Does
