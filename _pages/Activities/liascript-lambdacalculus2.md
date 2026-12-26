@@ -77,6 +77,19 @@ $$
 
 
 # Model 1: Combinators as Birds
+```text
+    K I
+=   ⟦(λx.λy.x) (λx.x)⟧   unfold K and I
+->β λy.λx.x                x := (λx.x)
+=α  λa.λb.b                rename the outer y to a and the inner x to b
+=   KI                     name the resulting selector
+```
+```text
+    KI a b
+=   ⟦(λx.λy.y) a⟧ b   unfold KI
+->β ⟦(λy.y) b⟧        x := a, thrown away
+->β b                  y := b
+```
 # Critical Thinking Questions
 <!-- run: id=cs374-liascript-lambdacalculus2-1 viz=env -->
 ```python
@@ -153,6 +166,34 @@ AND TRUE FALSE
 # AND TRUE FALSE ->> FALSE
 assert to_bool(AND(TRUE)(FALSE)) is False
 ```
+```text
+    NOT FALSE
+=   ⟦(λb.b FALSE TRUE) FALSE⟧   unfold NOT
+->β FALSE FALSE TRUE            b := FALSE
+=   ⟦(λa.λb.b) FALSE⟧ TRUE      unfold FALSE
+->β ⟦(λb.b) TRUE⟧               a := FALSE, thrown away
+->β TRUE                        b := TRUE
+```
+```text
+    IF TRUE u v
+=   ⟦(λb.λt.λe.b t e) TRUE⟧ u v   unfold IF
+->β ⟦(λt.λe.TRUE t e) u⟧ v        b := TRUE
+->β ⟦(λe.TRUE u e) v⟧             t := u
+->β TRUE u v                      e := v
+=   ⟦(λa.λb.a) u⟧ v               unfold TRUE
+->β ⟦(λb.u) v⟧                    a := u
+->β u                             b := v, thrown away
+```
+```text
+    IF FALSE u v
+=   ⟦(λb.λt.λe.b t e) FALSE⟧ u v   unfold IF
+->β ⟦(λt.λe.FALSE t e) u⟧ v        b := FALSE
+->β ⟦(λe.FALSE u e) v⟧             t := u
+->β FALSE u v                      e := v
+=   ⟦(λa.λb.b) u⟧ v                unfold FALSE
+->β ⟦(λb.b) v⟧                     a := u, thrown away
+->β v                              b := v
+```
 <!-- church-py: discard-omega -->
 ```python
 # AND FALSE Ω ->> FALSE and OR TRUE Ω ->> TRUE, with Ω passed as a thunk
@@ -212,6 +253,24 @@ print("if FALSE then 'yes' else 'no' =", FALSE("yes")("no"))
 
 ## Worked: NOT, Then EQUALS from Its Truth Table
 
+```text
+    AND FALSE Ω
+=   ⟦(λp.λq.p q p) FALSE⟧ Ω   unfold AND
+->β ⟦(λq.FALSE q FALSE) Ω⟧    p := FALSE
+->β FALSE Ω FALSE              q := Ω
+=   ⟦(λa.λb.b) Ω⟧ FALSE       unfold the first FALSE
+->β ⟦(λb.b) FALSE⟧            a := Ω, thrown away
+->β FALSE                      b := FALSE
+```
+```text
+    OR TRUE Ω
+=   ⟦(λp.λq.p p q) TRUE⟧ Ω   unfold OR
+->β ⟦(λq.TRUE TRUE q) Ω⟧     p := TRUE
+->β TRUE TRUE Ω               q := Ω
+=   ⟦(λa.λb.a) TRUE⟧ Ω       unfold the first TRUE
+->β ⟦(λb.TRUE) Ω⟧            a := TRUE
+->β TRUE                      b := Ω, thrown away
+```
 <!-- church-py: not-and-equals -->
 ```python
 # NOT TRUE = FALSE, NOT FALSE = TRUE, and both EQUALS definitions give the truth table
@@ -255,6 +314,16 @@ assert IF(FALSE)("u")("v") == "v"
 # NOT FALSE ->> TRUE
 assert to_bool(NOT(FALSE)) is True
 ```
+```text
+    IF TRUE a Ω
+=   ⟦(λb.λt.λe.b t e) TRUE⟧ a Ω   unfold IF
+->β ⟦(λt.λe.TRUE t e) a⟧ Ω        b := TRUE
+->β ⟦(λe.TRUE a e) Ω⟧             t := a
+->β TRUE a Ω                      e := Ω
+=   ⟦(λc.λb.c) a⟧ Ω               unfold TRUE (bound names written c)
+->β ⟦(λb.a) Ω⟧                    c := a
+->β a                             b := Ω, thrown away
+```
 <!-- church-py: if-omega -->
 ```python
 # IF TRUE a Ω ->> a, with both branches passed as thunks
@@ -286,6 +355,18 @@ $$
 So `SUCC` adds one application, `PLUS m n` runs `n`'s applications and then puts `m`'s on top, `MULT m n` composes them, and `POW b e` applies the numeral `b` as a transformer `e` times.
 
 
+```text
+    ZERO g a
+=   ⟦(λf.λx.x) g⟧ a   unfold ZERO
+->β ⟦(λx.x) a⟧        f := g, thrown away
+->β a                  x := a
+```
+```text
+    TWO g a
+=   ⟦(λf.λx.f (f x)) g⟧ a   unfold TWO
+->β ⟦(λx.g (g x)) a⟧        f := g
+->β g (g a)                  x := a
+```
 <!-- church-py: numerals -->
 ```python
 # ZERO through THREE, SUCC, PLUS (also called ADD) and MULT.  to_int counts the applications.
@@ -332,6 +413,15 @@ assert callable(add_two) and to_int(add_two(THREE)) == 5
 times_three = MULT(THREE)
 assert callable(times_three) and to_int(times_three(TWO)) == 6
 ```
+```text
+    SUCC ONE
+=   ⟦(λn.λf.λx.f (n f x)) ONE⟧   unfold SUCC
+->β λf.λx.f (ONE f x)             n := ONE
+=   λf.λx.f (⟦(λg.λy.g y) f⟧ x)   unfold ONE with bound names g and y
+->β λf.λx.f ⟦(λy.f y) x⟧          g := f
+->β λf.λx.f (f x)                 y := x
+=   TWO                           fold TWO
+```
 <!-- church-py: succ-one -->
 ```python
 # SUCC ONE ->> TWO
@@ -348,10 +438,28 @@ SUCC TWO
 = THREE  OK
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus2-13) <!-- code-viz link -->
+```text
+    SUCC TWO
+=   ⟦(λn.λf.λx.f (n f x)) TWO⟧                unfold SUCC
+->β λf.λx.f (TWO f x)                           n := TWO
+=   λf.λx.f (⟦(λg.λy.g (g y)) f⟧ x)           unfold TWO with bound names g and y
+->β λf.λx.f ⟦(λy.f (f y)) x⟧                   g := f
+->β λf.λx.f (f (f x))                           y := x
+=   THREE                                      fold THREE
+```
 <!-- church-py: succ-two -->
 ```python
 # SUCC TWO ->> THREE
 assert to_int(SUCC(TWO)) == 3
+```
+```text
+    SUCC THREE
+=   ⟦(λn.λf.λx.f (n f x)) THREE⟧             unfold SUCC
+->β λf.λx.f (THREE f x)                       n := THREE
+=   λf.λx.f (⟦(λg.λy.g (g (g y))) f⟧ x)     unfold THREE with bound names g and y
+->β λf.λx.f ⟦(λy.f (f (f y))) x⟧              g := f
+->β λf.λx.f (f (f (f x)))                     y := x
+=   FOUR                                      fold FOUR
 ```
 <!-- church-py: succ-three -->
 ```python
@@ -365,16 +473,70 @@ assert to_int(SUCC(ZERO)) == 1 and SUCC(ZERO)(mark)("x") == "f(x)"
 
 ## Worked: PLUS, ISZERO and MULT, One Redex per Line
 
+```text
+    ADD TWO THREE
+=   ⟦(λm.λn.λf.λx.m f (n f x)) TWO⟧ THREE   unfold ADD
+->β ⟦(λn.λf.λx.TWO f (n f x)) THREE⟧        m := TWO
+->β λf.λx.TWO f (THREE f x)                  n := THREE
+=   λf.λx.⟦(λg.λy.g (g y)) f⟧ (THREE f x)   unfold TWO
+->β λf.λx.⟦(λy.f (f y)) (THREE f x)⟧        g := f
+->β λf.λx.f (f (THREE f x))                  y := (THREE f x)
+=   λf.λx.f (f (⟦(λg.λy.g (g (g y))) f⟧ x))   unfold THREE
+->β λf.λx.f (f ⟦(λy.f (f (f y))) x⟧)          g := f
+->β λf.λx.f (f (f (f (f x))))                  y := x
+```
 <!-- church-py: add-two-three -->
 ```python
 # ADD TWO THREE and PLUS TWO THREE ->> λf.λx.f (f (f (f (f x)))), which is FIVE
 assert to_int(ADD(TWO)(THREE)) == 5
 assert PLUS(TWO)(THREE)(g)("x") == "g(g(g(g(g(x)))))"
 ```
+```text
+    PLUS TWO THREE
+=   ⟦(λm.λn.λf.λx.m f (n f x)) TWO⟧ THREE    unfold PLUS
+->β ⟦(λn.λf.λx.TWO f (n f x)) THREE⟧         m := TWO
+->β λf.λx.TWO f (THREE f x)                     n := THREE
+=   λf.λx.TWO f (⟦(λg.λy.g (g (g y))) f⟧ x)   unfold THREE
+->β λf.λx.TWO f ⟦(λy.f (f (f y))) x⟧          g := f
+->β λf.λx.TWO f (f (f (f x)))                   y := x
+=   λf.λx.⟦(λg.λy.g (g y)) f⟧ (f (f (f x)))   unfold TWO
+->β λf.λx.⟦(λy.f (f y)) (f (f (f x)))⟧        g := f
+->β λf.λx.f (f (f (f (f x))))                   y := (f (f (f x)))
+```
+```text
+    PLUS ONE TWO
+=   ⟦(λm.λn.λf.λx.m f (n f x)) ONE⟧ TWO   unfold PLUS
+->β ⟦(λn.λf.λx.ONE f (n f x)) TWO⟧        m := ONE
+->β λf.λx.ONE f (TWO f x)                   n := TWO
+=   λf.λx.⟦(λg.λy.g y) f⟧ (TWO f x)       unfold ONE
+->β λf.λx.⟦(λy.f y) (TWO f x)⟧            g := f
+->β λf.λx.f (TWO f x)                       y := (TWO f x)
+=   λf.λx.f (⟦(λg.λy.g (g y)) f⟧ x)       unfold TWO
+->β λf.λx.f ⟦(λy.f (f y)) x⟧               g := f
+->β λf.λx.f (f (f x))                       y := x
+=   THREE                                    fold THREE
+```
 <!-- church-py: plus-one-two -->
 ```python
 # PLUS ONE TWO ->> THREE
 assert to_int(PLUS(ONE)(TWO)) == 3
+```
+```text
+    ⟦(λm.λn.m SUCC n) TWO⟧ THREE
+->β ⟦(λn.TWO SUCC n) THREE⟧                                    m := TWO
+->β TWO SUCC THREE                                              n := THREE
+=   ⟦(λg.λy.g (g y)) SUCC⟧ THREE                                unfold TWO with bound names g and y
+->β ⟦(λy.SUCC (SUCC y)) THREE⟧                                 g := SUCC
+->β SUCC (SUCC THREE)                                           y := THREE
+=   ⟦(λn.λf.λx.f (n f x)) (SUCC THREE)⟧                         unfold the outer SUCC
+->β λf.λx.f (SUCC THREE f x)                                    n := (SUCC THREE)
+=   λf.λx.f (⟦(λn.λg.λy.g (n g y)) THREE⟧ f x)                  unfold the inner SUCC with bound names g and y
+->β λf.λx.f (⟦(λg.λy.g (THREE g y)) f⟧ x)                      n := THREE
+->β λf.λx.f ⟦(λy.f (THREE f y)) x⟧                              g := f
+->β λf.λx.f (f (THREE f x))                                     y := x
+=   λf.λx.f (f (⟦(λg.λy.g (g (g y))) f⟧ x))                    unfold THREE with bound names g and y
+->β λf.λx.f (f ⟦(λy.f (f (f y))) x⟧)                            g := f
+->β λf.λx.f (f (f (f (f x))))                                   y := x
 ```
 <!-- church-py: add-alt -->
 ```python
@@ -386,6 +548,32 @@ assert to_int(ADD(ZERO)(THREE)) == to_int(ADD_ALT(ZERO)(THREE)) == 3
 assert to_int(ADD(THREE)(ZERO)) == to_int(ADD_ALT(THREE)(ZERO)) == 3
 assert ADD_ALT(TWO)(THREE)(mark)("x") == "f(f(f(f(f(x)))))"
 ```
+```text
+    ISZERO ZERO
+=   ⟦(λn.n (λz.FALSE) TRUE) ZERO⟧   unfold ISZERO
+->β ZERO (λz.FALSE) TRUE            n := ZERO
+=   ⟦(λf.λx.x) (λz.FALSE)⟧ TRUE     unfold ZERO
+->β ⟦(λx.x) TRUE⟧                   f := (λz.FALSE), thrown away
+->β TRUE                            x := TRUE
+```
+```text
+    ISZERO ONE
+=   ⟦(λn.n (λz.FALSE) TRUE) ONE⟧    unfold ISZERO
+->β ONE (λz.FALSE) TRUE             n := ONE
+=   ⟦(λf.λx.f x) (λz.FALSE)⟧ TRUE   unfold ONE
+->β ⟦(λx.(λz.FALSE) x) TRUE⟧        f := (λz.FALSE)
+->β ⟦(λz.FALSE) TRUE⟧               x := TRUE
+->β FALSE                           z := TRUE, thrown away
+```
+```text
+    ISZERO TWO
+=   ⟦(λn.n (λz.FALSE) TRUE) TWO⟧                unfold ISZERO
+->β TWO (λz.FALSE) TRUE                         n := TWO
+=   ⟦(λf.λx.f (f x)) (λz.FALSE)⟧ TRUE           unfold TWO
+->β ⟦(λx.(λz.FALSE) ((λz.FALSE) x)) TRUE⟧       f := (λz.FALSE)
+->β ⟦(λz.FALSE) ((λz.FALSE) TRUE)⟧              x := TRUE
+->β FALSE                                       z := ((λz.FALSE) TRUE), thrown away
+```
 <!-- church-py: iszero -->
 ```python
 # ISZERO ZERO ->> TRUE, ISZERO ONE ->> FALSE and ISZERO TWO ->> FALSE
@@ -394,11 +582,52 @@ assert to_bool(ISZERO(ZERO)) is True
 assert to_bool(ISZERO(ONE)) is False
 assert to_bool(ISZERO(TWO)) is False
 ```
+```text
+    MULT TWO THREE
+=   ⟦(λm.λn.m (PLUS n) ZERO) TWO⟧ THREE                            unfold MULT
+->β ⟦(λn.TWO (PLUS n) ZERO) THREE⟧                                 m := TWO
+->β TWO (PLUS THREE) ZERO                                          n := THREE
+=   ⟦(λf.λx.f (f x)) (PLUS THREE)⟧ ZERO                            unfold TWO
+->β ⟦(λx.PLUS THREE (PLUS THREE x)) ZERO⟧                          f := (PLUS THREE)
+->β PLUS THREE (PLUS THREE ZERO)                                   x := ZERO
+=   ⟦(λm.λn.λf.λx.m f (n f x)) THREE⟧ (PLUS THREE ZERO)            unfold PLUS
+->β ⟦(λn.λf.λx.THREE f (n f x)) (PLUS THREE ZERO)⟧                 m := THREE
+->β λf.λx.THREE f (PLUS THREE ZERO f x)                            n := (PLUS THREE ZERO)
+=   λf.λx.⟦(λg.λy.g (g (g y))) f⟧ (PLUS THREE ZERO f x)            unfold THREE (bound names written g, y)
+->β λf.λx.⟦(λy.f (f (f y))) (PLUS THREE ZERO f x)⟧                 g := f
+->β λf.λx.f (f (f (PLUS THREE ZERO f x)))                          y := (PLUS THREE ZERO f x)
+=   λf.λx.f (f (f (⟦(λm.λn.λg.λy.m g (n g y)) THREE⟧ ZERO f x)))   unfold PLUS (bound names written g, y)
+->β λf.λx.f (f (f (⟦(λn.λg.λy.THREE g (n g y)) ZERO⟧ f x)))        m := THREE
+->β λf.λx.f (f (f (⟦(λg.λy.THREE g (ZERO g y)) f⟧ x)))             n := ZERO
+->β λf.λx.f (f (f ⟦(λy.THREE f (ZERO f y)) x⟧))                    g := f
+->β λf.λx.f (f (f (THREE f (ZERO f x))))                           y := x
+=   λf.λx.f (f (f (⟦(λg.λy.g (g (g y))) f⟧ (ZERO f x))))           unfold THREE (bound names written g, y)
+->β λf.λx.f (f (f ⟦(λy.f (f (f y))) (ZERO f x)⟧))                  g := f
+->β λf.λx.f (f (f (f (f (f (ZERO f x))))))                         y := (ZERO f x)
+=   λf.λx.f (f (f (f (f (f (⟦(λg.λy.y) f⟧ x))))))                  unfold ZERO (bound names written g, y)
+->β λf.λx.f (f (f (f (f (f ⟦(λy.y) x⟧)))))                         g := f, thrown away
+->β λf.λx.f (f (f (f (f (f x)))))                                  y := x
+```
 <!-- church-py: mult-two-three -->
 ```python
 # MULT TWO THREE ->> SIX, and MULT THREE TWO reaches the same numeral
 assert to_int(MULT(TWO)(THREE)) == 6
 assert to_int(MULT(THREE)(TWO)) == 6
+```
+```text
+    ⟦(λm.λn.λf.λx.m (n f) x) TWO⟧ THREE
+->β ⟦(λn.λf.λx.TWO (n f) x) THREE⟧                       m := TWO
+->β λf.λx.TWO (THREE f) x                                 n := THREE
+=   λf.λx.⟦(λg.λy.g (g y)) (THREE f)⟧ x                  unfold TWO with bound names g and y
+->β λf.λx.⟦(λy.THREE f (THREE f y)) x⟧                   g := (THREE f)
+->β λf.λx.THREE f (THREE f x)                             y := x
+=   λf.λx.⟦(λg.λy.g (g (g y))) f⟧ (THREE f x)            unfold the left THREE with bound names g and y
+->β λf.λx.⟦(λy.f (f (f y))) (THREE f x)⟧                 g := f
+->β λf.λx.f (f (f (THREE f x)))                           y := (THREE f x)
+=   λf.λx.f (f (f (⟦(λg.λy.g (g (g y))) f⟧ x)))          unfold the right THREE with bound names g and y
+->β λf.λx.f (f (f ⟦(λy.f (f (f y))) x⟧))                  g := f
+->β λf.λx.f (f (f (f (f (f x)))))                         y := x
+=   SIX                                                   fold SIX
 ```
 <!-- church-py: mult-direct -->
 ```python
@@ -414,6 +643,53 @@ assert to_int(MULT_FULL(ZERO)(THREE)) == to_int(MULT_SHORT(ZERO)(THREE)) == to_i
 assert to_int(MULT_FULL(THREE)(ZERO)) == to_int(MULT_SHORT(THREE)(ZERO)) == to_int(MULT_ALT(THREE)(ZERO)) == 0
 assert to_int(MULT_FULL(ONE)(THREE)) == to_int(MULT_SHORT(ONE)(THREE)) == to_int(MULT_ALT(ONE)(THREE)) == 3
 assert to_int(MULT_SHORT(THREE)(ONE)) == to_int(MULT_ALT(THREE)(ONE)) == 3
+```
+```text
+    POW TWO TWO
+=   ⟦(λm.λn.n m) TWO⟧ TWO                     unfold POW
+->β ⟦(λn.n TWO) TWO⟧                          m := TWO
+->β TWO TWO                                    n := TWO
+=   ⟦(λg.λy.g (g y)) TWO⟧                      unfold the first TWO (the exponent)
+->β λy.TWO (TWO y)                             g := TWO
+=   λy.⟦(λs.λt.s (s t)) (TWO y)⟧              unfold the outer TWO in the body
+->β λy.λt.TWO y (TWO y t)                       s := (TWO y)
+=   λy.λt.⟦(λg.λu.g (g u)) y⟧ (TWO y t)       unfold TWO on the left
+->β λy.λt.⟦(λu.y (y u)) (TWO y t)⟧            g := y
+->β λy.λt.y (y (TWO y t))                       u := (TWO y t)
+=   λy.λt.y (y (⟦(λg.λu.g (g u)) y⟧ t))       unfold the last TWO
+->β λy.λt.y (y ⟦(λu.y (y u)) t⟧)               g := y
+->β λy.λt.y (y (y (y t)))                       u := t
+=   FOUR                                        fold FOUR
+```
+```text
+    POW TWO ZERO
+=   ⟦(λm.λn.n m) TWO⟧ ZERO   unfold POW
+->β ⟦(λn.n TWO) ZERO⟧        m := TWO
+->β ZERO TWO                  n := ZERO
+=   ⟦(λf.λx.x) TWO⟧          unfold ZERO
+->β λx.x                      f := TWO, thrown away
+```
+```text
+    POW TWO THREE
+=   ⟦(λb.λe.e b) TWO⟧ THREE                                   unfold POW, with the base named b and the exponent named e
+->β ⟦(λe.e TWO) THREE⟧                                        b := TWO
+->β THREE TWO                                                  e := THREE
+=   ⟦(λg.λy.g (g (g y))) TWO⟧                                  unfold THREE with bound names g and y
+->β λy.TWO (TWO (TWO y))                                       g := TWO
+=   λy.TWO (TWO (⟦(λg.λu.g (g u)) y⟧))                         unfold the innermost TWO with bound names g and u
+->β λy.TWO (TWO (λu.y (y u)))                                  g := y
+=   λy.TWO (⟦(λh.λv.h (h v)) (λu.y (y u))⟧)                    unfold the middle TWO with bound names h and v
+->β λy.TWO (λv.(λu.y (y u)) ((λu.y (y u)) v))                  h := (λu.y (y u))
+=   λy.TWO (λv.(λu.y (y u)) (⟦(λu.y (y u)) v⟧))                the inner redex first
+->β λy.TWO (λv.(λu.y (y u)) (y (y v)))                         u := v
+=   λy.TWO (λv.⟦(λu.y (y u)) (y (y v))⟧)                       the outer redex next
+->β λy.TWO (λv.y (y (y (y v))))                                           u := (y (y v))
+=   λy.⟦(λk.λw.k (k w)) (λv.y (y (y (y v))))⟧                             unfold the outer TWO with bound names k and w
+->β λy.λw.(λv.y (y (y (y v)))) ((λv.y (y (y (y v)))) w)                              k := (λv.y (y (y (y v))))
+=   λy.λw.(λv.y (y (y (y v)))) (⟦(λv.y (y (y (y v)))) w⟧)                            the inner redex first
+->β λy.λw.(λv.y (y (y (y v)))) (y (y (y (y w))))                    v := w
+=   λy.λw.⟦(λv.y (y (y (y v)))) (y (y (y (y w))))⟧                  the outer redex next
+->β λy.λw.y (y (y (y (y (y (y (y w)))))))                                                 v := (y (y (y (y w))))
 ```
 <!-- church-py: pow -->
 ```python
@@ -768,6 +1044,30 @@ Everything below is self-paced, and the runnable cells are kept whole so you can
 `PRED` is what `SUB` and the factorial's base case need. Encode a pair as a function that takes a selector, and build `PRED` from numeric pairs.
 
 
+```text
+    FST (PAIR u v)
+=   ⟦(λp.p TRUE) (PAIR u v)⟧      unfold FST
+->β PAIR u v TRUE                 p := (PAIR u v)
+=   ⟦(λx.λy.λs.s x y) u⟧ v TRUE   unfold PAIR
+->β ⟦(λy.λs.s u y) v⟧ TRUE        x := u
+->β ⟦(λs.s u v) TRUE⟧             y := v
+->β TRUE u v                      s := TRUE
+=   ⟦(λa.λb.a) u⟧ v               unfold TRUE
+->β ⟦(λb.u) v⟧                    a := u
+->β u                             b := v, thrown away
+```
+```text
+    SND (PAIR u v)
+=   ⟦(λp.p FALSE) (PAIR u v)⟧      unfold SND
+->β PAIR u v FALSE                 p := (PAIR u v)
+=   ⟦(λx.λy.λs.s x y) u⟧ v FALSE   unfold PAIR
+->β ⟦(λy.λs.s u y) v⟧ FALSE        x := u
+->β ⟦(λs.s u v) FALSE⟧             y := v
+->β FALSE u v                      s := FALSE
+=   ⟦(λa.λb.b) u⟧ v                unfold FALSE
+->β ⟦(λb.b) v⟧                     a := u, thrown away
+->β v                              b := v
+```
 <!-- church-py: fst-snd -->
 ```python
 # FST (PAIR u v) ->> u and SND (PAIR u v) ->> v
@@ -777,6 +1077,34 @@ SND  = lambda p: p(FALSE)
 assert FST(PAIR("u")("v")) == "u"
 assert SND(PAIR("u")("v")) == "v"
 ```
+```text
+    PRED ONE
+=   ⟦(λn.SND (n SHIFT (PAIR ZERO ZERO))) ONE⟧                                 unfold PRED
+->β SND (ONE SHIFT (PAIR ZERO ZERO))                                          n := ONE
+=   ⟦(λp.p FALSE) (ONE SHIFT (PAIR ZERO ZERO))⟧                               unfold SND
+->β ONE SHIFT (PAIR ZERO ZERO) FALSE                                          p := (ONE SHIFT (PAIR ZERO ZERO))
+=   ⟦(λf.λx.f x) SHIFT⟧ (PAIR ZERO ZERO) FALSE                                unfold ONE
+->β ⟦(λx.SHIFT x) (PAIR ZERO ZERO)⟧ FALSE                                     f := SHIFT
+->β SHIFT (PAIR ZERO ZERO) FALSE                                              x := (PAIR ZERO ZERO)
+=   ⟦(λp.PAIR (SUCC (FST p)) (FST p)) (PAIR ZERO ZERO)⟧ FALSE                 unfold SHIFT
+->β PAIR (SUCC (FST (PAIR ZERO ZERO))) (FST (PAIR ZERO ZERO)) FALSE           p := (PAIR ZERO ZERO)
+=   ⟦(λx.λy.λs.s x y) (SUCC (FST (PAIR ZERO ZERO)))⟧ (FST (PAIR ZERO ZERO)) FALSE   unfold PAIR
+->β ⟦(λy.λs.s (SUCC (FST (PAIR ZERO ZERO))) y) (FST (PAIR ZERO ZERO))⟧ FALSE   x := (SUCC (FST (PAIR ZERO ZERO)))
+->β ⟦(λs.s (SUCC (FST (PAIR ZERO ZERO))) (FST (PAIR ZERO ZERO))) FALSE⟧       y := (FST (PAIR ZERO ZERO))
+->β FALSE (SUCC (FST (PAIR ZERO ZERO))) (FST (PAIR ZERO ZERO))                s := FALSE
+=   ⟦(λa.λb.b) (SUCC (FST (PAIR ZERO ZERO)))⟧ (FST (PAIR ZERO ZERO))          unfold FALSE
+->β ⟦(λb.b) (FST (PAIR ZERO ZERO))⟧                                           a := (SUCC (FST (PAIR ZERO ZERO))), thrown away
+->β FST (PAIR ZERO ZERO)                                                      b := (FST (PAIR ZERO ZERO))
+=   ⟦(λp.p TRUE) (PAIR ZERO ZERO)⟧                                            unfold FST
+->β PAIR ZERO ZERO TRUE                                                       p := (PAIR ZERO ZERO)
+=   ⟦(λx.λy.λs.s x y) ZERO⟧ ZERO TRUE                                         unfold PAIR
+->β ⟦(λy.λs.s ZERO y) ZERO⟧ TRUE                                              x := ZERO
+->β ⟦(λs.s ZERO ZERO) TRUE⟧                                                   y := ZERO
+->β TRUE ZERO ZERO                                                            s := TRUE
+=   ⟦(λa.λb.a) ZERO⟧ ZERO                                                     unfold TRUE
+->β ⟦(λb.ZERO) ZERO⟧                                                          a := ZERO
+->β ZERO                                                                      b := ZERO, thrown away
+```
 <!-- church-py: pred-one -->
 ```python
 # PRED ONE ->> ZERO
@@ -784,11 +1112,65 @@ SHIFT = lambda p: PAIR(SUCC(FST(p)))(FST(p))
 PRED  = lambda n: SND(n(SHIFT)(PAIR(ZERO)(ZERO)))
 assert to_int(PRED(ONE)) == 0
 ```
+```text
+    PRED TWO
+=   ⟦(λn.SND (n SHIFT (PAIR ZERO ZERO))) TWO⟧                                 unfold PRED
+->β SND (TWO SHIFT (PAIR ZERO ZERO))                                          n := TWO
+=   ⟦(λp.p FALSE) (TWO SHIFT (PAIR ZERO ZERO))⟧                               unfold SND
+->β TWO SHIFT (PAIR ZERO ZERO) FALSE                                          p := (TWO SHIFT (PAIR ZERO ZERO))
+=   ⟦(λf.λx.f (f x)) SHIFT⟧ (PAIR ZERO ZERO) FALSE                            unfold TWO
+->β ⟦(λx.SHIFT (SHIFT x)) (PAIR ZERO ZERO)⟧ FALSE                             f := SHIFT
+->β SHIFT (SHIFT (PAIR ZERO ZERO)) FALSE                                      x := (PAIR ZERO ZERO)
+=   ⟦(λp.PAIR (SUCC (FST p)) (FST p)) (SHIFT (PAIR ZERO ZERO))⟧ FALSE         unfold SHIFT
+->β PAIR (SUCC (FST (SHIFT (PAIR ZERO ZERO)))) (FST (SHIFT (PAIR ZERO ZERO))) FALSE   p := (SHIFT (PAIR ZERO ZERO))
+=   ⟦(λx.λy.λs.s x y) (SUCC (FST (SHIFT (PAIR ZERO ZERO))))⟧ (FST (SHIFT (PAIR ZERO ZERO))) FALSE   unfold PAIR
+->β ⟦(λy.λs.s (SUCC (FST (SHIFT (PAIR ZERO ZERO)))) y) (FST (SHIFT (PAIR ZERO ZERO)))⟧ FALSE   x := (SUCC (FST (SHIFT (PAIR ZERO ZERO))))
+->β ⟦(λs.s (SUCC (FST (SHIFT (PAIR ZERO ZERO)))) (FST (SHIFT (PAIR ZERO ZERO)))) FALSE⟧   y := (FST (SHIFT (PAIR ZERO ZERO)))
+->β FALSE (SUCC (FST (SHIFT (PAIR ZERO ZERO)))) (FST (SHIFT (PAIR ZERO ZERO)))   s := FALSE
+=   ⟦(λa.λb.b) (SUCC (FST (SHIFT (PAIR ZERO ZERO))))⟧ (FST (SHIFT (PAIR ZERO ZERO)))   unfold FALSE
+->β ⟦(λb.b) (FST (SHIFT (PAIR ZERO ZERO)))⟧                                   a := (SUCC (FST (SHIFT (PAIR ZERO ZERO)))), thrown away
+->β FST (SHIFT (PAIR ZERO ZERO))                                              b := (FST (SHIFT (PAIR ZERO ZERO)))
+=   ⟦(λp.p TRUE) (SHIFT (PAIR ZERO ZERO))⟧                                    unfold FST
+->β SHIFT (PAIR ZERO ZERO) TRUE                                               p := (SHIFT (PAIR ZERO ZERO))
+=   ⟦(λp.PAIR (SUCC (FST p)) (FST p)) (PAIR ZERO ZERO)⟧ TRUE                  unfold SHIFT
+->β PAIR (SUCC (FST (PAIR ZERO ZERO))) (FST (PAIR ZERO ZERO)) TRUE            p := (PAIR ZERO ZERO)
+=   ⟦(λx.λy.λs.s x y) (SUCC (FST (PAIR ZERO ZERO)))⟧ (FST (PAIR ZERO ZERO)) TRUE   unfold PAIR
+->β ⟦(λy.λs.s (SUCC (FST (PAIR ZERO ZERO))) y) (FST (PAIR ZERO ZERO))⟧ TRUE   x := (SUCC (FST (PAIR ZERO ZERO)))
+->β ⟦(λs.s (SUCC (FST (PAIR ZERO ZERO))) (FST (PAIR ZERO ZERO))) TRUE⟧        y := (FST (PAIR ZERO ZERO))
+->β TRUE (SUCC (FST (PAIR ZERO ZERO))) (FST (PAIR ZERO ZERO))                 s := TRUE
+=   ⟦(λa.λb.a) (SUCC (FST (PAIR ZERO ZERO)))⟧ (FST (PAIR ZERO ZERO))          unfold TRUE
+->β ⟦(λb.SUCC (FST (PAIR ZERO ZERO))) (FST (PAIR ZERO ZERO))⟧                 a := (SUCC (FST (PAIR ZERO ZERO)))
+->β SUCC (FST (PAIR ZERO ZERO))                                               b := (FST (PAIR ZERO ZERO)), thrown away
+=   ⟦(λn.λf.λx.f (n f x)) (FST (PAIR ZERO ZERO))⟧                             unfold SUCC
+->β λf.λx.f (FST (PAIR ZERO ZERO) f x)                                        n := (FST (PAIR ZERO ZERO))
+=   λf.λx.f (⟦(λp.p TRUE) (PAIR ZERO ZERO)⟧ f x)                              unfold FST
+->β λf.λx.f (PAIR ZERO ZERO TRUE f x)                                         p := (PAIR ZERO ZERO)
+=   λf.λx.f (⟦(λz.λy.λs.s z y) ZERO⟧ ZERO TRUE f x)                           unfold PAIR (bound names written z)
+->β λf.λx.f (⟦(λy.λs.s ZERO y) ZERO⟧ TRUE f x)                                z := ZERO
+->β λf.λx.f (⟦(λs.s ZERO ZERO) TRUE⟧ f x)                                     y := ZERO
+->β λf.λx.f (TRUE ZERO ZERO f x)                                              s := TRUE
+=   λf.λx.f (⟦(λa.λb.a) ZERO⟧ ZERO f x)                                       unfold TRUE
+->β λf.λx.f (⟦(λb.ZERO) ZERO⟧ f x)                                            a := ZERO
+->β λf.λx.f (ZERO f x)                                                        b := ZERO, thrown away
+=   λf.λx.f (⟦(λg.λy.y) f⟧ x)                                                 unfold ZERO (bound names written g, y)
+->β λf.λx.f ⟦(λy.y) x⟧                                                        g := f, thrown away
+->β λf.λx.f x                                                                 y := x
+```
 <!-- church-py: pred-two -->
 ```python
 # PRED TWO ->> ONE, and PRED ZERO stays at ZERO
 assert to_int(PRED(TWO)) == 1
 assert to_int(PRED(ZERO)) == 0
+```
+```text
+    SUB TWO ONE
+=   ⟦(λm.λn.n PRED m) TWO⟧ ONE   unfold SUB
+->β ⟦(λn.n PRED TWO) ONE⟧        m := TWO
+->β ONE PRED TWO                 n := ONE
+=   ⟦(λf.λx.f x) PRED⟧ TWO       unfold ONE
+->β ⟦(λx.PRED x) TWO⟧            f := PRED
+->β ⟦PRED TWO⟧                   x := TWO
+->> ONE                          PRED TWO ->> ONE, worked in full above
 ```
 <!-- church-py: sub -->
 ```python
@@ -803,6 +1185,26 @@ assert to_int(SUB(ONE)(TWO)) == 0
 # Z G n and G (Z G) n give the same numeral.
 assert to_int(Z(G)(TWO)) == to_int(G(Z(G))(TWO)) == 2
 ```
+```text
+    Y g
+=   ⟦(λf.(λx.f (x x)) (λx.f (x x))) g⟧   unfold Y
+->β ⟦(λx.g (x x)) (λx.g (x x))⟧          f := g
+->β g ((λx.g (x x)) (λx.g (x x)))        x := (λx.g (x x))
+```
+```text
+    g (Y g)
+=   g ⟦(λf.(λx.f (x x)) (λx.f (x x))) g⟧   unfold Y
+->β g ((λx.g (x x)) (λx.g (x x)))          f := g
+```
+```text
+    Y (K a)
+=   ⟦(λf.(λx.f (x x)) (λx.f (x x))) (K a)⟧          unfold Y
+->β ⟦(λx.K a (x x)) (λx.K a (x x))⟧                 f := (K a)
+->β K a ((λx.K a (x x)) (λx.K a (x x)))             x := (λx.K a (x x))
+=   ⟦(λz.λy.z) a⟧ ((λx.K a (x x)) (λx.K a (x x)))   unfold K (bound names written z)
+->β ⟦(λy.a) ((λx.K a (x x)) (λx.K a (x x)))⟧        z := a
+->β a                                               y := ((λx.K a (x x)) (λx.K a (x x))), thrown away
+```
 <!-- church-py: y-k-a -->
 ```python
 # Y (K a) ->> a in normal order.  In Python Y (K a) loops forever, and Z (K a) gives a.
@@ -814,6 +1216,126 @@ except RecursionError:
 assert y_returned is False
 assert Z(K("a")) == "a"
 ```
+```text
+    FACT ZERO
+=   Y G ZERO                                                             unfold FACT
+=   ⟦(λf.(λx.f (x x)) (λx.f (x x))) G⟧ ZERO                              unfold Y
+->β W W ZERO                                                             f := G; write W for λx.G (x x)
+=   ⟦(λx.G (x x)) W⟧ ZERO                                                unfold W
+->β G (W W) ZERO                                                         x := W
+=   ⟦(λr.λn.IF (ISZERO n) ONE (MULT n (r (PRED n)))) (W W)⟧ ZERO         unfold G
+->β ⟦(λn.IF (ISZERO n) ONE (MULT n (W W (PRED n)))) ZERO⟧                r := (W W)
+->β IF (ISZERO ZERO) ONE (MULT ZERO (W W (PRED ZERO)))                   n := ZERO
+=   ⟦(λb.λt.λe.b t e) (ISZERO ZERO)⟧ ONE (MULT ZERO (W W (PRED ZERO)))   unfold IF
+->β ⟦(λt.λe.ISZERO ZERO t e) ONE⟧ (MULT ZERO (W W (PRED ZERO)))          b := (ISZERO ZERO)
+->β ⟦(λe.ISZERO ZERO ONE e) (MULT ZERO (W W (PRED ZERO)))⟧               t := ONE
+->β ISZERO ZERO ONE (MULT ZERO (W W (PRED ZERO)))                        e := (MULT ZERO (W W (PRED ZERO)))
+=   ⟦(λn.n (λz.FALSE) TRUE) ZERO⟧ ONE (MULT ZERO (W W (PRED ZERO)))      unfold ISZERO
+->β ZERO (λz.FALSE) TRUE ONE (MULT ZERO (W W (PRED ZERO)))               n := ZERO
+=   ⟦(λf.λx.x) (λz.FALSE)⟧ TRUE ONE (MULT ZERO (W W (PRED ZERO)))        unfold ZERO
+->β ⟦(λx.x) TRUE⟧ ONE (MULT ZERO (W W (PRED ZERO)))                      f := (λz.FALSE), thrown away
+->β TRUE ONE (MULT ZERO (W W (PRED ZERO)))                               x := TRUE
+=   ⟦(λa.λb.a) ONE⟧ (MULT ZERO (W W (PRED ZERO)))                        unfold TRUE
+->β ⟦(λb.ONE) (MULT ZERO (W W (PRED ZERO)))⟧                             a := ONE
+->β ONE                                                                  b := (MULT ZERO (W W (PRED ZERO))), thrown away
+```
+```text
+    FACT ONE
+=   Y G ONE                                                                   unfold FACT
+=   ⟦(λf.(λx.f (x x)) (λx.f (x x))) G⟧ ONE                                    unfold Y
+->β W W ONE                                                                   f := G; write W for λx.G (x x)
+=   ⟦(λx.G (x x)) W⟧ ONE                                                      unfold W
+->β G (W W) ONE                                                               x := W
+=   ⟦(λr.λn.IF (ISZERO n) ONE (MULT n (r (PRED n)))) (W W)⟧ ONE               unfold G
+->β ⟦(λn.IF (ISZERO n) ONE (MULT n (W W (PRED n)))) ONE⟧                      r := (W W)
+->β IF (ISZERO ONE) ONE (MULT ONE (W W (PRED ONE)))                           n := ONE
+=   ⟦(λb.λt.λe.b t e) (ISZERO ONE)⟧ ONE (MULT ONE (W W (PRED ONE)))           unfold IF
+->β ⟦(λt.λe.ISZERO ONE t e) ONE⟧ (MULT ONE (W W (PRED ONE)))                  b := (ISZERO ONE)
+->β ⟦(λe.ISZERO ONE ONE e) (MULT ONE (W W (PRED ONE)))⟧                       t := ONE
+->β ⟦ISZERO ONE⟧ ONE (MULT ONE (W W (PRED ONE)))                              e := (MULT ONE (W W (PRED ONE)))
+->> FALSE ONE (MULT ONE (W W (PRED ONE)))                                     ISZERO ONE ->> FALSE, worked in full in Part III
+=   ⟦(λa.λb.b) ONE⟧ (MULT ONE (W W (PRED ONE)))                               unfold FALSE
+->β ⟦(λb.b) (MULT ONE (W W (PRED ONE)))⟧                                      a := ONE, thrown away
+->β MULT ONE (W W (PRED ONE))                                                 b := (MULT ONE (W W (PRED ONE)))
+=   ⟦(λm.λn.m (PLUS n) ZERO) ONE⟧ (W W (PRED ONE))                            unfold MULT
+->β ⟦(λn.ONE (PLUS n) ZERO) (W W (PRED ONE))⟧                                 m := ONE
+->β ONE (PLUS (W W (PRED ONE))) ZERO                                          n := (W W (PRED ONE))
+=   ⟦(λf.λx.f x) (PLUS (W W (PRED ONE)))⟧ ZERO                                unfold ONE
+->β ⟦(λx.PLUS (W W (PRED ONE)) x) ZERO⟧                                       f := (PLUS (W W (PRED ONE)))
+->β PLUS (W W (PRED ONE)) ZERO                                                x := ZERO
+=   ⟦(λm.λn.λf.λx.m f (n f x)) (W W (PRED ONE))⟧ ZERO                         unfold PLUS
+->β ⟦(λn.λf.λx.W W (PRED ONE) f (n f x)) ZERO⟧                                m := (W W (PRED ONE))
+->β λf.λx.W W (PRED ONE) f (ZERO f x)                                         n := ZERO
+=   λf.λx.⟦(λy.G (y y)) W⟧ (PRED ONE) f (ZERO f x)                            unfold W (bound names written y)
+->β λf.λx.G (W W) (PRED ONE) f (ZERO f x)                                     y := W
+=   λf.λx.⟦(λr.λn.IF (ISZERO n) ONE (MULT n (r (PRED n)))) (W W)⟧ (PRED ONE) f (ZERO f x)   unfold G
+->β λf.λx.⟦(λn.IF (ISZERO n) ONE (MULT n (W W (PRED n)))) (PRED ONE)⟧ f (ZERO f x)   r := (W W)
+->β λf.λx.IF (ISZERO (PRED ONE)) ONE (MULT (PRED ONE) (W W (PRED (PRED ONE)))) f (ZERO f x)   n := (PRED ONE)
+=   λf.λx.⟦(λb.λt.λe.b t e) (ISZERO (PRED ONE))⟧ ONE (MULT (PRED ONE) (W W (PRED (PRED ONE)))) f (ZERO f x)   unfold IF
+->β λf.λx.⟦(λt.λe.ISZERO (PRED ONE) t e) ONE⟧ (MULT (PRED ONE) (W W (PRED (PRED ONE)))) f (ZERO f x)   b := (ISZERO (PRED ONE))
+->β λf.λx.⟦(λe.ISZERO (PRED ONE) ONE e) (MULT (PRED ONE) (W W (PRED (PRED ONE))))⟧ f (ZERO f x)   t := ONE
+->β λf.λx.ISZERO (PRED ONE) ONE (MULT (PRED ONE) (W W (PRED (PRED ONE)))) f (ZERO f x)   e := (MULT (PRED ONE) (W W (PRED (PRED ONE))))
+=   λf.λx.⟦(λn.n (λz.FALSE) TRUE) (PRED ONE)⟧ ONE (MULT (PRED ONE) (W W (PRED (PRED ONE)))) f (ZERO f x)   unfold ISZERO
+->β λf.λx.⟦PRED ONE⟧ (λz.FALSE) TRUE ONE (MULT (PRED ONE) (W W (PRED (PRED ONE)))) f (ZERO f x)   n := (PRED ONE)
+->> λf.λx.ZERO (λz.FALSE) TRUE ONE (MULT (PRED ONE) (W W (PRED (PRED ONE)))) f (ZERO f x)   PRED ONE ->> ZERO, worked in full in the pairs extension
+=   λf.λx.⟦(λg.λy.y) (λz.FALSE)⟧ TRUE ONE (MULT (PRED ONE) (W W (PRED (PRED ONE)))) f (ZERO f x)   unfold ZERO (bound names written g, y)
+->β λf.λx.⟦(λy.y) TRUE⟧ ONE (MULT (PRED ONE) (W W (PRED (PRED ONE)))) f (ZERO f x)   g := (λz.FALSE), thrown away
+->β λf.λx.TRUE ONE (MULT (PRED ONE) (W W (PRED (PRED ONE)))) f (ZERO f x)     y := TRUE
+=   λf.λx.⟦(λa.λb.a) ONE⟧ (MULT (PRED ONE) (W W (PRED (PRED ONE)))) f (ZERO f x)   unfold TRUE
+->β λf.λx.⟦(λb.ONE) (MULT (PRED ONE) (W W (PRED (PRED ONE))))⟧ f (ZERO f x)   a := ONE
+->β λf.λx.ONE f (ZERO f x)                                                    b := (MULT (PRED ONE) (W W (PRED (PRED ONE)))), thrown away
+=   λf.λx.⟦(λg.λy.g y) f⟧ (ZERO f x)                                          unfold ONE (bound names written g, y)
+->β λf.λx.⟦(λy.f y) (ZERO f x)⟧                                               g := f
+->β λf.λx.f (ZERO f x)                                                        y := (ZERO f x)
+=   λf.λx.f (⟦(λg.λy.y) f⟧ x)                                                 unfold ZERO (bound names written g, y)
+->β λf.λx.f ⟦(λy.y) x⟧                                                        g := f, thrown away
+->β λf.λx.f x                                                                 y := x
+```
+```text
+    FACT TWO
+=   Y G TWO                                                           unfold FACT
+=   ⟦(λf.(λx.f (x x)) (λx.f (x x))) G⟧ TWO                            unfold Y
+->β W W TWO                                                           f := G; write W for λx.G (x x)
+=   ⟦(λx.G (x x)) W⟧ TWO                                              unfold W
+->β G (W W) TWO                                                       x := W
+=   ⟦(λr.λn.IF (ISZERO n) ONE (MULT n (r (PRED n)))) (W W)⟧ TWO       unfold G
+->β ⟦(λn.IF (ISZERO n) ONE (MULT n (W W (PRED n)))) TWO⟧              r := (W W)
+->β IF (ISZERO TWO) ONE (MULT TWO (W W (PRED TWO)))                   n := TWO
+=   ⟦(λb.λt.λe.b t e) (ISZERO TWO)⟧ ONE (MULT TWO (W W (PRED TWO)))   unfold IF
+->β ⟦(λt.λe.ISZERO TWO t e) ONE⟧ (MULT TWO (W W (PRED TWO)))          b := (ISZERO TWO)
+->β ⟦(λe.ISZERO TWO ONE e) (MULT TWO (W W (PRED TWO)))⟧               t := ONE
+->β ⟦ISZERO TWO⟧ ONE (MULT TWO (W W (PRED TWO)))                      e := (MULT TWO (W W (PRED TWO)))
+->> FALSE ONE (MULT TWO (W W (PRED TWO)))                             ISZERO TWO ->> FALSE, worked in full in Part III
+=   ⟦(λa.λb.b) ONE⟧ (MULT TWO (W W (PRED TWO)))                       unfold FALSE
+->β ⟦(λb.b) (MULT TWO (W W (PRED TWO)))⟧                              a := ONE, thrown away
+->β MULT TWO (W W ⟦PRED TWO⟧)                                         b := (MULT TWO (W W (PRED TWO)))
+->> MULT TWO ⟦W W ONE⟧                                                PRED TWO ->> ONE, worked in full in the pairs extension
+->> MULT TWO ONE                                                      W W ONE ->> ONE, a line of the FACT ONE block above
+=   ⟦(λm.λn.m (PLUS n) ZERO) TWO⟧ ONE                                 unfold MULT
+->β ⟦(λn.TWO (PLUS n) ZERO) ONE⟧                                      m := TWO
+->β TWO (PLUS ONE) ZERO                                               n := ONE
+=   ⟦(λf.λx.f (f x)) (PLUS ONE)⟧ ZERO                                 unfold TWO
+->β ⟦(λx.PLUS ONE (PLUS ONE x)) ZERO⟧                                 f := (PLUS ONE)
+->β PLUS ONE (PLUS ONE ZERO)                                          x := ZERO
+=   ⟦(λm.λn.λf.λx.m f (n f x)) ONE⟧ (PLUS ONE ZERO)                   unfold PLUS
+->β ⟦(λn.λf.λx.ONE f (n f x)) (PLUS ONE ZERO)⟧                        m := ONE
+->β λf.λx.ONE f (PLUS ONE ZERO f x)                                   n := (PLUS ONE ZERO)
+=   λf.λx.⟦(λg.λy.g y) f⟧ (PLUS ONE ZERO f x)                         unfold ONE (bound names written g, y)
+->β λf.λx.⟦(λy.f y) (PLUS ONE ZERO f x)⟧                              g := f
+->β λf.λx.f (PLUS ONE ZERO f x)                                       y := (PLUS ONE ZERO f x)
+=   λf.λx.f (⟦(λm.λn.λg.λy.m g (n g y)) ONE⟧ ZERO f x)                unfold PLUS (bound names written g, y)
+->β λf.λx.f (⟦(λn.λg.λy.ONE g (n g y)) ZERO⟧ f x)                     m := ONE
+->β λf.λx.f (⟦(λg.λy.ONE g (ZERO g y)) f⟧ x)                          n := ZERO
+->β λf.λx.f ⟦(λy.ONE f (ZERO f y)) x⟧                                 g := f
+->β λf.λx.f (ONE f (ZERO f x))                                        y := x
+=   λf.λx.f (⟦(λg.λy.g y) f⟧ (ZERO f x))                              unfold ONE (bound names written g, y)
+->β λf.λx.f ⟦(λy.f y) (ZERO f x)⟧                                     g := f
+->β λf.λx.f (f (ZERO f x))                                            y := (ZERO f x)
+=   λf.λx.f (f (⟦(λg.λy.y) f⟧ x))                                     unfold ZERO (bound names written g, y)
+->β λf.λx.f (f ⟦(λy.y) x⟧)                                            g := f, thrown away
+->β λf.λx.f (f x)                                                     y := x
+=   TWO                                                               fold TWO
+```
 <!-- church-py: fact -->
 ```python
 # FACT ZERO ->> ONE, FACT ONE ->> ONE and FACT TWO ->> TWO, with Z in place of Y
@@ -822,6 +1344,12 @@ assert to_int(FACT(ZERO)) == 1
 assert to_int(FACT(ONE)) == 1
 assert to_int(FACT(TWO)) == 2
 assert to_int(FACT(THREE)) == 6
+```
+```text
+    Z g
+=   ⟦(λf.(λx.f (λv.x x v)) (λx.f (λv.x x v))) g⟧   unfold Z
+->β ⟦(λx.g (λv.x x v)) (λx.g (λv.x x v))⟧          f := g
+->β g (λv.(λx.g (λv.x x v)) (λx.g (λv.x x v)) v)   x := (λx.g (λv.x x v))
 ```
 <!-- church-py: z-g -->
 ```python
