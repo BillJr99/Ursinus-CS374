@@ -107,7 +107,7 @@ Row 2 is where `*` binds tighter than `+`: on `*` it shifts, on `+` or `$` it re
 
 ## From FOLLOW to Lookaheads
 
-The table above reduces on FOLLOW, which is SLR.  Canonical **LR(1)** puts a lookahead in every item: `[A -> w . B z, a]` means "inside `A -> w B z`, having seen `w`; once done, `a` comes next."  Closure adds `[B -> . r, b]` for every `b` in `FIRST(z a)`, or `a` itself when `z` is empty.  On `0 S' -> S`, `1 S -> X y x`, `2 X -> x X`, `3 X -> y`:
+The table above reduces on FOLLOW.  Canonical **LR(1)** puts a lookahead in every item: `[A -> w . B z, a]` means "inside `A -> w B z`, having seen `w`; once done, `a` comes next."  Closure adds `[B -> . r, b]` for every `b` in `FIRST(z a)`, or `a` itself when `z` is empty.  On `0 S' -> S`, `1 S -> X y x`, `2 X -> x X`, `3 X -> y`:
 
 ```text
 [S' -> . S, $]
@@ -116,7 +116,7 @@ The table above reduces on FOLLOW, which is SLR.  Canonical **LR(1)** puts a loo
 [X  -> . y, y]
 ```
 
-This grammar keeps eight states; only the reduce rows change.  Run both tables on `xyx`, which is not in the language:
+This grammar keeps eight states; only the reduce cells change.  For this small grammar FOLLOW already gives the same cells as the lookaheads, so what we compare against below is **LR(0)** (reduce on every token), not SLR.  The lookaheads matter more in bigger grammars; Model 10 shows where.  Run both tables on `xyx`, which is not in the language:
 
 <!-- run: id=cs374-liascript-parsing2-1 viz=env -->
 ```python
@@ -148,14 +148,15 @@ LR1 = {
     (6, "y"): "r2", (7, "$"): "r1",
 }
 
-# SLR: the same shifts, but every reduce fires on all of FOLLOW(A), so states 4 and 6
-# reduce on x and $ as well. Those are the cells that emptied.
-SLR = dict(LR1)
-SLR.update({(4, "x"): "r3", (4, "$"): "r3", (6, "x"): "r2", (6, "$"): "r2"})
+# LR(0): a completed item reduces on every token. Here that lets states 4, 6 and 7 reduce on
+# x, y and $, which are the cells that emptied.
+LR0 = dict(LR1)
+LR0.update({(4, "x"): "r3", (4, "$"): "r3", (6, "x"): "r2", (6, "$"): "r2",
+            (7, "x"): "r1", (7, "y"): "r1"})
 
-print("FIRST(X) = FIRST(S) = {x, y};  FOLLOW(X) = FOLLOW(S) = $, and FOLLOW(S') = $")
+print("FIRST(X) = FIRST(S) = {x, y};  FOLLOW(X) = {y};  FOLLOW(S) = {$}")
 for text in ["xxyyx", "xyx"]:
-    print(f"{text!r}:  SLR says {parse(text, SLR):<38}  LR(1) says {parse(text, LR1)}")
+    print(f"{text!r}:  LR(0) says {parse(text, LR0):<39}  LR(1) says {parse(text, LR1)}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-parsing2-1) <!-- code-viz link -->
@@ -527,7 +528,7 @@ The [Flex and Bison tutorial](https://www.billmongan.com/Ursinus-CS374-Fall2026/
 
 # Part IV: Canonical LR(1), Built in Full
 
-Part I reduced on FOLLOW (SLR).  The Parser assignment builds **canonical LR(1)**: FIRST by fixed point, closure with lookaheads, GOTO, the states in a fixed order, and a conflict-free table.  Work it on `0 S' -> S`, `1 S -> X y x`, `2 X -> x X`, `3 X -> y`.
+Part I reduced on FOLLOW, which for the calculator is exactly what SLR does and, for this small grammar, what LR(0) does too.  The Parser assignment builds **canonical LR(1)**: FIRST by fixed point, closure with lookaheads, GOTO, the states in a fixed order, and a conflict-free table.  Work it on `0 S' -> S`, `1 S -> X y x`, `2 X -> x X`, `3 X -> y`.
 
 **FIRST, by fixed point.**  No production is empty, so only the first symbol of each right-hand side matters.  Sweep in production order, adding the first token or the FIRST set of the first nonterminal, until a sweep changes nothing:
 
