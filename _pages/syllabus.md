@@ -463,9 +463,9 @@ schedule:
     dlink: "Assignments/Lexer"
     points: "100"
     rubricpath: "_pages/Assignments/asmt-lexer.md"
-  - dtitle: "Programming Assignment: Parser Handed Out"
+  - dtitle: "Programming Assignment: Parser 1: An LR(1) Calculator in Python Handed Out"
     dlink: "Assignments/Parser"
-    points: "100"
+    points: "38"
     rubricpath: "_pages/Assignments/asmt-parser.md"
   readings:
   - rtitle: "Tutorial: Building an LR Parser from the Grammar Up"
@@ -502,6 +502,15 @@ schedule:
   title: "Tree-Walking Interpretation with Control Flow"
   link: "Activities/liascript-interpretation.md"
   liapage: true
+  deliverables:
+  - dtitle: "Programming Assignment: Parser 1: An LR(1) Calculator in Python Due"
+    dlink: "Assignments/Parser"
+    points: "38"
+    rubricpath: "_pages/Assignments/asmt-parser.md"
+  - dtitle: "Programming Assignment: Parser 2: Flex, Bison, and Variables Handed Out"
+    dlink: "Assignments/ParserFlexBison"
+    points: "37"
+    rubricpath: "_pages/Assignments/asmt-parser-flexbison.md"
   readings:
   - rtitle: "Allison, Ch. 6 §6.1-6.2: Context-Free Grammars, Derivation Trees, and Expression Trees"
   - rtitle: "PLY Lexer and Parser in Python (the generator-toolchain path through the Lexer and Parser assignments)"
@@ -539,10 +548,10 @@ schedule:
   link: "Activities/liascript-lambdacalculus1.md"
   liapage: true
   deliverables:
-  - dtitle: "Programming Assignment: Parser Due"
-    dlink: "Assignments/Parser"
-    points: "100"
-    rubricpath: "_pages/Assignments/asmt-parser.md"
+  - dtitle: "Programming Assignment: Parser 2: Flex, Bison, and Variables Due"
+    dlink: "Assignments/ParserFlexBison"
+    points: "37"
+    rubricpath: "_pages/Assignments/asmt-parser-flexbison.md"
   readings:
   - rtitle: "Lambda Calculus I: Practice and Going Further (after class)"
     rlink: "Activities/liascript-lambdacalculus1-practice.md"
