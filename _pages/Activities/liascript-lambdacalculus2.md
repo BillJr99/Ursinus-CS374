@@ -178,6 +178,10 @@ assert S(K)(K)("A") == I("A") == "A"
 ```
 # Part II: Truth, Built from Selection
 ## 2.  Church Booleans
+| Operator | If `p` is TRUE, select the first candidate | If `p` is FALSE, select the second candidate |
+|---|---|---|
+| `AND p q = p q p` | `q` | `p` (FALSE) |
+| `OR p q = p p q` | `p` (TRUE) | `q` |
 ```text
 λx.λy. ?         two parameters, one for each candidate
 λx.λy. x         TRUE: the body is x, so the first candidate is kept and y is never used
@@ -364,6 +368,12 @@ print("if FALSE then 'yes' else 'no' =", FALSE("yes")("no"))
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus2-2) <!-- code-viz link -->
+| `p` | `q` | XOR |
+|---|---|---|
+| 0 | 0 | 0 |
+| 0 | 1 | 1 |
+| 1 | 0 | 1 |
+| 1 | 1 | 0 |
 ```text
 XOR = λp.λq. p (NOT q) q
 ```
@@ -606,6 +616,11 @@ assert ZERO(g)("a") == "a"
 assert TWO(g)("a") == "g(g(a))"
 ```
 ### Reading a Numeral: Repeated Application and Currying
+| Expression | What it is | Python |
+|------------|------------|--------|
+| `THREE` | a function waiting for `f` | `THREE` |
+| `THREE f` | an intermediate function, $\lambda x.\, f^{3}(x)$, waiting for `x` | `THREE(increment)` |
+| `THREE f x` | a value, $f^{3}(x)$ | `THREE(increment)(0)` |
 <!-- church-py: curry-steps -->
 ```python
 # Each call to a curried function binds exactly one parameter.
@@ -1244,6 +1259,30 @@ print("church_to_int(TWO)  =", church_to_int(TWO))
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus2-4) <!-- code-viz link -->
 ### Common Misconceptions, and the Whole Hierarchy
+| Level | Repeated form | Direct form |
+|-------|---------------|-------------|
+| one more | `SUCC` | |
+| addition | `ADD_ALT`: repeated successor | `ADD`: join the two chains |
+| multiplication | `MULT_ALT`: repeated addition | `MULT_FULL`, `MULT_SHORT`: compose `n f`, `m` times |
+| exponentiation | `POW_ALT`: repeated multiplication | `POW`: iterate the base as a transformer |
+| Operation | The numeral that repeats | It is handed | Why |
+|-----------|--------------------------|--------------|-----|
+| `ADD` | `m` | `f` | `m` more links on the same chain |
+| `MULT` | `m` | `n f` | each repeat is a block of `n` links |
+| `POW` | `e` | `b` | each repeat multiplies the count by `b` |
+| `ADD_ALT` | `m` | `SUCC` | each repeat adds one |
+| `MULT_ALT` | `m` | `ADD n` | each repeat adds `n` |
+| `POW_ALT` | `e` | `MULT b` | each repeat multiplies by `b` |
+| Operation | Definition | Interpretation | Python |
+|-----------|------------|----------------|--------|
+| `SUCC` | $\lambda n.\lambda f.\lambda x.\, f\,(n\, f\, x)$ | one more application of `f` | `lambda n: lambda f: lambda x: f(n(f)(x))` |
+| `ADD` | $\lambda m.\lambda n.\lambda f.\lambda x.\, m\, f\,(n\, f\, x)$ | `m` applications on top of `n` | `lambda m: lambda n: lambda f: lambda x: m(f)(n(f)(x))` |
+| `ADD_ALT` | $\lambda m.\lambda n.\, m\ \textbf{SUCC}\ n$ | start at `n`, repeat successor `m` times | `lambda m: lambda n: m(SUCC)(n)` |
+| `MULT_FULL` | $\lambda m.\lambda n.\lambda f.\lambda x.\, m\,(n\, f)\, x$ | `m` groups of `n` applications | `lambda m: lambda n: lambda f: lambda x: m(n(f))(x)` |
+| `MULT_SHORT` | $\lambda m.\lambda n.\lambda f.\, m\,(n\, f)$ | the same, eta-reduced | `lambda m: lambda n: lambda f: m(n(f))` |
+| `MULT_ALT` | $\lambda m.\lambda n.\, m\,(\textbf{ADD}\, n)\ \textbf{ZERO}$ | add `n` to zero, `m` times | `lambda m: lambda n: m(ADD(n))(ZERO)` |
+| `POW` | $\lambda b.\lambda e.\, e\, b$ | iterate the base transformer `e` times | `lambda b: lambda e: e(b)` |
+| `POW_ALT` | $\lambda b.\lambda e.\, e\,(\textbf{MULT}\, b)\ \textbf{ONE}$ | multiply `ONE` by `b`, `e` times | `lambda b: lambda e: e(MULT(b))(ONE)` |
 <!-- church-py: church-arithmetic-demo -->
 ```python
 # Church arithmetic in one cell: every operation, every alternative, and the checks.
