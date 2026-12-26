@@ -100,6 +100,9 @@ except Exception as e:
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-tokensscanning-1) <!-- code-viz link -->
 ## Code Cell
 
+A named group, `(?P<name>…)`, captures what a plain group captures and lets you read it back by name: `group("key")` reads one capture, `groupdict()` returns every capture, and `lastgroup` names the last group that matched.
+
+
 The lexer below turns the hand rules from Model 1 into Python.  It joins every token regex into one big alternation with `|`.  Python's regex engine then scans the source in a single left-to-right pass: at each position it tries the alternatives in order, takes the first one that matches, and moves on.  The order of entries in `TOKEN_SPEC` decides priority, and nothing else does.
 
 > **Watch out!**  Whitespace is listed in `TOKEN_SPEC` as `SKIP` and is consumed without producing a token.  If you leave out the whitespace pattern, the `MISMATCH` catch-all fires on every space and buries your real error messages in noise.  Check that spaces and tabs are handled before you test with real programs.
@@ -163,6 +166,18 @@ for tok in tokenize(code):
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-tokensscanning-2) <!-- code-viz link -->
+
+### Reading the Code
+
+- `TOKEN_SPEC` is an ordered list, and that order is the priority rule from Part I made executable: `KEYWORD` before `IDENT`, two-character operators before their one-character prefixes, `FLOAT` before `INT`.
+- Python's alternation is *first match*, not longest match. The engine does not measure lengths, so maximal munch here comes from the order of the patterns: put `LT` before `LE` and `<=` quietly becomes two tokens.
+- `m.lastgroup` names the alternative that fired. That one attribute is the whole type dispatch of the lexer.
+- `col` is `m.start() - line_start + 1`, which is why the column resets at each newline. Track this yourself and error messages become actionable.
+- `tokenize` is a generator: it yields one token at a time, so the parser can start before the file is scanned and a syntax error can stop the scan early.
+- `MISMATCH` is last and matches `.`, so the scanner always makes progress and always has something specific to complain about.
+
+> **Watch out!**  A helper group inside a token pattern is an *unnamed* capture when it is plain `(...)`. It happens to work with `m.lastgroup`, which reports the last *named* group, but an extra capture nested inside a named alternative is a habit that will bite you later.  Write `(?:…)?` instead, and keep every helper group non-capturing.
+
 
 ### What `yield` Does
 
@@ -302,6 +317,8 @@ The lexer runs.  Now read it as a system and connect each design decision back t
 > **Watch out!**  Keywords must always appear *before* the general identifier pattern in your `TOKEN_SPEC`.  If `IDENT` comes first, the regex engine matches `if` as an identifier and never reaches the KEYWORD rule, because Python's `re` alternation returns the first match, not the longest.  Get this order wrong and your lexer accepts `if` as a variable name, which breaks every conditional in your language without any error message.
 
 8.  The `MISMATCH` catch-all turns unknown characters into a `SyntaxError` with line and column.  Feed the lexer a `$` and verify the message.  Why is reporting *position* a kindness worth the bookkeeping?
+
+Answer CTQ 6 and CTQ 7 before you run this: the same input goes through two specs that differ only in order, and through two keyword patterns that differ only in the `\b` anchors.
 
 <!-- run: id=cs374-liascript-tokensscanning-5 viz=env -->
 ```python
@@ -2268,39 +2285,8 @@ python3 test_lexer.py > test_output.txt 2>&1
 You should see the output below, plus any tests you added under **You write**, which raise the count.
 
 ```text
-test_collect_all_recovers_the_next_token (__main__.TestErrors.test_collect_all_recovers_the_next_token) ... ok
-test_collect_all_reports_every_error (__main__.TestErrors.test_collect_all_reports_every_error) ... ok
-test_error_at_sign (__main__.TestErrors.test_error_at_sign) ... ok
-test_error_dollar_mid_program (__main__.TestErrors.test_error_dollar_mid_program) ... ok
-test_error_unterminated_string_at_opening_quote (__main__.TestErrors.test_error_unterminated_string_at_opening_quote) ... ok
-test_fail_fast_waits_until_the_error_is_reached (__main__.TestErrors.test_fail_fast_waits_until_the_error_is_reached) ... ok
-test_eof_forever (__main__.TestInterface.test_eof_forever) ... ok
-test_expect_mismatch_consumes_nothing (__main__.TestInterface.test_expect_mismatch_consumes_nothing) ... ok
-test_peek_is_idempotent (__main__.TestInterface.test_peek_is_idempotent) ... ok
-test_two_consumption_patterns_agree (__main__.TestInterface.test_two_consumption_patterns_agree) ... ok
 test_alternate_dialect (__main__.TestJSONConfig.test_alternate_dialect) ... ok
-test_bad_pattern_raises_lexerror (__main__.TestJSONConfig.test_bad_pattern_raises_lexerror) ... ok
-test_default_file_matches_builtin (__main__.TestJSONConfig.test_default_file_matches_builtin) ... ok
-test_munch_arrow (__main__.TestMaximalMunch.test_munch_arrow) ... ok
-test_munch_eqeq (__main__.TestMaximalMunch.test_munch_eqeq) ... ok
-test_munch_iffy (__main__.TestMaximalMunch.test_munch_iffy) ... ok
-test_munch_le (__main__.TestMaximalMunch.test_munch_le) ... ok
-test_munch_neq (__main__.TestMaximalMunch.test_munch_neq) ... ok
-test_munch_notable (__main__.TestMaximalMunch.test_munch_notable) ... ok
-test_munch_whiles (__main__.TestMaximalMunch.test_munch_whiles) ... ok
-test_comments_skipped_and_lines_tracked (__main__.TestPositions.test_comments_skipped_and_lines_tracked) ... ok
-test_float_before_int (__main__.TestPositions.test_float_before_int) ... ok
-test_escape_backslash_then_n (__main__.TestStringEscapes.test_escape_backslash_then_n) ... ok
-test_escape_newline (__main__.TestStringEscapes.test_escape_newline) ... ok
-test_escape_none (__main__.TestStringEscapes.test_escape_none) ... ok
-test_escape_quote (__main__.TestStringEscapes.test_escape_quote) ... ok
-test_escape_tab (__main__.TestStringEscapes.test_escape_tab) ... ok
-test_raw_and_decoded_differ (__main__.TestStringEscapes.test_raw_and_decoded_differ) ... ok
-test_unknown_escape_raises (__main__.TestStringEscapes.test_unknown_escape_raises) ... ok
-test_every_type_at_once (__main__.TestTokenTypes.test_every_type_at_once) ... ok
-test_int (__main__.TestTokenTypes.test_int) ... ok
-test_worked_example (__main__.TestTokenTypes.test_worked_example) ... ok
-
+...
 ----------------------------------------------------------------------
 Ran 32 tests in 0.003s
 
@@ -2315,7 +2301,7 @@ Your lexer is finished, and you typed all of it.  To complete the Lexer assignme
 
 ### Lexer Build: Blanks
 
-These are the blanks from Build Steps 1 to 35.  Try each one first.  Your version may differ and still be right, as long as the step's check prints the same output.
+Answers for the blanks that carry a rule.  The rest are the code the step just had you type, so the step's own check is the answer.  Try each one first; your version may differ and still be right, as long as the step's check prints the same output.
 
 **Blank 1 (Build Step 2).**  Compile each rule once, up front.
 
@@ -2342,155 +2328,6 @@ line, col = advance_position(text, line, col)
 ```
 
 **Blank 5 (Build Step 8).**  These are the other ten keywords, in the same shape as `IF`.
-
-
-**Blank 6 (Build Step 9).**  Neither `!` nor `-` means anything special at this position in a regex.
-
-```python
-("NEQ",        r"!="),
-("ARROW",      r"->"),
-```
-
-**Blank 7 (Build Step 10).**  A bare `*` means "zero or more," so it needs the backslash.
-
-```python
-("STAR",       r"\*"),
-```
-
-**Blank 8 (Build Step 10).**  All four brackets mean something in a regex.
-
-```python
-("LPAREN",     r"\("),
-("RPAREN",     r"\)"),
-("LBRACE",     r"\{"),
-("RBRACE",     r"\}"),
-```
-
-**Blank 9 (Build Step 11).**  A bare `.` matches any character, so the dot needs its backslash.
-
-```python
-("FLOAT",      r"\d+\.\d+"),
-```
-
-**Blank 10 (Build Step 12).**  This asks the generator for one token.
-
-```python
-self._buffer = next(self._tokens)
-```
-
-**Blank 11 (Build Step 13).**  `EOF` stays in the buffer for good.
-
-```python
-if tok.type != "EOF":
-    self._buffer = None
-```
-
-**Blank 12 (Build Step 14).**  The `peek` above it consumed nothing, so a mismatch leaves the token in place.
-
-```python
-if tok.type != token_type:
-    message = f"expected {token_type}, found {tok.type}"
-    raise LexError(message, tok.line, tok.col, tok.value)
-```
-
-**Blank 13 (Build Step 15).**  The only change from Model 4 is the `\n` inside the first alternative.
-
-```python
-("STRING",     r'"(?:[^"\\\n]|\\.)*"'),
-```
-
-**Blank 14 (Build Step 16).**  Look up the letter alone, not the whole match with its backslash.
-
-```python
-return ESCAPES[m.group(1)]
-```
-
-**Blank 15 (Build Step 17).**  The slice drops the two quotes, and the position goes along for any error.
-
-```python
-decode(text[1:-1], line, col)
-```
-
-**Blank 16 (Build Step 18).**  The position is the opening quote, because `line` and `col` have not moved.
-
-```python
-raise LexError("unterminated string literal", line, col, lexeme)
-```
-
-**Blank 17 (Build Step 20).**  `re.compile` is what can raise `re.error`, so it belongs inside the `try`.
-
-```python
-compiled.append((name, re.compile(pattern)))
-```
-
-**Blank 18 (Build Steps 21 and 23).**  With no path, the lexer uses the built-in rules.
-
-```python
-load_spec(config_path) if config_path else COMPILED_SPEC
-```
-
-**Blank 19 (Build Step 22).**  `get` falls back to the rule's own pattern when the name is not in the dictionary.
-
-```python
-alt_rules = [(name, ALT_PATTERNS.get(name, pattern)) for name, pattern in TOKEN_SPEC]
-```
-
-**Blank 20 (Build Step 24).**  The rest of the loop then moves past the bad text and yields nothing.
-
-```python
-text, tok = err.text, None
-```
-
-**Blank 21 (Build Step 25).**  The peek decides, and the advance consumes.
-
-```python
-while lx.peek().type != "EOF":
-    out.append(lx.advance().type)
-```
-
-**Blank 22 (Build Step 27).**  `ARROW` must beat `MINUS`.
-
-```python
-def test_munch_arrow(self):
-    self.assertEqual(types("->"), ["ARROW"])
-```
-
-**Blank 23 (Build Step 29).**  The first test shows that the token keeps both forms.
-
-```python
-def test_raw_and_decoded_differ(self):
-    tok = Lexer(r'"a\nb"').peek()
-    self.assertEqual((len(tok.value), len(tok.decoded)), (6, 3))
-def test_unknown_escape_raises(self):
-    with self.assertRaises(LexError) as cm:
-        Lexer(r'"bad\qescape"').peek()
-    self.assertIn("\\q", str(cm.exception))
-```
-
-**Blank 24 (Build Step 31).**  Pattern A looks first, and pattern B consumes first.
-
-```python
-def peek_driven(self, src):
-    lx, out = Lexer(src), []
-    while lx.peek().type != "EOF":
-        out.append(lx.advance())
-    return out
-def advance_driven(self, src):
-    lx, out = Lexer(src), []
-    tok = lx.advance()
-    while tok.type != "EOF":
-        out.append(tok)
-        tok = lx.advance()
-    return out
-```
-
-**Blank 25 (Build Step 34).**  The `LET` comes out cleanly, and the error waits for the next token.
-
-```python
-self.assertEqual(lx.advance().type, "LET")
-with self.assertRaises(LexError):
-    lx.peek()
-```
 
 
 # Answer Key
