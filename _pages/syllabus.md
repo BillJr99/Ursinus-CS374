@@ -274,9 +274,9 @@ schedule:
     dlink: "Assignments/Overview"
     points: "100"
     rubricpath: "_pages/Assignments/asmt-overview.md"
-  - dtitle: "Programming Assignment: Functional Programming with Scheme Handed Out"
+  - dtitle: "Programming Assignment: Scheme 1: List Recursion Handed Out"
     dlink: "Assignments/Scheme"
-    points: "100"
+    points: "45"
     rubricpath: "_pages/Assignments/asmt-scheme.md"
   readings:
   - rtitle: "Tutorial: Scheme Essentials for the Programming Languages Course"
@@ -301,6 +301,15 @@ schedule:
   title: "Grammars and the Chomsky Hierarchy (Day 1 of 2)"
   link: "Activities/liascript-grammars.md"
   liapage: true
+  deliverables:
+  - dtitle: "Programming Assignment: Scheme 1: List Recursion Due"
+    dlink: "Assignments/Scheme"
+    points: "45"
+    rubricpath: "_pages/Assignments/asmt-scheme.md"
+  - dtitle: "Programming Assignment: Scheme 2: Functions as Values and an Evaluator Handed Out"
+    dlink: "Assignments/SchemeEvaluator"
+    points: "30"
+    rubricpath: "_pages/Assignments/asmt-scheme-evaluator.md"
   readings:
   - rtitle: "Allison, Ch. 9 §9.3: The Chomsky Hierarchy"
   - rtitle: "Allison, Ch. 6 §6.1: Context-Free Grammars and Derivations"
@@ -315,10 +324,10 @@ schedule:
   link: "Activities/liascript-derivationsambiguity.md"
   liapage: true
   deliverables:
-  - dtitle: "Programming Assignment: Functional Programming with Scheme Due"
-    dlink: "Assignments/Scheme"
-    points: "100"
-    rubricpath: "_pages/Assignments/asmt-scheme.md"
+  - dtitle: "Programming Assignment: Scheme 2: Functions as Values and an Evaluator Due"
+    dlink: "Assignments/SchemeEvaluator"
+    points: "30"
+    rubricpath: "_pages/Assignments/asmt-scheme-evaluator.md"
   - dtitle: "Lab: BNF Workshop Handed Out"
     dlink: "Assignments/BNFWorkshop"
     points: "15"
