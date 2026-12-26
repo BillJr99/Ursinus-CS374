@@ -1159,10 +1159,7 @@ EOF '' 3 10
 
 ### Build Step 12: The Lexer Class, from Model 3
 
-Model 3 gave you the idea: wrap the generator, buffer one token, and let the parser use `peek`, `advance`, and `expect`.  Three changes for the assignment's contract:
-
-the buffer fills on demand (`None` means empty, so Model 3's refill-after-consume is gone), `EOF` comes from the generator rather than a fixed token, and `expect` takes one type and consumes nothing on a mismatch.  You write `expect` in Build Step 14.
-- **`at_end` goes away.**  `peek().type == "EOF"` says the same thing, and the parser needs only the three methods.
+Model 3 gave you the idea: wrap the generator, buffer one token, and let the parser use `peek`, `advance`, and `expect`.  Three changes for the assignment's contract: the buffer fills on demand (`None` means empty, so Model 3's refill-after-consume is gone), `EOF` comes from the generator rather than a fixed token, and `expect` takes one type and consumes nothing on a mismatch.  You write `expect` in Build Step 14.  `at_end` goes away: `peek().type == "EOF"` says the same thing.
 
 ```python
 # lexer.py: add at the end of the file
@@ -1302,7 +1299,7 @@ That completes the contract.  A parser can now run on your lexer for any program
 
 ### Build Step 15: The STRING Rule
 
-Model 4 gave you the pattern `"(?:[^"\\]|\\.)*"`: a quote, then any run of ordinary characters or backslash pairs, then a quote.  It has one weakness.  Its first alternative accepts a raw newline, so a forgotten closing quote swallows the following lines up to the next quote in the file.  For your rule, start from Model 4's pattern and add `\n` to the characters that the first alternative excludes.  Write the whole rule as a raw string, and use single quotes around it, because the pattern contains double quotes.
+Model 4's pattern accepts a raw newline in its first alternative, so a forgotten closing quote swallows the following lines up to the next quote.  Start from it and add `\n` to the characters that alternative excludes.  Write the rule as a raw string in single quotes, because the pattern holds double quotes.
 
 ```python
 # lexer.py: add just above the line with `("FLOAT",`
@@ -1343,7 +1340,7 @@ You should see:
 
 ### Build Step 16: Decode the Escapes
 
-The token keeps the raw lexeme in `value`, but your program wants the text the literal stands for.  Model 4's `unescape` does this in one left-to-right `re.sub` pass, and its Watch Out showed why one pass is the right choice.  You make one change.  Model 4 left an unknown escape as written, so a typo such as `\q` passes silently.  Here it raises a `LexError`.  `decode` takes the body, the text between the quotes, and the position of the opening quote.
+The token keeps the raw lexeme in `value`; your program wants the text the literal stands for.  Model 4's `unescape` does that in one left-to-right `re.sub` pass, and its Watch Out showed why one pass is right.  Your change: Model 4 left an unknown escape as written, so `\q` passes silently.  Here it raises a `LexError`.  `decode` takes the body, the text between the quotes, and the position of the opening quote.
 
 ```python
 # lexer.py: add just above the line with `SKIPPED = `
@@ -1488,7 +1485,7 @@ LexError at line 1, col 7: unexpected character '@' | '@'
 
 ### Build Step 19: Move the Rules to JSON
 
-So far your rules live in Python.  The assignment also wants them in a file, so that a new dialect means a new file rather than new code.  The file has this shape: `{"comment_char": "#", "tokens": [[name, pattern], ...]}`.  JSON has no raw strings, so every regex backslash doubles.  `\.` becomes `\\.` in the file.  You do not need to retype 39 rules and double each backslash by hand.  A short script writes the file from your `TOKEN_SPEC`, and `json.dump` does the doubling.
+So far your rules live in Python.  The assignment also wants them in a file, so a new dialect means a new file rather than new code.  The shape is `{"comment_char": "#", "tokens": [[name, pattern], ...]}`; JSON has no raw strings, so every backslash doubles.  A short script writes the file from your `TOKEN_SPEC`, so you never retype 39 rules.
 
 ```python
 # make_spec.py: start the file with these lines
@@ -1830,7 +1827,7 @@ LET IDENT EQ LET IDENT EQ PRINT IDENT SEMICOLON
 
 ### Build Step 25: The Test Frame
 
-The checks so far proved each piece once, and you replaced them as you went.  A test suite keeps them, so a change next month cannot quietly break something that works today.  You use `unittest`, which comes with Python.  The `types` helper gives the token types for a source string, without `EOF`, and every test class below uses it.  You use `os` and `tempfile` in a later step.
+The checks so far proved each piece once, and you replaced them as you went.  A test suite keeps them, so a later change cannot quietly break something that works today.  `unittest` comes with Python.  The `types` helper gives the token types for a source string, without `EOF`, and every class below uses it.
 
 ```python
 # test_lexer.py: start the file with these lines
