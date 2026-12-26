@@ -107,7 +107,7 @@ Row 2 is where `*` binds tighter than `+`: on `*` it shifts, on `+` or `$` it re
 
 ## From FOLLOW to Lookaheads
 
-The table above reduces on FOLLOW.  Canonical **LR(1)** puts a lookahead in every item: `[A -> w . B z, a]` means "inside `A -> w B z`, having seen `w`; once done, `a` comes next."  Closure adds `[B -> . r, b]` for every `b` in `FIRST(z a)`, or `a` itself when `z` is empty.  On `0 S' -> S`, `1 S -> X y x`, `2 X -> x X`, `3 X -> y`:
+The table above reduces on FOLLOW, which is **SLR**.  Canonical **LR(1)** puts a lookahead in every item: `[A -> w . B z, a]` means "inside `A -> w B z`, having seen `w`; once done, `a` comes next."  Closure adds `[B -> . r, b]` for every `b` in `FIRST(z a)`, or `a` itself when `z` is empty.  On `0 S' -> S`, `1 S -> X y x`, `2 X -> x X`, `3 X -> y`:
 
 ```text
 [S' -> . S, $]
@@ -528,7 +528,7 @@ The [Flex and Bison tutorial](https://www.billmongan.com/Ursinus-CS374-Fall2026/
 
 # Part IV: Canonical LR(1), Built in Full
 
-Part I reduced on FOLLOW, which for the calculator is exactly what SLR does and, for this small grammar, what LR(0) does too.  The Parser assignment builds **canonical LR(1)**: FIRST by fixed point, closure with lookaheads, GOTO, the states in a fixed order, and a conflict-free table.  Work it on `0 S' -> S`, `1 S -> X y x`, `2 X -> x X`, `3 X -> y`.
+Part I reduced on FOLLOW, which is SLR.  The Parser assignment builds **canonical LR(1)**: FIRST by fixed point, closure with lookaheads, GOTO, the states in a fixed order, and a conflict-free table.  Work it on `0 S' -> S`, `1 S -> X y x`, `2 X -> x X`, `3 X -> y`.
 
 **FIRST, by fixed point.**  No production is empty, so only the first symbol of each right-hand side matters.  Sweep in production order, adding the first token or the FIRST set of the first nonterminal, until a sweep changes nothing:
 
