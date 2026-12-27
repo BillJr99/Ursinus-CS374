@@ -566,13 +566,14 @@ Work down this table before you post in the course channel.  The Stage column ma
 | 1 | `python3 --version` prints 3.9 or earlier | An older Python is first on your PATH | Install 3.11 or later as in *Installing Python and pip*, open a new terminal, and check `which python3` (PowerShell: `Get-Command python`) |
 | 1 | `No module named pip` | Python was installed without its package installer | `python3 -m ensurepip --upgrade` on macOS and Windows; `sudo apt install python3-pip` on Ubuntu and WSL2 |
 | 2 | The banner's check marks print as odd characters | A Windows console encoding | Run with `PYTHONIOENCODING=utf-8`, or read the `OK`/`FAIL` words instead |
-| 5 | SSH: Permission denied (publickey) | The key is not loaded in the agent, or its public half was never added to GitHub | load the key (`ssh-add`), confirm its public half appears under Settings -> SSH and GPG keys, then retest with `ssh -T git@github.com` |
+| 5 | `git@github.com: Permission denied (publickey)` | The key is not loaded in the agent, or its public half was never added to GitHub | `ssh-add -l` lists loaded keys and `ssh-add ~/.ssh/id_ed25519` loads yours; confirm the contents of `id_ed25519.pub` appear under Settings -> SSH and GPG keys; then retest with `ssh -T git@github.com` |
 | 6 | `git push` asks for a password, then rejects it | The remote is the HTTPS address rather than the SSH one | run `git remote set-url origin git@github.com:YOURUSERNAME/REPO.git`, confirm with `git remote -v`, then push again |
+| 6 | `git commit` opened an editor and you cannot get out | You omitted `-m`, and the editor is `vim` | Press **Esc**, type `:q!`, press **Enter**, then rerun `git commit -m "first commit"` |
 | 6 | `git push` says `src refspec main does not match any` | Your default branch has another name, or nothing is committed yet | `git branch -M main`, confirm `git log --oneline` shows a commit, then push again |
 | 7 | PowerShell: `Activate.ps1 cannot be loaded because running scripts is disabled on this system` | The default execution policy blocks the activation script | `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser` once, then rerun the activate script |
 | 7 | `error: externally-managed-environment` from `pip install` | Ubuntu and Debian protect the system Python from pip, and you installed outside a virtual environment | Use `uv add`, which never touches the system Python; or `python3 -m venv ~/cs374/.venv` and `source ~/cs374/.venv/bin/activate` first |
 
-Rarer issues (a missing toolchain, Homebrew on an older macOS, pip naming a different Python, Docker daemon connection, running from the wrong folder, the editor opening by mistake) are covered in the [Development Environment tutorial]({{ site.baseurl }}/Tutorials/DevEnvironment) and [Shell Skills for Language Development]({{ site.baseurl }}/Tutorials/ShellForLanguageDev).
+The remaining remedies live in this page: the install section above (Homebrew on an older macOS, an older Python first on your `PATH`) and the toolchain table in Step 5.3 (the missing tools and the Docker daemon), plus [Shell Skills for Language Development]({{ site.baseurl }}/Tutorials/ShellForLanguageDev) for the shell commands themselves.
 
 ---
 
