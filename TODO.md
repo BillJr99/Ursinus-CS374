@@ -2,7 +2,6 @@
 
 - [ ] Break things down into smaller, more frequent deliverables
 - [ ] Slow down the Scheme and functional programming unit by about two class days, and shift the later sessions and deliverable dates to match
-- [ ] Improve student accountability through firm deliverable schedules: publish a deliverable calendar students can plan against. (added 2026-10-22)
 
 - [ ] Simplify the language across the course so each page is concise and easy to scan:
   - **Syllabus table:** shorten the wording in the schedule table (titles, reading entries, and deliverable descriptions) to the minimum a student needs; move any longer explanation to the linked page instead of the table.
