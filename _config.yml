@@ -12,7 +12,7 @@ title: "CS374"
 description: "Principles of Programming Languages"
 
 url                      : https://BillJr99.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
-baseurl                  : "/Ursinus-CS374-Fall2026" # the subpath of your site, e.g. "/blog"
+baseurl                  : "/Ursinus-CS374" # the subpath of your site, e.g. "/blog"
 
 
 
@@ -35,6 +35,6 @@ include:
 #   {{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-example.md
 #
 # These two lines and baseurl above are the only places a semester may appear.
-raw_pages_url            : "https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/"
+raw_pages_url            : "https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/"
 lia_viewer_url           : "https://www.billmongan.com/LiaScript/?"
 
