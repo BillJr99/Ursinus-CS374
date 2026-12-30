@@ -573,7 +573,7 @@ Work down this table before you post in the course channel.  The Stage column ma
 | 7 | PowerShell: `Activate.ps1 cannot be loaded because running scripts is disabled on this system` | The default execution policy blocks the activation script | `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser` once, then rerun the activate script |
 | 7 | `error: externally-managed-environment` from `pip install` | Ubuntu and Debian protect the system Python from pip, and you installed outside a virtual environment | Use `uv add`, which never touches the system Python; or `python3 -m venv ~/cs374/.venv` and `source ~/cs374/.venv/bin/activate` first |
 
-The remaining remedies live in this page: the install section above (Homebrew on an older macOS, an older Python first on your `PATH`) and the toolchain table in Step 5.3 (the missing tools and the Docker daemon), plus [Shell Skills for Language Development]({{ site.baseurl }}/Tutorials/ShellForLanguageDev) for the shell commands themselves.
+If Docker will not start or a tool is missing from the container, see Step 10 of the [Development Environment tutorial]({{ site.baseurl }}/Tutorials/DevEnvironment).  For help with shell commands, see [Shell Skills for Language Development]({{ site.baseurl }}/Tutorials/ShellForLanguageDev).
 
 ---
 
