@@ -1,39 +1,21 @@
 ---
-
 layout: textbook
-
 permalink: /Tutorials/ScopeChains
-
 title: "CS374: Scope Chains and Closures, a Worked Tutorial"
-
 info:
-
   coursenum: CS374
-
   eyebrow: "Tutorial"
-
   numbering: false
-
   objectives:
-
     - "Implement an `Environment` class as a chain of dictionaries linked by parent pointers, and explain why a flat dictionary cannot model nested scope"
-
     - "Trace the four environment operations (`define`, `lookup`, `assign`, and scope entry/exit) on a program with nested blocks, and predict the value printed at each point in a program with shadowed names"
-
     - "Define a closure as a pair of code and its defining environment, and explain why a language with first-class functions and static scope needs it"
-
     - "Trace environment diagrams for closure creation and invocation, identifying captured variable bindings and parent environment pointers"
-
     - "Add `lambda` to a small Scheme, using a scope chain for its parameters"
-
 tags:
-
   - scope
-
   - closures
-
   - tutorial
-
 ---
 
 # Tutorial: Scope Chains and Closures, Worked

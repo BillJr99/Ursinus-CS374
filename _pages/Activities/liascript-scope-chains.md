@@ -29,7 +29,7 @@ By the end of this activity, you will be able to:
 
 > **Before You Begin:** You need *Binding and Scope*, *Tree-Walking Interpretation with Control Flow*, and Python classes with instance variables.
 
-> **Go deeper:** This deck is the in-class sequence. The matched [Scope Chains and Closures tutorial](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/ScopeChains) carries every full explanation, the line-by-line readings, and the self-paced extensions. Read the matched section when a model feels thin.
+> **Go deeper:** This deck is the in-class sequence. The matched [Scope Chains and Closures tutorial](https://www.billmongan.com/Ursinus-CS374/Tutorials/ScopeChains) carries every full explanation, the line-by-line readings, and the self-paced extensions. Read the matched section when a model feels thin.
 
 ---
 
@@ -42,26 +42,20 @@ Work in your POGIL team with your rotated roles (**Manager**, **Recorder**, **Pr
 ## How Today Runs
 
 | Segment | What your team does |
-
 |---------|---------------------|
-
 | Part I: The Environment Chain | Run the paper machine by hand (CTQs 9-12), check it against the Model 3 cell, and answer CTQs 13-15 |
-
 | Part II: Define, Assign, and Blocks | Run Model 5 (CTQs 16-18), Model 6 (CTQs 19-22), and the linked-list calculator (CTQs 38-40) |
-
 | Part III: Closures | Run `make_adder` (CTQ 5.1) and the capture cell (CTQ 5.4) |
-
 | Part IV: Functions in Our Scheme | Run the cell and trace `(add3 4)` |
-
 | Part V: Two Ways to Get What the Calculus Lacks | Read the section and answer CTQ 7.1 |
 
-If the period runs short, Part V and the Try It Yourself blocks move to homework. The full explanations and the self-paced extensions are in the [tutorial](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/ScopeChains).
+If the period runs short, Part V and the Try It Yourself blocks move to homework. The full explanations and the self-paced extensions are in the [tutorial](https://www.billmongan.com/Ursinus-CS374/Tutorials/ScopeChains).
 
 ---
 
 # Part I: The Environment Chain
 
-One dictionary per scope, each with a pointer to its parent: that is the whole data structure. The [tutorial](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/ScopeChains) walks the lookup rule, the sticky-note picture, and the class line by line.
+One dictionary per scope, each with a pointer to its parent: that is the whole data structure. The [tutorial](https://www.billmongan.com/Ursinus-CS374/Tutorials/ScopeChains) walks the lookup rule, the sticky-note picture, and the class line by line.
 
 ## Model 3: Paper Machine
 
@@ -89,7 +83,7 @@ print b;                 # line P2
 
 ## Model 3 Code Cell: The Paper Machine, Executed
 
-Run this cell to check your answers to questions 9 through 12. The canonical `Environment` class is here once; later cells repeat it so each cell runs on its own. Read it line by line in the [tutorial](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/ScopeChains).
+Run this cell to check your answers to questions 9 through 12. The canonical `Environment` class is here once; later cells repeat it so each cell runs on its own. Read it line by line in the [tutorial](https://www.billmongan.com/Ursinus-CS374/Tutorials/ScopeChains).
 
 <!-- run: id=cs374-liascript-scope-chains-1 viz=env -->
 ```python
@@ -226,7 +220,7 @@ print(f"  glob : {glob}")
 
 # Part II: Define, Assign, and Blocks
 
-`define` writes to the current frame; `assign` walks outward and updates the first match. The [tutorial](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/ScopeChains) has the hotel picture and the full reading.
+`define` writes to the current frame; `assign` walks outward and updates the first match. The [tutorial](https://www.billmongan.com/Ursinus-CS374/Tutorials/ScopeChains) has the hotel picture and the full reading.
 
 ## Model 5: The Four Operations in Practice
 
@@ -615,7 +609,7 @@ print x + y;
 
 # Part III: Closures, the Problem and the Mechanism
 
-First-class functions plus static scope means a function can outlive its birth scope, so it carries that scope with it. The [tutorial](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/ScopeChains) has the full argument and the glossary.
+First-class functions plus static scope means a function can outlive its birth scope, so it carries that scope with it. The [tutorial](https://www.billmongan.com/Ursinus-CS374/Tutorials/ScopeChains) has the full argument and the glossary.
 
 ## 6.  A Function Outlives Its Scope
 
@@ -854,11 +848,11 @@ evaluate (+ a b)   + walks all the way out to global; a is one link out; b is ri
 
 ## 8.  A Combinator and a Captured Binding
 
-The lambda calculus buys self-reference with a combinator and no names.  A closure buys names that persist by capturing an environment.  The [tutorial](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/ScopeChains) works both mechanisms against the same missing thing.
+The lambda calculus buys self-reference with a combinator and no names.  A closure buys names that persist by capturing an environment.  The [tutorial](https://www.billmongan.com/Ursinus-CS374/Tutorials/ScopeChains) works both mechanisms against the same missing thing.
 
 > **CTQ 7.1** Scheme ships both mechanisms.  Write `factorial` twice, once with `define` and a self-reference, once with $\textbf{Z}$ and a generator.  Which one would you hand a first-year student, and which one would you rather implement in your evaluator?  Notice those may not be the same answer.
 
-**In-class work stops here.**  The full explanations, the line-by-line readings, and the self-paced extensions are in the [tutorial](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/ScopeChains).
+**In-class work stops here.**  The full explanations, the line-by-line readings, and the self-paced extensions are in the [tutorial](https://www.billmongan.com/Ursinus-CS374/Tutorials/ScopeChains).
 
 ---
 
@@ -938,7 +932,7 @@ In the AST interpreter model (tutorial, Extension D), changing `base = fn.env` t
 
 ## Further Reading
 
-- [Scope Chains and Closures tutorial](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/ScopeChains): the full explanations and self-paced extensions for every model in this deck.
+- [Scope Chains and Closures tutorial](https://www.billmongan.com/Ursinus-CS374/Tutorials/ScopeChains): the full explanations and self-paced extensions for every model in this deck.
 
 - Robert Nystrom.  *Crafting Interpreters*, "Statements and State," "Functions," and "Closures" (online).
 - Abelson and Sussman.  *Structure and Interpretation of Computer Programs*, section 3.2, the environment model, beautifully drawn.
