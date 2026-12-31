@@ -1,7 +1,7 @@
 {
  "course": "cs374",
  "site": "https://billjr99.github.io/Ursinus-CS374",
- "built": "2026-12-31 16:43",
+ "built": "2026-12-31 18:11",
  "examples": [
   {
    "id": "cs374-liascript-ast-1",
@@ -203,7 +203,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-automata-day2.md",
-   "line": 736,
+   "line": 751,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2.md",
    "error": null,
    "steps": 800,
@@ -217,7 +217,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-automata-day2.md",
-   "line": 835,
+   "line": 850,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2.md",
    "error": null,
    "steps": 342,
@@ -231,7 +231,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-automata-day2.md",
-   "line": 922,
+   "line": 937,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2.md",
    "error": null,
    "steps": 723,
@@ -245,7 +245,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-automata-day2.md",
-   "line": 986,
+   "line": 1001,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2.md",
    "error": null,
    "steps": 800,
@@ -259,7 +259,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-automata-day2.md",
-   "line": 1258,
+   "line": 1273,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2.md",
    "error": null,
    "steps": 800,
@@ -273,7 +273,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-automata-day2.md",
-   "line": 1524,
+   "line": 1539,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2.md",
    "error": null,
    "steps": 228,
@@ -287,7 +287,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-automata-day2.md",
-   "line": 1582,
+   "line": 1597,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2.md",
    "error": null,
    "steps": 89,
@@ -301,7 +301,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-automata-day2.md",
-   "line": 1651,
+   "line": 1666,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2.md",
    "error": null,
    "steps": 526,
@@ -1529,7 +1529,7 @@
    "viz": "lambda",
    "lang": "lambda",
    "page": "_pages/Activities/liascript-lambdacalculus1.md",
-   "line": 308,
+   "line": 323,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-lambdacalculus1.md",
    "error": null,
    "steps": 2,
@@ -1542,7 +1542,7 @@
    "viz": "lambda",
    "lang": "lambda",
    "page": "_pages/Activities/liascript-lambdacalculus1.md",
-   "line": 317,
+   "line": 332,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-lambdacalculus1.md",
    "error": null,
    "steps": 2,
@@ -2628,7 +2628,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-scope-chains.md",
-   "line": 104,
+   "line": 89,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scope-chains.md",
    "error": null,
    "steps": 83,
@@ -2642,7 +2642,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-scope-chains.md",
-   "line": 181,
+   "line": 158,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scope-chains.md",
    "error": null,
    "steps": 49,
@@ -2656,7 +2656,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-scope-chains.md",
-   "line": 274,
+   "line": 239,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scope-chains.md",
    "error": null,
    "steps": 99,
@@ -2670,7 +2670,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-scope-chains.md",
-   "line": 371,
+   "line": 322,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scope-chains.md",
    "error": null,
    "steps": 303,
@@ -2684,7 +2684,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-scope-chains.md",
-   "line": 457,
+   "line": 402,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scope-chains.md",
    "error": null,
    "steps": 112,
@@ -2698,7 +2698,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-scope-chains.md",
-   "line": 542,
+   "line": 483,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scope-chains.md",
    "error": null,
    "steps": 671,
@@ -2712,7 +2712,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-scope-chains.md",
-   "line": 717,
+   "line": 617,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scope-chains.md",
    "error": null,
    "steps": 18,
@@ -2726,7 +2726,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-scope-chains.md",
-   "line": 762,
+   "line": 644,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scope-chains.md",
    "error": null,
    "steps": 39,
@@ -2740,7 +2740,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-scope-chains.md",
-   "line": 817,
+   "line": 689,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scope-chains.md",
    "error": null,
    "steps": 24,
@@ -2754,136 +2754,10 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-scope-chains.md",
-   "line": 865,
+   "line": 733,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scope-chains.md",
    "error": null,
    "steps": 800,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-scope-chains-11",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-scope-chains.md",
-   "line": 1103,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scope-chains.md",
-   "error": null,
-   "steps": 127,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-scope-chains-12",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-scope-chains.md",
-   "line": 1187,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scope-chains.md",
-   "error": null,
-   "steps": 134,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-scope-chains-13",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-scope-chains.md",
-   "line": 1309,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scope-chains.md",
-   "error": null,
-   "steps": 136,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-scope-chains-14",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-scope-chains.md",
-   "line": 1451,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scope-chains.md",
-   "error": null,
-   "steps": 615,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-scope-chains-15",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-scope-chains.md",
-   "line": 1571,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scope-chains.md",
-   "error": null,
-   "steps": 191,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-scope-chains-16",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-scope-chains.md",
-   "line": 1672,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scope-chains.md",
-   "error": null,
-   "steps": 56,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-scope-chains-17",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-scope-chains.md",
-   "line": 1725,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scope-chains.md",
-   "error": null,
-   "steps": 107,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-scope-chains-18",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-scope-chains.md",
-   "line": 1795,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scope-chains.md",
-   "error": null,
-   "steps": 64,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-scope-chains-19",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-scope-chains.md",
-   "line": 1860,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scope-chains.md",
-   "error": null,
-   "steps": 37,
    "modes": [
     "run",
     "explain"
@@ -4798,7 +4672,7 @@
    "line": 857,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/CoroutinesAndGenerators",
    "error": null,
-   "steps": 800,
+   "steps": 688,
    "modes": [
     "run",
     "explain"
@@ -8662,6 +8536,132 @@
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/SchemeEssentials",
    "error": null,
    "steps": 22,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-liascript-scope-chains-11",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Tutorials/tutorial-scope-chains.md",
+   "line": 323,
+   "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/ScopeChains",
+   "error": null,
+   "steps": 127,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-liascript-scope-chains-12",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Tutorials/tutorial-scope-chains.md",
+   "line": 406,
+   "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/ScopeChains",
+   "error": null,
+   "steps": 134,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-liascript-scope-chains-13",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Tutorials/tutorial-scope-chains.md",
+   "line": 527,
+   "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/ScopeChains",
+   "error": null,
+   "steps": 136,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-liascript-scope-chains-14",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Tutorials/tutorial-scope-chains.md",
+   "line": 668,
+   "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/ScopeChains",
+   "error": null,
+   "steps": 615,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-liascript-scope-chains-15",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Tutorials/tutorial-scope-chains.md",
+   "line": 787,
+   "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/ScopeChains",
+   "error": null,
+   "steps": 191,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-liascript-scope-chains-16",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Tutorials/tutorial-scope-chains.md",
+   "line": 887,
+   "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/ScopeChains",
+   "error": null,
+   "steps": 56,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-liascript-scope-chains-17",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Tutorials/tutorial-scope-chains.md",
+   "line": 939,
+   "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/ScopeChains",
+   "error": null,
+   "steps": 107,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-liascript-scope-chains-18",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Tutorials/tutorial-scope-chains.md",
+   "line": 1008,
+   "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/ScopeChains",
+   "error": null,
+   "steps": 64,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-liascript-scope-chains-19",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Tutorials/tutorial-scope-chains.md",
+   "line": 1072,
+   "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/ScopeChains",
+   "error": null,
+   "steps": 37,
    "modes": [
     "run",
     "explain"
