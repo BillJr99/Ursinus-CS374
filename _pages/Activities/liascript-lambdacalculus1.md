@@ -281,12 +281,12 @@ We want to do something twice, so we need two inputs: the thing to do, f, and th
 
 ## Role Cards: Beta Reduction
 
-Rotate roles every round. Each card carries one observation and one individual check; do the check alone before the team compares.
+Allow 20 minutes for two rounds of 10 minutes each. Rotate roles after the first round. Each card carries one observation and one individual check; do the check alone before the team compares.
 
 | Role | This round | Observation | Individual check |
 |---|---|---|---|
 | **Manager** | Keep one redex per arrow, with the substitution written beside it. | Every arrow names the redex and the substitution. | Reduce `(λx. x) z` and write `[x := z]`. |
-| **Recorder** | Write one step per line and mark the redex. | No line reduces more than one redex. | Write the K combinator reduction in two arrows. |
+| **Recorder** | Write one step per line and mark the redex. | No line reduces more than one redex. | Reduce `(λx.λy.x) a b` in two arrows. |
 | **Presenter** | Read the reduction aloud and say which binder owns each variable. | The team agrees on the normal form before moving on. | State the normal form of `(λf. λx. f (f x)) g a`. |
 | **Reflector** | Watch for capture and for reducing the argument before the function. | Which step was hardest to agree on? | Name the capture that alpha renaming prevents in `(λx.λy.x) y`. |
 

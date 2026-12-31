@@ -416,7 +416,7 @@ We run it by hand first, on the NFA that Thompson's construction builds for `(a|
 
 ### Role Cards: Subset Construction
 
-Rotate roles every round. Each card carries one observation and one individual check; do the check alone before the team compares.
+Allow 20 minutes for two rounds of 10 minutes each. Rotate roles after the first round. Each card carries one observation and one individual check; do the check alone before the team compares.
 
 | Role | This round | Observation | Individual check |
 |---|---|---|---|
