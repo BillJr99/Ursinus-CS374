@@ -197,7 +197,7 @@ It does not. Beta reduction never requires the argument to be a value. Python's 
 (λx.x) z
 ->β  z               # [x := z]: the body is just x, so replace it with z
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus1-6) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-lambdacalculus1-6) <!-- code-viz link -->
 
 <!-- church-py: identity -->
 ```python
@@ -226,7 +226,7 @@ A **combinator** is a lambda expression with no free variables. This one is call
 ->β  (λy.A) B    # [x := A]: replace x in λy.x; leave the application to B in place
 ->β  A           # [y := B]: y does not occur in A, so discard B
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus1-7) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-lambdacalculus1-7) <!-- code-viz link -->
 
 <!-- church-py: k -->
 ```python
@@ -251,7 +251,7 @@ Application associates left, so we apply to A first. Step 1 puts A in for x and 
 ->β  (λx. g(g x)) a   # [f := g]: replace both occurrences of f with g
 ->β  g(g a)           # [x := a]: replace the single occurrence of x with a
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus1-8) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-lambdacalculus1-8) <!-- code-viz link -->
 
 <!-- church-py: apply-twice -->
 ```python
@@ -309,7 +309,7 @@ In `(λx.λy.x) y`, the argument `y` is free. If we drop it in for `x` without c
 (λx.λy.x) y
 # invalid result: λy.y (a naive [x := y] captures the free y under λy)
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus1-9) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-lambdacalculus1-9) <!-- code-viz link -->
 
 **Right:** rename the inner binder to a fresh name first. This is **alpha renaming**.
 
@@ -319,7 +319,7 @@ In `(λx.λy.x) y`, the argument `y` is free. If we drop it in for `x` without c
 =α   (λx.λz.x) y   # rename the inner binder to fresh z
 ->β  λz.y          # [x := y]: the result ignores its argument and returns free y
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus1-10) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-lambdacalculus1-10) <!-- code-viz link -->
 
 **Discuss:** Why can `λy.y` not be the right answer?
 

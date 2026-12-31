@@ -25,7 +25,7 @@ Error handling is a language design decision, and it shapes every program anyone
 
 ## Learning Goals
 
-[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain&tour=walkthrough#cs374-tutorial-error-handling-1) <!-- code-viz walkthrough link -->
+[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain&tour=walkthrough#cs374-tutorial-error-handling-1) <!-- code-viz walkthrough link -->
 
 By the end of this tutorial, you will be able to:
 
@@ -125,7 +125,7 @@ try:
 except OSError as e:
     print(f"Python wraps errno: e.errno={e.errno}, e.strerror={e.strerror!r}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-error-handling-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-error-handling-1) <!-- code-viz link -->
 
 **The fundamental problem with return codes:** They can be silently ignored.  The language provides no mechanism to force the caller to check.  In large codebases, forgotten checks cause mysterious bugs far from the actual failure.
 
@@ -225,7 +225,7 @@ try:
 except RuntimeError as e:
     print(f"  caught: {e}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-error-handling-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-error-handling-2) <!-- code-viz link -->
 
 > **Watch out!  The bare `except` antipattern**
 > Writing `except Exception` (or worse, a bare `except:` with no class at all) catches *everything*, including errors you did not anticipate: misspelled variable names (`NameError`), out-of-memory conditions (`MemoryError`), even `SystemExit`.  This silently swallows bugs and makes debugging extremely difficult because the error disappears rather than propagating.  Always catch the *most specific* exception type you actually know how to handle (e.g. `except ValueError`, `except FileNotFoundError`).  If you need a catch-all for logging, re-raise with `raise` afterward.
@@ -330,7 +330,7 @@ print("=== unwrap_or for defaults ===")
 result = pipeline("bad", 4).unwrap_or(0.0)
 print(f"pipeline('bad', 4).unwrap_or(0.0) = {result}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-error-handling-3) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-error-handling-3) <!-- code-viz link -->
 
 > **Check Your Understanding.**  Think each question through (and jot an answer) before reading on.
 
@@ -448,7 +448,7 @@ for test in ["16", "-4", "not_a_number"]:
         case Err(error=MathError(operation=op, message=m)):
             print(f"  math error in {op}: {m}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-error-handling-4) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-error-handling-4) <!-- code-viz link -->
 
 > **Check Your Understanding.**  Think each question through (and jot an answer) before reading on.
 
@@ -578,7 +578,7 @@ for label, fn in test_cases:
     except InterpreterError as e:
         print(f"  {label} => {e}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-error-handling-5) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-error-handling-5) <!-- code-viz link -->
 
 > **Check Your Understanding.**  Think each question through (and jot an answer) before reading on.
 
@@ -657,7 +657,7 @@ for target in [30, 99]:
     else:
         print(f"  result:    Err({val})")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-error-handling-6) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-error-handling-6) <!-- code-viz link -->
 
 > **Watch out!  Go-style (value, ok) tuples require constant discipline**
 > The `find_tuple` pattern (returning `(result, ok)` and expecting callers to check the `ok` flag) has the same fundamental flaw as C return codes: nothing prevents a caller from writing `idx, _ = find_tuple(data, 99)` and then using `idx` as if it were valid.  In a large Go codebase the `if err != nil { return ..., err }` check must appear at *every* call site, and a single omission silently propagates a bad value.  The `Result` type wins precisely because the bad value is structurally impossible to use without first unwrapping it.
@@ -778,7 +778,7 @@ for s in ["16", "-4", "abc"]:
     result = safe_int(s).map(float).and_then(safe_sqrt)
     print(f"sqrt(int({s!r})) = {result}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-error-handling-7) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-error-handling-7) <!-- code-viz link -->
 
 **Exercise 2.**  Implement a "stack trace" for your interpreter.  Maintain a call stack (list of strings) that records function names as they are entered/exited.  When an error occurs, attach the current stack trace to the error:
 
@@ -840,7 +840,7 @@ try:
 except InterpreterError as e:
     print(e)
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-error-handling-8) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-error-handling-8) <!-- code-viz link -->
 
 **Exercise 3.**  Compare Python's `Optional[T]` type hint (from `typing`) with the `Option` dataclass from Model 3.  Write a function that accepts `Optional[int]` and one that accepts your `Option` type.  Show what happens at runtime when a caller passes `None` vs. `Nothing()` to each:
 
@@ -881,7 +881,7 @@ print("Option type:")
 print(f"  double_option(Some(5))   = {double_option(Some(5))}")
 print(f"  double_option(Nothing()) = {double_option(Nothing())}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-error-handling-9) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-error-handling-9) <!-- code-viz link -->
 
 **Exercise 4.**  Add structured error reporting to a mini expression evaluator.  Extend the evaluator to collect ALL errors in an expression (not just the first one) before reporting them:
 
@@ -943,7 +943,7 @@ for t in tests:
     else:
         print(f"eval({t!r}) = {value}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-error-handling-10) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-error-handling-10) <!-- code-viz link -->
 
 **Exercise 5.**  Design an error hierarchy for a complete interpreter.  Create a class hierarchy of `InterpreterError` subclasses covering: lexer errors (invalid character, unterminated string), parser errors (unexpected token, missing closing paren), and runtime errors (undefined variable, type mismatch, division by zero, stack overflow).  Write a function that pretty-prints any error with its category, location, and a helpful suggestion:
 
@@ -1023,7 +1023,7 @@ for err in errors:
     print(err.pretty())
     print()
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-error-handling-11) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-error-handling-11) <!-- code-viz link -->
 
 ---
 

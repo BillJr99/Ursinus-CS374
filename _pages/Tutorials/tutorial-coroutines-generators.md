@@ -25,7 +25,7 @@ tags:
 
 ## Learning Goals
 
-[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain&tour=walkthrough#cs374-tutorial-coroutines-generators-1) <!-- code-viz walkthrough link -->
+[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain&tour=walkthrough#cs374-tutorial-coroutines-generators-1) <!-- code-viz walkthrough link -->
 
 By the end of this tutorial, you will be able to:
 
@@ -138,7 +138,7 @@ try:
 except StopIteration:
     print("  StopIteration raised on exhausted generator")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-coroutines-generators-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-coroutines-generators-1) <!-- code-viz link -->
 
 A generator function's stack frame is **frozen** at every `yield`.  The local variables, loop counter, and instruction pointer are all preserved. `next()` thaws the frame and continues from the yield point.
 
@@ -223,7 +223,7 @@ print("  yield from chain:")
 for v in gen_b():
     print(f"  {v}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-coroutines-generators-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-coroutines-generators-2) <!-- code-viz link -->
 
 > **Check Your Understanding.**  Think each question through (and jot an answer) before reading on.
 
@@ -316,7 +316,7 @@ def make_generator_cps():
 
 print("  Generator-as-CPS result:", make_generator_cps())
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-coroutines-generators-3) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-coroutines-generators-3) <!-- code-viz link -->
 
 > **Check Your Understanding.**  Think each question through (and jot an answer) before reading on.
 
@@ -394,7 +394,7 @@ def old_event_loop(coro):
 
 old_event_loop(old_style_coroutine)
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-coroutines-generators-4) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-coroutines-generators-4) <!-- code-viz link -->
 
 > **Check Your Understanding.**  Think each question through (and jot an answer) before reading on.
 
@@ -534,7 +534,7 @@ print("=== Key insight: Python's generator IS our interpreter's continuation ===
 print("  Each 'yield eval_expr(...)' in _run captures the frame's state.")
 print("  next() on the GeneratorObj resumes exactly where _run paused.")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-coroutines-generators-5) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-coroutines-generators-5) <!-- code-viz link -->
 
 > **Check Your Understanding.**  Think each question through (and jot an answer) before reading on.
 
@@ -640,7 +640,7 @@ print(f"Eager (computed 10000, kept 5): {eager}")
 print(f"Lazy (computed exactly 5): {result}")
 print("Both produce the same answer; lazy is O(1) memory.")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-coroutines-generators-6) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-coroutines-generators-6) <!-- code-viz link -->
 
 **Exercise 2.**  Implement a cooperative multitasking scheduler using generators.  Each "task" is a generator that yields to give up control.  The scheduler runs tasks in round-robin:
 
@@ -672,7 +672,7 @@ def scheduler(*tasks):
 print("=== Cooperative multitasking with generators ===")
 scheduler(task_a, task_b)
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-coroutines-generators-7) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-coroutines-generators-7) <!-- code-viz link -->
 
 **Exercise 3.**  Implement a `memoize_gen` that caches yielded values so that the generator can be replayed from the beginning without recomputing:
 
@@ -720,7 +720,7 @@ print("Second pass (reads from cache, no recomputation):")
 for v in rg:
     print(f"  got {v}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-coroutines-generators-8) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-coroutines-generators-8) <!-- code-viz link -->
 
 **Exercise 4.**  Extend the mini interpreter from Model 5 to support a `while` loop inside generator bodies.  Add a `While` AST node and a `Assign` node so you can write:
 
@@ -849,7 +849,7 @@ print("count_up(1):")
 for val in run_generator(count_up, 1, global_env):
     print(f"  {val}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-coroutines-generators-9) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-coroutines-generators-9) <!-- code-viz link -->
 
 **Exercise 5.**  Implement a simple async event loop using generators.  Create a `Task` class, an `EventLoop` that runs tasks cooperatively, and simulate I/O with time-delayed wake-ups:
 
@@ -926,7 +926,7 @@ print("=== Simple generator-based event loop ===")
 loop = SimpleEventLoop()
 loop.run(main_coro)
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-coroutines-generators-10) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-coroutines-generators-10) <!-- code-viz link -->
 
 ---
 

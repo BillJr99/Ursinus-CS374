@@ -102,7 +102,7 @@ license = {text = "MIT"}
 [project.scripts]
 mylang = "mylang.__main__:main"
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-publishing-your-language-1) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-publishing-your-language-1) <!-- code-viz link -->
 
 Key points:
 
@@ -140,7 +140,7 @@ def main():
 if __name__ == "__main__":
     main()
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-publishing-your-language-2) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-publishing-your-language-2) <!-- code-viz link -->
 
 The relative import (`.evaluator`) works because `mylang` is a proper package. `LangError` should be the base exception class your evaluator raises for runtime and parse errors; define it in `evaluator.py` if you have not already.
 
@@ -160,7 +160,7 @@ python3 -m build
 # dist/mylang_cs374-0.1.0.tar.gz      (source distribution)
 # dist/mylang_cs374-0.1.0-py3-none-any.whl  (wheel)
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-publishing-your-language-3) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-publishing-your-language-3) <!-- code-viz link -->
 
 Validate the distributions before uploading; this catches missing files and metadata errors:
 
@@ -209,7 +209,7 @@ python3 -m build
 twine check dist/*
 twine upload dist/*
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-publishing-your-language-4) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-publishing-your-language-4) <!-- code-viz link -->
 
 Users get the update by running `pip install --upgrade mylang-cs374`.
 
@@ -250,7 +250,7 @@ If your interpreter is written in Python and produces Python-like semantics, use
   "license": "MIT"
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-publishing-your-language-5) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-publishing-your-language-5) <!-- code-viz link -->
 
 Key points:
 
@@ -295,7 +295,7 @@ try {
   process.exit(1);
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-publishing-your-language-6) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-publishing-your-language-6) <!-- code-viz link -->
 
 Make the file executable so npm can run it:
 
@@ -315,7 +315,7 @@ function transpile(source) {
 
 module.exports = { transpile };
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-publishing-your-language-7) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-publishing-your-language-7) <!-- code-viz link -->
 
 ### B4: Publishing
 
@@ -337,7 +337,7 @@ npm pack
 npm install -g ./yourname-mylang-0.1.0.tgz
 mylang tests/hello.ml
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-publishing-your-language-8) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-publishing-your-language-8) <!-- code-viz link -->
 
 **Publishing to npm**
 
@@ -411,7 +411,7 @@ RUN pip install --no-cache-dir .
 # The user passes the file path as the argument after the image name.
 ENTRYPOINT ["mylang"]
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-publishing-your-language-9) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-publishing-your-language-9) <!-- code-viz link -->
 
 If your language is compiled (C/C++ binary), replace the Python-based install with whatever build steps produce your binary, then copy the binary and set `ENTRYPOINT` to it.
 
@@ -440,7 +440,7 @@ for f in tests/*.ml; do
   docker run --rm -v "$(pwd)/tests:/tests" mylang:latest "/tests/$(basename $f)"
 done
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-publishing-your-language-10) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-publishing-your-language-10) <!-- code-viz link -->
 
 ### C4: Push to GitHub Container Registry (ghcr.io)
 
@@ -472,7 +472,7 @@ docker tag mylang:latest ghcr.io/YOUR_GITHUB_USERNAME/mylang:0.1.0
 docker push ghcr.io/YOUR_GITHUB_USERNAME/mylang:latest
 docker push ghcr.io/YOUR_GITHUB_USERNAME/mylang:0.1.0
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-publishing-your-language-11) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-publishing-your-language-11) <!-- code-viz link -->
 
 **Step 4: Make the image public**
 
@@ -532,7 +532,7 @@ jobs:
             ghcr.io/${{ github.repository }}:${{ steps.meta.outputs.tag }}
 {% endraw %}
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-publishing-your-language-12) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-publishing-your-language-12) <!-- code-viz link -->
 
 To publish a new release, bump your version wherever your project records it (`pyproject.toml` for the Python-based Dockerfile above; for a compiled project, wherever your build keeps it, such as `Cargo.toml` or a version header), commit, tag, and push.  The image tag comes from the git tag:
 
@@ -543,7 +543,7 @@ git commit -m "Bump version to 0.2.0"
 git tag v0.2.0
 git push origin main --tags
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-publishing-your-language-13) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-publishing-your-language-13) <!-- code-viz link -->
 
 GitHub Actions will detect the `v0.2.0` tag, build the Docker image, and push `ghcr.io/yourname/mylang:v0.2.0` and `ghcr.io/yourname/mylang:latest` automatically.  No manual `docker build` or `docker push` needed.
 

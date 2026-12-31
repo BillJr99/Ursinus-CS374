@@ -170,7 +170,7 @@ if __name__ == "__main__":
         traceback.print_exc()
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-automata-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-automata-1) <!-- code-viz link -->
 
 This works, and it is a faithful DFA, but it does not scale.  A machine with 50 states and 30 symbols would need 1,500 `if` lines, one per arrow, and every one of them is a place to make a typo.  That is why the next model puts $\delta$ in a table and writes the loop once.
 
@@ -233,7 +233,7 @@ for s in ["aaa", "baaab", "aaaa", "aabaa", "ababab", "aa", ""]:
     print(f"  {s!r:9} -> {run_dfa(THREE_AS_DFA, s)}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-automata-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-automata-2) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -299,7 +299,7 @@ print("\nWhich inputs do the two machines disagree on? That disagreement IS the"
 print("difference between 'contains' and 'ends in'. Name it in one sentence.")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-automata-3) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-automata-3) <!-- code-viz link -->
 
 For contrast, here is the finished ends-in-`aa` machine from the code:
 
@@ -364,7 +364,7 @@ print(delta.get("happy", {}).get("1"))          # missing row, then missing arro
 print("even" in machine["accept"], "2" in machine["alphabet"])
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-automata-4) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-automata-4) <!-- code-viz link -->
 
 **Predict** before you run it: what would `delta["odd"]["1"]` print, and which arrow in the diagram is it?
 
@@ -506,7 +506,7 @@ print("  that finishes the job. That is the regular-language ceiling, and it")
 print("  is why a^n b^n needs the stack you met in the Grammars activity.")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-automata-5) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-automata-5) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -565,7 +565,7 @@ for pattern in ["abc", "aaa", "abab"]:
         print(f"    state {state}{mark}: {row}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-automata-6) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-automata-6) <!-- code-viz link -->
 
 Expected output: `"abc"` has 4 states, `"aaa"` has 4, and `"abab"` has 5.  State 4 of the `"abab"` machine goes to state 3 on `a`, not to 0.  Say why in one sentence.
 

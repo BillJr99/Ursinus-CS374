@@ -25,7 +25,7 @@ Most of a language tool comes down to a few data structures and a loop, and Pyth
 
 ## Lists, Tuples, and Dictionaries
 
-[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain&tour=walkthrough#cs374-tutorial-python-for-language-work-1) <!-- code-viz walkthrough link -->
+[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain&tour=walkthrough#cs374-tutorial-python-for-language-work-1) <!-- code-viz walkthrough link -->
 
 A **list** is an ordered sequence you can change, and a **tuple** is one you cannot.  We use a tuple for a fixed pair and a list for a sequence that grows.  A **dictionary** maps keys to values.
 
@@ -46,7 +46,7 @@ print("grace" in ages)
 for key, value in ages.items():
     print(key, value)
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-python-for-language-work-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-python-for-language-work-1) <!-- code-viz link -->
 
 > **You should see.**
 >
@@ -74,7 +74,7 @@ row = table["red"]
 print(row["stop"])
 print(table.get("blue", {}).get("go"))   # a missing row, and then a missing column
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-python-for-language-work-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-python-for-language-work-2) <!-- code-viz link -->
 
 > **You should see.**
 >
@@ -101,7 +101,7 @@ print(sorted({"a", "b"} & {"b", "c"}))   # intersection
 frozen = frozenset(seen)     # the same items, and it cannot change
 print({frozen: "a set as a dictionary key"}[frozenset({"b", "a"})])
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-python-for-language-work-3) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-python-for-language-work-3) <!-- code-viz link -->
 
 > **You should see.**
 >
@@ -132,7 +132,7 @@ for ch in "ab":
     print(ch)
 print(len("abc"), "abc"[0], "abc"[1:])
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-python-for-language-work-4) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-python-for-language-work-4) <!-- code-viz link -->
 
 > **You should see.**
 >
@@ -171,7 +171,7 @@ try:
 except FileNotFoundError:
     print("no such file")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-python-for-language-work-5) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-python-for-language-work-5) <!-- code-viz link -->
 
 Run `python3 read_config.py a b`.
 
@@ -202,7 +202,7 @@ def main():
 if __name__ == "__main__":
     main()
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-python-for-language-work-6) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-python-for-language-work-6) <!-- code-viz link -->
 
 Save this as `tools.py`.  `python3 tools.py` prints `42`.  In another file, `import tools` prints nothing, and `tools.double(4)` gives `8`.
 
@@ -224,7 +224,7 @@ class Counter:
 c = Counter(5)
 print(c.bump(), c.bump(), c.count)
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-python-for-language-work-7) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-python-for-language-work-7) <!-- code-viz link -->
 
 A **dataclass** writes `__init__`, `__repr__`, and `__eq__` for you, so that a class that only holds fields takes a few lines:
 
@@ -242,7 +242,7 @@ class Point:
 p = Point(3)
 print(p, p.x, p == Point(3, 0))
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-python-for-language-work-8) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-python-for-language-work-8) <!-- code-viz link -->
 
 An **exception** is a class too.  Subclass `Exception` to make your own, and add fields when the error should carry details.  `raise` signals it, and `try` and `except` catch it:
 
@@ -259,7 +259,7 @@ try:
 except ConfigError as e:
     print(e, "|", e.line)
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-python-for-language-work-9) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-python-for-language-work-9) <!-- code-viz link -->
 
 > **You should see,** across the three blocks.
 >
@@ -294,7 +294,7 @@ class TestDouble(unittest.TestCase):
 if __name__ == "__main__":
     unittest.main()
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-python-for-language-work-14) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-python-for-language-work-14) <!-- code-viz link -->
 
 > **You should see.** Two dots, then `Ran 2 tests`, and then `OK`.  `python3 test_file.py -v` lists each test by name, and `python3 test_file.py > output.txt 2>&1` saves everything to a file, because unittest writes its report to the error stream.
 
@@ -357,7 +357,7 @@ a = Token("INT", "42", 1, 5)
 print(a)
 print(a == Token("INT", "42", 1, 5), a.type, a.col)
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-python-for-language-work-10) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-python-for-language-work-10) <!-- code-viz link -->
 
 > **You should see.**
 >
@@ -399,7 +399,7 @@ try:
 except StopIteration:
     print("StopIteration: the generator is used up")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-python-for-language-work-11) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-python-for-language-work-11) <!-- code-viz link -->
 
 > **You should see.**
 >
@@ -453,7 +453,7 @@ except ValueError as e:
 for word, start in words("let x"):
     print(word, start)
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-python-for-language-work-12) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-python-for-language-work-12) <!-- code-viz link -->
 
 > **You should see,** after the earlier output:
 >
@@ -537,7 +537,7 @@ print("   \\g<1> then digits:", re.sub(ISO, r"\g<1>0101", "2026-09-18"), "| \\1 
 MONTHS = {"09": "Sep", "10": "Oct", "11": "Nov"}
 print("   function:", re.sub(ISO_NAMED, lambda m: f"{m.group('year')}-{MONTHS[m.group('month')]}-{m.group('day')}", text))
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-python-for-language-work-13) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-python-for-language-work-13) <!-- code-viz link -->
 
 > **You should see.** Twenty lines, numbered by section.  Section 4 and section 5 print the same sentence, section 6 shows the boundaries protecting the two longer numbers, and section 7 changes one piece of each match while leaving the rest exactly as it was.
 

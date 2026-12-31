@@ -25,7 +25,7 @@ This page is the other half: the runnable versions.  Every model below was origi
 
 ## Model 3: Python CFG Representation (Runnable)
 
-[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain&tour=walkthrough#cs374-tutorial-grammars-in-python-1) <!-- code-viz walkthrough link -->
+[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain&tour=walkthrough#cs374-tutorial-grammars-in-python-1) <!-- code-viz walkthrough link -->
 
 A grammar can be represented as a Python `dict` mapping each nonterminal to a list of right-hand sides (each RHS is itself a list of symbols).  The breadth-first derivation checker below tests membership for short strings.  Run it and observe which strings are in the language.
 
@@ -108,7 +108,7 @@ tests = ["2+3", "2*3", "1+2*3", "2++3", "2+", "+2", "9*8*7"]
 for s in tests:
     print(f"  {s!r:12} in L(G)? {derivable(s, GRAMMAR)}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-grammars-in-python-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-grammars-in-python-1) <!-- code-viz link -->
 
 The prune is worth a second look, because it is a fact about leftmost derivation and not merely an optimization.  Once the leftmost nonterminal sits at position `k`, every terminal before it is final: no later step can reach to its left, so that settled prefix is committed and must already match the target or the branch is dead.  The terminals *after* position `k` carry no such guarantee, because nonterminals still standing to their left will expand and push more symbols in front of them.  Pruning on all of a form's terminals rather than on the settled prefix therefore throws away valid derivations, and with a left-recursive rule like `E -> E + T`, whose first expansion is `E + T`, it throws away every one of them.
 
@@ -203,7 +203,7 @@ report("Left-recursive arithmetic", grammar_lr)
 report("Right-recursive (LL) arithmetic", grammar_rr)
 report("Balanced parentheses", grammar_bp)
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-grammars-in-python-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-grammars-in-python-2) <!-- code-viz link -->
 
 ### Critical Thinking Questions
 
@@ -335,7 +335,7 @@ right_tree = tree("-", leaf(7), tree("-", leaf(2), leaf(1)))
 print(f"Left-assoc  (7-2)-1 = {evaluate(left_tree)}")   # 2
 print(f"Right-assoc 7-(2-1) = {evaluate(right_tree)}")  # 6
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-grammars-in-python-3) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-grammars-in-python-3) <!-- code-viz link -->
 
 ### Critical Thinking Questions
 
@@ -429,7 +429,7 @@ for label in ("Leftmost", "Rightmost"):
         print(f"  {'   ' if i == 0 else '=> '}{' '.join(form)}")
     print(f"  {len(steps) - 1} steps, final string: {' '.join(steps[-1])}\n")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-grammars-in-python-4) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-grammars-in-python-4) <!-- code-viz link -->
 
 ### Critical Thinking Questions
 
@@ -520,7 +520,7 @@ if len(found) >= 2:
 else:
     print("Only one tree found (grammar may be unambiguous for this input).")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-grammars-in-python-5) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-grammars-in-python-5) <!-- code-viz link -->
 
 ### Critical Thinking Questions
 
@@ -604,7 +604,7 @@ right_assoc = node("-", leaf(5), node("-", leaf(2), leaf(1)))
 print(f"Left-assoc  (5-2)-1 = {evaluate(left_assoc)}")   # 2  (correct)
 print(f"Right-assoc 5-(2-1) = {evaluate(right_assoc)}")  # 4  (wrong for subtraction)
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-grammars-in-python-6) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-grammars-in-python-6) <!-- code-viz link -->
 
 ### Critical Thinking Questions
 
@@ -696,7 +696,7 @@ for tokens, expected, label in test_cases:
     status = "OK" if result == expected else "FAIL"
     print(f"{label:<35} {str(expected):>6}  {str(result):>6}  {status:>4}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-grammars-in-python-7) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-grammars-in-python-7) <!-- code-viz link -->
 
 ### Critical Thinking Questions
 

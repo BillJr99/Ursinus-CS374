@@ -330,7 +330,7 @@ for source in ["print 42;", "let x = 7;", "let x 7;"]:
         print(f"ERROR: {source!r:20} -> SyntaxError: {e}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-recursivedescent-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-recursivedescent-1) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -471,7 +471,7 @@ for text in ["1 + 2", "1 + 2 + 3", "1 + 2 + 3 + 4"]:
     print(f"  {text:16} -> {show(t)}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-recursivedescent-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-recursivedescent-2) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -532,7 +532,7 @@ else:
 #         hide that mistake while subtraction exposes it?
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-recursivedescent-3) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-recursivedescent-3) <!-- code-viz link -->
 
 Expected output once both are implemented: `((a , b) , c)` and `((8 - 4) - 2) = 2.0`.  If subtraction gives `6.0`, reread the fold in Model 2b.
 
@@ -1141,7 +1141,7 @@ print("Notice: * node is nested DEEPER than + node,")
 print("meaning * is evaluated first -- this is how precedence is encoded in the tree.")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-recursivedescent-4) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-recursivedescent-4) <!-- code-viz link -->
 
 ### Critical Thinking Questions
 

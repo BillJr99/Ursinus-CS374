@@ -110,7 +110,7 @@ print(read(tokenize("(+ 1 (* 2 3))")))
 print(read(tokenize("7")))
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-calculator-to-scheme-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-calculator-to-scheme-1) <!-- code-viz link -->
 
 > **CTQ 1.1** Where is the recursion, and which grammar rule does it match?
 
@@ -167,7 +167,7 @@ print(run("(+ 1 (* 2 3))"))
 print(run("(- 10 (+ 1 2))"))
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-calculator-to-scheme-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-calculator-to-scheme-2) <!-- code-viz link -->
 
 ```text
 evaluate(['+', 1, ['*', 2, 3]])
@@ -250,7 +250,7 @@ y
 """)
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-calculator-to-scheme-3) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-calculator-to-scheme-3) <!-- code-viz link -->
 
 > **CTQ 3.1** Why does `define` need its own check, ahead of the general call at the end of `evaluate`?  What would go wrong if `define` were treated as a call?
 
@@ -321,7 +321,7 @@ run("""
 """)
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-calculator-to-scheme-4) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-calculator-to-scheme-4) <!-- code-viz link -->
 
 The general call at the end of `evaluate` evaluates every part first.  `if` cannot go through there, or both branches would run.  A form that decides for itself what to evaluate is called a **special form**, and `define` was one too.
 
@@ -407,7 +407,7 @@ run("""
 """)
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-calculator-to-scheme-5) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-calculator-to-scheme-5) <!-- code-viz link -->
 
 Look at the last line of output: `(+ 1 2)` is a program, and with `quote` it is also three pieces of data.
 
@@ -538,7 +538,7 @@ tree3 = UnaryOp("-", BinOp("+", Var("price"), Num(1)))
 print(f"-(price+1) = {evaluate(tree3, env)}")   # -6.0
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-calculator-to-scheme-6) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-calculator-to-scheme-6) <!-- code-viz link -->
 
 **Step-by-step worked example, tracing `(+ 1 (* 2 3))`**
 
@@ -613,7 +613,7 @@ for label, tree in tests:
 #         to change to do it. That number is the architecture lesson.
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-calculator-to-scheme-7) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-calculator-to-scheme-7) <!-- code-viz link -->
 
 Expected output once `Min` is in place: `3`, `6`, and `11`.  Before you write it, predict how many *existing* lines you will have to modify.
 
@@ -686,7 +686,7 @@ result = evaluate_traced(tree, env)
 print(f"\nFinal result: {result}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-calculator-to-scheme-8) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-calculator-to-scheme-8) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -753,7 +753,7 @@ for attempt in (1, 2):
         print(f"  ZeroDivisionError: {e}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-calculator-to-scheme-9) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-calculator-to-scheme-9) <!-- code-viz link -->
 
 Expected output as written: the second trace is indented *wrongly*, because `_depth` was never decremented when the exception unwound the stack.  Fix TODO 1 and the two traces become identical.
 
@@ -868,7 +868,7 @@ print("That is a bug report about the interpreter. The messages above are")
 print("bug reports about the user's program, which is the whole difference.")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-calculator-to-scheme-10) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-calculator-to-scheme-10) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -943,7 +943,7 @@ for label, tree in [("7 % 2", BinOp("%", Num(7,1,1), Num(2,1,5), 1, 3)),
         print(f"  {label:8} -> raw Python {type(e).__name__}: {e}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-calculator-to-scheme-11) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-calculator-to-scheme-11) <!-- code-viz link -->
 
 Expected output as written: the first two report that `%` is unsupported, and the third divides by zero.  Once your TODOs are in, write the three resulting behaviors into `SEMANTICS.md` as one sentence each.  Your Team Language Project's `SEMANTICS.md` records rules like these.
 
@@ -1048,7 +1048,7 @@ def eval_postorder(root: TreeNode) -> float:
 print(f"\nEvaluated result: {eval_postorder(expr_tree)}  (expected 9.0)")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-calculator-to-scheme-12) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-calculator-to-scheme-12) <!-- code-viz link -->
 
 **CTQ M4.1** The BFS order for `(1 + 2) * 3` is `* + 3 1 2`.  Explain exactly why you *cannot* evaluate the tree by processing nodes in this order.  Which node in the BFS order is visited before its children's values are available?
 
@@ -1153,7 +1153,7 @@ for v in test_values:
     print(f"{str(v):<12} {str(python_result):<16} {str(c_style):<16} {str(java_style)}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-calculator-to-scheme-13) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-calculator-to-scheme-13) <!-- code-viz link -->
 
 ### Critical Thinking Questions
 
@@ -1218,7 +1218,7 @@ result3 = evaluate(Cond(Num(0), Num(1), Num(2)), {})
 print(f"0 -> else: {result3}")  # 2 (0 is falsy)
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-calculator-to-scheme-14) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-calculator-to-scheme-14) <!-- code-viz link -->
 
 ### Critical Thinking Questions
 
@@ -1277,7 +1277,7 @@ print(f"  my_if_lazy(True, lambda: 42, lambda: boom()) = "
 #         and then exactly one branch.
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-calculator-to-scheme-15) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-calculator-to-scheme-15) <!-- code-viz link -->
 
 Expected output: the first call raises, the second prints `42`, the third prints `42`.  That progression is why `if` is built into the grammar rather than shipped as a library function.
 
@@ -1352,7 +1352,7 @@ result = i < len(items) and items[i] > 0
 print(f"Safe guard result: {result}")   # False (never indexes out of bounds)
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-calculator-to-scheme-16) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-calculator-to-scheme-16) <!-- code-viz link -->
 
 The guarantee that `i < n and items[i] > 0` never indexes out of bounds depends on:
 
@@ -1408,7 +1408,7 @@ print("\nNote: Java 'and'/'or' always return boolean:")
 # Python allows: x = True and "hello"  // returns "hello"
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-calculator-to-scheme-17) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-calculator-to-scheme-17) <!-- code-viz link -->
 
 ### Critical Thinking Questions
 
@@ -1458,7 +1458,7 @@ for label, value in cases:
 #         input. Which behaviour do you want in your language?
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-calculator-to-scheme-18) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-calculator-to-scheme-18) <!-- code-viz link -->
 
 Expected output: `0 or "fallback"` gives `"fallback"` in the first column and `True` in the second.  If your language ever means "use the default only when the value is missing", that row is the bug waiting to happen.
 
@@ -1566,7 +1566,7 @@ print("First multiple of 7:")
 execute(program, env)
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-calculator-to-scheme-19) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-calculator-to-scheme-19) <!-- code-viz link -->
 
 ### Critical Thinking Questions
 
@@ -1693,7 +1693,7 @@ execute(program, env)
 print(f"env after: {env}")     # n=0, total=15
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-calculator-to-scheme-20) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-calculator-to-scheme-20) <!-- code-viz link -->
 
 ### Critical Thinking Questions
 
@@ -1787,7 +1787,7 @@ except (BreakSignal, ContinueSignal) as sig:
 #         mechanism here, when break is not an error?
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-calculator-to-scheme-21) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-calculator-to-scheme-21) <!-- code-viz link -->
 
 Expected output as written: the numbers 1 through 10.  Add a `Break` and, until TODO 1 is done, the signal escapes the loop entirely and the outer handler catches it.  That is the bug the `except` inside `While` prevents.
 
@@ -1886,7 +1886,7 @@ for line in repl_input:
 print(f"\nFinal environment: {env}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-calculator-to-scheme-22) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-calculator-to-scheme-22) <!-- code-viz link -->
 
 ### Reading the Code
 

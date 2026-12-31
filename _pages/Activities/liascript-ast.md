@@ -225,7 +225,7 @@ print("AST for 2+3*4:")
 pretty(tree2)
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-ast-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-ast-1) <!-- code-viz link -->
 
 > **CTQ 1.4** The two trees have the same nodes but different shapes.  Which one evaluates to 20 and which to 14?  Verify by hand.
 
@@ -282,7 +282,7 @@ except Exception as e:
     traceback.print_exc()
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-ast-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-ast-2) <!-- code-viz link -->
 
 You should see:
 
@@ -343,7 +343,7 @@ print()
 print("Now add the arm and rerun. Every node should appear.")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-ast-3) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-ast-3) <!-- code-viz link -->
 
 Expected output before your edit: one `Unknown:` line swallowing five nodes (the `Call` and the four nodes under it).  After your edit: the full tree, all seven nodes.  Remember this the next time an evaluator "works" but quietly ignores a construct.
 
@@ -477,7 +477,7 @@ print(f"\nDeep expr node count: {count_nodes(deep)}")
 print(f"Deep expr depth:      {depth(deep)}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-ast-4) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-ast-4) <!-- code-viz link -->
 
 > **CTQ 2.1** Which feature (deeply nested arithmetic, while loops, or if/else chains) drives `depth` highest?  What does this suggest about the recursion depth needed by your evaluator?
 
@@ -584,7 +584,7 @@ print("AST for 3 + -(2 * 4):")
 pretty(tree)
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-ast-5) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-ast-5) <!-- code-viz link -->
 
 > **CTQ 3.1** The test `('NUM', 3)` vs `Num(3)`: why does the change from tuple to dataclass make debugging easier?  Hint: try `repr(('*', Num(2), Num(3)))` vs `repr(BinOp('*', Num(2), Num(3)))`.
 
@@ -677,7 +677,7 @@ print("  Because fold() recurses into the children BEFORE testing the parent,")
 print("  one bottom-up pass already reaches a fixed point here.")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-ast-6) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-ast-6) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -747,7 +747,7 @@ for tree in cases:
     print(f"  {show(tree):22} -> {show(fold(tree))}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-ast-7) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-ast-7) <!-- code-viz link -->
 
 Expected output once TODOs 1 and 2 are done: the first two collapse to `x` and `y`, and the fourth collapses all the way to `a`.  What you do with the third is a design decision you should be able to defend.
 
@@ -816,7 +816,7 @@ print(f"(5-3)-1 unparse: {unparse(t3)}")
 print(f"5-(3-1) unparse: {unparse(t4)}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-ast-8) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-ast-8) <!-- code-viz link -->
 
 > **CTQ 5.1** The `unparse` function adds parentheses "only when needed."  How does `parent_prec` enforce this?  Trace through `unparse(t1)` step by step.
 
@@ -991,7 +991,7 @@ for label, tree, expected_val in [
     print()
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-ast-9) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-ast-9) <!-- code-viz link -->
 
 **CTQ M6.1** The two trees above represent the same tokens in a different order: `(1+2)*3` vs `1+2*3`.  What physical property of the tree (depth, root label, or shape) encodes operator precedence?  Trace `eval_tree(tree2)` step by step to confirm that multiplication is evaluated before addition.
 

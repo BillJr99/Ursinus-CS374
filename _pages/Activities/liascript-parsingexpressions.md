@@ -186,7 +186,7 @@ for src in expressions:
     print()
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-parsingexpressions-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-parsingexpressions-1) <!-- code-viz link -->
 
 ### Critical Thinking Questions
 
@@ -274,7 +274,7 @@ def parse_primary(self):
                       f"{tok.lexeme!r} at line {tok.line}" if tok else "end of input")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-parsingexpressions-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-parsingexpressions-2) <!-- code-viz link -->
 
 ---
 
@@ -408,7 +408,7 @@ print("  2 ^ 3 ^ 2 came out RIGHT-leaning because '^' passes bp")
 print("  That single '+ 1' is the entire associativity mechanism.")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-parsingexpressions-3) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-parsingexpressions-3) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -506,7 +506,7 @@ for src in ["1 + 2 * 3", "1 + 2 < 3 * 4", "1 < 2 && 3 < 4 || 5 < 6"]:
 #         your table produce right now? Write the decision into SEMANTICS.md.
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-parsingexpressions-4) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-parsingexpressions-4) <!-- code-viz link -->
 
 Expected output as written: the first line parses fully, and the other two stop early because the operators they need are not in the table yet.  Add the rows and all three consume everything.  You never wrote a parsing function to do it.  TODO 3 asks about a chained comparison, which is two comparison operators in a row with no parentheses, such as `a < b < c`.  Python reads it as `a < b and b < c`; C reads it as `(a < b) < c`.  Your language has to pick one, or reject the form.
 
@@ -1060,7 +1060,7 @@ def test_bad_operator():
 def test_mismatched_paren():
     assert "expected RPAREN, found SEMICOLON" in parse_error("print (1 + 2;").message
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-parsingexpressions-13) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-parsingexpressions-13) <!-- code-viz link -->
 
 **You write:** one test of your own.  Pick an expression that mixes at least three tiers, draw its tree on paper, and assert that shape.
 

@@ -1,5 +1,6 @@
 ---
 layout: default-standard
+tags: [grammars]
 permalink: /Tools/BNFTester
 title: "CS374: BNF/EBNF Tester"
 ---

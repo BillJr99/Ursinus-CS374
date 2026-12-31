@@ -23,7 +23,7 @@ tags:
 
 ## Learning Goals
 
-[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain&tour=walkthrough#cs374-tutorial-lambda-calculus-reducer-1) <!-- code-viz walkthrough link -->
+[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain&tour=walkthrough#cs374-tutorial-lambda-calculus-reducer-1) <!-- code-viz walkthrough link -->
 
 By the end of this tutorial, you will have:
 
@@ -90,7 +90,7 @@ print("Identity:", identity)
 print("True:    ", true_)
 print("False:   ", false_)
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-lambda-calculus-reducer-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-lambda-calculus-reducer-1) <!-- code-viz link -->
 
 ---
 
@@ -304,7 +304,7 @@ def reduce_normal(term, max_steps=1000, trace=False):
     print(f"[reducer:normal] Step limit ({max_steps}) exceeded - may diverge")
     return term, max_steps
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-lambda-calculus-reducer-5) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-lambda-calculus-reducer-5) <!-- code-viz link -->
 
 ---
 
@@ -350,7 +350,7 @@ def reduce_applicative(term, max_steps=1000, trace=False):
     print(f"[reducer:applicative] Step limit ({max_steps}) exceeded")
     return term, max_steps
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-lambda-calculus-reducer-6) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-lambda-calculus-reducer-6) <!-- code-viz link -->
 
 ---
 
@@ -699,7 +699,7 @@ def repl_lc():
 # repl_lc()
 print("REPL defined. Call repl_lc() to start.")
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-lambda-calculus-reducer-2) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-lambda-calculus-reducer-2) <!-- code-viz link -->
 
 ---
 
@@ -742,7 +742,7 @@ for desc, term_str, expected in tests:
     except Exception as e:
         print(f"  FAIL {desc}: {e}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-lambda-calculus-reducer-8) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-lambda-calculus-reducer-8) <!-- code-viz link -->
 
 ---
 
@@ -789,7 +789,7 @@ typedef struct Term {
 
 #endif
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-lambda-calculus-reducer-3) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-lambda-calculus-reducer-3) <!-- code-viz link -->
 
 The lexer hands the parser the keyword `lambda`, names, punctuation, and newlines.  Each line is one term, so the newline is a token and not whitespace.  Save this as `lexer.l`:
 
@@ -940,7 +940,7 @@ reducer: parser.y lexer.l term.h
 clean:
 	rm -f parser.tab.c parser.tab.h lex.yy.c reducer
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-lambda-calculus-reducer-4) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-lambda-calculus-reducer-4) <!-- code-viz link -->
 
 Save these test cases as `tests.txt`:
 
@@ -1029,7 +1029,7 @@ def factorial_named(n):
 print([factorial_named(n) for n in range(8)])
 # [1, 1, 2, 6, 24, 120, 720, 5040]
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-lambda-calculus-reducer-9) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-lambda-calculus-reducer-9) <!-- code-viz link -->
 
 **Goal:** Rewrite `factorial` with no `def`, no name, no assignment, using only `lambda`.
 
@@ -1053,7 +1053,7 @@ factorial_v1 = step1(step1)
 print(factorial_v1(5))   # 120
 print(factorial_v1(7))   # 5040
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-lambda-calculus-reducer-10) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-lambda-calculus-reducer-10) <!-- code-viz link -->
 
 This works!  But `step1(step1)` is repetitive, and the body has `self(self)(n-1)` instead of the clean `self(n-1)` we would prefer.  The next steps clean this up.
 
@@ -1089,7 +1089,7 @@ print(factorial_v2(6))   # 720
 # So rec(n-1) = self(self)(n-1)
 # Which is the same as step1's self(self)(n-1), but hidden in rec.
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-lambda-calculus-reducer-11) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-lambda-calculus-reducer-11) <!-- code-viz link -->
 
 Now the body `lambda n: 1 if n == 0 else n * rec(n - 1)` looks like a normal recursive function that calls `rec`.  The self-application machinery is hidden in `rec`'s definition.
 
@@ -1118,7 +1118,7 @@ fib_generator  = lambda rec: lambda n: n if n <= 1 else rec(n-1) + rec(n-2)
 fib_v3         = Y_machinery(fib_generator)
 print([fib_v3(n) for n in range(10)])   # [0,1,1,2,3,5,8,13,21,34]
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-lambda-calculus-reducer-12) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-lambda-calculus-reducer-12) <!-- code-viz link -->
 
 **This is the Z combinator** (the applicative-order version of Y): `Y_machinery` takes any recursive-function-generator and returns the recursive function.
 
@@ -1170,7 +1170,7 @@ Z = lambda f: (lambda x: f(lambda v: x(x)(v)))(lambda x: f(lambda v: x(x)(v)))
 factorial_via_Z = Z(lambda rec: lambda n: 1 if n == 0 else n * rec(n - 1))
 print([factorial_via_Z(n) for n in range(8)])
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-lambda-calculus-reducer-13) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-lambda-calculus-reducer-13) <!-- code-viz link -->
 
 The Z combinator differs from Y only in the `lambda v:` wrapper: instead of `x(x)` (evaluated immediately), it is `lambda v: x(x)(v)` (a function, evaluated only when called).  This one-token change converts Y from a normal-order term to an applicative-order term.  (You can watch the difference with the reducer you built in Part 4: normal order finds the base case; applicative order hits the step limit.)
 
@@ -1225,7 +1225,7 @@ factorial = fix (\rec n -> if n == 0 then 1 else n * rec (n - 1))
 
 -- fix f = f (fix f) -- this is the definition; Haskell's laziness makes it work
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-lambda-calculus-reducer-7) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-lambda-calculus-reducer-7) <!-- code-viz link -->
 
 ---
 
@@ -1273,7 +1273,7 @@ for n in range(8):
     assert via_Y == via_gen, f"Fixed point violated at n={n}"
 print("Fixed point verified: Z(fact_gen)(n) == fact_gen(Z(fact_gen))(n) for all tested n")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-lambda-calculus-reducer-14) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-lambda-calculus-reducer-14) <!-- code-viz link -->
 
 ---
 
@@ -1310,7 +1310,7 @@ namespace['even'] = lambda n: True  if n == 0 else namespace['odd'](n - 1)
 namespace['odd']  = lambda n: False if n == 0 else namespace['even'](n - 1)
 print(namespace['even'](10), namespace['odd'](11))   # True True
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-lambda-calculus-reducer-15) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-lambda-calculus-reducer-15) <!-- code-viz link -->
 
 ---
 
@@ -1383,7 +1383,7 @@ In this tutorial we built computation from three syntactic forms: variables, abs
 # No libraries required.
 print("Ready to meet the flock.")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-lambda-calculus-reducer-16) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-lambda-calculus-reducer-16) <!-- code-viz link -->
 
 ---
 
@@ -1444,7 +1444,7 @@ Hint for (3): what does $$\mathbf{K}\ a\ (\_)$$ do to any second argument?
 
 ---
 
-### 2.  The Identity Bird, **I** (Idiot)
+### 2.  The Identity Bird, I (Idiot)
 
 This is the simplest possible LEGO brick: snap it onto anything and that thing comes straight out the other side unchanged.  It seems useless in isolation, but it becomes essential as a "do nothing" placeholder when you need a function in a slot that does not actually transform its argument.  It also shows up in the derivation of every other combinator from S and K.
 
@@ -1462,7 +1462,7 @@ print(I(42))          # 42
 print(I("hello"))     # hello
 print(I(I)(42))       # 42  -- identity of identity is still identity
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-lambda-calculus-reducer-17) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-lambda-calculus-reducer-17) <!-- code-viz link -->
 
 ---
 
@@ -1490,7 +1490,7 @@ false = lambda a: lambda b: b   # we'll derive this from KI below
 KI    = K(I)                    # KI a b = K I a b = I b = b -- this IS Church false!
 print(KI("ignored")("returned"))  # returned -- K(I) behaves as false / second-selector
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-lambda-calculus-reducer-18) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-lambda-calculus-reducer-18) <!-- code-viz link -->
 
 ---
 
@@ -1523,7 +1523,7 @@ S = lambda a: lambda b: lambda c: a(c)(b(c))
 B_from_SK = S(K(S))(K)
 print(B_from_SK(add_one)(double)(5))  # 11 -- same as B(add_one)(double)(5)
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-lambda-calculus-reducer-19) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-lambda-calculus-reducer-19) <!-- code-viz link -->
 
 ---
 
@@ -1552,7 +1552,7 @@ print(subtract_10(3))                   # 3 - 10 = -7 (without flip: 10 - 3 = 7)
 C_from_SK = S(B(B)(S))(K(K))
 print(C_from_SK(subtract)(10)(3))   # -7
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-lambda-calculus-reducer-20) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-lambda-calculus-reducer-20) <!-- code-viz link -->
 
 ---
 
@@ -1582,7 +1582,7 @@ succ = S(add)(K(1))   # succ x = add x (K 1 x) = add x 1 = x + 1
 print(succ(5))   # 6
 print(succ(10))  # 11
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-lambda-calculus-reducer-21) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-lambda-calculus-reducer-21) <!-- code-viz link -->
 
 ---
 
@@ -1614,7 +1614,7 @@ double = lambda x: x * 2
 # This shows M is "dangerous" -- it only makes sense with combinators that expect functions
 print("M is the self-application bird")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-lambda-calculus-reducer-22) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-lambda-calculus-reducer-22) <!-- code-viz link -->
 
 > **Watch out!  Do not evaluate M(M)**
 >
@@ -1648,7 +1648,7 @@ is_zero = W(lambda x: lambda y: x == 0 and y == 0)
 print(W(eq)(5))    # eq 5 5 = True
 print(W(eq)(5))    # True -- a number always equals itself
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-lambda-calculus-reducer-23) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-lambda-calculus-reducer-23) <!-- code-viz link -->
 
 ---
 
@@ -1687,7 +1687,7 @@ double  = lambda x: x * 2
 print(B_from_SK(add_one)(double)(5))   # 11: same as add_one(double(5))
 print(B_from_SK(str)(double)(5))       # "10": str(double(5))
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-lambda-calculus-reducer-24) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-lambda-calculus-reducer-24) <!-- code-viz link -->
 
 > **Watch out!  SKI expressions grow quickly**
 >
@@ -1738,7 +1738,7 @@ fib_step = lambda self: lambda n: n if n <= 1 else self(n-1) + self(n-2)
 fib = Z(fib_step)
 print([fib(n) for n in range(10)])   # [0,1,1,2,3,5,8,13,21,34]
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-lambda-calculus-reducer-25) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-lambda-calculus-reducer-25) <!-- code-viz link -->
 
 ---
 
@@ -1789,7 +1789,7 @@ print(to_int(once))   # 1
 print(to_int(twice))  # 2
 print(to_int(succ(twice)))  # 3
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-lambda-calculus-reducer-26) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-lambda-calculus-reducer-26) <!-- code-viz link -->
 
 ---
 
@@ -1823,7 +1823,7 @@ pipeline = lambda *fns: reduce(lambda a, b: B(a)(b), fns) if len(fns) > 1 else f
 process = pipeline(lambda s: s.replace(" ", "_"), str.lower, str.strip)
 print(process("  Hello World  "))   # hello_world
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-lambda-calculus-reducer-27) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-lambda-calculus-reducer-27) <!-- code-viz link -->
 
 ---
 

@@ -23,7 +23,7 @@ tags:
 
 ## Learning Goals
 
-[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain&tour=walkthrough#cs374-tutorial-type-inference-1) <!-- code-viz walkthrough link -->
+[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain&tour=walkthrough#cs374-tutorial-type-inference-1) <!-- code-viz walkthrough link -->
 
 By the end of this tutorial, you will have:
 
@@ -100,7 +100,7 @@ except Exception as e:
     print(f"[hm:types] {e}")
     import traceback; traceback.print_exc()
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-type-inference-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-type-inference-1) <!-- code-viz link -->
 
 ---
 
@@ -185,7 +185,7 @@ except Exception as e:
     print(f"[hm:subst] {e}")
     import traceback; traceback.print_exc()
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-type-inference-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-type-inference-2) <!-- code-viz link -->
 
 **Common mistake:** forgetting to chase chains in `apply`.  Always apply recursively when following a variable.
 
@@ -305,7 +305,7 @@ except Exception as e:
     print(f"[hm:unify] {e}")
     import traceback; traceback.print_exc()
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-type-inference-3) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-type-inference-3) <!-- code-viz link -->
 
 Always `apply(subst, ...)` BEFORE checking for variables or constants.  This "chases" existing substitution chains before deciding what to do.
 
@@ -521,7 +521,7 @@ except Exception as e:
     print(f"[hm:alg-w] {e}")
     import traceback; traceback.print_exc()
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-type-inference-4) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-type-inference-4) <!-- code-viz link -->
 
 ---
 
@@ -704,7 +704,7 @@ except Exception as e:
     print(f"[hm:poly] {e}")
     import traceback; traceback.print_exc()
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-type-inference-5) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-type-inference-5) <!-- code-viz link -->
 
 ---
 
@@ -761,7 +761,7 @@ except Exception as e:
     print(f"[hm:errors] {e}")
     import traceback; traceback.print_exc()
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-type-inference-6) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-type-inference-6) <!-- code-viz link -->
 
 ---
 

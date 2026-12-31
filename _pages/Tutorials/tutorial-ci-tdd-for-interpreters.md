@@ -48,7 +48,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 ## Learning Goals
 
-[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain&tour=walkthrough#cs374-tutorial-ci-tdd-for-interpreters-1) <!-- code-viz walkthrough link -->
+[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain&tour=walkthrough#cs374-tutorial-ci-tdd-for-interpreters-1) <!-- code-viz walkthrough link -->
 
 By the end of this tutorial, you will have:
 
@@ -129,7 +129,7 @@ def evaluate(ast: ASTNode, env: Environment) -> Value: ...
 def run(source: str) -> Value:
     return evaluate(parse(tokenize(source)), Environment())
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-6) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-6) <!-- code-viz link -->
 
 If each function is pure (no global state, no mutation of shared objects) then every test is two lines: call the function, check the result.
 
@@ -148,7 +148,7 @@ def evaluate(ast):
     # uses _global_env directly
     ...
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-7) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-7) <!-- code-viz link -->
 
 If test A binds `x = 5` and test B asks for `x`, test B may pass even though it should raise a `NameError`.  Worse, the failure depends on test execution order.
 
@@ -174,7 +174,7 @@ class Environment:
             return self.parent.lookup(name)
         raise LangNameError(f"Undefined variable: {name}")
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-8) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-8) <!-- code-viz link -->
 
 When `run(source)` creates a fresh `Environment()` on every call, every test is isolated automatically.
 
@@ -203,7 +203,7 @@ def repl():
         result = evaluate(parse(tokenize(src)), Environment())
         print(result)
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-9) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-9) <!-- code-viz link -->
 
 Now every test is `assert run("1 + 1") == 2`.  No output capture needed.
 
@@ -479,7 +479,7 @@ class TestLexer:
         tokens = tokenize("")
         assert tokens[0].type == "EOF"
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-10) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-10) <!-- code-viz link -->
 
 ---
 
@@ -512,7 +512,7 @@ def test_arithmetic_ops(src, expected):
 def test_conditionals(src, expected):
     assert run(src) == expected
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-11) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-11) <!-- code-viz link -->
 
 pytest will report each combination as a separate test case, so you see exactly which input failed:
 
@@ -538,7 +538,7 @@ pytest tests/ -k "closure" -v
 # Stop at the first failure
 pytest tests/ -x
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-12) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-12) <!-- code-viz link -->
 
 A passing run looks like this:
 
@@ -595,7 +595,7 @@ class TestWhileLoop:
     def test_while_returns_zero(self):
         assert run("while false do 1 done") == 0
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-13) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-13) <!-- code-viz link -->
 
 Run pytest:
 
@@ -627,7 +627,7 @@ KEYWORDS = {
     "done":  "DONE",
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-14) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-14) <!-- code-viz link -->
 
 In `ast_nodes.py` (or wherever your AST nodes live), add:
 
@@ -639,7 +639,7 @@ class WhileExpr:
     body: ASTNode
     line: int
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-15) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-15) <!-- code-viz link -->
 
 Run pytest again: the `ParseError` about `while` being an unexpected token is gone, but now you get a different error because the parser still does not produce a `WhileExpr`.
 
@@ -665,7 +665,7 @@ def parse_while(self) -> WhileExpr:
     self.expect("DONE")
     return WhileExpr(cond=cond, body=body, line=line)
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-16) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-16) <!-- code-viz link -->
 
 Run pytest:
 
@@ -702,7 +702,7 @@ def eval_WhileExpr(self, node: WhileExpr, env: Environment) -> Value:
             return 0
         self.evaluate(node.body, env)
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-17) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-17) <!-- code-viz link -->
 
 Run pytest:
 
@@ -739,7 +739,7 @@ def _assert_bool(self, value, construct_name: str, line: int) -> None:
             line,
         )
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-18) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-18) <!-- code-viz link -->
 
 Run pytest after the refactor to confirm nothing broke.  This is the refactor step: change structure, not behavior, and let the tests catch you if you slip.
 
@@ -791,7 +791,7 @@ jobs:
       - name: Enforce coverage threshold
         run: pytest tests/ --cov=. --cov-report=term-missing --cov-fail-under=70
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-19) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-19) <!-- code-viz link -->
 
 ---
 
@@ -886,7 +886,7 @@ pytest tests/ --cov=. --cov-report=html
 open htmlcov/index.html   # macOS
 xdg-open htmlcov/index.html   # Linux
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-20) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-20) <!-- code-viz link -->
 
 The HTML report color-codes every line: green means covered, red means not covered.  This makes it easy to spot entire branches of the evaluator that no test exercises.
 
@@ -908,7 +908,7 @@ def eval_BinOp(self, node, env):
             raise LangTypeError(...)   # <-- often untested
         return left + right
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-21) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-21) <!-- code-viz link -->
 
 Fix: add a test like `test_type_error_on_adding_bool` in `TestErrors`.
 
@@ -925,7 +925,7 @@ def tokenize(source: str) -> list[Token]:
         return [Token("EOF", None, 1, 1)]
     ...
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-22) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-22) <!-- code-viz link -->
 
 Fix: `test_empty_source` in `TestLexer` above.
 
@@ -948,7 +948,7 @@ omit =
     tests/*
     setup.py
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-23) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-23) <!-- code-viz link -->
 
 Then coverage reports will only grade the core interpreter modules.
 
@@ -974,7 +974,7 @@ def run(source):
     env = Environment()   # fresh for every call
     return evaluate(parse(tokenize(source)), env)
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-24) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-24) <!-- code-viz link -->
 
 If you find tests passing in isolation but failing when the full suite runs, global state is almost always the cause.  If you use the `pytest-randomly` plugin, which shuffles test order on every run, run `pytest -p no:randomly` to restore a fixed order while you isolate the problem.
 
@@ -995,7 +995,7 @@ def test_print_statement(capsys):
     captured = capsys.readouterr()
     assert captured.out.strip() == "42"
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-25) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-25) <!-- code-viz link -->
 
 This is manageable for a few tests but becomes tedious at scale.  The better fix is to have `evaluate` return the value and let the REPL handle printing.  Tests then look like `assert run("42") == 42`.
 
@@ -1019,7 +1019,7 @@ assert math.isclose(run("0.1 + 0.2"), 0.3, rel_tol=1e-9)
 # or with pytest
 assert run("0.1 + 0.2") == pytest.approx(0.3)
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-26) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-26) <!-- code-viz link -->
 
 ---
 
@@ -1037,7 +1037,7 @@ result = run("debug-env")
 pairs  = set(result.strip("{}").split(", "))
 assert pairs == {"'x': 1", "'y': 2"}
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-27) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-27) <!-- code-viz link -->
 
 ---
 
@@ -1051,7 +1051,7 @@ When you write tests for a feature before implementing it, use `pytest.skip` or 
 def test_list_literal():
     assert run("[1, 2, 3]") == [1, 2, 3]
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-28) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-28) <!-- code-viz link -->
 
 `strict=True` means the test suite fails if the test unexpectedly passes: a reminder that you should remove the `xfail` marker once the feature ships.
 
@@ -1182,7 +1182,7 @@ print()
 print("  Rule: a sprint with more than 2 known failures is not done.")
 print("  Rule: test_pct < 80% triggers a test-debt sprint before new features.")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-ci-tdd-for-interpreters-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-ci-tdd-for-interpreters-1) <!-- code-viz link -->
 
 > **Watch out!**  The projection formula assumes your last sprint's velocity holds constant.  Real project velocity rarely stays constant; it often drops in the final sprint because of integration work and debugging.  If you are already at 80% velocity, the projection is optimistic.  Treat the projected number of sprints as a floor rather than a ceiling.
 
@@ -1279,7 +1279,7 @@ else:
 print()
 print("  Key: failing tests ARE the sprint backlog. Each FAIL is the next task.")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-ci-tdd-for-interpreters-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-ci-tdd-for-interpreters-2) <!-- code-viz link -->
 
 ### Critical Thinking Questions
 
@@ -1380,7 +1380,7 @@ print()
 print("  Scribe: fill in the blanks above and commit BACKLOG.md before end of day.")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-ci-tdd-for-interpreters-3) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-ci-tdd-for-interpreters-3) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -1442,7 +1442,7 @@ if buckets["UNCLASSIFIED"]:
 #         Print them as assignable lines and paste into your issue tracker.
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-ci-tdd-for-interpreters-4) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-ci-tdd-for-interpreters-4) <!-- code-viz link -->
 
 Expected output: three FIX items, one DISCLOSE, one FUTURE, and an empty UNCLASSIFIED bucket.  If your own run leaves anything unclassified, that is the session's real work.
 
@@ -1541,7 +1541,7 @@ else:
     print(f"  -> {total - passed} items remaining. Triage them now.")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-ci-tdd-for-interpreters-5) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-ci-tdd-for-interpreters-5) <!-- code-viz link -->
 
 ## Terminal Walkthrough
 

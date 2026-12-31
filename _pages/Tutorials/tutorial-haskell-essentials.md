@@ -63,7 +63,7 @@ False
 Prelude> not True
 False
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-haskell-essentials-1) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-haskell-essentials-1) <!-- code-viz link -->
 
 **`:t` shows the type of any expression:**
 
@@ -81,7 +81,7 @@ Prelude> :t (+)
 Prelude> :t True
 True :: Bool
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-haskell-essentials-2) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-haskell-essentials-2) <!-- code-viz link -->
 
 ---
 
@@ -106,7 +106,7 @@ add5 = add 5       -- add5 is add with first arg fixed to 5
 square :: Int -> Int
 square = \x -> x * x
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-haskell-essentials-3) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-haskell-essentials-3) <!-- code-viz link -->
 
 Load in GHCi:
 
@@ -118,7 +118,7 @@ Prelude> add 3 4           -- 7
 Prelude> add5 10           -- 15
 Prelude> square 9          -- 81
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-haskell-essentials-4) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-haskell-essentials-4) <!-- code-viz link -->
 
 `add :: Int -> Int -> Int` means `add :: Int -> (Int -> Int)`: a function that takes an Int and returns a function.  Application is left-associative: `add 3 4` means `(add 3) 4`.
 
@@ -150,7 +150,7 @@ Prelude> take 5 [1..]     -- [1,2,3,4,5]
 Prelude> take 5 (repeat 0)  -- [0,0,0,0,0]
 Prelude> take 8 (cycle [1,2,3])  -- [1,2,3,1,2,3,1,2]
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-haskell-essentials-5) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-haskell-essentials-5) <!-- code-viz link -->
 
 ---
 
@@ -186,7 +186,7 @@ myFilter p (x:xs)
 -- myMap (*2) [1..5]      => [2,4,6,8,10]
 -- myFilter even [1..10]  => [2,4,6,8,10]
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-haskell-essentials-6) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-haskell-essentials-6) <!-- code-viz link -->
 
 **Guards** (`| condition = expression`) are the idiomatic Haskell replacement for if-else chains, especially when multiple conditions are needed.
 
@@ -213,7 +213,7 @@ Prelude> foldr (\x acc -> if x > 5 then acc else x:acc) [] [1..]
 -- This terminates! foldr is lazy in the accumulator.
 -- Result: [1,2,3,4,5]
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-haskell-essentials-7) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-haskell-essentials-7) <!-- code-viz link -->
 
 ---
 
@@ -241,7 +241,7 @@ process = sum . filter even . map (*2)
 --                = sum(filter even[2,4,6,8,10])
 --                = sum[2,4,6,8,10] = 30
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-haskell-essentials-8) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-haskell-essentials-8) <!-- code-viz link -->
 
 ---
 
@@ -260,7 +260,7 @@ Prelude> subtract 2 5               -- 3   (use subtract for right section of -)
 Prelude> map (*3) [1..5]            -- [3,6,9,12,15]
 Prelude> filter (>3) [1..6]         -- [4,5,6]
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-haskell-essentials-9) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-haskell-essentials-9) <!-- code-viz link -->
 
 ---
 
@@ -295,7 +295,7 @@ Prelude> show [1,2,3]  -- "[1,2,3]"
 Prelude> compare 3 5   -- LT
 Prelude> max 3 5       -- 5
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-haskell-essentials-10) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-haskell-essentials-10) <!-- code-viz link -->
 
 The constraint `Num a =>` in a type signature means "this works for any type `a` that is an instance of `Num`."
 
@@ -333,7 +333,7 @@ safeHead :: [a] -> Either String a
 safeHead []    = Left "empty list"
 safeHead (x:_) = Right x
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-haskell-essentials-11) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-haskell-essentials-11) <!-- code-viz link -->
 
 ---
 
@@ -358,7 +358,7 @@ Prelude> age alice          -- 30
 -- Update (creates a new value; nothing is mutated):
 older_alice = alice { age = 31 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-haskell-essentials-12) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-haskell-essentials-12) <!-- code-viz link -->
 
 ---
 
@@ -427,7 +427,7 @@ euclidean k n = go k (n - k) (replicate k [True]) (replicate (n-k) [False])
         | k' <= r'  = go (min k' (length extras)) (r' - k') (zipWith (++) acc extras) (drop k' extras)
         | otherwise = go (r' `mod` k') (k' - r') acc extras
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-haskell-essentials-13) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-haskell-essentials-13) <!-- code-viz link -->
 
 ---
 

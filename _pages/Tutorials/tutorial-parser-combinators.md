@@ -23,7 +23,7 @@ tags:
 
 ## Learning Goals
 
-[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain&tour=walkthrough#cs374-tutorial-parser-combinators-1) <!-- code-viz walkthrough link -->
+[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain&tour=walkthrough#cs374-tutorial-parser-combinators-1) <!-- code-viz walkthrough link -->
 
 By the end of this tutorial, you will have:
 
@@ -68,7 +68,7 @@ except Exception as e:
     print(f"[pc:char] {e}")
     import traceback; traceback.print_exc()
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-parser-combinators-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-parser-combinators-1) <!-- code-viz link -->
 
 Every parser in this tutorial is a function built by calling combinators.  There are no classes yet, just functions returning functions.
 
@@ -137,7 +137,7 @@ except Exception as e:
     print(f"[pc:atomic] {e}")
     import traceback; traceback.print_exc()
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-parser-combinators-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-parser-combinators-2) <!-- code-viz link -->
 
 ---
 
@@ -268,7 +268,7 @@ except Exception as e:
     print(f"[pc:combinators] {e}")
     import traceback; traceback.print_exc()
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-parser-combinators-3) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-parser-combinators-3) <!-- code-viz link -->
 
 ---
 
@@ -407,7 +407,7 @@ except Exception as e:
     print(f"[pc:recursive] {e}")
     import traceback; traceback.print_exc()
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-parser-combinators-4) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-parser-combinators-4) <!-- code-viz link -->
 
 ---
 
@@ -500,7 +500,7 @@ except Exception as e:
     print(f"[pc:monad] {e}")
     import traceback; traceback.print_exc()
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-parser-combinators-5) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-parser-combinators-5) <!-- code-viz link -->
 
 The connection is complete: **the Parser monad is the Monads activity's Exercise 2**, and `do`-notation (Haskell's shorthand for a chain of bind calls) lets you write parsers that look like grammars.
 
@@ -686,7 +686,7 @@ except Exception as e:
     print(f"[pc:mini] {e}")
     import traceback; traceback.print_exc()
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-parser-combinators-6) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-parser-combinators-6) <!-- code-viz link -->
 
 ---
 
@@ -729,7 +729,7 @@ term = do
   return (foldl applyOp f fs)
   where ...
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-parser-combinators-11) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-parser-combinators-11) <!-- code-viz link -->
 
 The `do`-notation is the same monadic sequencing you saw in the Monads activity, here used for parsing.
 
@@ -772,7 +772,7 @@ except Exception as e:
     print(f"[pc:error] {e}")
     import traceback; traceback.print_exc()
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-parser-combinators-7) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-parser-combinators-7) <!-- code-viz link -->
 
 ---
 
@@ -888,7 +888,7 @@ print(f"Token stream: {' '.join(tokens2)}")
 print()
 show("Standard precedence (left assoc)", PREC_STANDARD, tokens2)
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-parser-combinators-8) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-parser-combinators-8) <!-- code-viz link -->
 
 ### Critical Thinking Questions
 
@@ -1002,7 +1002,7 @@ def parse(src):
 for expr in ["2+3*4", "2*3+4", "(2+3)*4", "7-2-1", "-3*2", "1+2+3+4"]:
     print(f"  {expr!r:18} -> {parse(expr)}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-parser-combinators-9) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-parser-combinators-9) <!-- code-viz link -->
 
 ### Critical Thinking Questions
 
@@ -1158,7 +1158,7 @@ for t in tests:
     match = "==" if pr == rd else "!="
     print(f"{t!r:<18} {str(pr):<35} {match} {rd}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-parser-combinators-10) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-parser-combinators-10) <!-- code-viz link -->
 
 ### Critical Thinking Questions
 

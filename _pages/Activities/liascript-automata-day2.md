@@ -98,7 +98,7 @@ print("\n=== Trace of 'aab' ===")
 run_nfa(ENDS_IN_AB_NFA, "aab", trace=True)
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-automata-day2-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-automata-day2-1) <!-- code-viz link -->
 
 > **Watch out!**  An NFA does not "guess" which path to take; that phrasing makes it sound like luck is involved.  The machine *explores all paths at once*, and it accepts if *any* of them reaches an accepting state.  The simulation above makes this concrete: `current` is always a set, never a single lucky choice.
 
@@ -156,7 +156,7 @@ run_nfa(CONTAINS_ABA, "bbaba", trace=True)
 #         same language and count ITS states. Which was easier to design?
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-automata-day2-3) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-automata-day2-3) <!-- code-viz link -->
 
 Expected output: `aba` and `bbabab` accepted; `abba`, `aab` and the empty string rejected.  In the trace, `{q0, q1}` is the machine believing two things at once: "this `a` begins an `aba`" and "it does not".
 
@@ -206,7 +206,7 @@ symbol = "b"
 print(delta.get(f"{state},{symbol}", []))
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-automata-day2-4) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-automata-day2-4) <!-- code-viz link -->
 
 No line of the output mentions `q2`, because no arrow leaves it.
 
@@ -242,7 +242,7 @@ seen.add(frozenset({"q0", "q1"}))
 print(frozenset({"q1", "q0"}) in seen)
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-automata-day2-5) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-automata-day2-5) <!-- code-viz link -->
 
 ### One Step of an NFA, Worked: Move, Then Close
 
@@ -793,7 +793,7 @@ except Exception as e:
     traceback.print_exc()
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-automata-day2-6) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-automata-day2-6) <!-- code-viz link -->
 
 You should see one row per state and the agreement check:
 
@@ -905,7 +905,7 @@ for s in ["ba", "bba", "baba", "ab", "b", "a", ""]:
     print(f"  {s!r:7}: DFA={dfa_result}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-automata-day2-7) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-automata-day2-7) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -964,7 +964,7 @@ except Exception as e:
     traceback.print_exc()
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-automata-day2-8) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-automata-day2-8) <!-- code-viz link -->
 
 You should see the table from the worked example, row for row:
 
@@ -1026,7 +1026,7 @@ for n in range(1, 8):
 #         the patterns real token definitions use?
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-automata-day2-9) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-automata-day2-9) <!-- code-viz link -->
 
 Expected output: the DFA column doubles on each row while the NFA column grows by one.  The exponential bound is met exactly here, for a language you can state in one English sentence.
 
@@ -1358,7 +1358,7 @@ except Exception as e:
     traceback.print_exc()
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-automata-day2-10) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-automata-day2-10) <!-- code-viz link -->
 
 You should see each elimination step, matching the hand derivations above:
 
@@ -1564,7 +1564,7 @@ print("\n=== Trace of 'aab' ===")
 run_dfa(ENDS_WITH_B, "aab", trace=True)
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-automata-day2-11) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-automata-day2-11) <!-- code-viz link -->
 
 **CTQ M5.1** If you changed `"accept": {1}` to `"accept": {0, 1}`, which new strings would now be accepted?  Explain by tracing through `run_dfa` on the empty string `""`.
 
@@ -1631,7 +1631,7 @@ print(f"dead-accept empty?     {language_is_empty(DEAD_ACCEPT)}")
 print(f"accepts-epsilon empty? {language_is_empty(ACCEPTS_EPSILON)}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-automata-day2-12) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-automata-day2-12) <!-- code-viz link -->
 
 **CTQ M6.1** The DFS ignores *which symbol* labels each transition; it treats the NFA as a plain directed graph.  Why is this correct for the emptiness question?  What would need to change if we also wanted to find a *witness string* (the shortest string accepted)?
 
@@ -1699,7 +1699,7 @@ for i,(ba,bb) in enumerate(zip(a_bits, b_bits)):
     print(f"  col {i}: ({ba}+{bb}+carry_in={carry_in}) -> sum_bit={out}, carry_out={carry}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-automata-day2-13) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-automata-day2-13) <!-- code-viz link -->
 
 **CTQ M7.1** The `carry` variable is the machine's only state and takes exactly two values.  Draw the Mealy machine: two nodes (labeled 0 and 1) with arrows labeled `(bit_a, bit_b) / sum_bit`.  How many arrows does the complete diagram have?
 

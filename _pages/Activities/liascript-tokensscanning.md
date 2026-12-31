@@ -97,7 +97,7 @@ except Exception as e:
     traceback.print_exc()
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-tokensscanning-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-tokensscanning-1) <!-- code-viz link -->
 ## Code Cell
 
 A named group, `(?P<name>…)`, captures what a plain group captures and lets you read it back by name: `group("key")` reads one capture, `groupdict()` returns every capture, and `lastgroup` gives the name of the alternative that matched.
@@ -165,7 +165,7 @@ for tok in tokenize(code):
     print(tok)
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-tokensscanning-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-tokensscanning-2) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -210,7 +210,7 @@ except Exception as e:
     traceback.print_exc()
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-tokensscanning-3) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-tokensscanning-3) <!-- code-viz link -->
 
 You should see:
 
@@ -295,7 +295,7 @@ for src, note in CASES:
         print(f"    line {t.line} col {t.col:2}  {t.type:9} {t.lexeme!r}{flag}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-tokensscanning-4) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-tokensscanning-4) <!-- code-viz link -->
 
 Expected output before your edit: the second case shatters.  It emits `ERROR '"'`,
 then `IDENT 'hi'`, `IDENT 'there'`, then another `ERROR`.  After you add `STRING` in
@@ -340,7 +340,7 @@ except Exception as e:
     traceback.print_exc()
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-tokensscanning-5) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-tokensscanning-5) <!-- code-viz link -->
 ## Model 3: Peek/Advance Lexer Interface
 
 The raw `tokenize()` generator is fine for printing, but a parser needs more control.  It must look at the next token before it decides whether to consume it.  A parser therefore never calls `tokenize()` directly.  It uses three operations: **peek** returns the next token without consuming it, **advance** consumes the next token and returns it, and **expect** consumes the next token and raises an error if its type is not the one the parser asked for.  The `Lexer` class below wraps the generator and buffers exactly one token to provide these three methods.  The parser will use only this interface, and the generator becomes an implementation detail.
@@ -450,7 +450,7 @@ val  = lx.expect("INT")
 print(f"let-binding: {kw.lexeme} {name.lexeme} {eq.lexeme} {val.lexeme}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-tokensscanning-6) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-tokensscanning-6) <!-- code-viz link -->
 
 ### Critical Thinking Questions
 
@@ -553,7 +553,7 @@ except SyntaxError as e:
     print("the error names a stray character, not an unterminated string.")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-tokensscanning-7) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-tokensscanning-7) <!-- code-viz link -->
 
 You should see:
 
@@ -1021,7 +1021,7 @@ continued ['IDENT', 'EOF']
 ("BREAK",      r"break(?!\w)"),
 ("CONTINUE",   r"continue(?!\w)"),
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-tokensscanning-9) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-tokensscanning-9) <!-- code-viz link -->
 
 ### Build Step 9: Two-Character Operators
 

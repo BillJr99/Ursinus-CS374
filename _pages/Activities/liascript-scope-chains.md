@@ -163,7 +163,7 @@ except NameError as e:
     print("P2 c:", e)
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-scope-chains-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-scope-chains-1) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -231,7 +231,7 @@ print(f"  inner: {inner}")
 print(f"  glob : {glob}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-scope-chains-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-scope-chains-2) <!-- code-viz link -->
 
 Before you edit anything, the chain prints as `inner:{} -> global:{'total': 0}` at the start and again at the end.  Each TODO changes exactly one thing, so run the cell after each one rather than after all three.
 
@@ -339,7 +339,7 @@ print(f"outer2.lookup('x') = {outer2.lookup('x')}")   # 99, changed
 print(f"\nEnvironment chain: {inner}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-scope-chains-3) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-scope-chains-3) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -439,7 +439,7 @@ except NameError as e:
     print("After loop: t is gone --", e)
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-scope-chains-4) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-scope-chains-4) <!-- code-viz link -->
 
 If the body used `define` for `n` instead of `assign`, you would recreate the bug in Model 8 (an extension at the end of this page): the outer `n` would never decrease, and the loop would never end.
 
@@ -512,7 +512,7 @@ print(f"  remembered values: {run(False)}")
 #         really captures?
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-scope-chains-5) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-scope-chains-5) <!-- code-viz link -->
 
 Expected output: `[0, 1, 2]` and then `[2, 2, 2]`.  If you have seen `[2, 2, 2]` before, that is the point.  It is the same bug, one level down.
 
@@ -654,7 +654,7 @@ print x + y;
 """).parse()                                          # 30, then 21
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-scope-chains-6) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-scope-chains-6) <!-- code-viz link -->
 
 Here is what happens on that program:
 
@@ -732,7 +732,7 @@ print(f"add5's closure cells: {add5.__closure__[0].cell_contents}")
 print(f"add10's closure cells: {add10.__closure__[0].cell_contents}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-scope-chains-7) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-scope-chains-7) <!-- code-viz link -->
 
 By the lifetime rules of the environments module, `make_adder`'s local scope should die at `return` and take `n` with it.  Yet `add5` still finds `n = 5`.  The resolution is that **a function value is not just code; it is a closure**, a pair of `(code, defining_environment)`.  When Python created `adder`, it captured a reference to the environment where `n` was bound.  That environment survives because the closure still points to it.  Lifetime follows reachability: an environment stays alive as long as something, such as a closure, can still reach it.
 
@@ -795,7 +795,7 @@ rst()
 print(inc())                 # 1, both closures share the same count cell
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-scope-chains-8) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-scope-chains-8) <!-- code-viz link -->
 
 > **CTQ 5.4** `get_x()` returns 99 after `x = 99`.  What does this prove about whether closures copy or reference the captured binding?
 
@@ -849,7 +849,7 @@ print(f"  peek captured: {dict(zip(names, cells))}")
 #         by the old poke. How many 'secret' variables exist now?
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-scope-chains-9) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-scope-chains-9) <!-- code-viz link -->
 
 Expected output: `'original'`, then `'changed'`, then a dict with exactly one entry.  The absence of `hidden` from that dict is the answer to TODO 1.
 
@@ -960,7 +960,7 @@ x
 """)
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-scope-chains-10) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-scope-chains-10) <!-- code-viz link -->
 
 Trace `(add3 4)`:
 
@@ -1159,7 +1159,7 @@ for i in range(1, 4):
 print(f"  outer counter at end = {glob2.lookup('counter')}")  # still 3!
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-scope-chains-11) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-scope-chains-11) <!-- code-viz link -->
 
 ### Critical Thinking Questions
 
@@ -1265,7 +1265,7 @@ except NameError as e:
     print("  As expected:", e)
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-scope-chains-12) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-scope-chains-12) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -1389,7 +1389,7 @@ def trace_program():
 trace_program()
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-scope-chains-13) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-scope-chains-13) <!-- code-viz link -->
 
 ### Critical Thinking Questions
 
@@ -1539,7 +1539,7 @@ for lexical in (True, False):
     print(f"  {label:20} -> {interp(program2, Env(), lexical)}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-scope-chains-14) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-scope-chains-14) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -1650,7 +1650,7 @@ except NameError as err:
 #         Which does your language do, and why?
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-scope-chains-15) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-scope-chains-15) <!-- code-viz link -->
 
 Expected output as written: a `NameError` naming `fact`, with the explanation.  Once TODO 1 is in, `fact(5) = 120`.  Those two lines are why `letrec` exists at all.
 
@@ -1697,7 +1697,7 @@ print("Fix 2 (factory):", [f() for f in fns_fixed2])   # [0, 1, 2]
 # JavaScript's 'let' fixed this at the ecosystem scale (was 'var' before)
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-scope-chains-16) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-scope-chains-16) <!-- code-viz link -->
 
 > **CTQ 10.1** All three lambdas captured the same `i` binding.  After the loop, what is `i`?  Why do all three lambdas return 2?
 
@@ -1751,7 +1751,7 @@ print("For each, say WHERE the per-iteration binding comes from,")
 print("or why there isn't one.")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-scope-chains-17) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-scope-chains-17) <!-- code-viz link -->
 
 Expected output: `a` and `d` give `[2, 2, 2]`; `b`, `c`, and `e` give `[0, 1, 2]`.  If you predicted the comprehension and the for-loop would differ, note that they do not.  The comprehension's scope is not what saves you.
 
@@ -1814,7 +1814,7 @@ print("\nfix1 results:", [f() for f in fix1])
 print("fix1 closures:", [f.__closure__ for f in fix1])   # [None, None, None]
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-scope-chains-18) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-scope-chains-18) <!-- code-viz link -->
 
 `fns = [lambda: i for i in range(3)]` yields functions that all return 2, and `fns[0].__closure__[0] is fns[1].__closure__[0]` prints `True`.  Together these show:
 
@@ -1894,7 +1894,7 @@ print(f"Closure counter: {clo_counter['value']()}")
 # They are structurally dual.
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-scope-chains-19) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-scope-chains-19) <!-- code-viz link -->
 
 > **CTQ 11.1** In the closure-based counter, `count` is a shared mutable cell.  In the object-based counter, `self._count` is a field.  What is the structural difference?  What is the conceptual difference?
 

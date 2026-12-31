@@ -24,7 +24,7 @@ tags:
 
 ## Learning Goals
 
-[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain&tour=walkthrough#cs374-tutorial-garbage-collection-1) <!-- code-viz walkthrough link -->
+[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain&tour=walkthrough#cs374-tutorial-garbage-collection-1) <!-- code-viz walkthrough link -->
 
 By the end of this tutorial, you will have:
 
@@ -103,7 +103,7 @@ except Exception as e:
     print(f"[gc:heap] {e}")
     import traceback; traceback.print_exc()
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-garbage-collection-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-garbage-collection-1) <!-- code-viz link -->
 
 ---
 
@@ -184,7 +184,7 @@ except Exception as e:
     print(f"[gc:rc] {e}")
     import traceback; traceback.print_exc()
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-garbage-collection-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-garbage-collection-2) <!-- code-viz link -->
 
 **The cycle problem.**  Reference counting cannot collect cycles:
 
@@ -210,7 +210,7 @@ except Exception as e:
     print(f"[gc:rc-cycle] {e}")
     import traceback; traceback.print_exc()
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-garbage-collection-3) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-garbage-collection-3) <!-- code-viz link -->
 
 ---
 
@@ -316,7 +316,7 @@ except Exception as e:
     print(f"[gc:ms] {e}")
     import traceback; traceback.print_exc()
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-garbage-collection-4) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-garbage-collection-4) <!-- code-viz link -->
 
 The `worklist` in `_mark` is the classic **tri-color** scheme in compact form.  Objects the mark phase has not reached yet are *white*.  Addresses waiting on the worklist are *gray*: reached, but their children not yet scanned.  An object whose `marked` flag is set has had its children pushed, so it is *black*.  When the worklist empties, there are no gray objects left, and anything still white is garbage.
 
@@ -417,7 +417,7 @@ except Exception as e:
     print(f"[gc:cheney] {e}")
     import traceback; traceback.print_exc()
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-garbage-collection-5) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-garbage-collection-5) <!-- code-viz link -->
 
 ---
 
@@ -485,7 +485,7 @@ except Exception as e:
     print(f"[gc:eval] {e}")
     import traceback; traceback.print_exc()
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-garbage-collection-6) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-garbage-collection-6) <!-- code-viz link -->
 
 ---
 

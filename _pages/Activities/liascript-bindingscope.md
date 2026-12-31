@@ -104,7 +104,7 @@ a = 200   # rebind a to a new object; b still points to 100
 print(f"After a = 200: a={a}, b={b}  (b unchanged)")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-bindingscope-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-bindingscope-1) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -149,7 +149,7 @@ show_limit()
 #       demonstrate, and how would a compiled language differ?
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-bindingscope-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-bindingscope-2) <!-- code-viz link -->
 
 Expected output: probe 2 prints `[1]` and then `[1, 2]`, not `[1]` twice.  That surprise is a binding-time fact.  Naming it correctly is the exercise.
 
@@ -240,7 +240,7 @@ def outer():
 print(outer())                      # ('inner', 'outer')
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-bindingscope-3) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-bindingscope-3) <!-- code-viz link -->
 
 > **Watch out!**  Students often confuse shadowing with assignment.  When `demo()` writes `x = 99`, it does not change the global `x`.  It creates a new local binding that happens to share the same name.  The global `x` still equals `10` after `demo()` returns.  Shadowing creates a second binding in an inner region.  Assignment updates a binding that already exists.  These are different operations with different effects on the enclosing scope.
 
@@ -278,7 +278,7 @@ demo_dynamic()          # dynamic: show sees 99 (most recent x on stack)
 show_dynamic()          # static simulation: show sees 10 (global)
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-bindingscope-4) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-bindingscope-4) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -376,7 +376,7 @@ run(probe1, "let x=10; f=fun _ -> x; let x=99; f(0)")
 print(f"\n  ...and the answer, once you have committed: RULE = {RULE!r}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-bindingscope-5) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-bindingscope-5) <!-- code-viz link -->
 
 Expected output: one number for probe 1, and then the rule revealed on the last line.  The exercise is worthless if you read the last line first.  Cover it, predict, and only then run.
 
@@ -439,7 +439,7 @@ print(add5.__closure__[0].cell_contents)   # 5
 print(add10.__closure__[0].cell_contents)  # 10
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-bindingscope-6) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-bindingscope-6) <!-- code-viz link -->
 
 > **Watch out!**  The loop variable trap catches nearly every Python programmer eventually.  When a `lambda` (or any closure) captures a name from an enclosing scope, it captures the name, not the value the name held when the closure was created.  By the time the loop finishes, `i` equals `4`, and every closure refers to that same `i`.  This is not a bug in Python.  It is the correct behavior of late binding.  It is also different from what most people intend.  The fix is to force value capture at creation time, either with a default argument (`i=i`) or with a factory function that creates a fresh scope.
 
@@ -469,7 +469,7 @@ adders_fixed2 = [make_adder(i) for i in range(5)]
 print("Fixed2:", [f(0) for f in adders_fixed2])   # [0,1,2,3,4]
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-bindingscope-7) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-bindingscope-7) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -514,7 +514,7 @@ print("\n=== The decision for YOUR language ===")
 #         SEMANTICS.md, and name a language that made each choice.
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-bindingscope-8) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-bindingscope-8) <!-- code-viz link -->
 
 Expected output: `1, 2, 3` then `1`, and `[2, 2, 2]` against `[0, 1, 2]`.  The two counters do not interfere with each other.  That is the same mechanism as the two fixes to the loop bug, seen from the other side.
 
@@ -643,7 +643,7 @@ import builtins
 print(f"All built-ins: {len(dir(builtins))} names")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-bindingscope-9) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-bindingscope-9) <!-- code-viz link -->
 
 > **Watch out!**  Python scopes are function-level, not block-level.  In Java or C, a variable declared inside an `if` block or `for` loop is local to that block.  In Python, `if` blocks and `for` loops do not create a new scope.  A variable introduced inside them belongs to the enclosing function (or module).  So a variable first assigned inside an `if` body is accessible throughout the rest of the function.  This surprises programmers coming from Java or C.  It also means Python's `global` keyword is nothing like C's storage classes.  Python's `global` is a declaration inside a function that says "when I write this name, find it in the module scope, not here."
 
@@ -677,7 +677,7 @@ c = make_counter_fixed()
 print(c(), c(), c())        # 1 2 3
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-bindingscope-10) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-bindingscope-10) <!-- code-viz link -->
 
 ### Critical Thinking Questions
 

@@ -111,7 +111,7 @@ print("  each version asks YOU to keep track of: an accumulator, an object,")
 print("  a pipeline of functions, or nothing at all.")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-languageevaluation-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-languageevaluation-1) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -271,7 +271,7 @@ except TypeError as e:
     print(f"  dict + dict -> TypeError: {e}  FAIL")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-languageevaluation-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-languageevaluation-2) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -318,7 +318,7 @@ for label, value in [("len('abc')", "abc"), ("len([1,2])", [1, 2]),
 #         the same one in your language.
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-languageevaluation-3) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-languageevaluation-3) <!-- code-viz link -->
 
 Expected output: `'at' in 'cat'` is `True` while nothing analogous works for a list, and `1 in {'a': 1}` is `False` because `in` checks keys, not values.  Both are defensible; neither is orthogonal.
 
@@ -491,7 +491,7 @@ print("  Design 2 (Optional type): moderate ceremony, compiler-assisted")
 print("  Design 3 (no null):       max ceremony, compiler-guaranteed safety")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-languageevaluation-4) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-languageevaluation-4) <!-- code-viz link -->
 
 ### Critical Thinking Questions
 
@@ -538,7 +538,7 @@ Get a REPL in front of you before you read the code.  [try.scheme.org](https://t
 (define add +)
 (add 3 2)                    ; 5
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-languageevaluation-5) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-languageevaluation-5) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -652,7 +652,7 @@ for obj in [Duck(), Dog(), Rock()]:
         print(f"  {type(obj).__name__}.sound() -> AttributeError: {e}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-languageevaluation-6) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-languageevaluation-6) <!-- code-viz link -->
 
 ### Critical Thinking Questions
 

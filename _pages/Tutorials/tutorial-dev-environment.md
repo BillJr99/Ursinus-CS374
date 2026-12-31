@@ -44,7 +44,7 @@ If Docker cannot run on your machine at all, skip to **Step 9: The Native Fallba
 
 ## What each step produces for the Overview assignment
 
-[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain&tour=walkthrough#cs374-tutorial-dev-environment-1) <!-- code-viz walkthrough link -->
+[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain&tour=walkthrough#cs374-tutorial-dev-environment-1) <!-- code-viz walkthrough link -->
 
 Most of what the Overview assignment asks you to paste comes out of this page.  Capture the output of each proof command as you go, and you will not have to redo any of it.
 
@@ -117,7 +117,7 @@ git clone https://github.com/YOURUSERNAME/cs374-work.git
 cd cs374-work
 ls -la
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-dev-environment-3) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-dev-environment-3) <!-- code-viz link -->
 
 On Windows Command Prompt, that first line is `cd %USERPROFILE%` instead; the three `git`/`ls` lines are the same everywhere (`ls -la` becomes `dir` if you are not in PowerShell or Git Bash).
 
@@ -165,7 +165,7 @@ curl -fsSL -o devcontainer.json https://raw.githubusercontent.com/BillJr99/Ursin
 cd ..
 ls -la .devcontainer
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-dev-environment-5) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-dev-environment-5) <!-- code-viz link -->
 
 Expected: the three files, under exactly those names.  If you saved them from a browser instead, check the names, because browsers sometimes save `Dockerfile` as `Dockerfile.txt`, and Docker will not find it under that name.  Your repository should now look like this:
 
@@ -197,7 +197,7 @@ So the image carries a datestamp, and you can read it from the container prompt:
 ```bash
 echo $CS374_IMAGE_VERSION
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-dev-environment-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-dev-environment-1) <!-- code-viz link -->
 
 ```
 2026.12.08
@@ -213,7 +213,7 @@ cd ~/cs374-work/.devcontainer
 docker compose build
 git add .devcontainer && git commit -m "Refresh course container files"
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-dev-environment-6) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-dev-environment-6) <!-- code-viz link -->
 
 Announcements will say when there is something to refresh.  Checking the datestamp is also the first thing to do when a command the tutorial promises you turns up missing.
 
@@ -233,7 +233,7 @@ cd ~/cs374-work/.devcontainer
 docker compose build
 docker compose run --rm cs374
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-dev-environment-7) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-dev-environment-7) <!-- code-viz link -->
 
 (Windows: that path works as written in PowerShell, Windows Terminal, Git Bash, and WSL2.  In Command Prompt, `cd %USERPROFILE%\cs374-work\.devcontainer`.  The two `docker compose` lines are identical in every shell.)
 
@@ -249,7 +249,7 @@ That hostname-looking string is the container ID. You are the non-root user `stu
 ```bash
 ls -la
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-dev-environment-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-dev-environment-2) <!-- code-viz link -->
 
 ```
 .devcontainer
@@ -313,7 +313,7 @@ uv 0.x.x
 ```bash
 echo $CS374_IMAGE_VERSION
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-dev-environment-4) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-dev-environment-4) <!-- code-viz link -->
 
 ```
 2026.12.08
@@ -351,7 +351,7 @@ cd /workspace
 git config user.name "Your Name"
 git config user.email "you@example.com"
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-dev-environment-8) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-dev-environment-8) <!-- code-viz link -->
 
 Per-repository config is stored in `/workspace/.git/config`, on your disk, inside the mount, so it survives container teardown.  A `--global` setting would not: the container's home directory is recreated from the image on every `docker compose run --rm`, so anything written there is gone next session.
 
@@ -384,7 +384,7 @@ If you already use SSH keys with GitHub, you can expose them to the container by
       - "..:/workspace"
       - "~/.ssh:/home/student/.ssh:ro"
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-dev-environment-9) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-dev-environment-9) <!-- code-viz link -->
 
 The `:ro` suffix makes the mount **read-only**, so the container can use the keys but not alter them.  Then use the SSH remote form (`git@github.com:YOURUSERNAME/cs374-work.git`).
 
@@ -410,7 +410,7 @@ if __name__ == "__main__":
     main()
 PYEOF
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-dev-environment-10) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-dev-environment-10) <!-- code-viz link -->
 
 **6.2.  Run it:**
 
@@ -515,7 +515,7 @@ uv add pytest hypothesis ply
 uv run pytest --version
 uv run python -c "import hypothesis, ply; print('OK')"
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-dev-environment-11) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-dev-environment-11) <!-- code-viz link -->
 
 Expected: a pytest version banner and `OK`.  Remember to prefix course commands with `uv run` (or activate the venv) so they see these packages.  (`uv` is installed in the course container too, so these exact commands work in there if you switch routes later.)
 
@@ -606,7 +606,7 @@ cd ~/cs374-work/.devcontainer
 docker compose build
 docker compose run --rm cs374
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-dev-environment-12) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-dev-environment-12) <!-- code-viz link -->
 
 Commit the refreshed files afterwards; they are part of your work.  A plain `docker compose build` is enough (the changed lines invalidate their own layers); reach for `docker compose build --no-cache` only if it somehow is not.
 
@@ -640,7 +640,7 @@ curl -LsSf https://example.com/install.sh -o install.sh
 less install.sh
 sh install.sh     # only after you have read it
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-dev-environment-13) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-dev-environment-13) <!-- code-viz link -->
 
 For `uv` specifically the question does not arise in here: the container already has it, and installing anything at the container prompt does not survive the container anyway (Step 8).
 

@@ -4,6 +4,10 @@ permalink: /Assignments/Warmup
 title: "CS374: Principles of Programming Languages - Warmup"
 
 info:
+  purpose: "Check your access to course resources before the first activity."
+  goals:
+    - Locate the course materials and class discussion space.
+    - Use the syllabus to explain deadlines and grading.
   coursenum: CS374
   officehourspoll: "https://www.when2meet.com/?37422341-xLgkd"
   class_team: "https://teams.microsoft.com/l/team/19%3AraoRrj75t_Hao34_QVtu1F2Cg6czbvuGhzWdQz7VbRc1%40thread.tacv2/conversations?groupId=6abc67f1-e0c8-4245-9795-e27108d7af8f&tenantId=921f1c03-8689-4e60-a722-f5ea581e00fe"

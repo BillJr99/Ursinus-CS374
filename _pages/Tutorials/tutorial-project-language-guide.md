@@ -23,7 +23,7 @@ tags:
 
 ## Learning Goals
 
-[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain&tour=walkthrough#cs374-tutorial-project-language-guide-1) <!-- code-viz walkthrough link -->
+[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain&tour=walkthrough#cs374-tutorial-project-language-guide-1) <!-- code-viz walkthrough link -->
 
 By the end of this tutorial, you will have:
 
@@ -59,7 +59,7 @@ let z = x * y + 1;
 print z;
 print "Hello, Mini!";
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-project-language-guide-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-project-language-guide-1) <!-- code-viz link -->
 
 **Example 2: Fibonacci (recursive)**
 
@@ -73,7 +73,7 @@ fun fib(n) {
 }
 print fib(10);
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-project-language-guide-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-project-language-guide-2) <!-- code-viz link -->
 
 **Example 3: Factorial (iterative with while)**
 
@@ -90,7 +90,7 @@ fun factorial(n) {
 }
 print factorial(6);
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-project-language-guide-3) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-project-language-guide-3) <!-- code-viz link -->
 
 **Example 4: Conditionals and booleans**
 
@@ -104,7 +104,7 @@ if true and not false {
   print "logic works!";
 }
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-project-language-guide-4) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-project-language-guide-4) <!-- code-viz link -->
 
 **Example 5: Closures (functions returning functions)**
 
@@ -117,7 +117,7 @@ let add5 = make_adder(5);
 print add5(10);
 print add5(20);
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-project-language-guide-5) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-project-language-guide-5) <!-- code-viz link -->
 
 **Example 6: Higher-order functions**
 
@@ -136,7 +136,7 @@ print apply(square, 7);
 let double = fun(n) -> n * 2;
 print apply(double, 8);
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-project-language-guide-6) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-project-language-guide-6) <!-- code-viz link -->
 
 > **CTQ 1.1:** (CTQ stands for Critical Thinking Question.)  Look at Example 5.  The inner `fun(x) -> x + n` refers to `n`, which is defined in `make_adder`'s scope.  After `make_adder` returns, does `n` still exist?  What language feature makes this work?
 
@@ -272,7 +272,7 @@ class Token:
     def __repr__(self) -> str:
         return f"Token({self.kind}, {self.value!r}, line={self.line})"
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-project-language-guide-7) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-project-language-guide-7) <!-- code-viz link -->
 
 ### 2.2 The Lexer Class
 
@@ -407,7 +407,7 @@ class Lexer:
                 break
         return tokens
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-project-language-guide-9) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-project-language-guide-9) <!-- code-viz link -->
 
 ### 2.3 Try It, Tokenize a Mini Program
 
@@ -607,7 +607,7 @@ class LetIn(Expr):
     value: Expr
     body:  Expr
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-project-language-guide-10) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-project-language-guide-10) <!-- code-viz link -->
 
 ### 4.2 Statement Nodes
 
@@ -662,7 +662,7 @@ class Block(Node):
 class Program(Node):
     stmts: tuple   # tuple[Stmt, ...]
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-project-language-guide-11) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-project-language-guide-11) <!-- code-viz link -->
 
 ### 4.3 Pretty-Printer
 
@@ -802,7 +802,7 @@ class Parser:
             return self._advance()
         return None
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-project-language-guide-25) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-project-language-guide-25) <!-- code-viz link -->
 
 ### 5.2 Statement Parsers
 
@@ -893,7 +893,7 @@ class Parser:
                 params.append(self._expect(IDENT).value)
         return params
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-project-language-guide-26) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-project-language-guide-26) <!-- code-viz link -->
 
 ### 5.3 Expression Parsers
 
@@ -1039,7 +1039,7 @@ class Parser:
             f"unexpected token {tok.kind!r} ({tok.value!r})", tok.line
         )
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-project-language-guide-27) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-project-language-guide-27) <!-- code-viz link -->
 
 ### 5.4 Module-Level parse() Helper
 
@@ -1050,7 +1050,7 @@ def parse(source: str) -> Program:
     tokens = Lexer(source).tokenize()
     return Parser(tokens).parse_program()
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-project-language-guide-28) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-project-language-guide-28) <!-- code-viz link -->
 
 ### 5.5 Demo, Parse the Fibonacci Function
 
@@ -1070,7 +1070,7 @@ print fib(6);
 tree = parse(src)
 pretty_print(tree)
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-project-language-guide-29) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-project-language-guide-29) <!-- code-viz link -->
 
 > **CTQ 5.1:** In `parse_multiplicative`, exponentiation (`^`) is handled with a `return` instead of continuing the `while` loop.  Trace through parsing `2 ^ 3 ^ 4` to show this produces right-associativity `(2 ^ (3 ^ 4))`.
 
@@ -1135,7 +1135,7 @@ class Environment:
             env = env._parent
         return f"Environment(frames={frames})"
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-project-language-guide-30) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-project-language-guide-30) <!-- code-viz link -->
 
 ### 6.2 Three-Frame Example
 
@@ -1173,7 +1173,7 @@ inner_env.define("x", 999)
 print(inner_env.lookup("x"))     # 999 - shadows global x
 print(global_env.lookup("x"))    # 10  - global unchanged
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-project-language-guide-31) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-project-language-guide-31) <!-- code-viz link -->
 
 > **CTQ 6.1:** What is the difference between `define` and `assign`?  Give a Mini code example where using one instead of the other would produce the wrong behavior.
 
@@ -1232,7 +1232,7 @@ class RuntimeError_(Exception):
     def __init__(self, msg: str):
         super().__init__(f"RuntimeError: {msg}")
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-project-language-guide-32) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-project-language-guide-32) <!-- code-viz link -->
 
 ### 7.2 Interpreter Class
 
@@ -1457,7 +1457,7 @@ tree   = parse(source)
 interp.eval(tree, interp.global_env)
 # Expected output: 55
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-project-language-guide-33) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-project-language-guide-33) <!-- code-viz link -->
 
 > **CTQ 7.1:** The `_apply` method creates a new child environment `fn.env.child()` rather than `env.child()`.  Why is `fn.env` the right parent?  What language behavior depends on this choice?
 
@@ -1511,7 +1511,7 @@ def run_source(source: str, interp: Interpreter) -> object:
     # Stage 3: Evaluate
     return interp.eval(tree, interp.global_env)  # raises RuntimeError_ at runtime
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-project-language-guide-34) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-project-language-guide-34) <!-- code-viz link -->
 
 ### 8.2 REPL
 
@@ -1554,7 +1554,7 @@ def repl(interp: Interpreter) -> None:
         except Exception as e:
             print(f"Unexpected error: {e}", file=sys.stderr)
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-project-language-guide-35) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-project-language-guide-35) <!-- code-viz link -->
 
 ### 8.3 File Runner and main()
 
@@ -1596,7 +1596,7 @@ def main() -> None:
 if __name__ == "__main__":
     main()
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-project-language-guide-36) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-project-language-guide-36) <!-- code-viz link -->
 
 ### 8.4 Sample REPL Session
 
@@ -1719,7 +1719,7 @@ def make_global_env() -> Environment:
 
     return env
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-project-language-guide-37) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-project-language-guide-37) <!-- code-viz link -->
 
 ### 9.2 Using map and filter in Mini
 
@@ -1738,7 +1738,7 @@ let total = reduce(fun(acc, x) -> acc + x, 0, range(1, 6));
 print total;
 # Output: 15  (= 1 + 2 + 3 + 4 + 5)
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-project-language-guide-8) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-project-language-guide-8) <!-- code-viz link -->
 
 ### 9.3 Calling Built-ins from the REPL
 
@@ -1758,7 +1758,7 @@ run_source('print map(fun(x) -> x * x, range(5));', interp)
 run_source('print reduce(fun(a, b) -> a + b, 0, range(1, 11));', interp)
 # Output: 55
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-project-language-guide-38) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-project-language-guide-38) <!-- code-viz link -->
 
 > **CTQ 9.1:** The `_map` helper creates a new `Interpreter(env)` on every call.  This is wasteful.  What is the cleanest architectural way to give built-ins access to the running interpreter's `_apply` method without creating new instances?
 
@@ -2005,7 +2005,7 @@ class TestInterpreter(unittest.TestCase):
 if __name__ == "__main__":
     unittest.main(verbosity=2)
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-project-language-guide-39) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-project-language-guide-39) <!-- code-viz link -->
 
 ### 10.3 Running the Tests
 
@@ -2198,7 +2198,7 @@ print()
 print("  To add a feature: set the flag to True and add its grammar rule.")
 print("  Each True flag = at minimum one new grammar rule + one new AST node.")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-project-language-guide-12) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-project-language-guide-12) <!-- code-viz link -->
 
 > **Watch out!**  Setting a feature flag to `True` in the skeleton does not implement the feature; it only declares intent.  The real cost shows up in two places: (1) every new grammar rule becomes a new parsing function your Builder must write and test, and (2) every new grammar rule introduces at least one new AST node that your Evaluator must handle.  Teams commonly underestimate Sprint 1 scope by counting features rather than counting grammar rules plus AST nodes.
 
@@ -2332,7 +2332,7 @@ print()
 print("  The right answer depends on the niche. Name your niche first.")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-project-language-guide-13) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-project-language-guide-13) <!-- code-viz link -->
 
 > **Watch out!**  "Readability" and "writability" sound like opposites, but they measure *different audiences*.  Readability asks whether a reader (possibly not the author) can follow the code quickly.  Writability asks whether an author can produce correct code quickly.  A language can be highly writable and hard to read; terse, symbol-heavy syntax like APL is the classic example.  Before you answer the questions below, commit your team to the audience your niche puts first.
 
@@ -2396,7 +2396,7 @@ for name, src in VARIANTS.items():
 #         your language should serve.
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-project-language-guide-14) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-project-language-guide-14) <!-- code-viz link -->
 
 Expected output: one row per variant, with the C-style version carrying noticeably more punctuation for the same program.  That number is where your design argument starts, not where it ends.
 
@@ -2480,7 +2480,7 @@ print("  Sprint 1 goal: zero TODOs for core nodes (Lit, BinOp, VarRef, Assign, I
 print("  Sprint 2 goal: zero TODOs for functions and your niche feature")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-project-language-guide-15) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-project-language-guide-15) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -2534,7 +2534,7 @@ if todo:
 #         ever build it. Delete the node or write the rule.
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-project-language-guide-16) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-project-language-guide-16) <!-- code-viz link -->
 
 Expected output: a Markdown table and a count of nodes wired end to end.  Paste the table into your design document.  It is a deliverable, not a warm-up.
 
@@ -2601,7 +2601,7 @@ for i, goal in enumerate(sprint1_goals, 1):
     print(f"  {i}. {goal}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-project-language-guide-17) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-project-language-guide-17) <!-- code-viz link -->
 
 > **Watch out!**  A risk score of probability × impact tells you *priority order*, not whether to act at all.  A low-probability, high-impact risk (score 5) can be more dangerous than a moderate-probability, moderate-impact risk (score 9) if you have no mitigation for it, because when it hits, it is catastrophic.  Always read the impact column beside the score, especially for anything with impact 5 (Demo Day failure).
 
@@ -2650,7 +2650,7 @@ def describe(node):
 print(describe(("+", ("num", 2), ("neg", ("num", 3)))))
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-project-language-guide-18) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-project-language-guide-18) <!-- code-viz link -->
 
 *The cost and the criterion.*  A new syntactic form spends readability up front and repays it in every dissection.  Exhaustiveness is the other half: ML-family compilers *prove* you handled every case, a reliability win your `evaluate`'s if-chain never gets.  Notice the example: pattern matching is practically purpose-built for tree walks like yours.
 
@@ -2771,7 +2771,7 @@ for val in [-3, 0, 4, 7]:
     print(f"  categorize({val}) = {categorize(val)}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-project-language-guide-19) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-project-language-guide-19) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -2844,7 +2844,7 @@ for label, tree in tests:
 #         argument for match, and it is about the checker, not the syntax.
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-project-language-guide-20) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-project-language-guide-20) <!-- code-viz link -->
 
 Expected output as written: the first two rows agree, and the last two report `DIFFERENT` because `match` has no case for them yet.  Those two rows are what an exhaustiveness checker would have told you before running.
 
@@ -2946,7 +2946,7 @@ print("these programs would ever run. Here they raise at run time, which")
 print("is precisely the binding-time difference the theory section names.")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-project-language-guide-21) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-project-language-guide-21) <!-- code-viz link -->
 
 #### Reading the Code
 
@@ -2993,7 +2993,7 @@ async def main():
 asyncio.run(main())
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-project-language-guide-22) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-project-language-guide-22) <!-- code-viz link -->
 
 #### Reading the Code
 
@@ -3098,7 +3098,7 @@ print("Key insight: __post_init__ moves invariant checks to object construction,
 print("ensuring no Token or ASTNode can exist in an invalid state.")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-project-language-guide-23) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-project-language-guide-23) <!-- code-viz link -->
 
 ### Critical Thinking Questions
 
@@ -3244,7 +3244,7 @@ with parse_session("bad $ input") as s:
     raise ValueError("unexpected token at position 4")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-project-language-guide-24) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-project-language-guide-24) <!-- code-viz link -->
 
 ### Critical Thinking Questions
 

@@ -139,7 +139,7 @@ check("Statement list (separator style)", STMTS,
 #       and call check() on each. Predict the verdicts before you run.
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-grammars-day2-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-grammars-day2-1) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -296,7 +296,7 @@ for name, g, start in [("grammar_lr", grammar_lr, "E"),
     print(f"  {name:12} starting at {start}: {parse_with_guard(g, start)}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-grammars-day2-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-grammars-day2-2) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -353,7 +353,7 @@ else:
     print("Now check for INDIRECT left recursion by hand; the detector cannot.")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-grammars-day2-3) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-grammars-day2-3) <!-- code-viz link -->
 
 Expected output: with the left-recursive `expression` filled in, the detector names it.  With the right-recursive version, it reports clean.  Keep whichever you choose.  It is the seed of a grammar for your own language.
 

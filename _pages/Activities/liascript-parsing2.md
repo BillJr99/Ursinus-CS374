@@ -159,7 +159,7 @@ for text in ["xxyyx", "xyx"]:
     print(f"{text!r}:  LR(0) says {parse(text, LR0):<39}  LR(1) says {parse(text, LR1)}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-parsing2-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-parsing2-1) <!-- code-viz link -->
 
 Every cell that emptied was a place the parser used to keep going on bad input.
 
@@ -237,7 +237,7 @@ print("\n=== 2 + 3 * 4, where the shift in row 8 matters ===")
 parse("2 + 3 * 4")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-parsing2-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-parsing2-2) <!-- code-viz link -->
 
 Look for the step where the stack is `E + T` and the input begins with `*`: the table says `s7`, not reduce.  That is CTQ 3.2's answer as a line of output.
 
@@ -301,7 +301,7 @@ for src in [["num","+","num","*","num"], ["num","*","num","+","num"]]:
 #         recursive descent: where does the same fact live there?
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-parsing2-3) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-parsing2-3) <!-- code-viz link -->
 
 ---
 
@@ -445,7 +445,7 @@ for ctype, cause, example, fix in conflicts:
     print(f"{ctype:<18} {cause:<40} {example:<30} {fix}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-parsing2-6) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-parsing2-6) <!-- code-viz link -->
 
 ---
 ## Model 4: Technology Selection
@@ -626,7 +626,7 @@ for text in ["xxyyx", "xyx"]:
     print()
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-parsing2-lr1-states) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-parsing2-lr1-states) <!-- code-viz link -->
 
 **CTQ 8.1** In `I0`, why do the two `X` items get lookahead `y` and not `$`?  Point to the part of the item that decided it.
 
@@ -752,7 +752,7 @@ merged = STATE_AFTER_A_C | STATE_AFTER_B_C
 print("LALR(1) merged state: conflicts", reduce_conflicts(merged))
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-parsing2-lalr-merge) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-parsing2-lalr-merge) <!-- code-viz link -->
 
 **CTQ 10.1** Why does merging same-core states never add a shift-reduce conflict but can add a reduce-reduce one?  Use the merged items above.
 
@@ -946,7 +946,7 @@ for nt in GRAMMAR:
     print(f"FOLLOW({nt}) = {sorted(follow[nt])}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-parsing2-4) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-parsing2-4) <!-- code-viz link -->
 
 **CTQ 5.1** `FIRST(E')` contains `+` and `ε`.  Why is `ε` there?  What does the parser do on a lookahead in neither set?
 
@@ -1009,7 +1009,7 @@ print("\n".join(steps))
 print("accepted" if ok else "rejected")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-parsing2-5) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-parsing2-5) <!-- code-viz link -->
 
 **CTQ 6.1** `table['E']['num']` is empty.  Given `FOLLOW(E')`, what should the parser do when the stack top is `E'` and the lookahead is in `FOLLOW(E')` but not `FIRST(E')`?
 
@@ -1124,7 +1124,7 @@ for line in SOURCE:
     address += 1
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-parsing2-7) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-parsing2-7) <!-- code-viz link -->
 
 
 The same problem, one station later.  Three simulated object files each record what they define and what they use:
@@ -1189,7 +1189,7 @@ report("3.  Both files say 'static int counter;'",
         LIBC])
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-parsing2-8) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-parsing2-8) <!-- code-viz link -->
 
 
 **CTQ.** Which symbol would the linker report if `helper.o` defined `helper` twice?  Why does the linker not notice that one of them takes an `int` and the other a `float`?
