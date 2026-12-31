@@ -1165,7 +1165,7 @@ print("meaning * is evaluated first -- this is how precedence is encoded in the 
 - Douglas Thain.  *Introduction to Compilers and Language Design*, Chapter 4.
 - Robert Nystrom.  *Crafting Interpreters*, "Parsing Expressions" (online).
 - Wirth, Niklaus.  *Compiler Construction* (online), the classic minimalist treatment.
-- [Build an Interpreter](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/BuildAnInterpreter): a complete recursive-descent parser (Stage 3) wired into a lexer and an evaluator.
+- [Build an Interpreter](https://www.billmongan.com/Ursinus-CS374/Tutorials/BuildAnInterpreter): a complete recursive-descent parser (Stage 3) wired into a lexer and an evaluator.
 - Panic-mode error recovery and synchronization points, for a parser that reports several syntax errors in one run: the "Synchronizing a recursive descent parser" section of *Crafting Interpreters*.  A strong stretch goal for your team language.
 
 ---

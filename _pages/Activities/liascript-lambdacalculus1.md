@@ -206,7 +206,7 @@ I = lambda x: x
 assert I("z") == "z"
 ```
 
-From here on, each reduction is followed by a Python block whose `assert` states the same result. The same code is in [`files/examples/lambda/church.py`](https://www.billmongan.com/Ursinus-CS374-Fall2026/files/examples/lambda/church.py), so running that file checks every one.
+From here on, each reduction is followed by a Python block whose `assert` states the same result. The same code is in [`files/examples/lambda/church.py`](https://www.billmongan.com/Ursinus-CS374/files/examples/lambda/church.py), so running that file checks every one.
 
 **Do:** Write this reduction on the board, then run the Python.
 

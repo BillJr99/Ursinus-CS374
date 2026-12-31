@@ -316,7 +316,7 @@ print x                      should print 1, and one dictionary prints 10
 
 **In-class work stops here.**
 
-The [Flex and Bison tutorial](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/FlexAndBison) builds a fuller version of this calculator, with named variables and a tree, if you want to read further.  The Parser assignment asks you to add variables to both of its calculators.
+The [Flex and Bison tutorial](https://www.billmongan.com/Ursinus-CS374/Tutorials/FlexAndBison) builds a fuller version of this calculator, with named variables and a tree, if you want to read further.  The Parser assignment asks you to add variables to both of its calculators.
 
 # Check Your Understanding
 

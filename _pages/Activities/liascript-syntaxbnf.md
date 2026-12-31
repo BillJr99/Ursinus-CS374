@@ -293,7 +293,7 @@ You will see that style later in this course.  The grammar in the Parser assignm
 
 Two habits keep grammars honest.  Every nonterminal that appears on a right side must have its own production; an undefined nonterminal is the most common mistake in a first grammar.  And "one or more" is `<x> { <x> }`, not `{ <x> }`, which also accepts nothing at all.
 
-> **Check your grammar with the tester.**  The course [BNF/EBNF Tester](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tools/BNFTester) reads exactly this notation.  Choose *Course notation*, and leave *Allow EBNF* off for pure-BNF work, so that a stray `{ }` is caught rather than quietly accepted, and tick it when you write EBNF.  It flags undefined nonterminals as you type, shows the parse tree and leftmost derivation for a string it accepts, and points at the spot where it gets stuck on one it rejects.  It checks your work; it does not replace the by-hand derivations and arguments the lab asks you to write.
+> **Check your grammar with the tester.**  The course [BNF/EBNF Tester](https://www.billmongan.com/Ursinus-CS374/Tools/BNFTester) reads exactly this notation.  Choose *Course notation*, and leave *Allow EBNF* off for pure-BNF work, so that a stray `{ }` is caught rather than quietly accepted, and tick it when you write EBNF.  It flags undefined nonterminals as you type, shows the parse tree and leftmost derivation for a string it accepts, and points at the spot where it gets stuck on one it rejects.  It checks your work; it does not replace the by-hand derivations and arguments the lab asks you to write.
 
 # Part II: Grammars for Real Constructs
 
@@ -902,7 +902,7 @@ In your notebook: BNF was introduced in 1959 to define ALGOL, and it remains in 
 - Douglas Thain.  *Introduction to Compilers and Language Design*, Chapter 3.
 - The Python Language Reference, section 10 (online): the full grammar of Python, in a BNF dialect.  You can now read it.
 - Backus et al. "Report on the Algorithmic Language ALGOL 60" (1960), where the notation first appeared.
-- [BNF/EBNF Tester](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tools/BNFTester): the course's own grammar tester.  Type a grammar in this activity's notation, test strings against it, and see the parse tree and leftmost derivation.  EBNF is off until you tick *Allow EBNF*, so you can practice pure BNF without slipping.
+- [BNF/EBNF Tester](https://www.billmongan.com/Ursinus-CS374/Tools/BNFTester): the course's own grammar tester.  Type a grammar in this activity's notation, test strings against it, and see the parse tree and leftmost derivation.  EBNF is off until you tick *Allow EBNF*, so you can practice pure BNF without slipping.
 
 ---
 

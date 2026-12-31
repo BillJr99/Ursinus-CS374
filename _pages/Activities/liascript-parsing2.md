@@ -15,7 +15,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # Parsing, Part 2: LR Tables, Conflicts, and Flex and Bison
 
-Recursive descent is top-down: it predicts what comes next.  The industrial alternative works **bottom-up**.  An **LR parser** shifts tokens onto a stack, and when a whole right-hand side sits on top it reduces them to one nonterminal, following a table.  You need this picture for the [Parser assignment](https://www.billmongan.com/Ursinus-CS374-Fall2026/Assignments/Parser), which asks you to build that table for a calculator and then get the same machine from Flex and Bison.
+Recursive descent is top-down: it predicts what comes next.  The industrial alternative works **bottom-up**.  An **LR parser** shifts tokens onto a stack, and when a whole right-hand side sits on top it reduces them to one nonterminal, following a table.  You need this picture for the [Parser assignment](https://www.billmongan.com/Ursinus-CS374/Assignments/Parser), which asks you to build that table for a calculator and then get the same machine from Flex and Bison.
 
 ## Learning Goals
 
@@ -103,7 +103,7 @@ Now read the table off the states: a dot before a terminal means *shift*; a comp
 | 8 | | s7 | r1 | r1 | | | |
 | 9 | | r3 | r3 | r3 | | | |
 
-Row 2 is where `*` binds tighter than `+`: on `*` it shifts, on `+` or `$` it reduces `E -> T`.  Nobody decided that at run time; it fell out of the item set.  In recursive descent the same fact lives in the shape of your function calls.  The [LR construction tutorial](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/LRConstruction) carries the same construction through every state on a smaller grammar.
+Row 2 is where `*` binds tighter than `+`: on `*` it shifts, on `+` or `$` it reduces `E -> T`.  Nobody decided that at run time; it fell out of the item set.  In recursive descent the same fact lives in the shape of your function calls.  The [LR construction tutorial](https://www.billmongan.com/Ursinus-CS374/Tutorials/LRConstruction) carries the same construction through every state on a smaller grammar.
 
 ## From FOLLOW to Lookaheads
 
@@ -329,7 +329,7 @@ reduce/reduce, after id on '$':
     [B -> id ., $]
 ```
 
-The first is an associativity choice; the second needs a grammar change.  The [LR tutorial](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/LRConstruction) runs both through Bison.
+The first is an associativity choice; the second needs a grammar change.  The [LR tutorial](https://www.billmongan.com/Ursinus-CS374/Tutorials/LRConstruction) runs both through Bison.
 
 
 ---
@@ -522,7 +522,7 @@ On `2*3+4` the stack holds `expr(2) * expr(3)` when `+` arrives, so the parser s
 >
 > **CTQ 5.6** Without `%left`, `2 + 3 * 4` still printed `14`.  Why did Bison's shift default work there but not for `2*3+4`?  What does that tell you about testing a grammar that has conflict warnings?
 
-The [Flex and Bison tutorial](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/FlexAndBison) walks the two-file version, and the Parser assignment has you write a layered grammar so you see both ways of getting precedence.
+The [Flex and Bison tutorial](https://www.billmongan.com/Ursinus-CS374/Tutorials/FlexAndBison) walks the two-file version, and the Parser assignment has you write a layered grammar so you see both ways of getting precedence.
 
 ---
 
@@ -839,8 +839,8 @@ In your notebook: the LR table is compiled knowledge, decisions made once ahead 
 
 - Douglas Thain.  *Introduction to Compilers and Language Design*, Chapters 4 and 5.
 - Aho, Lam, Sethi, Ullman.  *Compilers*, sections 4.5 through 4.7, for canonical LR(1) and LALR(1).
-- [Building an LR Parser from the Grammar Up](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/LRConstruction): closure, GOTO, the canonical collection, and SLR(1) tables built step by step with runnable code; the companion to the Parser assignment.
-- [Flex and Bison from Zero to a Working Language](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/FlexAndBison): a complete `.l`/`.y` walkthrough with variables, plus an appendix on how Yacc builds and resolves its tables.
+- [Building an LR Parser from the Grammar Up](https://www.billmongan.com/Ursinus-CS374/Tutorials/LRConstruction): closure, GOTO, the canonical collection, and SLR(1) tables built step by step with runnable code; the companion to the Parser assignment.
+- [Flex and Bison from Zero to a Working Language](https://www.billmongan.com/Ursinus-CS374/Tutorials/FlexAndBison): a complete `.l`/`.y` walkthrough with variables, plus an appendix on how Yacc builds and resolves its tables.
 
 ---
 

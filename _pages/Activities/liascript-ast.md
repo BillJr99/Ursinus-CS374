@@ -1050,8 +1050,8 @@ The AST is the third representation of the same program (characters -> tokens ->
 - **Python `ast` module**, `ast.dump(ast.parse("2+3*4"))`: meet a production AST
 - **Douglas Thain.  "Introduction to Compilers and Language Design"**, Chapter 5
 - **"Engineering a Compiler"**, Cooper & Torczon, Chapter 5: AST construction in a real compiler
-- [From AST to Code: Visitors and Transpilers](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/ASTToCode): expression-oriented design (conditionals as values, `let`-expressions, sequencing, short-circuit evaluation), the visitor pattern, and transpiling your AST to Python, JavaScript, and Haskell with source maps.  Transpilation is one of the Team Language Project's extension directions.
-- [Building a Bytecode VM for Mini](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/BytecodeVM): compiling your AST to instructions and running them on a virtual machine.
+- [From AST to Code: Visitors and Transpilers](https://www.billmongan.com/Ursinus-CS374/Tutorials/ASTToCode): expression-oriented design (conditionals as values, `let`-expressions, sequencing, short-circuit evaluation), the visitor pattern, and transpiling your AST to Python, JavaScript, and Haskell with source maps.  Transpilation is one of the Team Language Project's extension directions.
+- [Building a Bytecode VM for Mini](https://www.billmongan.com/Ursinus-CS374/Tutorials/BytecodeVM): compiling your AST to instructions and running them on a virtual machine.
 
 ---
 

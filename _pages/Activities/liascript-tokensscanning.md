@@ -235,7 +235,7 @@ Three rules explain that output:
 
 The `for tok in tokenize(code)` loop above calls `next` for you and stops quietly at `StopIteration`.  A parser does not want a `for` loop, though, since it has to look at one token before deciding what to do.  Model 3 calls `next` directly and keeps the token in a buffer, and that is why the lexer is a generator: it scans only as far as the parser has asked.
 
-[Generators and `yield`](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/PythonForLanguageWork#generators-and-yield) has more to try, with a small scanner you can change and run.
+[Generators and `yield`](https://www.billmongan.com/Ursinus-CS374/Tutorials/PythonForLanguageWork#generators-and-yield) has more to try, with a small scanner you can change and run.
 
 ### Try It Yourself
 

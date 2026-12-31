@@ -37,7 +37,7 @@ By the end of this activity, you will be able to:
 
 > **Before You Begin**
 >
-> This activity builds on the [Garbage Collection tutorial](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/GarbageCollection) (reference counting and mark-and-sweep) and on Part 2 of [Advanced C++](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/AdvancedCpp) (RAII and smart pointers).  You should be comfortable with:
+> This activity builds on the [Garbage Collection tutorial](https://www.billmongan.com/Ursinus-CS374/Tutorials/GarbageCollection) (reference counting and mark-and-sweep) and on Part 2 of [Advanced C++](https://www.billmongan.com/Ursinus-CS374/Tutorials/AdvancedCpp) (RAII and smart pointers).  You should be comfortable with:
 >
 > - The difference between the stack and the heap
 > - What a pointer and a reference are in C or C++
@@ -1163,4 +1163,4 @@ g++ -std=c++20 -g -fsanitize=address cpp/use_after_free.cpp -o uaf && ./uaf
 - The [Rust error index](https://doc.rust-lang.org/error_codes/error-index.html): the full explanations of E0382, E0502, and E0597.
 - cppreference: [`std::unique_ptr`](https://en.cppreference.com/w/cpp/memory/unique_ptr), [`std::shared_ptr`](https://en.cppreference.com/w/cpp/memory/shared_ptr), [`std::weak_ptr`](https://en.cppreference.com/w/cpp/memory/weak_ptr), and [`std::make_shared`](https://en.cppreference.com/w/cpp/memory/shared_ptr/make_shared).
 - [AddressSanitizer](https://clang.llvm.org/docs/AddressSanitizer.html), from the Clang documentation.
-- In this course: the [Garbage Collection tutorial](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/GarbageCollection) (reference counting, mark-and-sweep, and copying collectors for your interpreter) and [Advanced C++](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/AdvancedCpp) (move semantics and templates).
+- In this course: the [Garbage Collection tutorial](https://www.billmongan.com/Ursinus-CS374/Tutorials/GarbageCollection) (reference counting, mark-and-sweep, and copying collectors for your interpreter) and [Advanced C++](https://www.billmongan.com/Ursinus-CS374/Tutorials/AdvancedCpp) (move semantics and templates).

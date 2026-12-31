@@ -603,7 +603,7 @@ print x + y;
 
 39.  What happens if you `let z = 5;` inside the block and then `print z;` after it?  Which line of `Scope` reports the error?
 
-40.  The [Flex and Bison tutorial](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/FlexAndBison) builds this same list of symbol tables in C.  Where does its `push_scope` run, compared with `Scope(self.scope)` here?
+40.  The [Flex and Bison tutorial](https://www.billmongan.com/Ursinus-CS374/Tutorials/FlexAndBison) builds this same list of symbol tables in C.  Where does its `push_scope` run, compared with `Scope(self.scope)` here?
 
 ---
 
@@ -937,7 +937,7 @@ In the AST interpreter model (tutorial, Extension D), changing `base = fn.env` t
 - Robert Nystrom.  *Crafting Interpreters*, "Statements and State," "Functions," and "Closures" (online).
 - Abelson and Sussman.  *Structure and Interpretation of Computer Programs*, section 3.2, the environment model, beautifully drawn.
 - Steele and Sussman.  "The Art of the Interpreter" (1978): closures invented and explained.
-- [Flex and Bison tutorial](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/FlexAndBison): the same list of symbol tables, in C.
+- [Flex and Bison tutorial](https://www.billmongan.com/Ursinus-CS374/Tutorials/FlexAndBison): the same list of symbol tables, in C.
 
 ---
 
