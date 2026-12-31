@@ -414,6 +414,21 @@ The subset construction is the idea that connects NFAs to DFAs.  Each DFA state 
 
 We run it by hand first, on the NFA that Thompson's construction builds for `(a|b)*abb`, and then read the same steps as code.
 
+### Role Cards: Subset Construction
+
+Allow 20 minutes for two rounds of 10 minutes each. Rotate roles after the first round. Each card carries one observation and one individual check; do the check alone before the team compares.
+
+| Role | This round | Observation | Individual check |
+|---|---|---|---|
+| **Manager** | Keep the order: start set, move, close, name, repeat. | Every new set is named before it is expanded. | Write `A = ε-closure({0})` and say why it is closed. |
+| **Recorder** | Write each DFA state as a set of NFA states and each arrow with its symbol. | No set appears under two different names. | List the DFA states and mark the accepting ones. |
+| **Presenter** | Read the table aloud and state the language in one sentence. | The table and the NFA agree on `babb` and `abab`. | Trace `babb` through both machines. |
+| **Reflector** | Watch for the two classic misses: a forgotten ε-closure and a dropped dead state. | Which step took the longest, and why? | Name one mistake the team almost made. |
+
+**Round 1, guided:** rebuild the "ends in `ba`" DFA from its NFA table, using the move-then-close table as a model.
+
+**Round 2, independent:** rotate roles, put the worked tables away, and build the `(a|b)*abb` DFA from the NFA table alone. No steps are written out.
+
 ### NFA → DFA: Rationale, Algorithm, and Intuition
 
 **Rationale.**  An NFA may have several arrows for one symbol, so after reading some input it could be in *several* states at once.  A DFA is only allowed one current state.  We need a way to keep every possibility alive while still taking exactly one step per symbol.

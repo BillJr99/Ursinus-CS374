@@ -35,7 +35,7 @@ Alonzo Church invented this in the 1930s to answer one question: what does it me
 |---|---|
 | Warm-up | Predict, then run, a Python function that returns a function |
 | The language | Learn the three forms, the conventions and free versus bound, then parse four expressions on the board |
-| Beta reduction | Follow three worked examples, then reduce four expressions on your own |
+| Beta reduction | Follow three worked examples, then reduce four expressions with the rotating role cards |
 | Alpha renaming | Watch a substitution go wrong, then fix it |
 | Wrap-up | Run the step tracer and answer the exit question |
 
@@ -278,6 +278,21 @@ f (f x)            apply f again, to the result of the first
 We want to do something twice, so we need two inputs: the thing to do, f, and the thing to do it to, x. Applying the term to g gives back λx. g (g x), which is still waiting for its starting value. Remember this shape. Next time it turns out to be the number two.
 
 </details>
+
+## Role Cards: Beta Reduction
+
+Allow 20 minutes for two rounds of 10 minutes each. Rotate roles after the first round. Each card carries one observation and one individual check; do the check alone before the team compares.
+
+| Role | This round | Observation | Individual check |
+|---|---|---|---|
+| **Manager** | Keep one redex per arrow, with the substitution written beside it. | Every arrow names the redex and the substitution. | Reduce `(λx. x) z` and write `[x := z]`. |
+| **Recorder** | Write one step per line and mark the redex. | No line reduces more than one redex. | Reduce `(λx.λy.x) a b` in two arrows. |
+| **Presenter** | Read the reduction aloud and say which binder owns each variable. | The team agrees on the normal form before moving on. | State the normal form of `(λf. λx. f (f x)) g a`. |
+| **Reflector** | Watch for capture and for reducing the argument before the function. | Which step was hardest to agree on? | Name the capture that alpha renaming prevents in `(λx.λy.x) y`. |
+
+**Round 1, guided:** reduce the four expressions below with the worked examples as a model.
+
+**Round 2, independent:** rotate roles, put the worked examples away, and reduce `(λx.λy.x) y` and Omega, `(λx. x x) (λx. x x)`. Say which one has no normal form.
 
 ## Your Turn: Reduce by Hand
 

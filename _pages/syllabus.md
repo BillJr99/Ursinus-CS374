@@ -292,15 +292,16 @@ schedule:
     rlink: "Tutorials/Prolog"
 - week: "2"
   date: "0"
-  title: "Syntax and BNF/EBNF"
-  link: "Activities/liascript-syntaxbnf.md"
+  title: "Scheme Workshop: List Recursion"
+  link: "Activities/liascript-scheme.md"
   liapage: true
   readings:
-  - rtitle: "Allison, Ch. 6 §6.1: Context-Free Grammars and Derivations"
+  - rtitle: "Scheme Essentials"
+    rlink: "Tutorials/SchemeEssentials"
 - week: "2"
   date: "1"
-  title: "Grammars and the Chomsky Hierarchy (Day 1 of 2)"
-  link: "Activities/liascript-grammars.md"
+  title: "Scheme Workshop: Higher-Order Functions and Evaluation"
+  link: "Activities/liascript-functional.md"
   liapage: true
   deliverables:
   - dtitle: "Programming Assignment: Scheme 1: List Recursion Due"
@@ -312,16 +313,21 @@ schedule:
     points: "55"
     rubricpath: "_pages/Assignments/asmt-scheme-evaluator.md"
   readings:
-  - rtitle: "Allison, Ch. 9 §9.3: The Chomsky Hierarchy"
-  - rtitle: "Allison, Ch. 6 §6.1: Context-Free Grammars and Derivations"
+  - rtitle: "Try Scheme"
+    rlink: "https://try.scheme.org/"
 - week: "3"
   date: "0"
-  title: "Grammars, Day 2: Writing Context-Free Grammars"
-  link: "Activities/liascript-grammars-day2.md"
+  title: "Syntax and BNF/EBNF"
+  link: "Activities/liascript-syntaxbnf.md"
   liapage: true
+  readings:
+  - rtitle: "Allison, Ch. 9 §9.3: The Chomsky Hierarchy"
+  - rtitle: "Allison, Ch. 6 §6.1: Context-Free Grammars and Derivations"
+  - rtitle: "The Chomsky hierarchy"
+    rlink: "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-grammars.md"
 - week: "3"
   date: "1"
-  title: "Derivations, Parse Trees, Ambiguity, and Precedence"
+  title: "Grammars, Derivations, Parse Trees, Ambiguity, and Precedence"
   link: "Activities/liascript-derivationsambiguity.md"
   liapage: true
   deliverables:
@@ -335,6 +341,8 @@ schedule:
     rubricpath: "_pages/Assignments/lab-bnfworkshop.md"
   readings:
   - rtitle: "Allison, Ch. 6 §6.2: Derivation Trees and Ambiguous Grammars"
+  - rtitle: "Writing context-free grammars"
+    rlink: "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-grammars-day2.md"
 - week: "4"
   date: "0"
   title: "Regular Expressions"
