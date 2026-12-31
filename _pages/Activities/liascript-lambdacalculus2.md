@@ -256,7 +256,7 @@ NOT TRUE
 ->β (λy. FALSE) TRUE
 ->β FALSE  OK
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus2-11) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-lambdacalculus2-11) <!-- code-viz link -->
 
 **In Python:**
 
@@ -278,7 +278,7 @@ AND TRUE FALSE
 ->β (λy. FALSE) TRUE
 ->β FALSE  OK
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus2-12) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-lambdacalculus2-12) <!-- code-viz link -->
 
 **In Python:**
 
@@ -319,7 +319,7 @@ print("if TRUE  then 'yes' else 'no' =", TRUE("yes")("no"))
 print("if FALSE then 'yes' else 'no' =", FALSE("yes")("no"))
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus2-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-lambdacalculus2-2) <!-- code-viz link -->
 
 ---
 
@@ -507,7 +507,7 @@ SUCC TWO
 ->β λf.λx. f (f (f x))
 = THREE  OK
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus2-13) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-lambdacalculus2-13) <!-- code-viz link -->
 
 The same trace with substitutions labeled:
 
@@ -595,7 +595,7 @@ print("church_to_int(ONE)  =", church_to_int(ONE))
 print("church_to_int(TWO)  =", church_to_int(TWO))
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus2-4) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-lambdacalculus2-4) <!-- code-viz link -->
 
 The helper feeds the numeral Python's successor, seed 0.
 
@@ -652,7 +652,7 @@ for n, val in [(ZERO, "ZERO"), (ONE, "ONE"), (TWO, "TWO")]:
     print(f"ISZERO({val}) = {show_bool(ISZERO(n))}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus2-5) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-lambdacalculus2-5) <!-- code-viz link -->
 
 ## Model 3: Interrogate the Encodings
 
@@ -848,7 +848,7 @@ print("Z(sum_gen)([1, 2, 3, 4]) =", Z(sum_gen)([1, 2, 3, 4]))
 # Z(sum_gen)([1, 2, 3, 4]) = 10
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus2-7) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-lambdacalculus2-7) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -981,7 +981,7 @@ print("church_to_bool(TRUE)  =", church_to_bool(TRUE))
 print("church_to_bool(FALSE) =", church_to_bool(FALSE))
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus2-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-lambdacalculus2-1) <!-- code-viz link -->
 
 The helper hands a Church boolean Python's built-in `True` and `False` as its two arguments.  TRUE selects its first argument, so it returns `True`; FALSE returns `False`.  This is your window into the encoding.
 
@@ -1079,7 +1079,7 @@ for p in (FALSE, TRUE):
         print(show(p), show(q), "", show(EQ1(p)(q)), " ", show(EQ2(p)(q)))
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus2-3) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-lambdacalculus2-3) <!-- code-viz link -->
 
 **In Python:**
 
@@ -1935,7 +1935,7 @@ print("\n  to_int(POW(TWO)(THREE)) = " + str(to_int(POW(TWO)(THREE))) + "   (wan
 #         What does that tell you about what a numeral actually is?
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus2-6) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-lambdacalculus2-6) <!-- code-viz link -->
 
 Expected output: the first three lines are 3, 5 and 6.  Your three booleans all print `True` because the stubs return `p`, and `POW` reports 2 instead of 8.  Fix the stubs and the wanted values appear.
 
@@ -2150,7 +2150,7 @@ print(f"\n4 - 2 = {church_to_int(MINUS(FOUR)(TWO))}")   # 2
 print(f"3 - 4 = {church_to_int(MINUS(THREE)(FOUR))}")   # 0 (floored)
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus2-8) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-lambdacalculus2-8) <!-- code-viz link -->
 
 ### Critical Thinking Questions
 
@@ -2762,7 +2762,7 @@ sys.setrecursionlimit(1000)
 # Y: RecursionError before f ran even once
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus2-9) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-lambdacalculus2-9) <!-- code-viz link -->
 
 Here are the same three definitions in Scheme.  They sit closer to the lambda terms because Scheme's `lambda` is the calculus's abstraction:
 
@@ -2788,7 +2788,7 @@ Here are the same three definitions in Scheme.  They sit closer to the lambda te
 (factorial 5)                ; 120
 (factorial 0)                ; 1
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus2-10) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-lambdacalculus2-10) <!-- code-viz link -->
 
 **Step-by-step: (factorial 3)**
 

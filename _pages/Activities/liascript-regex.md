@@ -125,7 +125,7 @@ for pattern, tests in patterns:
         print(f"  {s!r:12} -> {'MATCH' if m else 'no match'}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-regex-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-regex-1) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -139,7 +139,7 @@ print("fullmatch:", re.fullmatch(r"[0-9]+\.[0-9]+", line))
 print("search:   ", re.search(r"[0-9]+\.[0-9]+", line).group())
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-regex-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-regex-2) <!-- code-viz link -->
 
 `fullmatch` asks whether the whole line is a float, and `search` asks whether a float appears somewhere inside it.
 
@@ -187,7 +187,7 @@ for pattern, desc, yes, no in tasks:
         print(f"    {s!r:8} should NOT match -> {'ok' if not ok else 'FAILED'}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-regex-3) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-regex-3) <!-- code-viz link -->
 
 Expected output once all three are written: every line reads `ok`.  The third task is the interesting one.  Think about what "a pair of characters" looks like as a single starred group.
 
@@ -222,7 +222,7 @@ for s in ["aba", "aabaa", "aaabaaa", "aabaaa", "abaa"]:
     print(f"  {s!r:10} {bool(re.fullmatch(back, s))}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-regex-4) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-regex-4) <!-- code-viz link -->
 
 ## Examples: Building an Identifier Pattern by Hand
 
@@ -296,7 +296,7 @@ print("the lines readable. On every input shown, the two patterns describe the")
 print("same language. Sugar adds readability, never power.")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-regex-5) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-regex-5) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -314,7 +314,7 @@ for s in ["42", "\u096a\u0968"]:          # the second string is Devanagari four
     print(repr(s), "\\d+:", bool(re.fullmatch(r"\d+", s)), " [0-9]+:", bool(re.fullmatch(r"[0-9]+", s)))
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-regex-6) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-regex-6) <!-- code-viz link -->
 
 ### Practical Examples: Is This URL Local?
 
@@ -394,7 +394,7 @@ for name, pattern in SPEC.items():
               f"{'ok' if not re.fullmatch(pattern, s) else 'FAILED'}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-regex-7) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-regex-7) <!-- code-viz link -->
 
 Expected output once all four are written: every line reads `ok`.  `INT` is the hard one, because "no leading zeros unless the number is 0" is an alternation, not a repetition.
 
@@ -408,7 +408,7 @@ for s in ["if", "iffy", "while", "x"]:
     print(f"  {s!r:8} ident={bool(re.fullmatch(ident, s))!s:5} keyword={bool(re.fullmatch(kw, s))}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-regex-8) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-regex-8) <!-- code-viz link -->
 
 `if` and `while` belong to both sets, and deciding which token they become is the question the *Tokens and Scanning* activity answers.
 
@@ -457,7 +457,7 @@ for line in ["x = 1", "# TODO: fix", "y = 2  # todo later"]:
     print(f"{line!r:22} {bool(re.fullmatch(r'(?!.*TODO).*', line))}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-regex-9) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-regex-9) <!-- code-viz link -->
 
 The class version rejects `/* a * b */` and `/* x / y */`, which are perfectly good comments, because each one contains a lone `*` or `/`.  The lookahead version accepts both.  Both reject `/* one */ two */`, because its body contains `*/`.  A `.` does not match a newline, so a comment that spans lines needs the `re.DOTALL` flag.
 
@@ -524,7 +524,7 @@ print("findall, 1 group: ", re.findall(r"R(\d)", line))
 print("findall, 2 groups:", re.findall(r"(R)(\d)", line))
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-regex-10) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-regex-10) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -553,7 +553,7 @@ for s in ["CS173-NAME", "CS-173-NAME", "MATH210-NAME", "CS374", "Intro", "", Non
     print(f"{s!r:16} {parse_course_level(s)}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-regex-11) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-regex-11) <!-- code-viz link -->
 
 - `^\s*` skips any leading whitespace.
 - `[A-Za-z]+` matches the department letters (`CS`, `MATH`), and `-?` allows an optional hyphen after them.
@@ -602,7 +602,7 @@ print("f.", re.sub(r"(\d{2}):(\d{2})", to_12h, "standup 09:45, lunch 12:30, demo
 print("  ", re.sub(r"\b(let|var)\s+(\w+)", lambda m: f"{m.group(1)} {m.group(2).upper()}", "let x = 1; var total = x"))
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-regex-12) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-regex-12) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -652,7 +652,7 @@ for desc, rule, given, want in TASKS:
     print(f"  want: {want!r}  -> {'ok' if got == want else 'FAILED'}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-regex-13) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-regex-13) <!-- code-viz link -->
 
 Expected output once all three are written: every line reads `ok`.  The card number is the instructive one, because only the last four digits need a group; the first twelve are matched and thrown away.
 
@@ -717,7 +717,7 @@ for m in TOKEN.finditer("total = x1 + 42"):
         print("f.", f"{m.lastgroup:3}", repr(m.group()))
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-regex-14) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-regex-14) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -766,7 +766,7 @@ for desc, pattern, given, want in TASKS:
     print(f"  want: {want}  -> {'ok' if got == want else 'FAILED'}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-regex-15) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-regex-15) <!-- code-viz link -->
 
 Expected output once all three are written: every line reads `ok`.  The version number needs an optional group, so `patch` must come back as `None` when it is absent.  The tag pair needs `(?P=tag)` in the closing tag.  A pattern that matches `<b>bold</i>` has not used it.
 

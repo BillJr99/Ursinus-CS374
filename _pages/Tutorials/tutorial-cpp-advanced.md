@@ -23,7 +23,7 @@ tags:
 
 ## Learning Goals
 
-[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain&tour=walkthrough#cs374-tutorial-cpp-advanced-1) <!-- code-viz walkthrough link -->
+[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain&tour=walkthrough#cs374-tutorial-cpp-advanced-1) <!-- code-viz walkthrough link -->
 
 By the end of this tutorial, you will have:
 
@@ -70,7 +70,7 @@ void stack_vs_heap() {
 
 int main() { stack_vs_heap(); }
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-cpp-advanced-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-cpp-advanced-1) <!-- code-viz link -->
 
 Stack frames are automatically popped when a function returns; no `delete` needed.  Heap allocations persist until you explicitly `delete` them.  Forgetting, double-deleting, or accessing freed memory are the three canonical bugs.
 
@@ -90,7 +90,7 @@ void double_free_demo() {
                  // or silently do nothing depending on platform
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-cpp-advanced-8) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-cpp-advanced-8) <!-- code-viz link -->
 
 **Typical AddressSanitizer output:**
 
@@ -134,7 +134,7 @@ void use_after_free_demo() {
     // Output might be 42, 0, garbage, or a crash.
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-cpp-advanced-12) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-cpp-advanced-12) <!-- code-viz link -->
 
 **Typical Valgrind output:**
 
@@ -173,7 +173,7 @@ void leak_demo() {
     // 1000 * sizeof(int) + sizeof(vector) bytes are now permanently leaked.
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-cpp-advanced-18) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-cpp-advanced-18) <!-- code-viz link -->
 
 **Valgrind memory leak summary:**
 
@@ -196,7 +196,7 @@ valgrind --leak-check=full --track-origins=yes ./demo
 # For AddressSanitizer (faster, catches more):
 g++ -g -fsanitize=address,undefined demo.cpp -o demo_asan && ./demo_asan
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-cpp-advanced-19) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-cpp-advanced-19) <!-- code-viz link -->
 
 ---
 
@@ -211,7 +211,7 @@ g++ -g -fsanitize=address,undefined demo.cpp -o demo_asan && ./demo_asan
    strcpy(buf, "hello");
    delete buf;   // note: not delete[]
    ```
-   [Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-cpp-advanced-20) <!-- code-viz link -->
+   [Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-cpp-advanced-20) <!-- code-viz link -->
 
    b.
    <!-- run: id=cs374-tutorial-cpp-advanced-21 viz=show -->
@@ -223,7 +223,7 @@ g++ -g -fsanitize=address,undefined demo.cpp -o demo_asan && ./demo_asan
    int* p = f();
    std::cout << *p;  // called after f() returned
    ```
-   [Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-cpp-advanced-21) <!-- code-viz link -->
+   [Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-cpp-advanced-21) <!-- code-viz link -->
 
    c.
    <!-- run: id=cs374-tutorial-cpp-advanced-22 viz=show -->
@@ -234,7 +234,7 @@ g++ -g -fsanitize=address,undefined demo.cpp -o demo_asan && ./demo_asan
    // ... later ...
    cache.get()->draw();
    ```
-   [Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-cpp-advanced-22) <!-- code-viz link -->
+   [Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-cpp-advanced-22) <!-- code-viz link -->
 
 2.  **Why does nulling a pointer after delete (`p = nullptr`) prevent a double-free bug but not a use-after-free via an alias?**  Sketch the memory diagram showing `p`, `alias`, and the heap block after `delete p; p = nullptr;`.
 
@@ -262,7 +262,7 @@ void write_log(const std::string& msg) {
 // Without RAII: if an exception fires between open() and close(),
 // the file handle leaks and the buffer may not flush.
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-cpp-advanced-23) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-cpp-advanced-23) <!-- code-viz link -->
 
 ---
 
@@ -310,7 +310,7 @@ void unique_ptr_demo() {
 
 int main() { unique_ptr_demo(); }
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-cpp-advanced-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-cpp-advanced-2) <!-- code-viz link -->
 
 Expected output:
 
@@ -360,7 +360,7 @@ void cycle_demo() {
     // use weak_ptr to break the cycle (see below)
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-cpp-advanced-24) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-cpp-advanced-24) <!-- code-viz link -->
 
 **Breaking cycles with `weak_ptr`:**
 
@@ -393,7 +393,7 @@ void weak_ptr_demo() {
     // root, left, right all cleanly destroyed - no leak
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-cpp-advanced-25) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-cpp-advanced-25) <!-- code-viz link -->
 
 ---
 
@@ -454,7 +454,7 @@ except Exception as e:
     print(f"[rc-demo] {e}")
     import traceback; traceback.print_exc()
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-cpp-advanced-3) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-cpp-advanced-3) <!-- code-viz link -->
 
 ---
 
@@ -474,7 +474,7 @@ except Exception as e:
    }
    auto p = wp.lock();
    ```
-   [Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-cpp-advanced-26) <!-- code-viz link -->
+   [Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-cpp-advanced-26) <!-- code-viz link -->
 
 4.  **RAII and exceptions.**  A function creates three resources: a `unique_ptr<A>`, a `unique_ptr<B>`, and a `unique_ptr<C>`.  If the constructor of `C` throws, will `A` and `B` be leaked?  Would the answer change if you used raw `new` instead?
 
@@ -506,7 +506,7 @@ clean:
 
 .PHONY: run clean
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-cpp-advanced-27) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-cpp-advanced-27) <!-- code-viz link -->
 
 Then, from the same directory:
 
@@ -516,7 +516,7 @@ make         # compiles smartptr.cpp into ./smartptr (the default target)
 make run     # compiles if needed, then runs ./smartptr
 make clean   # removes the built binary
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-cpp-advanced-28) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-cpp-advanced-28) <!-- code-viz link -->
 
 A `Makefile`'s recipe lines must be indented with a **real tab**, not spaces, a classic first-time error.  The `-fsanitize=address` flag links AddressSanitizer, which reports use-after-free, double-free, and leaks at runtime.  Run `make run` on a raw-pointer (`new`/`delete`) version and on the `unique_ptr` version and compare.  The sanitizer stays quiet only when ownership is correct, which is the whole case for smart pointers in one command.
 
@@ -552,7 +552,7 @@ void lvalue_rvalue_demo() {
     // s is now in a valid but unspecified state (typically empty)
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-cpp-advanced-29) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-cpp-advanced-29) <!-- code-viz link -->
 
 ---
 
@@ -626,7 +626,7 @@ int main() {
     Buffer d = make_buffer(8); // move (or NRVO elision)
 }
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-cpp-advanced-4) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-cpp-advanced-4) <!-- code-viz link -->
 
 **The Rule of Five:** if you define *any* of the destructor / copy constructor / copy assignment operator / move constructor / move assignment operator, you should define *all five*.  The compiler-generated defaults become incorrect once you manage a raw resource.
 
@@ -666,7 +666,7 @@ int main() {
     // That's why noexcept on move constructors matters for performance!
 }
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-cpp-advanced-5) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-cpp-advanced-5) <!-- code-viz link -->
 
 ---
 
@@ -721,7 +721,7 @@ int main() {
     std::cout << "evens: " << evens << "\n";  // 3
 }
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-cpp-advanced-6) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-cpp-advanced-6) <!-- code-viz link -->
 
 ---
 
@@ -762,7 +762,7 @@ int main() {
     std::cout << ss.top() << "\n";  // world
 }
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-cpp-advanced-7) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-cpp-advanced-7) <!-- code-viz link -->
 
 ---
 
@@ -801,7 +801,7 @@ public:
     }
 };
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-cpp-advanced-30) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-cpp-advanced-30) <!-- code-viz link -->
 
 **C++20 Concepts:** express requirements on template arguments directly, giving better error messages and enabling overload selection.
 
@@ -855,7 +855,7 @@ template<typename T,
          typename = void>  // extra parameter to avoid redefinition
 T square(T x) { return x * x; }  // works for types with operator*
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-cpp-advanced-31) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-cpp-advanced-31) <!-- code-viz link -->
 
 ---
 
@@ -904,7 +904,7 @@ void sequence_containers() {
     lst.splice(lst.end(), lst, lst.begin()); // move node without allocation
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-cpp-advanced-32) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-cpp-advanced-32) <!-- code-viz link -->
 
 **Container complexity comparison:**
 
@@ -958,7 +958,7 @@ void associative_containers() {
     std::cout << "\n";
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-cpp-advanced-33) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-cpp-advanced-33) <!-- code-viz link -->
 
 ---
 
@@ -1013,7 +1013,7 @@ void stl_algorithms() {
     std::cout << "running sum = " << running_sum << "\n";
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-cpp-advanced-34) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-cpp-advanced-34) <!-- code-viz link -->
 
 **Iterator categories** (each is a strict superset of the one above it):
 
@@ -1129,7 +1129,7 @@ void rtti_demo(Shape* s) {
     std::cout << "typeid: " << typeid(*s).name() << "\n";
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-cpp-advanced-35) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-cpp-advanced-35) <!-- code-viz link -->
 
 ---
 
@@ -1206,7 +1206,7 @@ void variant_demo() {
     }, v);
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-cpp-advanced-36) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-cpp-advanced-36) <!-- code-viz link -->
 
 ---
 
@@ -1270,7 +1270,7 @@ except Exception as e:
     print(f"[type-erasure] {e}")
     import traceback; traceback.print_exc()
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-cpp-advanced-9) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-cpp-advanced-9) <!-- code-viz link -->
 
 ---
 
@@ -1344,7 +1344,7 @@ void optional_demo() {
 }
 {% endraw %}
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-cpp-advanced-37) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-cpp-advanced-37) <!-- code-viz link -->
 
 ---
 
@@ -1406,7 +1406,7 @@ void compile_time_demo() {
     static_assert(factorial(5) == 120, "compile-time check");
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-cpp-advanced-38) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-cpp-advanced-38) <!-- code-viz link -->
 
 ---
 
@@ -1471,7 +1471,7 @@ void fold_demo() {
     std::cout << any_of_equal(5, 1, 2, 5, 8) << "\n";  // 1 (true)
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-cpp-advanced-39) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-cpp-advanced-39) <!-- code-viz link -->
 
 ---
 
@@ -1513,7 +1513,7 @@ Coroutines are functions that can be suspended and resumed.  C++20 provides the 
 // lazy infinite sequences, async I/O, and cooperative multitasking
 // without explicit state machines.
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-cpp-advanced-40) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-cpp-advanced-40) <!-- code-viz link -->
 
 ---
 
@@ -1541,7 +1541,7 @@ Coroutines are functions that can be suspended and resumed.  C++20 provides the 
        return "compile-time string literal";
    }
    ```
-   [Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-cpp-advanced-41) <!-- code-viz link -->
+   [Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-cpp-advanced-41) <!-- code-viz link -->
 
 3.  **Ranges vs `<algorithm>`.**  The pre-C++20 way to filter-then-transform is:
    <!-- run: id=cs374-tutorial-cpp-advanced-42 viz=show -->
@@ -1551,7 +1551,7 @@ Coroutines are functions that can be suspended and resumed.  C++20 provides the 
    std::vector<int> squares;
    std::transform(evens.begin(), evens.end(), std::back_inserter(squares), square);
    ```
-   [Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-cpp-advanced-42) <!-- code-viz link -->
+   [Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-cpp-advanced-42) <!-- code-viz link -->
 
    The ranges way is lazy: `v | filter(is_even) | transform(square)`.  Explain what "lazy" means here in terms of memory allocation and when each element is processed.  Under what conditions is the ranges version both faster and more memory-efficient?
 
@@ -1704,7 +1704,7 @@ for name, ctype, example in type_map:
     print(f"  ctypes.{name:<12} value={obj.value!r:<15} "
           f"sizeof={ctypes.sizeof(ctype)} bytes")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-cpp-advanced-10) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-cpp-advanced-10) <!-- code-viz link -->
 
 `ctypes` marshals Python values into C-compatible binary representations automatically for simple types.  For complex types (structs, arrays, function pointers), you must describe the layout explicitly.
 
@@ -1789,7 +1789,7 @@ arr = IntArray5(10, 20, 30, 40, 50)
 print(f"  C array of 5 ints: {list(arr)}")
 print(f"  sizeof = {ctypes.sizeof(arr)} bytes ({ctypes.sizeof(ctypes.c_int)} × 5)")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-cpp-advanced-11) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-cpp-advanced-11) <!-- code-viz link -->
 
 > **Critical Thinking Questions 4-6**
 
@@ -1969,7 +1969,7 @@ for cls, fn, params in examples:
     mangled = mangle_simple(cls, fn, params)
     print(f"    {cls}::{fn}({', '.join(params)}) -> {mangled}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-cpp-advanced-13) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-cpp-advanced-13) <!-- code-viz link -->
 
 > **Critical Thinking Questions 10-12**
 
@@ -2120,7 +2120,7 @@ print("  ffi load 'libc.so.6' as libc;")
 print("  let n = ffi call libc.strlen(str: 'hello');")
 print("  print n;   # 5")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-cpp-advanced-14) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-cpp-advanced-14) <!-- code-viz link -->
 
 > **Critical Thinking Questions 13-15**
 
@@ -2230,7 +2230,7 @@ else:
     sorted_words = [words[c_indices[i]] for i in range(len(c_indices))]
     print(f"Sorted by length: {sorted_words}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-cpp-advanced-15) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-cpp-advanced-15) <!-- code-viz link -->
 
 **Exercise 2.**  Extend the `FFIRegistry` from Model 5 to support type coercion and better error messages.  Add a `validate_and_coerce` method that checks types and converts Python values:
 
@@ -2305,7 +2305,7 @@ for fn, types, args in bad_calls:
     except (TypeError, ValueError) as e:
         print(f"  python.{fn}({args}) -> {type(e).__name__}: {e}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-cpp-advanced-16) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-cpp-advanced-16) <!-- code-viz link -->
 
 **Exercise 3.**  Implement a minimal "safe FFI" for your mini language that allows calling Python's `math` module functions.  Add lexer/parser support for the syntax `ffi("math", "sqrt", 9.0)`:
 
@@ -2365,7 +2365,7 @@ try:
 except ImportError as e:
     print(f"\n  Security block: {e}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-cpp-advanced-17) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-cpp-advanced-17) <!-- code-viz link -->
 
 ---
 

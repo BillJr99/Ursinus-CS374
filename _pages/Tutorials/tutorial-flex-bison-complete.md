@@ -24,7 +24,7 @@ tags:
 
 ## Learning Goals
 
-[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain&tour=walkthrough#cs374-tutorial-flex-bison-complete-5) <!-- code-viz walkthrough link -->
+[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain&tour=walkthrough#cs374-tutorial-flex-bison-complete-5) <!-- code-viz walkthrough link -->
 
 By the end of this tutorial, you will have:
 
@@ -55,9 +55,9 @@ flex --version    # should show 2.6.x or later
 bison --version   # should show 3.x or later
 gcc --version     # any recent version
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-flex-bison-complete-1) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-flex-bison-complete-1) <!-- code-viz link -->
 
-[Simulate this session](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=simulate#cs374-tut-flex-bison-hello-calc) <!-- code-viz simulate link -->
+[Simulate this session](https://billjr99.github.io/Ursinus-CS374/viz/?mode=simulate#cs374-tut-flex-bison-hello-calc) <!-- code-viz simulate link -->
 
 
 
@@ -107,7 +107,7 @@ Create `hello.l`:
 %%
 int main() { return yylex(); }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-flex-bison-complete-2) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-flex-bison-complete-2) <!-- code-viz link -->
 
 A flex file has three sections separated by `%%`:
 1.  **Definitions**: `%option` directives, named patterns, C headers
@@ -122,7 +122,7 @@ flex -o hello.c hello.l
 gcc -o hello hello.c -lfl
 echo "hello 42 world 99" | ./hello
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-flex-bison-complete-3) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-flex-bison-complete-3) <!-- code-viz link -->
 
 Expected output:
 
@@ -185,7 +185,7 @@ NUMBER: 99
 
 %%
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-flex-bison-complete-4) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-flex-bison-complete-4) <!-- code-viz link -->
 
 **Important pattern rules:**
 - Patterns are tried in order; the *longest match* wins (if ties, first rule wins)
@@ -330,7 +330,7 @@ lex.yy.c: calc.l calc.tab.h
 clean:
 	rm -f calc calc.tab.c calc.tab.h lex.yy.c
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-flex-bison-complete-7) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-flex-bison-complete-7) <!-- code-viz link -->
 
 Build:
 
@@ -626,7 +626,7 @@ void ast_free(Ast *node);
 
 #endif
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-flex-bison-complete-8) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-flex-bison-complete-8) <!-- code-viz link -->
 
 <!-- run: id=cs374-tutorial-flex-bison-complete-9 viz=show -->
 ```c
@@ -666,7 +666,7 @@ void ast_print(Ast *node, int indent) {
     }
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-flex-bison-complete-9) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-flex-bison-complete-9) <!-- code-viz link -->
 
 ## 4.3 Grammar Rules That Build Trees
 
@@ -689,7 +689,7 @@ expr:
   | '(' expr ')'        { $$ = $2; }
   ;
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-flex-bison-complete-10) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-flex-bison-complete-10) <!-- code-viz link -->
 
 ## 4.4 A Complete Calculator: Build a Tree, Print It, Evaluate It
 
@@ -719,7 +719,7 @@ void print_tree(Node *node, int depth);
 
 #endif
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-flex-bison-complete-11) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-flex-bison-complete-11) <!-- code-viz link -->
 
 Creating, evaluating, and printing nodes, in `calc.c`.  `eval` and `print_tree` are both recursive walks of the tree:
 
@@ -763,7 +763,7 @@ void print_tree(Node *node, int depth) {
     print_tree(node->right, depth + 1);
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-flex-bison-complete-12) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-flex-bison-complete-12) <!-- code-viz link -->
 
 The lexer, `calc.l`.  With a `%union`, the lexer stores into the union member that the token declares, `yylval.number`, and not into `yylval` itself:
 
@@ -790,7 +790,7 @@ The lexer, `calc.l`.  With a `%union`, the lexer stores into the union member th
 .                  { fprintf(stderr, "Unexpected character: %s\n", yytext); exit(1); }
 %%
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-flex-bison-complete-13) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-flex-bison-complete-13) <!-- code-viz link -->
 
 The grammar, `calc.y`.  Each action builds one node from the nodes of its children, and the `line` rule is what uses the finished tree:
 
@@ -858,7 +858,7 @@ flex calc.l
 gcc calc.tab.c lex.yy.c calc.c -o calc
 echo '3 + 5 * (2 - 8)' | ./calc
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-flex-bison-complete-14) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-flex-bison-complete-14) <!-- code-viz link -->
 
 > **You should see.**
 >
@@ -909,7 +909,7 @@ In `calc.y`, add `char *name;` to the `%union`, then:
 /* a new alternative of factor */
     | T_ID                      { $$ = create_var($1); }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-flex-bison-complete-15) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-flex-bison-complete-15) <!-- code-viz link -->
 
 In `calc.h`, add `NODE_VAR` to the enum and `char *name;` to `Node`, and declare the three new functions.  In `calc.c`, include `<string.h>`, add `case NODE_VAR: return get_var(node->name);` to `eval`, add a matching `case` to `print_tree`, and add the symbol table.  C has no dictionary, so a short linked list of name and value pairs stands in for one:
 
@@ -945,7 +945,7 @@ double get_var(char *name) {
     exit(1);
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-flex-bison-complete-16) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-flex-bison-complete-16) <!-- code-viz link -->
 
 ```bash
 printf 'x = 3\nx = x + 4\nx * 2\n' | ./calc
@@ -1033,7 +1033,7 @@ double get_var(char *name) {
     exit(1);
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-flex-bison-complete-17) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-flex-bison-complete-17) <!-- code-viz link -->
 
 In `calc.l`, above the `T_ID` rule, because `let` must win the tie against `T_ID`:
 
@@ -1043,7 +1043,7 @@ In `calc.l`, above the `T_ID` rule, because `let` must win the tie against `T_ID
 "{"                { return LBRACE; }
 "}"                { return RBRACE; }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-flex-bison-complete-18) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-flex-bison-complete-18) <!-- code-viz link -->
 
 In `calc.y`, declare the tokens with `%token T_ASSIGN T_LET LBRACE RBRACE`, and make these the alternatives of `line`.  `push_scope()` is an action in the middle of a rule, so it runs as soon as the parser reads `{`.  This calculator runs each line as soon as it reduces, so the scope is correct when the block's lines run:
 
@@ -1053,7 +1053,7 @@ In `calc.y`, declare the tokens with `%token T_ASSIGN T_LET LBRACE RBRACE`, and 
     | T_ID T_ASSIGN expression '\n'        { set_var($1, eval($3)); }
     | LBRACE { push_scope(); } program RBRACE '\n'  { pop_scope(); }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-flex-bison-complete-19) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-flex-bison-complete-19) <!-- code-viz link -->
 
 Save this as `scope.txt`:
 
@@ -1100,7 +1100,7 @@ stmt:
     }
   ;
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-flex-bison-complete-20) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-flex-bison-complete-20) <!-- code-viz link -->
 
 With this rule, a syntax error on one line does not abort the entire session; the parser recovers and tries the next line.
 
@@ -1124,7 +1124,7 @@ With this rule, a syntax error on one line does not abort the entire session; th
 | expr EQ   expr  { $$ = ($1 == $3) ? 1.0 : 0.0; }
 | expr NEQ  expr  { $$ = ($1 != $3) ? 1.0 : 0.0; }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-flex-bison-complete-21) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-flex-bison-complete-21) <!-- code-viz link -->
 
 ## 6.2 If-Then-Else
 
@@ -1135,7 +1135,7 @@ With this rule, a syntax error on one line does not abort the entire session; th
 /* Add to grammar: */
 | IF expr THEN expr ELSE expr  { $$ = ($2 != 0.0) ? $4 : $6; }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-flex-bison-complete-22) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-flex-bison-complete-22) <!-- code-viz link -->
 
 ## 6.3 While Loops (with AST approach)
 
@@ -1149,7 +1149,7 @@ typedef struct { Ast *cond; Ast *body; } WhileNode;
     $$ = ast_while($2, $4);
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-flex-bison-complete-23) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-flex-bison-complete-23) <!-- code-viz link -->
 
 ---
 
@@ -1221,7 +1221,7 @@ lex.yy.c: lexer.l parser.tab.h
 clean:
 	rm -f $(TARGET) parser.tab.c parser.tab.h lex.yy.c
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-flex-bison-complete-24) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-flex-bison-complete-24) <!-- code-viz link -->
 
 ---
 
@@ -1355,7 +1355,7 @@ scheme: scheme.y scheme.l
 clean:
 	rm -f parser.tab.c parser.tab.h lex.yy.c scheme
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-flex-bison-complete-25) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-flex-bison-complete-25) <!-- code-viz link -->
 
 Save this as `tests.scm`:
 
@@ -1527,7 +1527,7 @@ print()
 print("=== n * n + n (left operand tighter) ===")
 lr_parse(["n", "*", "n", "+", "n"])
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-flex-bison-complete-5) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-flex-bison-complete-5) <!-- code-viz link -->
 
 ### Questions to Consider
 
@@ -1636,6 +1636,6 @@ for sid, items in enumerate(states):
         after  = " ".join(prod[dot:])
         print(f"  {nt} -> {before} . {after}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-flex-bison-complete-6) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-flex-bison-complete-6) <!-- code-viz link -->
 
 The ACTION and GOTO tables Bison emits are read straight off this automaton: transitions on terminals become shift entries, transitions on nonterminals become goto entries, and any state containing a dot-at-the-end item becomes a reduce, with the LALR(1) lookahead sets deciding *which* lookahead tokens trigger each reduction.  When two of those rules claim the same table cell, you get exactly the shift/reduce and reduce/reduce conflicts described in Part 7.1 and manufactured in the experiment above.

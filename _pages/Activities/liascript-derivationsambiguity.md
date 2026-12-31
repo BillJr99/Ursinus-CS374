@@ -231,7 +231,7 @@ for label, t in [("2 ^ 3 ^ 2 grouped right", ("^", 2, ("^", 3, 2))),
 print("  Exponentiation conventionally associates RIGHT, so 512 is correct.")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-derivationsambiguity-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-derivationsambiguity-1) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -281,7 +281,7 @@ if not trees_for_2_3_2:
     print("  (nothing built yet: uncomment the trees above and add your own)")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-derivationsambiguity-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-derivationsambiguity-2) <!-- code-viz link -->
 
 Expected output for TODO 1: `18` and `36`.  Your grammar should force `18`.  Bring TODO 3 to the discussion.  It is the case where precedence has nothing to say and only associativity decides.
 
@@ -352,7 +352,7 @@ for label in ("Leftmost", "Rightmost"):
     print(f"  {len(steps) - 1} steps, final string: {' '.join(steps[-1])}\n")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-derivationsambiguity-3) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-derivationsambiguity-3) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -435,7 +435,7 @@ print("  Swap in '-': (8 - 4) - 2 = 2, but 8 - (4 - 2) = 6.")
 print("  An ambiguous grammar means your parser picks one silently.")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-derivationsambiguity-4) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-derivationsambiguity-4) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -499,7 +499,7 @@ print("nonterminal per precedence level and recurse on the correct side.")
 print("Then rerun and watch the count drop to 1.")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-derivationsambiguity-5) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-derivationsambiguity-5) <!-- code-viz link -->
 
 Expected output with the grammar as given: several trees for both targets, because the grammar is ambiguous on purpose.  With a properly layered replacement, both lines read `1`.
 

@@ -37,7 +37,7 @@ This is the core companion for the **Type Systems** unit.  It pins down two axes
 
 ## Section 1: Two independent axes
 
-[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain&tour=walkthrough#cs374-tutorial-typing-disciplines-2) <!-- code-viz walkthrough link -->
+[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain&tour=walkthrough#cs374-tutorial-typing-disciplines-2) <!-- code-viz walkthrough link -->
 
 People say "strongly typed" to mean many things.  Untangle it into two *independent* questions:
 
@@ -104,7 +104,7 @@ add("a", 3)          # mypy: error: Argument 1 to "add" has incompatible type "s
 untyped: Any = []    # 'Any' opts out
 untyped.foo()        # mypy: no error - Any silences the check
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-typing-disciplines-1) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-typing-disciplines-1) <!-- code-viz link -->
 
 The `Any` must be written out.  A bare `untyped = []` gets no free pass: mypy (default and `--strict` alike) cannot infer the element type of an empty list, so it reports `Need type annotation for "untyped"` and then `"list[Any]" has no attribute "foo"`.
 
@@ -116,7 +116,7 @@ add("a", 3);              // tsc: error, string not assignable to number
 const x: any = [];        // 'any' opts out
 x.foo();                  // tsc: no error - 'any' silences the check
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-typing-disciplines-9) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-typing-disciplines-9) <!-- code-viz link -->
 
 **mypy and TypeScript are *unsound* by design.** `Any` (mypy) and `any` (TypeScript) are escape hatches that turn checking *off*, so a type-checked program can still fail at runtime.  That is a deliberate trade: these systems give up the airtight guarantee a fully static language like Haskell gives you in exchange for adoptability and flexibility.  Contrast this with your Hindley-Milner (HM) checker, which has no `Any` escape hatch and so is sound for the fragment it covers.
 
@@ -147,7 +147,7 @@ class Circle implements Drawable { public void draw() { ... } }
 class Square { public void draw() { ... } }  // does NOT implement Drawable
 // Square cannot be used where Drawable is expected, even though it has draw()
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-typing-disciplines-10) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-typing-disciplines-10) <!-- code-viz link -->
 
 **Structural typing**: compatibility is determined by *shape* (do you have the right methods/fields?).
 
@@ -159,7 +159,7 @@ class Circle { draw() { console.log("circle"); } }
 class Square { draw() { console.log("square"); } }
 // Both Circle and Square satisfy Drawable - no explicit declaration needed
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-typing-disciplines-11) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-typing-disciplines-11) <!-- code-viz link -->
 
 **Python's duck typing** is informal structural typing: "if it walks like a duck and quacks like a duck, it's a duck."
 
@@ -255,7 +255,7 @@ print("\n=== MRO: no Drawable in the chain ===")
 print(f"Circle MRO: {[c.__name__ for c in Circle.__mro__]}")
 print(f"Square MRO: {[c.__name__ for c in Square.__mro__]}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-typing-disciplines-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-typing-disciplines-2) <!-- code-viz link -->
 
 > **Watch out!**  Python's `Protocol` and duck typing look similar but operate at different times.  Duck typing is a *runtime* check: Python tries to call the method and raises `AttributeError` if it's missing.  A `Protocol` with `@runtime_checkable` allows `isinstance` checks at runtime, but its main purpose is to let *static* tools like `mypy` verify structural compatibility before you run the program at all.
 
@@ -291,7 +291,7 @@ List names = new ArrayList();
 names.add("Alice");
 String s = (String) names.get(0);   // explicit cast inserted by compiler
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-typing-disciplines-12) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-typing-disciplines-12) <!-- code-viz link -->
 
 At runtime, `List<String>` and `List<Integer>` are the **same** class.  You cannot write `names instanceof List<String>`.
 
@@ -306,7 +306,7 @@ T max_val(T a, T b) { return a > b ? a : b; }
 int    max_val(int a,    int b);     // for int
 double max_val(double a, double b);  // for double
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-typing-disciplines-13) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-typing-disciplines-13) <!-- code-viz link -->
 
 Nothing is erased here: the generic template itself does not appear in the compiled program, but each instantiation becomes a fully typed, specialized function that keeps its concrete types.
 
@@ -328,7 +328,7 @@ xs: List[int] = [1, 2, 3]
 xs.append("oops")   # no runtime error - list doesn't check element types
 print(xs)
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-typing-disciplines-3) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-typing-disciplines-3) <!-- code-viz link -->
 
 ### C++ `std::function` as type erasure
 
@@ -357,7 +357,7 @@ result = multiply("ha", 3)
 print(result)
 print(type(result))
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-typing-disciplines-4) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-typing-disciplines-4) <!-- code-viz link -->
 
 **Exercise 2.**  Demonstrate Python's strong typing by showing three operations that *do* raise `TypeError`, and three that succeed after explicit conversion:
 
@@ -390,7 +390,7 @@ items: List[str] = ["a", "b"]
 items.append(99)   # wrong type - does Python complain?
 print(items)
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-typing-disciplines-5) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-typing-disciplines-5) <!-- code-viz link -->
 
 **Exercise 5.**  Write a `TypedStack` class that enforces element type at runtime (unlike Python's built-in `list`).  Use `__init__(self, element_type)` and raise `TypeError` on a bad `push`:
 
@@ -475,7 +475,7 @@ for s in shapes:
     name = type(s).__name__
     print(f"{name:<25} {area(s):>10.4f} {perimeter(s):>12.4f}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-typing-disciplines-6) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-typing-disciplines-6) <!-- code-viz link -->
 
 Questions to consider:
 
@@ -588,7 +588,7 @@ try:
 except TypeError as e:
     print(f"Type error: {e}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-typing-disciplines-7) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-typing-disciplines-7) <!-- code-viz link -->
 
 > **Watch out!**  Consistency is **not** the same as subtyping. `Any` is consistent with `Int`, but `Any` is not a subtype of `Int`.  Subtyping is a containment relationship; consistency is a compatibility relationship.  Conflating them leads to incorrect reasoning about what the type checker actually accepts.
 
@@ -658,7 +658,7 @@ try:
 except RuntimeError as e:
     print(e)
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-typing-disciplines-8) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-typing-disciplines-8) <!-- code-viz link -->
 
 Questions to consider:
 

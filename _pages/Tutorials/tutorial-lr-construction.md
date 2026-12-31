@@ -57,7 +57,7 @@ Four productions, one left-recursive rule, no precedence.  It is the smallest gr
 
 ## Section 1: Why a table at all
 
-[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain&tour=walkthrough#cs374-tutorial-lr-construction-1) <!-- code-viz walkthrough link -->
+[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain&tour=walkthrough#cs374-tutorial-lr-construction-1) <!-- code-viz walkthrough link -->
 
 A recursive descent parser keeps its state in the Python call stack.  When `parse_expr` calls `parse_term`, the fact that "we are partway through an expression and expecting a term" lives in a stack frame you never look at directly.  That works, and Part 2 proves it works, but it has two costs.  Left recursion loops forever, so you rewrote the grammar to suit the parser.  And the parser's knowledge is implicit, so there is nothing to inspect when it goes wrong.
 
@@ -89,7 +89,7 @@ def show_item(item):
     body = rhs[:item[1]] + ["."] + rhs[item[1]:]
     return "%s -> %s" % (lhs, " ".join(body))
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-lr-construction-3) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-lr-construction-3) <!-- code-viz link -->
 
 Write this helper first.  Every checkpoint below is something you read, and an item printed as a tuple is unreadable.
 
@@ -120,7 +120,7 @@ def closure(items):
                     changed = True              # only when the set actually grew
     return frozenset(result)
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-lr-construction-4) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-lr-construction-4) <!-- code-viz link -->
 
 Line 13, `changed = True` under the `not in result` test on line 11, is the fixed-point guard.  Setting `changed = True` unconditionally gives you an infinite loop; setting it only when `add` was new gives you termination.
 
@@ -151,7 +151,7 @@ def goto(state, symbol):
              if dot < len(PRODUCTIONS[p][1]) and PRODUCTIONS[p][1][dot] == symbol}
     return closure(moved) if moved else frozenset()
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-lr-construction-5) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-lr-construction-5) <!-- code-viz link -->
 
 The closure on the last line is not decoration.  After advancing past `+` in `E -> E . + T` you hold `E -> E + . T`, whose dot now sits before a non-terminal, so the `T` productions must come in.  Skip that closure and you get states that look almost right and a table that is quietly broken.
 
@@ -184,7 +184,7 @@ def build_states():
             transitions[(i, sym)] = index[t]
     return states, transitions
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-lr-construction-6) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-lr-construction-6) <!-- code-viz link -->
 
 > **You should see.** Six states.
 >
@@ -600,7 +600,7 @@ print("\nDFA arrows:")
 for (src, sym), dst in sorted(dfa.items()):
     print("  state %d on %s -> state %d" % (src, sym, dst))
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-lr-construction-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-lr-construction-1) <!-- code-viz link -->
 
 It prints:
 
@@ -852,7 +852,7 @@ def parse(text):
 
 print(parse("xxyyx"))
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-lr-construction-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-lr-construction-2) <!-- code-viz link -->
 
 It prints:
 
@@ -1021,9 +1021,9 @@ A conflict is a table cell with two entries. It is not a crash. It means the gra
 e: e '+' e | e '*' e | ID ;
 %%
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-lr-construction-7) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-lr-construction-7) <!-- code-viz link -->
 
-[Simulate this session](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=simulate#cs374-tut-lr-construction-conflicts) <!-- code-viz simulate link -->
+[Simulate this session](https://billjr99.github.io/Ursinus-CS374/viz/?mode=simulate#cs374-tut-lr-construction-conflicts) <!-- code-viz simulate link -->
 
 
 Bison numbers the productions from 1: rule 1 is `e: e '+' e`, rule 2 is `e: e '*' e`, and rule 3 is `e: ID`. Run `bison -v -b sr sr.y`, and it prints:
@@ -1077,7 +1077,7 @@ s: a b | c d ;
 a: ID ; b: ID ; c: ID ; d: ID ;
 %%
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-lr-construction-8) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-lr-construction-8) <!-- code-viz link -->
 
 The rules are numbered 1 `s: a b`, 2 `s: c d`, 3 `a: ID`, 4 `b: ID`, 5 `c: ID`, 6 `d: ID`. Bison prints:
 
@@ -1117,7 +1117,7 @@ s: IF COND THEN s
  ;
 %%
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-lr-construction-9) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-lr-construction-9) <!-- code-viz link -->
 
 Bison prints `de.y: warning: 1 shift/reduce conflict [-Wconflicts-sr]`, and the state reads:
 
@@ -1188,7 +1188,7 @@ bison -d -v tiny.y
 gcc tiny.tab.c -o tiny
 printf '2 + 3 * 4\n2*3+4\n' | ./tiny
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-lr-construction-10) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-lr-construction-10) <!-- code-viz link -->
 
 ```text
 14

@@ -92,7 +92,7 @@ exprs = st.recursive(
     max_leaves=25,     # cap tree size so tests stay fast
 )
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-property-based-testing-1) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-property-based-testing-1) <!-- code-viz link -->
 
 `max_leaves` bounds how big trees get.  Start small (10-25) while developing; raise it once your code passes.
 
@@ -113,7 +113,7 @@ from ast_nodes import unparse
 def test_round_trip(tree):
     assert parse(unparse(tree)) == tree
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-property-based-testing-2) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-property-based-testing-2) <!-- code-viz link -->
 
 Run it with `pytest`: Hypothesis discovers `@given` tests automatically.  On a first parser this usually fails, and Hypothesis prints something like:
 
@@ -143,7 +143,7 @@ from interpreter import eval_program, fresh_env
 def test_deterministic(tree):
     assert eval_program(tree, fresh_env()) == eval_program(tree, fresh_env())
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-property-based-testing-3) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-property-based-testing-3) <!-- code-viz link -->
 
 **Scope restoration**: an inner `let` does not leak to the outer environment:
 
@@ -156,7 +156,7 @@ def test_scope_restoration(expr, name):
     run_block(env, binds={name: expr})
     assert name not in env.names()
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-property-based-testing-4) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-property-based-testing-4) <!-- code-viz link -->
 
 **Short-circuit non-evaluation**: the right operand of `false and X` never runs.  Give the right side an observable effect (dividing by zero is a convenient one; it raises if evaluated):
 
@@ -168,7 +168,7 @@ def test_short_circuit(rhs):
     tree = LogicOp("and", Bool(False), div_by_zero_wrapping(rhs))
     assert eval_program(tree, fresh_env()) is False   # no exception
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-property-based-testing-5) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-property-based-testing-5) <!-- code-viz link -->
 
 Hypothesis will search for the operand shape that sneaks past a buggy short-circuit implementation.
 

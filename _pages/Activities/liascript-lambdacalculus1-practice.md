@@ -149,7 +149,7 @@ print("Free vars in (λx. x y):", free_vars(lam('x', app(var('x'), var('y')))))
 print("Free vars in (λx.λy. x):", free_vars(lam('x', lam('y', var('x')))))
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus1-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-lambdacalculus1-1) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -229,7 +229,7 @@ print("  free vars with renaming:    " + str(sorted(free_vars(good))))
 #         both to a canonical form as you walk.
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus1-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-lambdacalculus1-2) <!-- code-viz link -->
 
 Expected output: without renaming you get a term whose free-variable set is empty; with renaming, `y` is still free.  A substitution that changes which variables are free has changed the meaning.  Alpha renaming exists to prevent exactly that.
 
@@ -329,7 +329,7 @@ print("\nApply-twice: (λf.λx.f(f x)) g a")
 normalize(App(App(Lam("f", Lam("x", App(Var("f"), App(Var("f"), Var("x"))))), Var("g")), Var("a")))
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus1-3) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-lambdacalculus1-3) <!-- code-viz link -->
 
 ---
 
@@ -429,7 +429,7 @@ print(" ", to_debruijn(lam('a', lam('b', var('a')))))
 print("They match -> alpha-equivalent.")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus1-4) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-lambdacalculus1-4) <!-- code-viz link -->
 
 ### Critical Thinking Questions
 
@@ -528,7 +528,7 @@ print("  Lazy evaluation (Haskell) only reduces to WHNF: avoids evaluating")
 print("  unreachable subexpressions, enabling infinite data structures.")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-lambdacalculus1-5) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-lambdacalculus1-5) <!-- code-viz link -->
 
 ### Critical Thinking Questions
 

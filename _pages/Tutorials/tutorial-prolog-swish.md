@@ -38,7 +38,7 @@ Logic programming is the widest paradigm contrast in the course.  Every other as
 
 ## Section 1: Facts, rules, and queries
 
-[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain&tour=walkthrough#cs374-tutorial-prolog-swish-1) <!-- code-viz walkthrough link -->
+[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain&tour=walkthrough#cs374-tutorial-prolog-swish-1) <!-- code-viz walkthrough link -->
 
 A Prolog program is a set of **facts** and **rules**.  A query asks whether something can be proven.
 
@@ -55,7 +55,7 @@ sibling(X, Y)     :- parent(P, X), parent(P, Y), X \= Y.
 ancestor(X, Y)    :- parent(X, Y).
 ancestor(X, Y)    :- parent(X, Z), ancestor(Z, Y).
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-prolog-swish-4) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-prolog-swish-4) <!-- code-viz link -->
 
 Then, in the query pane (bottom right), ask:
 
@@ -63,7 +63,7 @@ Then, in the query pane (bottom right), ask:
 ```prolog
 ?- grandparent(tom, Who).
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-prolog-swish-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-prolog-swish-1) <!-- code-viz link -->
 
 SWISH answers `Who = ann`.  Press `;` (or "Next") and it backtracks to `Who = pat`.  Press `;` again and it reports no more solutions.
 
@@ -86,7 +86,7 @@ rev(List, Rev) :- rev_acc(List, [], Rev).
 rev_acc([], Acc, Acc).
 rev_acc([H|T], Acc, Rev) :- rev_acc(T, [H|Acc], Rev).
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-prolog-swish-5) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-prolog-swish-5) <!-- code-viz link -->
 
 Query `?- rev([1,2,3], R).` gives `R = [3,2,1]`.  Note there is no "return": `rev/2` *relates* a list to its reversal.
 
@@ -124,7 +124,7 @@ This is the single most important idea in logic programming. `append/3` is built
                                  %   Xs = [1,2],   Ys = [3]     ;
                                  %   Xs = [1,2,3], Ys = []
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-prolog-swish-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-prolog-swish-2) <!-- code-viz link -->
 
 A Python function `append(a, b)` can only run one way; you cannot ask it "what two lists concatenate to `[1,2,3]`?"  Prolog can, because `append/3` binds **logic variables** by unification rather than evaluating expressions.  Write one relation of your own and use it in at least two modes; a team taking the Logic Programming extension demonstrates exactly this in its own language.
 
@@ -352,7 +352,7 @@ Mx = v("Mx")
 for r in query(db, Compound("member", (Mx, lst(a("p"),a("q"),a("r")))), Mx):
     print("  X =", r["Mx"])
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-prolog-swish-3) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-prolog-swish-3) <!-- code-viz link -->
 
 **Critical Thinking Questions (CTQs)**
 

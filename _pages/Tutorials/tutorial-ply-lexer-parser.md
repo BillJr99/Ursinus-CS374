@@ -129,7 +129,7 @@ print("-" * 25)
 for tok in lexer:
     print(f"{tok.type:<12} {repr(tok.value)}")
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-ply-lexer-parser-1) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-ply-lexer-parser-1) <!-- code-viz link -->
 
 ### CTQs, Model 1
 
@@ -214,7 +214,7 @@ print("-" * 35)
 for tok in lexer:
     print(f"{tok.lineno:>4}  {tok.type:<12} {repr(tok.value)}")
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-ply-lexer-parser-2) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-ply-lexer-parser-2) <!-- code-viz link -->
 
 ### CTQs, Model 2
 
@@ -317,7 +317,7 @@ for expr in tests:
     result = parser.parse(expr)
     print(f"{expr:<24} {result}")
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-ply-lexer-parser-3) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-ply-lexer-parser-3) <!-- code-viz link -->
 
 ### CTQs, Model 3
 
@@ -453,7 +453,7 @@ for src in sources:
     ast = parser.parse(src)
     pprint_ast(ast)
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-ply-lexer-parser-4) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-ply-lexer-parser-4) <!-- code-viz link -->
 
 ### CTQs, Model 4
 
@@ -646,7 +646,7 @@ for prog in tests:
     except Exception as e:
         print(f"  {prog!r} => Error: {e}\n")
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-ply-lexer-parser-5) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-ply-lexer-parser-5) <!-- code-viz link -->
 
 ### CTQs, Model 5
 
@@ -776,7 +776,7 @@ for prog in programs:
         print("  (no errors)")
     print()
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-ply-lexer-parser-6) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-ply-lexer-parser-6) <!-- code-viz link -->
 
 ### CTQs, Model 6
 

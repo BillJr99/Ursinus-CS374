@@ -346,7 +346,7 @@ for test in ["42", "-42", "+7", "4-2", "-", "", "007"]:
     print(f"{test!r:8} -> {recognize_signed(test)}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-syntaxbnf-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-syntaxbnf-1) <!-- code-viz link -->
 
 ---
 
@@ -403,7 +403,7 @@ for t in ["x", "count1", "_hidden", "2fast", "a_b_c", ""]:
 #         Note how much more complicated the RULE got, not the code.
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-syntaxbnf-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-syntaxbnf-2) <!-- code-viz link -->
 
 Expected output: the integer rule accepts `42`, `-7`, `+0` and `007`, and rejects the rest.  Your identifier rule should accept everything except `2fast` and the empty string.
 
@@ -487,7 +487,7 @@ except RecursionError as e:
     print("  No input was consumed, so the base case is never reachable.")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-syntaxbnf-3) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-syntaxbnf-3) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -532,7 +532,7 @@ else:
 #         What would you have to compute to catch that case?
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-syntaxbnf-4) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-syntaxbnf-4) <!-- code-viz link -->
 
 Expected output as written: `expr` and `term` reported as left-recursive.  Keep rewriting until the detector reports clean.  A clean report is the precondition for the *Recursive Descent Parsing* session.
 
@@ -621,7 +621,7 @@ for tokens, expected, label in test_cases:
     print(f"{label:<20} {tok_str:<30} {str(b):>4} {str(e):>5} {agree:>6}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-syntaxbnf-5) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-syntaxbnf-5) <!-- code-viz link -->
 
 ### Critical Thinking Questions
 
@@ -723,7 +723,7 @@ for nt in ["expr", "expr_rest", "term", "term_rest", "factor"]:
         print(f"  {nt} -> {alt_str:<30} fires on: {triggers}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-syntaxbnf-6) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-syntaxbnf-6) <!-- code-viz link -->
 
 ### Critical Thinking Questions
 

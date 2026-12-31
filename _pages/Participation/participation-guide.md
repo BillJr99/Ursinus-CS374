@@ -4,6 +4,7 @@ permalink: /Participation/PreparingForClass
 title: "CS374: Principles of Programming Languages - Preparing for Each Class and How Participation Works"
 
 info:
+  purpose: "Plan how to prepare for each activity and contribute to your group."
   coursenum: CS374
   points: 10
   submission: "Nothing to submit.  This is a support page; return to it before class throughout the term."

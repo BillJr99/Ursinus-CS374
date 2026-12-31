@@ -37,7 +37,7 @@ Please work through this at a terminal rather than in a chair.  Each step below 
 
 ## If you are here from the Overview assignment
 
-[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain&tour=walkthrough#cs374-tutorial-shell-for-language-dev-7) <!-- code-viz walkthrough link -->
+[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain&tour=walkthrough#cs374-tutorial-shell-for-language-dev-7) <!-- code-viz walkthrough link -->
 
 Part 1.5 of the [Overview assignment]({{ site.baseurl }}/Assignments/Overview) needs only **Step 0** of this page: how to open a terminal, move between folders, save a file, and search it with `grep`.  Step 0 needs no interpreter, and its *Try it* box is the Overview's Part 1.5, Step 1.  Come back for Steps 1 through 6 when the first programming assignment gives you an interpreter to test.
 
@@ -86,7 +86,7 @@ cd ~/cs374        # go into it
 cd ..             # go up one level
 cd tests          # go into a folder named tests, relative to where you are
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-shell-for-language-dev-1) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-shell-for-language-dev-1) <!-- code-viz link -->
 
 `~` is your home folder: `/Users/you` on macOS, `C:\Users\you` in PowerShell, and `/home/you` in WSL2 Ubuntu.  From WSL2, your Windows files are under `/mnt/c/Users/you`.  `~` does *not* work in the old Windows Command Prompt, which is one reason to use PowerShell or Ubuntu instead.  Paths that begin with `/` are absolute; paths without it are relative to the current folder; `.` is the current folder and `..` its parent.  Press **Tab** to complete a name you have started typing, and the up arrow to recall the previous command.
 
@@ -184,7 +184,7 @@ def main():
     else:
         sys.exit(0)   # zero = success
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-shell-for-language-dev-2) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-shell-for-language-dev-2) <!-- code-viz link -->
 
 Exit code `0` means success.  Any non-zero code means failure.  The shell, CI systems, and your test harness all read this code to decide whether the run passed.  If you forget to set it, Python exits with `0` even when your interpreter crashed internally; your test harness will then falsely report every run as a pass.
 
@@ -258,7 +258,7 @@ python3 mylang.py tests/fibonacci.ml | head -5    # first five lines of output
 python3 mylang.py tests/fibonacci.ml | wc -l      # count output lines
 python3 mylang.py tests/fibonacci.ml | sort        # sort output lines
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-shell-for-language-dev-3) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-shell-for-language-dev-3) <!-- code-viz link -->
 
 ---
 
@@ -296,7 +296,7 @@ done
 echo "Results: $PASS passed, $FAIL failed"
 [ $FAIL -eq 0 ]  # exit 0 if all pass, 1 if any fail
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-shell-for-language-dev-4) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-shell-for-language-dev-4) <!-- code-viz link -->
 
 Make it executable:
 
@@ -331,7 +331,7 @@ for f in tests/*.ml; do
     python3 mylang.py "$f" > "expected/${name}.txt" 2>&1
 done
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-shell-for-language-dev-5) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-shell-for-language-dev-5) <!-- code-viz link -->
 
 Commit both `tests/` and `expected/` to git so the test harness has something to compare against.
 
@@ -376,7 +376,7 @@ clean:
 
 .PHONY: run test generate-expected clean
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-shell-for-language-dev-6) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-shell-for-language-dev-6) <!-- code-viz link -->
 
 ### Usage
 
@@ -387,7 +387,7 @@ make test                           # run all tests
 make generate-expected              # regenerate expected/ directory
 make clean                          # remove __pycache__ directories
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-shell-for-language-dev-9) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-shell-for-language-dev-9) <!-- code-viz link -->
 
 ### Makefile concept reference
 
@@ -524,7 +524,7 @@ def eval_expr(expr, env):
         print(f"[eval] {expr}", file=sys.stderr)
     # ... rest of evaluator ...
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-shell-for-language-dev-10) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-shell-for-language-dev-10) <!-- code-viz link -->
 
 `os.environ.get("DEBUG", "0")` returns the value of the `DEBUG` variable if it is set, or `"0"` if it is not.  Comparing to `"1"` gives you a boolean.  Writing debug output to `sys.stderr` keeps it separate from program output so your diff-based tests still work correctly.
 
@@ -544,7 +544,7 @@ def lookup(name, env):
         print(f"[env] looking up {name!r} in {list(env.keys())}", file=sys.stderr)
     # ... rest of lookup ...
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-shell-for-language-dev-11) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-shell-for-language-dev-11) <!-- code-viz link -->
 
 ### Exporting variables for the whole session
 
@@ -557,7 +557,7 @@ python3 mylang.py tests/fibonacci.ml   # DEBUG is set
 python3 mylang.py tests/scoping.ml     # DEBUG is still set
 unset DEBUG                             # remove it when done
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-shell-for-language-dev-12) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-shell-for-language-dev-12) <!-- code-viz link -->
 
 ### Using env vars in your Makefile
 
@@ -585,7 +585,7 @@ jobs:
           python-version: "3.12"
       - run: chmod +x test_runner.sh && ./test_runner.sh
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-shell-for-language-dev-13) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-shell-for-language-dev-13) <!-- code-viz link -->
 
 No additional configuration needed; the exit code from the script tells GitHub whether the job passed or failed.
 
@@ -711,7 +711,7 @@ for r in records:
     if r["level"] == "ERROR":
         print(f"  {r['time']}  {r['msg']}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-shell-for-language-dev-7) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-shell-for-language-dev-7) <!-- code-viz link -->
 
 **Check yourself.**  In `(?P<level>[A-Z]+) (?P<msg>.*)`, why does the `level` group stop at the end of `WARN`?
 
@@ -783,7 +783,7 @@ print count;"""
 for tok in lex(src):
     print(tok)
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-shell-for-language-dev-8) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-shell-for-language-dev-8) <!-- code-viz link -->
 
 ### Critical Thinking Questions
 

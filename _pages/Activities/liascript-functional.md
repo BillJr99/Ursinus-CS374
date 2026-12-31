@@ -108,7 +108,7 @@ impure_double(data)
 print(f"data after two calls to impure_double: {data}")   # [4, 8, 12], not [4, 4, 4]!
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-functional-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-functional-1) <!-- code-viz link -->
 
 **Critical Thinking Questions (CTQs)**
 
@@ -148,7 +148,7 @@ print(f"f5(7) = {f5(7)}")
 print(f"f6() twice: {f6():.4f}, {f6():.4f}")   # random
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-functional-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-functional-2) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -193,7 +193,7 @@ print("\n=== After your refactor, this should hold no matter what ===")
 print("  same input -> same output, every time, forever")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-functional-3) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-functional-3) <!-- code-viz link -->
 
 Expected output: `f_reads_global(10)` returns 10 and then 11, from identical arguments.  That one changed digit is the whole case for purity, made in one line.
 
@@ -251,7 +251,7 @@ max_score = reduce(lambda a, b: a if a > b else b, scores)
 print(f"max score: {max_score}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-functional-4) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-functional-4) <!-- code-viz link -->
 
 > **CTQ 2.1** Rewrite the `map` call as an explicit `for` loop.  What bookkeeping did `map` absorb?  Do the same for `filter`.
 
@@ -289,7 +289,7 @@ gen = (min(s + 5, 100) for s in scores if min(s + 5, 100) >= 70)
 print(f"generator sum: {sum(gen)}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-functional-5) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-functional-5) <!-- code-viz link -->
 
 > **CTQ 2.4** The comprehension evaluates `min(s + 5, 100)` *twice* for each element.  How would you fix this using a nested comprehension or a helper function?
 
@@ -361,7 +361,7 @@ total = reduce(traced_add, passing, 0)
 print(f"total = {total}, mean = {total / len(passing):.1f}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-functional-6) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-functional-6) <!-- code-viz link -->
 
 In the pipeline trace, the score 54 becomes 59 after the map stage and then vanishes.  Which statement is accurate?
 
@@ -419,7 +419,7 @@ print(f"  reduce    {reduce(lambda a, b: a + b, scores, 0)}")
 #         well-designed library should do.
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-functional-7) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-functional-7) <!-- code-viz link -->
 
 Expected output: each pair of lines identical.  TODO 2 is the interesting one: `reduce` is the general fold, and the other two are special cases of it.
 
@@ -472,7 +472,7 @@ add5_twice = twice(add5)
 print(f"add5 twice applied to 0: {add5_twice(0)}")   # 10
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-functional-8) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-functional-8) <!-- code-viz link -->
 
 `compose = lambda f, g: lambda x: f(g(x))` is a higher-order function because it:
 
@@ -539,7 +539,7 @@ print("\nsame three functions, different order:")
 print(f"result: {messy('  Hello World  ')!r}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-functional-9) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-functional-9) <!-- code-viz link -->
 
 Notice that `traced` is itself a higher-order function.  It consumes a function and returns a new one with the same behavior plus narration, the same shape as `twice` and `compose`.
 
@@ -608,7 +608,7 @@ process = lambda lst: reduce(lambda a, b: a + b,
 print(f"process({data}) = {process(data)}")   # sum of elements > 0 after subtracting 2
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-functional-10) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-functional-10) <!-- code-viz link -->
 
 > **CTQ 4.4** `map_with(lambda x: x * 2)` returns a function.  How is this different from `map(lambda x: x * 2, data)`?  When is the list transformer version more useful?
 
@@ -667,7 +667,7 @@ def rsum(lst):
 print(f"rsum({nums}) = {rsum(nums)}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-functional-11) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-functional-11) <!-- code-viz link -->
 
 > **CTQ 5.1** Each recursive function has a base case and a recursive case.  Identify them for `my_map`.  What guarantees the recursion terminates?
 
@@ -778,7 +778,7 @@ def mergesort(lst):
 print(f"mergesort([5,2,8,1,9,3]) = {mergesort([5,2,8,1,9,3])}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-functional-12) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-functional-12) <!-- code-viz link -->
 
 > **CTQ 6.1** `tree_sum` recurses on the *structure* of the data, not a loop counter.  What property of the tree guarantees this terminates?
 
@@ -817,7 +817,7 @@ print(f"  oplist(mul, [2, 4, 6])    = {oplist(operator.mul, [2, 4, 6])}")
 print(f"  oplist(max, [2, 9, 6])    = {oplist(max, [2, 9, 6])}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-functional-13) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-functional-13) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -878,7 +878,7 @@ print("  reason this is safe is that factorial is pure.  Make it write to a")
 print("  global and every one of those guarantees evaporates.")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-functional-14) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-functional-14) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -1009,7 +1009,7 @@ print("  program was ALREADY the data structure, so no parsing step stands")
 print("  between you and it. That is homoiconicity, and macros are the payoff.")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-functional-16) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-functional-16) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -1077,7 +1077,7 @@ for name, macro, src in [("when",   when_macro,   ["when", [">", "x", 0], ["*", 
         print(f"(not expanded yet: {type(e).__name__})")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-functional-17) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-functional-17) <!-- code-viz link -->
 
 Expected output as written: both lines report that the macro has not been written yet.  The unexpanded form still has `when` or `double` at its head, and the evaluator has never heard of either.  Once your macros return real forms, you should see `70` and `20`.
 
@@ -1228,7 +1228,7 @@ print("any(n * n > 1000 for n in range(10**9)):",
 print("   that answered without building a billion squares: it stopped at the first True")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-functional-18) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-functional-18) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -1380,7 +1380,7 @@ print("Key insight: Scheme tail calls are as cheap as loops.")
 print("Python tail calls still grow the stack unless you add a trampoline manually.")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-functional-19) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-functional-19) <!-- code-viz link -->
 
 ### Critical Thinking Questions
 
@@ -1481,7 +1481,7 @@ new_b_star = new_a_star  # new_b sees new_a (7), not original a (3)
 print(f"let* swap: a={new_a_star}, b={new_b_star}  (WRONG - new_a leaked into new_b)")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-functional-20) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-functional-20) <!-- code-viz link -->
 
 ### Critical Thinking Questions
 
@@ -1596,7 +1596,7 @@ print("Sum of squares of even numbers:", sum_of_even_squares)
 print("Expected: 4 + 16 = 20")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-functional-21) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-functional-21) <!-- code-viz link -->
 
 ### Critical Thinking Questions
 

@@ -183,7 +183,7 @@ print(f"  add('x', 'y') = {add('x', 'y')!r}")
 print("  CPython ignored the annotations entirely. They are documentation.")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-types-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-types-1) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -224,7 +224,7 @@ for left, right in candidates:
 print("\nWhich of these would a STRONGER language refuse, and what would it cost?")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-types-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-types-2) <!-- code-viz link -->
 
 Expected output: at minimum, `True + 1 = 2  (types: bool + int)`.  Python's `bool` is a subclass of `int`, so this is allowed.  Decide for yourself whether it should be.
 
@@ -397,7 +397,7 @@ for label, prog in cases:
         print(f"  {label:26} REJECTED: {err}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-types-3) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-types-3) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -458,7 +458,7 @@ for label, prog in [("not true", Not(Bool(True))),
         print(f"  {label:10} REJECTED: {err}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-types-4) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-types-4) <!-- code-viz link -->
 
 Expected output once your case is in place:
 
@@ -541,7 +541,7 @@ print("\nNo annotation appears anywhere in this program.")
 print("Every type above was deduced from literals and operators alone.")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-types-5) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-types-5) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -573,7 +573,7 @@ print('Decide and defend: does your language license "+" on two strings?')
 print('If yes, you have overloaded "+". Write the second judgment for it.')
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-types-6) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-types-6) <!-- code-viz link -->
 
 Expected output: whatever your design says, plus a rejection for Probe B.  Write the second typing judgment for overloaded `+` in your notes.  You will need it for `SEMANTICS.md`.
 
@@ -686,7 +686,7 @@ print("\nUnsoundness, stated plainly: sloppy() passes the checker and still")
 print("blows up at runtime. That is gradual typing working as designed.")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-types-7) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-types-7) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -717,7 +717,7 @@ Give `checked` a strict mode that refuses to let `Any` through, and see which of
 print("Which functions survive strict mode? Which do you actually want to ship?")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-types-8) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-types-8) <!-- code-viz link -->
 
 Expected output: `add` survives; `sloppy` and `half_typed` are rejected at decoration time.  That is the difference between gradual and sound, made executable.
 
@@ -845,7 +845,7 @@ for obj in (Circle(), Blob(), Rock()):
     print(f"{name:8} is Drawable? {isinstance(obj, Drawable)}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-types-9) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-types-9) <!-- code-viz link -->
 
 Which discipline should *your* language use?  Nominal typing gives you intent (`implements Drawable` is a promise the author made deliberately) and better error messages.  Structural typing gives you flexibility and works with types you did not write.  Say which you chose in `TYPES.md`, and why.
 
@@ -876,7 +876,7 @@ except TypeError as e:
     print("  The annotation was visible the whole time and stopped nothing.")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-types-10) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-types-10) <!-- code-viz link -->
 
 Erasure is why a clean `tsc` run cannot protect you at runtime.  That is CTQ 13's answer from a different angle.
 
@@ -989,7 +989,7 @@ print("   a size-comparing linker could at least warn here -- 8 != 4.")
 print("   float vs int gives it nothing to notice: 4 == 4.")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-types-12) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-types-12) <!-- code-viz link -->
 
 Expected output: the int is `1092416963`, which is exactly what the real C program prints.
 

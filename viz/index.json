@@ -3461,7 +3461,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-build-an-interpreter.md",
    "line": 646,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-build-an-interpreter",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/BuildAnInterpreter",
    "error": null,
    "steps": 0,
    "modes": [
@@ -3488,7 +3488,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-build-an-interpreter.md",
    "line": 720,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-build-an-interpreter",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/BuildAnInterpreter",
    "error": null,
    "steps": 0,
    "modes": [
@@ -3613,7 +3613,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-build-an-interpreter.md",
    "line": 1781,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-build-an-interpreter",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/BuildAnInterpreter",
    "error": null,
    "steps": 0,
    "modes": [
@@ -3682,7 +3682,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-build-an-interpreter.md",
    "line": 2092,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-build-an-interpreter",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/BuildAnInterpreter",
    "error": null,
    "steps": 0,
    "modes": [
@@ -3965,7 +3965,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-bytecode-vm.md",
    "line": 2613,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-bytecode-vm",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/BytecodeVM",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4023,7 +4023,7 @@
    "lang": "make",
    "page": "_pages/Tutorials/tutorial-c-for-flex-bison.md",
    "line": 176,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-c-for-flex-bison",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/CForFlexAndBison",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4050,7 +4050,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-ci-tdd-for-interpreters.md",
    "line": 118,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-ci-tdd-for-interpreters",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/CITDDForInterpreters",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4063,7 +4063,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-ci-tdd-for-interpreters.md",
    "line": 143,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-ci-tdd-for-interpreters",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/CITDDForInterpreters",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4076,7 +4076,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-ci-tdd-for-interpreters.md",
    "line": 158,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-ci-tdd-for-interpreters",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/CITDDForInterpreters",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4089,7 +4089,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-ci-tdd-for-interpreters.md",
    "line": 190,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-ci-tdd-for-interpreters",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/CITDDForInterpreters",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4102,7 +4102,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-ci-tdd-for-interpreters.md",
    "line": 247,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-ci-tdd-for-interpreters",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/CITDDForInterpreters",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4115,7 +4115,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-ci-tdd-for-interpreters.md",
    "line": 491,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-ci-tdd-for-interpreters",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/CITDDForInterpreters",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4128,7 +4128,7 @@
    "lang": "shell",
    "page": "_pages/Tutorials/tutorial-ci-tdd-for-interpreters.md",
    "line": 528,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-ci-tdd-for-interpreters",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/CITDDForInterpreters",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4141,7 +4141,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-ci-tdd-for-interpreters.md",
    "line": 574,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-ci-tdd-for-interpreters",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/CITDDForInterpreters",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4154,7 +4154,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-ci-tdd-for-interpreters.md",
    "line": 622,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-ci-tdd-for-interpreters",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/CITDDForInterpreters",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4167,7 +4167,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-ci-tdd-for-interpreters.md",
    "line": 635,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-ci-tdd-for-interpreters",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/CITDDForInterpreters",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4180,7 +4180,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-ci-tdd-for-interpreters.md",
    "line": 653,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-ci-tdd-for-interpreters",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/CITDDForInterpreters",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4193,7 +4193,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-ci-tdd-for-interpreters.md",
    "line": 692,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-ci-tdd-for-interpreters",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/CITDDForInterpreters",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4206,7 +4206,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-ci-tdd-for-interpreters.md",
    "line": 734,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-ci-tdd-for-interpreters",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/CITDDForInterpreters",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4219,7 +4219,7 @@
    "lang": "yaml",
    "page": "_pages/Tutorials/tutorial-ci-tdd-for-interpreters.md",
    "line": 759,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-ci-tdd-for-interpreters",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/CITDDForInterpreters",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4232,7 +4232,7 @@
    "lang": "shell",
    "page": "_pages/Tutorials/tutorial-ci-tdd-for-interpreters.md",
    "line": 884,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-ci-tdd-for-interpreters",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/CITDDForInterpreters",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4245,7 +4245,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-ci-tdd-for-interpreters.md",
    "line": 902,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-ci-tdd-for-interpreters",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/CITDDForInterpreters",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4258,7 +4258,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-ci-tdd-for-interpreters.md",
    "line": 922,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-ci-tdd-for-interpreters",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/CITDDForInterpreters",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4271,7 +4271,7 @@
    "lang": "ini",
    "page": "_pages/Tutorials/tutorial-ci-tdd-for-interpreters.md",
    "line": 943,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-ci-tdd-for-interpreters",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/CITDDForInterpreters",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4284,7 +4284,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-ci-tdd-for-interpreters.md",
    "line": 964,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-ci-tdd-for-interpreters",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/CITDDForInterpreters",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4297,7 +4297,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-ci-tdd-for-interpreters.md",
    "line": 988,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-ci-tdd-for-interpreters",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/CITDDForInterpreters",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4310,7 +4310,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-ci-tdd-for-interpreters.md",
    "line": 1011,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-ci-tdd-for-interpreters",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/CITDDForInterpreters",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4323,7 +4323,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-ci-tdd-for-interpreters.md",
    "line": 1031,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-ci-tdd-for-interpreters",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/CITDDForInterpreters",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4336,7 +4336,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-ci-tdd-for-interpreters.md",
    "line": 1049,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-ci-tdd-for-interpreters",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/CITDDForInterpreters",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4436,7 +4436,7 @@
    "lang": "shell",
    "page": "_pages/Tutorials/tutorial-compiling-linking.md",
    "line": 67,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-compiling-linking",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/CompilingAndLinking",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4449,7 +4449,7 @@
    "lang": "shell",
    "page": "_pages/Tutorials/tutorial-compiling-linking.md",
    "line": 77,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-compiling-linking",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/CompilingAndLinking",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4480,7 +4480,7 @@
    "lang": "c",
    "page": "_pages/Tutorials/tutorial-compiling-linking.md",
    "line": 127,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-compiling-linking",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/CompilingAndLinking",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4493,7 +4493,7 @@
    "lang": "asm",
    "page": "_pages/Tutorials/tutorial-compiling-linking.md",
    "line": 138,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-compiling-linking",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/CompilingAndLinking",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4506,7 +4506,7 @@
    "lang": "asm",
    "page": "_pages/Tutorials/tutorial-compiling-linking.md",
    "line": 155,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-compiling-linking",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/CompilingAndLinking",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4519,7 +4519,7 @@
    "lang": "shell",
    "page": "_pages/Tutorials/tutorial-compiling-linking.md",
    "line": 195,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-compiling-linking",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/CompilingAndLinking",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4532,7 +4532,7 @@
    "lang": "yaml",
    "page": "_pages/Tutorials/tutorial-compiling-linking.md",
    "line": 243,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-compiling-linking",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/CompilingAndLinking",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4545,7 +4545,7 @@
    "lang": "shell",
    "page": "_pages/Tutorials/tutorial-compiling-linking.md",
    "line": 266,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-compiling-linking",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/CompilingAndLinking",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4558,7 +4558,7 @@
    "lang": "shell",
    "page": "_pages/Tutorials/tutorial-compiling-linking.md",
    "line": 310,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-compiling-linking",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/CompilingAndLinking",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4571,7 +4571,7 @@
    "lang": "asm",
    "page": "_pages/Tutorials/tutorial-compiling-linking.md",
    "line": 342,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-compiling-linking",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/CompilingAndLinking",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4584,7 +4584,7 @@
    "lang": "shell",
    "page": "_pages/Tutorials/tutorial-compiling-linking.md",
    "line": 442,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-compiling-linking",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/CompilingAndLinking",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4597,7 +4597,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-compiling-linking.md",
    "line": 471,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-compiling-linking",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/CompilingAndLinking",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4638,7 +4638,7 @@
    "lang": "shell",
    "page": "_pages/Tutorials/tutorial-compiling-linking.md",
    "line": 581,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-compiling-linking",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/CompilingAndLinking",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4651,7 +4651,7 @@
    "lang": "shell",
    "page": "_pages/Tutorials/tutorial-compiling-linking.md",
    "line": 641,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-compiling-linking",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/CompilingAndLinking",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4826,7 +4826,7 @@
    "lang": "cpp",
    "page": "_pages/Tutorials/tutorial-cpp-advanced.md",
    "line": 82,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-cpp-advanced",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/AdvancedCpp",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4839,7 +4839,7 @@
    "lang": "cpp",
    "page": "_pages/Tutorials/tutorial-cpp-advanced.md",
    "line": 115,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-cpp-advanced",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/AdvancedCpp",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4852,7 +4852,7 @@
    "lang": "cpp",
    "page": "_pages/Tutorials/tutorial-cpp-advanced.md",
    "line": 157,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-cpp-advanced",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/AdvancedCpp",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4865,7 +4865,7 @@
    "lang": "shell",
    "page": "_pages/Tutorials/tutorial-cpp-advanced.md",
    "line": 193,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-cpp-advanced",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/AdvancedCpp",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4878,7 +4878,7 @@
    "lang": "cpp",
    "page": "_pages/Tutorials/tutorial-cpp-advanced.md",
    "line": 209,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-cpp-advanced",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/AdvancedCpp",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4891,7 +4891,7 @@
    "lang": "cpp",
    "page": "_pages/Tutorials/tutorial-cpp-advanced.md",
    "line": 218,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-cpp-advanced",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/AdvancedCpp",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4904,7 +4904,7 @@
    "lang": "cpp",
    "page": "_pages/Tutorials/tutorial-cpp-advanced.md",
    "line": 230,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-cpp-advanced",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/AdvancedCpp",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4917,7 +4917,7 @@
    "lang": "cpp",
    "page": "_pages/Tutorials/tutorial-cpp-advanced.md",
    "line": 252,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-cpp-advanced",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/AdvancedCpp",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4944,7 +4944,7 @@
    "lang": "cpp",
    "page": "_pages/Tutorials/tutorial-cpp-advanced.md",
    "line": 333,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-cpp-advanced",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/AdvancedCpp",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4957,7 +4957,7 @@
    "lang": "cpp",
    "page": "_pages/Tutorials/tutorial-cpp-advanced.md",
    "line": 368,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-cpp-advanced",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/AdvancedCpp",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4984,7 +4984,7 @@
    "lang": "cpp",
    "page": "_pages/Tutorials/tutorial-cpp-advanced.md",
    "line": 469,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-cpp-advanced",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/AdvancedCpp",
    "error": null,
    "steps": 0,
    "modes": [
@@ -4997,7 +4997,7 @@
    "lang": "makefile",
    "page": "_pages/Tutorials/tutorial-cpp-advanced.md",
    "line": 488,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-cpp-advanced",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/AdvancedCpp",
    "error": null,
    "steps": 0,
    "modes": [
@@ -5010,7 +5010,7 @@
    "lang": "shell",
    "page": "_pages/Tutorials/tutorial-cpp-advanced.md",
    "line": 514,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-cpp-advanced",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/AdvancedCpp",
    "error": null,
    "steps": 0,
    "modes": [
@@ -5023,7 +5023,7 @@
    "lang": "cpp",
    "page": "_pages/Tutorials/tutorial-cpp-advanced.md",
    "line": 532,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-cpp-advanced",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/AdvancedCpp",
    "error": null,
    "steps": 0,
    "modes": [
@@ -5092,7 +5092,7 @@
    "lang": "cpp",
    "page": "_pages/Tutorials/tutorial-cpp-advanced.md",
    "line": 774,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-cpp-advanced",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/AdvancedCpp",
    "error": null,
    "steps": 0,
    "modes": [
@@ -5105,7 +5105,7 @@
    "lang": "cpp",
    "page": "_pages/Tutorials/tutorial-cpp-advanced.md",
    "line": 843,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-cpp-advanced",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/AdvancedCpp",
    "error": null,
    "steps": 0,
    "modes": [
@@ -5118,7 +5118,7 @@
    "lang": "cpp",
    "page": "_pages/Tutorials/tutorial-cpp-advanced.md",
    "line": 881,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-cpp-advanced",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/AdvancedCpp",
    "error": null,
    "steps": 0,
    "modes": [
@@ -5131,7 +5131,7 @@
    "lang": "cpp",
    "page": "_pages/Tutorials/tutorial-cpp-advanced.md",
    "line": 927,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-cpp-advanced",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/AdvancedCpp",
    "error": null,
    "steps": 0,
    "modes": [
@@ -5144,7 +5144,7 @@
    "lang": "cpp",
    "page": "_pages/Tutorials/tutorial-cpp-advanced.md",
    "line": 968,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-cpp-advanced",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/AdvancedCpp",
    "error": null,
    "steps": 0,
    "modes": [
@@ -5157,7 +5157,7 @@
    "lang": "cpp",
    "page": "_pages/Tutorials/tutorial-cpp-advanced.md",
    "line": 1073,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-cpp-advanced",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/AdvancedCpp",
    "error": null,
    "steps": 0,
    "modes": [
@@ -5170,7 +5170,7 @@
    "lang": "cpp",
    "page": "_pages/Tutorials/tutorial-cpp-advanced.md",
    "line": 1141,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-cpp-advanced",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/AdvancedCpp",
    "error": null,
    "steps": 0,
    "modes": [
@@ -5197,7 +5197,7 @@
    "lang": "cpp",
    "page": "_pages/Tutorials/tutorial-cpp-advanced.md",
    "line": 1294,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-cpp-advanced",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/AdvancedCpp",
    "error": null,
    "steps": 0,
    "modes": [
@@ -5210,7 +5210,7 @@
    "lang": "cpp",
    "page": "_pages/Tutorials/tutorial-cpp-advanced.md",
    "line": 1354,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-cpp-advanced",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/AdvancedCpp",
    "error": null,
    "steps": 0,
    "modes": [
@@ -5223,7 +5223,7 @@
    "lang": "cpp",
    "page": "_pages/Tutorials/tutorial-cpp-advanced.md",
    "line": 1416,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-cpp-advanced",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/AdvancedCpp",
    "error": null,
    "steps": 0,
    "modes": [
@@ -5236,7 +5236,7 @@
    "lang": "cpp",
    "page": "_pages/Tutorials/tutorial-cpp-advanced.md",
    "line": 1483,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-cpp-advanced",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/AdvancedCpp",
    "error": null,
    "steps": 0,
    "modes": [
@@ -5249,7 +5249,7 @@
    "lang": "cpp",
    "page": "_pages/Tutorials/tutorial-cpp-advanced.md",
    "line": 1527,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-cpp-advanced",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/AdvancedCpp",
    "error": null,
    "steps": 0,
    "modes": [
@@ -5262,7 +5262,7 @@
    "lang": "cpp",
    "page": "_pages/Tutorials/tutorial-cpp-advanced.md",
    "line": 1548,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-cpp-advanced",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/AdvancedCpp",
    "error": null,
    "steps": 0,
    "modes": [
@@ -5400,7 +5400,7 @@
    "lang": "shell",
    "page": "_pages/Tutorials/tutorial-dev-environment.md",
    "line": 114,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-dev-environment",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/DevEnvironment",
    "error": null,
    "steps": 0,
    "modes": [
@@ -5413,7 +5413,7 @@
    "lang": "shell",
    "page": "_pages/Tutorials/tutorial-dev-environment.md",
    "line": 158,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-dev-environment",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/DevEnvironment",
    "error": null,
    "steps": 0,
    "modes": [
@@ -5444,7 +5444,7 @@
    "lang": "shell",
    "page": "_pages/Tutorials/tutorial-dev-environment.md",
    "line": 209,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-dev-environment",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/DevEnvironment",
    "error": null,
    "steps": 0,
    "modes": [
@@ -5457,7 +5457,7 @@
    "lang": "shell",
    "page": "_pages/Tutorials/tutorial-dev-environment.md",
    "line": 231,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-dev-environment",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/DevEnvironment",
    "error": null,
    "steps": 0,
    "modes": [
@@ -5498,7 +5498,7 @@
    "lang": "shell",
    "page": "_pages/Tutorials/tutorial-dev-environment.md",
    "line": 349,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-dev-environment",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/DevEnvironment",
    "error": null,
    "steps": 0,
    "modes": [
@@ -5511,7 +5511,7 @@
    "lang": "yaml",
    "page": "_pages/Tutorials/tutorial-dev-environment.md",
    "line": 382,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-dev-environment",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/DevEnvironment",
    "error": null,
    "steps": 0,
    "modes": [
@@ -5524,7 +5524,7 @@
    "lang": "shell",
    "page": "_pages/Tutorials/tutorial-dev-environment.md",
    "line": 402,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-dev-environment",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/DevEnvironment",
    "error": null,
    "steps": 0,
    "modes": [
@@ -5537,7 +5537,7 @@
    "lang": "shell",
    "page": "_pages/Tutorials/tutorial-dev-environment.md",
    "line": 511,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-dev-environment",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/DevEnvironment",
    "error": null,
    "steps": 0,
    "modes": [
@@ -5550,7 +5550,7 @@
    "lang": "shell",
    "page": "_pages/Tutorials/tutorial-dev-environment.md",
    "line": 590,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-dev-environment",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/DevEnvironment",
    "error": null,
    "steps": 0,
    "modes": [
@@ -5563,7 +5563,7 @@
    "lang": "shell",
    "page": "_pages/Tutorials/tutorial-dev-environment.md",
    "line": 625,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-dev-environment",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/DevEnvironment",
    "error": null,
    "steps": 0,
    "modes": [
@@ -5636,7 +5636,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-environments-extensions.md",
    "line": 559,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-environments-extensions",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/EnvironmentsExtensions",
    "error": null,
    "steps": 0,
    "modes": [
@@ -5848,7 +5848,7 @@
    "lang": "shell",
    "page": "_pages/Tutorials/tutorial-flex-bison-complete.md",
    "line": 53,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-flex-bison-complete",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/FlexAndBison",
    "error": null,
    "steps": 0,
    "modes": [
@@ -5861,7 +5861,7 @@
    "lang": "c",
    "page": "_pages/Tutorials/tutorial-flex-bison-complete.md",
    "line": 70,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-flex-bison-complete",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/FlexAndBison",
    "error": null,
    "steps": 0,
    "modes": [
@@ -5874,7 +5874,7 @@
    "lang": "shell",
    "page": "_pages/Tutorials/tutorial-flex-bison-complete.md",
    "line": 89,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-flex-bison-complete",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/FlexAndBison",
    "error": null,
    "steps": 0,
    "modes": [
@@ -5887,7 +5887,7 @@
    "lang": "c",
    "page": "_pages/Tutorials/tutorial-flex-bison-complete.md",
    "line": 124,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-flex-bison-complete",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/FlexAndBison",
    "error": null,
    "steps": 0,
    "modes": [
@@ -5900,7 +5900,7 @@
    "lang": "makefile",
    "page": "_pages/Tutorials/tutorial-flex-bison-complete.md",
    "line": 283,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-flex-bison-complete",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/FlexAndBison",
    "error": null,
    "steps": 0,
    "modes": [
@@ -5913,7 +5913,7 @@
    "lang": "c",
    "page": "_pages/Tutorials/tutorial-flex-bison-complete.md",
    "line": 336,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-flex-bison-complete",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/FlexAndBison",
    "error": null,
    "steps": 0,
    "modes": [
@@ -5926,7 +5926,7 @@
    "lang": "c",
    "page": "_pages/Tutorials/tutorial-flex-bison-complete.md",
    "line": 374,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-flex-bison-complete",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/FlexAndBison",
    "error": null,
    "steps": 0,
    "modes": [
@@ -5939,7 +5939,7 @@
    "lang": "c",
    "page": "_pages/Tutorials/tutorial-flex-bison-complete.md",
    "line": 416,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-flex-bison-complete",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/FlexAndBison",
    "error": null,
    "steps": 0,
    "modes": [
@@ -5952,7 +5952,7 @@
    "lang": "c",
    "page": "_pages/Tutorials/tutorial-flex-bison-complete.md",
    "line": 443,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-flex-bison-complete",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/FlexAndBison",
    "error": null,
    "steps": 0,
    "modes": [
@@ -5965,7 +5965,7 @@
    "lang": "c",
    "page": "_pages/Tutorials/tutorial-flex-bison-complete.md",
    "line": 469,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-flex-bison-complete",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/FlexAndBison",
    "error": null,
    "steps": 0,
    "modes": [
@@ -5978,7 +5978,7 @@
    "lang": "c",
    "page": "_pages/Tutorials/tutorial-flex-bison-complete.md",
    "line": 513,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-flex-bison-complete",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/FlexAndBison",
    "error": null,
    "steps": 0,
    "modes": [
@@ -5991,7 +5991,7 @@
    "lang": "shell",
    "page": "_pages/Tutorials/tutorial-flex-bison-complete.md",
    "line": 597,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-flex-bison-complete",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/FlexAndBison",
    "error": null,
    "steps": 0,
    "modes": [
@@ -6004,7 +6004,7 @@
    "lang": "c",
    "page": "_pages/Tutorials/tutorial-flex-bison-complete.md",
    "line": 644,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-flex-bison-complete",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/FlexAndBison",
    "error": null,
    "steps": 0,
    "modes": [
@@ -6017,7 +6017,7 @@
    "lang": "c",
    "page": "_pages/Tutorials/tutorial-flex-bison-complete.md",
    "line": 659,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-flex-bison-complete",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/FlexAndBison",
    "error": null,
    "steps": 0,
    "modes": [
@@ -6030,7 +6030,7 @@
    "lang": "c",
    "page": "_pages/Tutorials/tutorial-flex-bison-complete.md",
    "line": 714,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-flex-bison-complete",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/FlexAndBison",
    "error": null,
    "steps": 0,
    "modes": [
@@ -6043,7 +6043,7 @@
    "lang": "c",
    "page": "_pages/Tutorials/tutorial-flex-bison-complete.md",
    "line": 783,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-flex-bison-complete",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/FlexAndBison",
    "error": null,
    "steps": 0,
    "modes": [
@@ -6056,7 +6056,7 @@
    "lang": "c",
    "page": "_pages/Tutorials/tutorial-flex-bison-complete.md",
    "line": 793,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-flex-bison-complete",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/FlexAndBison",
    "error": null,
    "steps": 0,
    "modes": [
@@ -6069,7 +6069,7 @@
    "lang": "c",
    "page": "_pages/Tutorials/tutorial-flex-bison-complete.md",
    "line": 835,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-flex-bison-complete",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/FlexAndBison",
    "error": null,
    "steps": 0,
    "modes": [
@@ -6082,7 +6082,7 @@
    "lang": "c",
    "page": "_pages/Tutorials/tutorial-flex-bison-complete.md",
    "line": 856,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-flex-bison-complete",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/FlexAndBison",
    "error": null,
    "steps": 0,
    "modes": [
@@ -6095,7 +6095,7 @@
    "lang": "c",
    "page": "_pages/Tutorials/tutorial-flex-bison-complete.md",
    "line": 874,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-flex-bison-complete",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/FlexAndBison",
    "error": null,
    "steps": 0,
    "modes": [
@@ -6108,7 +6108,7 @@
    "lang": "c",
    "page": "_pages/Tutorials/tutorial-flex-bison-complete.md",
    "line": 885,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-flex-bison-complete",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/FlexAndBison",
    "error": null,
    "steps": 0,
    "modes": [
@@ -6121,7 +6121,7 @@
    "lang": "makefile",
    "page": "_pages/Tutorials/tutorial-flex-bison-complete.md",
    "line": 946,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-flex-bison-complete",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/FlexAndBison",
    "error": null,
    "steps": 0,
    "modes": [
@@ -6134,7 +6134,7 @@
    "lang": "make",
    "page": "_pages/Tutorials/tutorial-flex-bison-complete.md",
    "line": 1089,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-flex-bison-complete",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/FlexAndBison",
    "error": null,
    "steps": 0,
    "modes": [
@@ -6383,7 +6383,7 @@
    "lang": "haskell",
    "page": "_pages/Tutorials/tutorial-haskell-essentials.md",
    "line": 47,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-haskell-essentials",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/HaskellEssentials",
    "error": null,
    "steps": 0,
    "modes": [
@@ -6396,7 +6396,7 @@
    "lang": "haskell",
    "page": "_pages/Tutorials/tutorial-haskell-essentials.md",
    "line": 71,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-haskell-essentials",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/HaskellEssentials",
    "error": null,
    "steps": 0,
    "modes": [
@@ -6409,7 +6409,7 @@
    "lang": "haskell",
    "page": "_pages/Tutorials/tutorial-haskell-essentials.md",
    "line": 93,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-haskell-essentials",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/HaskellEssentials",
    "error": null,
    "steps": 0,
    "modes": [
@@ -6422,7 +6422,7 @@
    "lang": "haskell",
    "page": "_pages/Tutorials/tutorial-haskell-essentials.md",
    "line": 114,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-haskell-essentials",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/HaskellEssentials",
    "error": null,
    "steps": 0,
    "modes": [
@@ -6435,7 +6435,7 @@
    "lang": "haskell",
    "page": "_pages/Tutorials/tutorial-haskell-essentials.md",
    "line": 132,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-haskell-essentials",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/HaskellEssentials",
    "error": null,
    "steps": 0,
    "modes": [
@@ -6448,7 +6448,7 @@
    "lang": "haskell",
    "page": "_pages/Tutorials/tutorial-haskell-essentials.md",
    "line": 162,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-haskell-essentials",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/HaskellEssentials",
    "error": null,
    "steps": 0,
    "modes": [
@@ -6461,7 +6461,7 @@
    "lang": "haskell",
    "page": "_pages/Tutorials/tutorial-haskell-essentials.md",
    "line": 200,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-haskell-essentials",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/HaskellEssentials",
    "error": null,
    "steps": 0,
    "modes": [
@@ -6474,7 +6474,7 @@
    "lang": "haskell",
    "page": "_pages/Tutorials/tutorial-haskell-essentials.md",
    "line": 228,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-haskell-essentials",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/HaskellEssentials",
    "error": null,
    "steps": 0,
    "modes": [
@@ -6487,7 +6487,7 @@
    "lang": "haskell",
    "page": "_pages/Tutorials/tutorial-haskell-essentials.md",
    "line": 251,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-haskell-essentials",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/HaskellEssentials",
    "error": null,
    "steps": 0,
    "modes": [
@@ -6500,7 +6500,7 @@
    "lang": "haskell",
    "page": "_pages/Tutorials/tutorial-haskell-essentials.md",
    "line": 274,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-haskell-essentials",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/HaskellEssentials",
    "error": null,
    "steps": 0,
    "modes": [
@@ -6513,7 +6513,7 @@
    "lang": "haskell",
    "page": "_pages/Tutorials/tutorial-haskell-essentials.md",
    "line": 309,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-haskell-essentials",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/HaskellEssentials",
    "error": null,
    "steps": 0,
    "modes": [
@@ -6526,7 +6526,7 @@
    "lang": "haskell",
    "page": "_pages/Tutorials/tutorial-haskell-essentials.md",
    "line": 343,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-haskell-essentials",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/HaskellEssentials",
    "error": null,
    "steps": 0,
    "modes": [
@@ -6539,7 +6539,7 @@
    "lang": "haskell",
    "page": "_pages/Tutorials/tutorial-haskell-essentials.md",
    "line": 399,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-haskell-essentials",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/HaskellEssentials",
    "error": null,
    "steps": 0,
    "modes": [
@@ -6598,7 +6598,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-lambda-calculus-reducer.md",
    "line": 434,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-lambda-calculus-reducer",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/LambdaCalculusReducer",
    "error": null,
    "steps": 0,
    "modes": [
@@ -6611,7 +6611,7 @@
    "lang": "c",
    "page": "_pages/Tutorials/tutorial-lambda-calculus-reducer.md",
    "line": 623,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-lambda-calculus-reducer",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/LambdaCalculusReducer",
    "error": null,
    "steps": 0,
    "modes": [
@@ -6638,7 +6638,7 @@
    "lang": "make",
    "page": "_pages/Tutorials/tutorial-lambda-calculus-reducer.md",
    "line": 777,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-lambda-calculus-reducer",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/LambdaCalculusReducer",
    "error": null,
    "steps": 0,
    "modes": [
@@ -6679,7 +6679,7 @@
    "lang": "haskell",
    "page": "_pages/Tutorials/tutorial-lambda-calculus-reducer.md",
    "line": 1056,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-lambda-calculus-reducer",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/LambdaCalculusReducer",
    "error": null,
    "steps": 0,
    "modes": [
@@ -6956,7 +6956,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-lr-construction.md",
    "line": 81,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-lr-construction",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/LRConstruction",
    "error": null,
    "steps": 0,
    "modes": [
@@ -6969,7 +6969,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-lr-construction.md",
    "line": 107,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-lr-construction",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/LRConstruction",
    "error": null,
    "steps": 0,
    "modes": [
@@ -6982,7 +6982,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-lr-construction.md",
    "line": 147,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-lr-construction",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/LRConstruction",
    "error": null,
    "steps": 0,
    "modes": [
@@ -6995,7 +6995,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-lr-construction.md",
    "line": 167,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-lr-construction",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/LRConstruction",
    "error": null,
    "steps": 0,
    "modes": [
@@ -7040,7 +7040,7 @@
    "lang": "c",
    "page": "_pages/Tutorials/tutorial-lr-construction.md",
    "line": 1018,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-lr-construction",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/LRConstruction",
    "error": null,
    "steps": 0,
    "modes": [
@@ -7053,7 +7053,7 @@
    "lang": "c",
    "page": "_pages/Tutorials/tutorial-lr-construction.md",
    "line": 1073,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-lr-construction",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/LRConstruction",
    "error": null,
    "steps": 0,
    "modes": [
@@ -7066,7 +7066,7 @@
    "lang": "c",
    "page": "_pages/Tutorials/tutorial-lr-construction.md",
    "line": 1111,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-lr-construction",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/LRConstruction",
    "error": null,
    "steps": 0,
    "modes": [
@@ -7079,7 +7079,7 @@
    "lang": "shell",
    "page": "_pages/Tutorials/tutorial-lr-construction.md",
    "line": 1186,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-lr-construction",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/LRConstruction",
    "error": null,
    "steps": 0,
    "modes": [
@@ -7193,7 +7193,7 @@
    "lang": "haskell",
    "page": "_pages/Tutorials/tutorial-parser-combinators.md",
    "line": 711,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-parser-combinators",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/ParserCombinators",
    "error": null,
    "steps": 0,
    "modes": [
@@ -7262,7 +7262,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-ply-lexer-parser.md",
    "line": 72,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-ply-lexer-parser",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/PLYLexerAndParser",
    "error": null,
    "steps": 0,
    "modes": [
@@ -7275,7 +7275,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-ply-lexer-parser.md",
    "line": 161,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-ply-lexer-parser",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/PLYLexerAndParser",
    "error": null,
    "steps": 0,
    "modes": [
@@ -7288,7 +7288,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-ply-lexer-parser.md",
    "line": 242,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-ply-lexer-parser",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/PLYLexerAndParser",
    "error": null,
    "steps": 0,
    "modes": [
@@ -7301,7 +7301,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-ply-lexer-parser.md",
    "line": 341,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-ply-lexer-parser",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/PLYLexerAndParser",
    "error": null,
    "steps": 0,
    "modes": [
@@ -7314,7 +7314,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-ply-lexer-parser.md",
    "line": 477,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-ply-lexer-parser",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/PLYLexerAndParser",
    "error": null,
    "steps": 0,
    "modes": [
@@ -7327,7 +7327,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-ply-lexer-parser.md",
    "line": 675,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-ply-lexer-parser",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/PLYLexerAndParser",
    "error": null,
    "steps": 0,
    "modes": [
@@ -7441,7 +7441,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-project-language-guide.md",
    "line": 206,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-project-language-guide",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/ProjectLanguageGuide",
    "error": null,
    "steps": 0,
    "modes": [
@@ -7454,7 +7454,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-project-language-guide.md",
    "line": 280,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-project-language-guide",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/ProjectLanguageGuide",
    "error": null,
    "steps": 0,
    "modes": [
@@ -7467,7 +7467,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-project-language-guide.md",
    "line": 546,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-project-language-guide",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/ProjectLanguageGuide",
    "error": null,
    "steps": 0,
    "modes": [
@@ -7480,7 +7480,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-project-language-guide.md",
    "line": 615,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-project-language-guide",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/ProjectLanguageGuide",
    "error": null,
    "steps": 0,
    "modes": [
@@ -7493,7 +7493,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-project-language-guide.md",
    "line": 758,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-project-language-guide",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/ProjectLanguageGuide",
    "error": null,
    "steps": 0,
    "modes": [
@@ -7506,7 +7506,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-project-language-guide.md",
    "line": 810,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-project-language-guide",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/ProjectLanguageGuide",
    "error": null,
    "steps": 0,
    "modes": [
@@ -7519,7 +7519,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-project-language-guide.md",
    "line": 901,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-project-language-guide",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/ProjectLanguageGuide",
    "error": null,
    "steps": 0,
    "modes": [
@@ -7532,7 +7532,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-project-language-guide.md",
    "line": 1047,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-project-language-guide",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/ProjectLanguageGuide",
    "error": null,
    "steps": 0,
    "modes": [
@@ -7545,7 +7545,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-project-language-guide.md",
    "line": 1058,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-project-language-guide",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/ProjectLanguageGuide",
    "error": null,
    "steps": 0,
    "modes": [
@@ -7558,7 +7558,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-project-language-guide.md",
    "line": 1092,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-project-language-guide",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/ProjectLanguageGuide",
    "error": null,
    "steps": 0,
    "modes": [
@@ -7571,7 +7571,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-project-language-guide.md",
    "line": 1143,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-project-language-guide",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/ProjectLanguageGuide",
    "error": null,
    "steps": 0,
    "modes": [
@@ -7584,7 +7584,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-project-language-guide.md",
    "line": 1199,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-project-language-guide",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/ProjectLanguageGuide",
    "error": null,
    "steps": 0,
    "modes": [
@@ -7597,7 +7597,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-project-language-guide.md",
    "line": 1435,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-project-language-guide",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/ProjectLanguageGuide",
    "error": null,
    "steps": 0,
    "modes": [
@@ -7610,7 +7610,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-project-language-guide.md",
    "line": 1489,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-project-language-guide",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/ProjectLanguageGuide",
    "error": null,
    "steps": 0,
    "modes": [
@@ -7623,7 +7623,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-project-language-guide.md",
    "line": 1519,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-project-language-guide",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/ProjectLanguageGuide",
    "error": null,
    "steps": 0,
    "modes": [
@@ -7636,7 +7636,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-project-language-guide.md",
    "line": 1562,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-project-language-guide",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/ProjectLanguageGuide",
    "error": null,
    "steps": 0,
    "modes": [
@@ -7649,7 +7649,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-project-language-guide.md",
    "line": 1639,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-project-language-guide",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/ProjectLanguageGuide",
    "error": null,
    "steps": 0,
    "modes": [
@@ -7676,7 +7676,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-project-language-guide.md",
    "line": 1746,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-project-language-guide",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/ProjectLanguageGuide",
    "error": null,
    "steps": 0,
    "modes": [
@@ -7689,7 +7689,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-project-language-guide.md",
    "line": 1795,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-project-language-guide",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/ProjectLanguageGuide",
    "error": null,
    "steps": 0,
    "modes": [
@@ -7884,7 +7884,7 @@
    "lang": "prolog",
    "page": "_pages/Tutorials/tutorial-prolog-swish.md",
    "line": 49,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-prolog-swish",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/Prolog",
    "error": null,
    "steps": 0,
    "modes": [
@@ -7915,7 +7915,7 @@
    "lang": "prolog",
    "page": "_pages/Tutorials/tutorial-prolog-swish.md",
    "line": 82,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-prolog-swish",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/Prolog",
    "error": null,
    "steps": 0,
    "modes": [
@@ -7970,7 +7970,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-property-based-testing.md",
    "line": 73,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-property-based-testing",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/PropertyBasedTesting",
    "error": null,
    "steps": 0,
    "modes": [
@@ -7983,7 +7983,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-property-based-testing.md",
    "line": 108,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-property-based-testing",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/PropertyBasedTesting",
    "error": null,
    "steps": 0,
    "modes": [
@@ -7996,7 +7996,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-property-based-testing.md",
    "line": 139,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-property-based-testing",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/PropertyBasedTesting",
    "error": null,
    "steps": 0,
    "modes": [
@@ -8009,7 +8009,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-property-based-testing.md",
    "line": 151,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-property-based-testing",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/PropertyBasedTesting",
    "error": null,
    "steps": 0,
    "modes": [
@@ -8022,7 +8022,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-property-based-testing.md",
    "line": 164,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-property-based-testing",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/PropertyBasedTesting",
    "error": null,
    "steps": 0,
    "modes": [
@@ -8061,7 +8061,7 @@
    "lang": "toml",
    "page": "_pages/Tutorials/tutorial-publishing-your-language.md",
    "line": 89,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-publishing-your-language",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/PublishingYourLanguage",
    "error": null,
    "steps": 0,
    "modes": [
@@ -8074,7 +8074,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-publishing-your-language.md",
    "line": 119,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-publishing-your-language",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/PublishingYourLanguage",
    "error": null,
    "steps": 0,
    "modes": [
@@ -8087,7 +8087,7 @@
    "lang": "shell",
    "page": "_pages/Tutorials/tutorial-publishing-your-language.md",
    "line": 158,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-publishing-your-language",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/PublishingYourLanguage",
    "error": null,
    "steps": 0,
    "modes": [
@@ -8100,7 +8100,7 @@
    "lang": "shell",
    "page": "_pages/Tutorials/tutorial-publishing-your-language.md",
    "line": 206,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-publishing-your-language",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/PublishingYourLanguage",
    "error": null,
    "steps": 0,
    "modes": [
@@ -8113,7 +8113,7 @@
    "lang": "json",
    "page": "_pages/Tutorials/tutorial-publishing-your-language.md",
    "line": 237,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-publishing-your-language",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/PublishingYourLanguage",
    "error": null,
    "steps": 0,
    "modes": [
@@ -8126,7 +8126,7 @@
    "lang": "js",
    "page": "_pages/Tutorials/tutorial-publishing-your-language.md",
    "line": 266,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-publishing-your-language",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/PublishingYourLanguage",
    "error": null,
    "steps": 0,
    "modes": [
@@ -8139,7 +8139,7 @@
    "lang": "js",
    "page": "_pages/Tutorials/tutorial-publishing-your-language.md",
    "line": 309,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-publishing-your-language",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/PublishingYourLanguage",
    "error": null,
    "steps": 0,
    "modes": [
@@ -8152,7 +8152,7 @@
    "lang": "shell",
    "page": "_pages/Tutorials/tutorial-publishing-your-language.md",
    "line": 333,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-publishing-your-language",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/PublishingYourLanguage",
    "error": null,
    "steps": 0,
    "modes": [
@@ -8165,7 +8165,7 @@
    "lang": "dockerfile",
    "page": "_pages/Tutorials/tutorial-publishing-your-language.md",
    "line": 388,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-publishing-your-language",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/PublishingYourLanguage",
    "error": null,
    "steps": 0,
    "modes": [
@@ -8178,7 +8178,7 @@
    "lang": "shell",
    "page": "_pages/Tutorials/tutorial-publishing-your-language.md",
    "line": 437,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-publishing-your-language",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/PublishingYourLanguage",
    "error": null,
    "steps": 0,
    "modes": [
@@ -8191,7 +8191,7 @@
    "lang": "shell",
    "page": "_pages/Tutorials/tutorial-publishing-your-language.md",
    "line": 466,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-publishing-your-language",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/PublishingYourLanguage",
    "error": null,
    "steps": 0,
    "modes": [
@@ -8204,7 +8204,7 @@
    "lang": "yaml",
    "page": "_pages/Tutorials/tutorial-publishing-your-language.md",
    "line": 494,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-publishing-your-language",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/PublishingYourLanguage",
    "error": null,
    "steps": 0,
    "modes": [
@@ -8217,7 +8217,7 @@
    "lang": "shell",
    "page": "_pages/Tutorials/tutorial-publishing-your-language.md",
    "line": 540,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-publishing-your-language",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/PublishingYourLanguage",
    "error": null,
    "steps": 0,
    "modes": [
@@ -8360,7 +8360,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-python-for-language-work.md",
    "line": 277,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-python-for-language-work",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/PythonForLanguageWork",
    "error": null,
    "steps": 0,
    "modes": [
@@ -8685,7 +8685,7 @@
    "lang": "shell",
    "page": "_pages/Tutorials/tutorial-shell-for-language-dev.md",
    "line": 80,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-shell-for-language-dev",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/ShellForLanguageDev",
    "error": null,
    "steps": 0,
    "modes": [
@@ -8698,7 +8698,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-shell-for-language-dev.md",
    "line": 177,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-shell-for-language-dev",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/ShellForLanguageDev",
    "error": null,
    "steps": 0,
    "modes": [
@@ -8711,7 +8711,7 @@
    "lang": "shell",
    "page": "_pages/Tutorials/tutorial-shell-for-language-dev.md",
    "line": 256,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-shell-for-language-dev",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/ShellForLanguageDev",
    "error": null,
    "steps": 0,
    "modes": [
@@ -8724,7 +8724,7 @@
    "lang": "shell",
    "page": "_pages/Tutorials/tutorial-shell-for-language-dev.md",
    "line": 278,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-shell-for-language-dev",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/ShellForLanguageDev",
    "error": null,
    "steps": 0,
    "modes": [
@@ -8737,7 +8737,7 @@
    "lang": "shell",
    "page": "_pages/Tutorials/tutorial-shell-for-language-dev.md",
    "line": 327,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-shell-for-language-dev",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/ShellForLanguageDev",
    "error": null,
    "steps": 0,
    "modes": [
@@ -8750,7 +8750,7 @@
    "lang": "makefile",
    "page": "_pages/Tutorials/tutorial-shell-for-language-dev.md",
    "line": 353,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-shell-for-language-dev",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/ShellForLanguageDev",
    "error": null,
    "steps": 0,
    "modes": [
@@ -8763,7 +8763,7 @@
    "lang": "shell",
    "page": "_pages/Tutorials/tutorial-shell-for-language-dev.md",
    "line": 384,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-shell-for-language-dev",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/ShellForLanguageDev",
    "error": null,
    "steps": 0,
    "modes": [
@@ -8776,7 +8776,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-shell-for-language-dev.md",
    "line": 516,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-shell-for-language-dev",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/ShellForLanguageDev",
    "error": null,
    "steps": 0,
    "modes": [
@@ -8789,7 +8789,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-shell-for-language-dev.md",
    "line": 538,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-shell-for-language-dev",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/ShellForLanguageDev",
    "error": null,
    "steps": 0,
    "modes": [
@@ -8802,7 +8802,7 @@
    "lang": "shell",
    "page": "_pages/Tutorials/tutorial-shell-for-language-dev.md",
    "line": 554,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-shell-for-language-dev",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/ShellForLanguageDev",
    "error": null,
    "steps": 0,
    "modes": [
@@ -8815,7 +8815,7 @@
    "lang": "yaml",
    "page": "_pages/Tutorials/tutorial-shell-for-language-dev.md",
    "line": 576,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-shell-for-language-dev",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/ShellForLanguageDev",
    "error": null,
    "steps": 0,
    "modes": [
@@ -8886,7 +8886,7 @@
    "lang": "shell",
    "page": "_pages/Tutorials/tutorial-syntax-highlighter.md",
    "line": 56,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-syntax-highlighter",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/SyntaxHighlighter",
    "error": null,
    "steps": 0,
    "modes": [
@@ -8899,7 +8899,7 @@
    "lang": "js",
    "page": "_pages/Tutorials/tutorial-syntax-highlighter.md",
    "line": 66,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-syntax-highlighter",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/SyntaxHighlighter",
    "error": null,
    "steps": 0,
    "modes": [
@@ -9000,7 +9000,7 @@
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-typing-disciplines.md",
    "line": 96,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-typing-disciplines",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/TypingDisciplines",
    "error": null,
    "steps": 0,
    "modes": [
@@ -9013,7 +9013,7 @@
    "lang": "typescript",
    "page": "_pages/Tutorials/tutorial-typing-disciplines.md",
    "line": 112,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-typing-disciplines",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/TypingDisciplines",
    "error": null,
    "steps": 0,
    "modes": [
@@ -9026,7 +9026,7 @@
    "lang": "java",
    "page": "_pages/Tutorials/tutorial-typing-disciplines.md",
    "line": 143,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-typing-disciplines",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/TypingDisciplines",
    "error": null,
    "steps": 0,
    "modes": [
@@ -9039,7 +9039,7 @@
    "lang": "typescript",
    "page": "_pages/Tutorials/tutorial-typing-disciplines.md",
    "line": 155,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-typing-disciplines",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/TypingDisciplines",
    "error": null,
    "steps": 0,
    "modes": [
@@ -9070,7 +9070,7 @@
    "lang": "java",
    "page": "_pages/Tutorials/tutorial-typing-disciplines.md",
    "line": 283,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-typing-disciplines",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/TypingDisciplines",
    "error": null,
    "steps": 0,
    "modes": [
@@ -9083,7 +9083,7 @@
    "lang": "cpp",
    "page": "_pages/Tutorials/tutorial-typing-disciplines.md",
    "line": 301,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374-Fall2026/Tutorials/tutorial-typing-disciplines",
+   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/TypingDisciplines",
    "error": null,
    "steps": 0,
    "modes": [

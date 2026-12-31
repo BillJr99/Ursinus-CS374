@@ -1,5 +1,6 @@
 ---
 layout: default-standard
+tags: [type checking]
 permalink: /Assignments/TypeCheckerLab
 title: "CS374: Principles of Programming Languages - Lab: Type Checker Starter"
 ---

@@ -22,7 +22,7 @@ An AST is more than the parser's output, it is a value your programs can analyze
 
 ## Part 1: Expressions as Values: Conditionals, `let`, and Sequencing
 
-[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain&tour=walkthrough#cs374-tutorial-ast-to-code-1) <!-- code-viz walkthrough link -->
+[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain&tour=walkthrough#cs374-tutorial-ast-to-code-1) <!-- code-viz walkthrough link -->
 
 > **Think about city zoning for a moment.**  A well-planned city separates residential neighborhoods from industrial districts from commercial zones.  It does that not because mixing them is physically impossible, but because keeping related things together prevents conflicts and makes the city easier to navigate.  Programming languages do the same thing with *modules*, *namespaces*, and *packages*.  The way a language carves up code into named, bounded units reflects its philosophy about separation of concerns: who owns what, what is visible to whom, and how names from different places coexist without colliding.  In this part of the tutorial, you will explore how expression structure (the building blocks *inside* those units) is designed in functional languages.
 
@@ -92,7 +92,7 @@ def iif(cond, then_val, else_val):
 result = iif(5 > 3, "yes", "no")
 print(f"iif result: {result}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-ast-to-code-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-ast-to-code-1) <!-- code-viz link -->
 
 #### Critical Thinking Questions
 
@@ -155,7 +155,7 @@ data = [1, 5, 3, 8, 2, 9, 4]
 result3 = [y for x in data if (y := x * 2) > 8]
 print(f"doubled values > 8: {result3}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-ast-to-code-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-ast-to-code-2) <!-- code-viz link -->
 
 #### Critical Thinking Questions
 
@@ -217,7 +217,7 @@ print(f"Final value: {value}")
 squares = [x**2 for x in range(1, 6)]
 print(f"Squares: {squares}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-ast-to-code-3) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-ast-to-code-3) <!-- code-viz link -->
 
 #### Critical Thinking Questions
 
@@ -328,7 +328,7 @@ program2 = LetExpr(
 )
 print(f"let y=x*2 in if y>10 then y else 0 where x=7: {eval_expr(program2, env)}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-ast-to-code-4) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-ast-to-code-4) <!-- code-viz link -->
 
 #### Critical Thinking Questions
 
@@ -401,7 +401,7 @@ answer = lazy_if(
 )
 print(f"Result: {answer}")  # Only prints "evaluating THEN"
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-ast-to-code-5) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-ast-to-code-5) <!-- code-viz link -->
 
 #### Critical Thinking Questions
 
@@ -582,7 +582,7 @@ class Call:
 
 print("AST nodes loaded.")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-ast-to-code-6) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-ast-to-code-6) <!-- code-viz link -->
 
 ---
 
@@ -667,7 +667,7 @@ interp = Interpreter()
 ast = Let("x", Num(3), BinOp("+", BinOp("*", Var("x"), Num(2)), Num(1)))
 print("Interpreter result:", interp.visit(ast))   # 7
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-ast-to-code-7) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-ast-to-code-7) <!-- code-viz link -->
 
 > **Watch out!** `getattr(self, method_name, self.generic_visit)` dispatches to a method named `visit_ClassName`.  This means the method name is determined by the Python class name of the AST node, not by any tag you set.  If you rename `BinOp` to `BinaryOperation`, the dispatch will break silently, `generic_visit` will be called instead, likely raising a confusing error.  Always keep AST class names stable once you build visitors over them.
 
@@ -751,7 +751,7 @@ print("Python code:", py_code)
 result   = eval(py_code)
 print("Evaluated: ", result)   # should be 7
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-ast-to-code-8) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-ast-to-code-8) <!-- code-viz link -->
 
 ---
 
@@ -834,7 +834,7 @@ print("JavaScript code:", js_code)
 # Output: ((x) => ((x * 2) + 1))(3)
 # Paste into browser console to verify: returns 7
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-ast-to-code-9) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-ast-to-code-9) <!-- code-viz link -->
 
 ---
 
@@ -911,7 +911,7 @@ print("Haskell expression:", hs_code)
 # Output: (let x = 3 in ((x * 2) + 1))
 # Load in GHCi to verify: returns 7
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-ast-to-code-10) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-ast-to-code-10) <!-- code-viz link -->
 
 ---
 
@@ -1029,7 +1029,7 @@ print("\nSource map excerpt (instruction index -> operation):")
 for idx, op in tc.source_map[:8]:
     print(f"  {idx}: {op}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-ast-to-code-11) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-ast-to-code-11) <!-- code-viz link -->
 
 ---
 
@@ -1143,7 +1143,7 @@ for t in tests:
     folded = constant_fold(t)
     print(f"{pretty(t):30} -> {pretty(folded)}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-ast-to-code-12) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-ast-to-code-12) <!-- code-viz link -->
 
 > **Watch out!**  Constant folding is only safe for *pure* sub-expressions; ones with no side effects.  It is tempting to fold `f() + 0` to `f()` because "adding zero does nothing," but that reasoning only applies when `f()` has no side effects.  If `f()` prints to the screen or modifies a global, folding away the `+ 0` is correct *for the arithmetic* but changes the program's observable behavior in other ways.  When in doubt, only fold sub-trees made entirely of `Num`, `Bool`, and `Str` nodes with no `Call` or `Var` nodes anywhere inside.
 

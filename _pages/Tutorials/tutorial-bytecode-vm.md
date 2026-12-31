@@ -24,7 +24,7 @@ tags:
 
 ## Learning Goals
 
-[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain&tour=walkthrough#cs374-tutorial-bytecode-vm-1) <!-- code-viz walkthrough link -->
+[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain&tour=walkthrough#cs374-tutorial-bytecode-vm-1) <!-- code-viz walkthrough link -->
 
 By the end of this tutorial, you will have:
 
@@ -97,7 +97,7 @@ try:
 except Exception as e:
     print(f"Error: {e}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-bytecode-vm-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-bytecode-vm-1) <!-- code-viz link -->
 
 You will see instructions like `LOAD_FAST`, `BINARY_OP`, `RETURN_VALUE`.  These map almost directly to what we will build.  The key observation: **each instruction is just a small integer (the opcode) plus an optional integer operand**.  No tree traversal needed at runtime.
 
@@ -195,7 +195,7 @@ try:
 except Exception as e:
     print(f"Error: {e}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-bytecode-vm-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-bytecode-vm-2) <!-- code-viz link -->
 
 ### Instructions and Chunks
 
@@ -249,7 +249,7 @@ try:
 except Exception as e:
     print(f"Error: {e}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-bytecode-vm-3) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-bytecode-vm-3) <!-- code-viz link -->
 
 ### Hand-Compiled Example: `1 + 2 * 3`
 
@@ -370,7 +370,7 @@ try:
 except Exception as e:
     print(f"Error: {e}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-bytecode-vm-4) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-bytecode-vm-4) <!-- code-viz link -->
 
 ### The Compiler Class
 
@@ -598,7 +598,7 @@ try:
 except Exception as e:
     import traceback; traceback.print_exc()
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-bytecode-vm-5) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-bytecode-vm-5) <!-- code-viz link -->
 
 ### The Patch-Back Technique for Forward Jumps
 
@@ -686,7 +686,7 @@ try:
 except Exception as e:
     import traceback; traceback.print_exc()
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-bytecode-vm-6) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-bytecode-vm-6) <!-- code-viz link -->
 
 ### The VM Dispatch Loop
 
@@ -916,7 +916,7 @@ try:
 except Exception as e:
     import traceback; traceback.print_exc()
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-bytecode-vm-7) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-bytecode-vm-7) <!-- code-viz link -->
 
 ### Running the Compiler Output Through the VM
 
@@ -1154,7 +1154,7 @@ try:
 except Exception as e:
     import traceback; traceback.print_exc()
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-bytecode-vm-8) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-bytecode-vm-8) <!-- code-viz link -->
 
 ---
 
@@ -1251,7 +1251,7 @@ try:
 except Exception as e:
     import traceback; traceback.print_exc()
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-bytecode-vm-9) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-bytecode-vm-9) <!-- code-viz link -->
 
 ### Closure Factory: Counter Example
 
@@ -1344,7 +1344,7 @@ try:
 except Exception as e:
     import traceback; traceback.print_exc()
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-bytecode-vm-10) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-bytecode-vm-10) <!-- code-viz link -->
 
 ### What `MAKE_CLOSURE` Does Differently from `MAKE_FUNCTION`
 
@@ -1473,7 +1473,7 @@ try:
 except Exception as e:
     import traceback; traceback.print_exc()
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-bytecode-vm-11) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-bytecode-vm-11) <!-- code-viz link -->
 
 ### `compile_and_run`: The Full Pipeline
 
@@ -1708,7 +1708,7 @@ try:
 except Exception as e:
     import traceback; traceback.print_exc()
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-bytecode-vm-12) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-bytecode-vm-12) <!-- code-viz link -->
 
 ### Performance Comparison: Tree-Walker vs Bytecode VM
 
@@ -1952,7 +1952,7 @@ try:
 except Exception as e:
     import traceback; traceback.print_exc()
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-bytecode-vm-13) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-bytecode-vm-13) <!-- code-viz link -->
 
 ### Test Checklist
 
@@ -2065,7 +2065,7 @@ if False:
 
 print("x =", x, "  y =", y)
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-bytecode-vm-14) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-bytecode-vm-14) <!-- code-viz link -->
 
 **Critical Thinking Questions (CTQs)**
 
@@ -2194,7 +2194,7 @@ for t in tests:
     result = fold_and_propagate(t, {})
     print(f"{pretty(t):50} -> {pretty(result)}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-bytecode-vm-15) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-bytecode-vm-15) <!-- code-viz link -->
 
 > **CTQ 2.1** The first test case propagates `x=3` into the body, evaluates `y=5`, then folds `3*5=15`.  What is the final result?  Is there any variable left in the output?
 
@@ -2308,7 +2308,7 @@ print(f"  {pretty(expr)}")
 print("\nAfter CSE:")
 print(f"  {pretty(optimized)}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-bytecode-vm-16) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-bytecode-vm-16) <!-- code-viz link -->
 
 > **CTQ 3.1** After CSE, `(x+1)*(x+1)` should become `let _cse1 = (x+1) in _cse1 * _cse1`.  Only ONE addition is computed instead of two.  How many operations were eliminated?
 
@@ -2426,7 +2426,7 @@ print(f"\nBefore: {pretty(expr2)}")
 print(f"Inlined: {pretty(inlined2)}")
 # (After constant folding, this would become 10)
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-bytecode-vm-17) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-bytecode-vm-17) <!-- code-viz link -->
 
 > **CTQ 4.1** Inlining `double(5)` produces `5 + 5`.  Can we further fold this?  What optimization would you chain after inlining?
 
@@ -2520,7 +2520,7 @@ fact_body = If(None,
 )
 print(f"\nfact body has tail call to 'fact': {is_tail_call(fact_body, 'fact')}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-tutorial-bytecode-vm-18) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-bytecode-vm-18) <!-- code-viz link -->
 
 > **CTQ 5.1** `factorial_no_tco` has `return n * factorial_no_tco(n-1)`.  Why is this NOT a tail call?  What computation happens after the recursive call returns?
 
@@ -2618,7 +2618,7 @@ def optimize(node):
     node = fold_and_propagate(node, {})  # run again after inlining!
     return node
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/?mode=explain#cs374-tutorial-bytecode-vm-19) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-bytecode-vm-19) <!-- code-viz link -->
 
 Test the pipeline on a program that contains all four optimization opportunities.  Show before and after.
 

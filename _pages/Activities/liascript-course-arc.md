@@ -97,7 +97,7 @@ print(f"\nY combinator factorial(5) = {factorial(5)}")
 print("\n>>> This is the deep foundation the whole course builds toward.")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-course-arc-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-course-arc-1) <!-- code-viz link -->
 
 **Critical Thinking Questions (CTQs)**
 
@@ -223,7 +223,7 @@ print(f"\nAST for '3 + 4 * 2': {ast}")
 print("Notice: ('+', 3.0, ('*', 4.0, 2.0)) -- multiplication binds tighter!")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-course-arc-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-course-arc-2) <!-- code-viz link -->
 
 **Critical Thinking Questions (CTQs)**
 
@@ -326,7 +326,7 @@ for expr, desc in [
         print(f"  {desc}: {e}")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-course-arc-3) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-course-arc-3) <!-- code-viz link -->
 
 **Critical Thinking Questions (CTQs)**
 
@@ -434,7 +434,7 @@ print("\n>>> By the end of the interpretation unit, you will have built this int
 print(">>> By Demo Day, you will have added YOUR OWN features.")
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-course-arc-4) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-course-arc-4) <!-- code-viz link -->
 
 **Critical Thinking Questions (CTQs)**
 
@@ -576,7 +576,7 @@ print("           Demo Day")
 print("="*50)
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-course-arc-5) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-course-arc-5) <!-- code-viz link -->
 
 ### Reading the Code
 
@@ -639,7 +639,7 @@ for src in ["let x = 3 + 4",
 #         parser -- need before it could do anything with your new token?
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374-Fall2026/viz/#cs374-liascript-course-arc-6) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-course-arc-6) <!-- code-viz link -->
 
 Expected output: `12foo` scans as `NUMBER(12) NAME(foo)`, and `3 @ 4` comes back as just two `NUMBER` tokens with the `@` silently gone.  That silent drop is the kind of bug the *Tokens and Scanning* session teaches you to catch.
 
