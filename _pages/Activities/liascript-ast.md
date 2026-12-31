@@ -3,7 +3,7 @@ author:   William Mongan
 language: en
 narrator: US English Male
 
-comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-ast.md
+comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-ast.md
 
 import: https://raw.githubusercontent.com/liascript/CodeRunner/master/README.md
 
@@ -1064,8 +1064,8 @@ Part VI starts a build that runs across three activities.  When it ends, your `c
 | Stage | Activity | Build Steps | What you have at the end |
 |---|---|---|---|
 | 1 | *Abstract Syntax Trees*, Part VI (here) | 1 to 9 | every node class and `pretty` in `ast_nodes.py` |
-| 2 | [Recursive Descent](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-recursivedescent.md), Part IV | 10 to 22 | `ParseError`, `expect`, and every statement in `parser.py`, plus `test_parser.py` |
-| 3 | [Parsing Expressions](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-parsingexpressions.md), Part V | 23 to 32 | the whole expression ladder |
+| 2 | [Recursive Descent](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-recursivedescent.md), Part IV | 10 to 22 | `ParseError`, `expect`, and every statement in `parser.py`, plus `test_parser.py` |
+| 3 | [Parsing Expressions](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-parsingexpressions.md), Part V | 23 to 32 | the whole expression ladder |
 | 4 | *Abstract Syntax Trees*, Part VII (this page) | 33 to 40 | `unparse`, the round-trip tests, and a finished suite |
 
 Each step is one slide with one small addition, one check, and one question or small piece for you to write.  Type each fragment rather than pasting it, because the point of the build is to notice what each line does.  A fragment's first comment names its step, its file, and where the lines go.
@@ -1455,7 +1455,7 @@ Program
 
 > **CTQ B9** On paper, write the output of `pretty` for `If(Var('a'), Block(), Block())`.  Then run it and compare.  Which line in the `If` case produces the only line that has no node behind it?
 
-**Stage 1 is done.**  You can now represent and print every construct, but only for trees you build by hand.  Stage 2 makes the parser build them: go on to Part IV of [Recursive Descent](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-recursivedescent.md), Build Step 10.  Come back to Part VII below after Stage 3.
+**Stage 1 is done.**  You can now represent and print every construct, but only for trees you build by hand.  Stage 2 makes the parser build them: go on to Part IV of [Recursive Descent](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-recursivedescent.md), Build Step 10.  Come back to Part VII below after Stage 3.
 
 ---
 
@@ -1463,7 +1463,7 @@ Program
 
 ## Build Stage 4: From the Tree Back to Source
 
-Come here after [Parsing Expressions](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-parsingexpressions.md), Part V.  Your parser now reads every construct, so the last stage goes the other way, as Part IV's `unparse` did, and then checks both directions against each other.
+Come here after [Parsing Expressions](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-parsingexpressions.md), Part V.  Your parser now reads every construct, so the last stage goes the other way, as Part IV's `unparse` did, and then checks both directions against each other.
 
 Part IV's cell handled four node types and passed a precedence number down the tree.  Your version handles every node and puts the decision in one helper, `unparse_child`, where the two extra rules this language needs are easy to find: comparisons do not chain, and `not` is a word.  It goes in `ast_nodes.py`, below `pretty`.
 

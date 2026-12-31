@@ -61,7 +61,7 @@ This lab continues the DFA lab: you extend the simulator you built there to NFAs
 
 ## Background in the Class Notes
 
-The class notes cover every idea this lab uses.  Read the [day-two activity](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#3) before Part 2: NFAs, sets, move-then-close, ε-closure, Thompson's.  Stuck on a helper?  The activity teaches it; office hours unstick you.
+The class notes cover every idea this lab uses.  Read the [day-two activity](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2.md#3) before Part 2: NFAs, sets, move-then-close, ε-closure, Thompson's.  Stuck on a helper?  The activity teaches it; office hours unstick you.
 
 ---
 
@@ -91,7 +91,7 @@ Your DFA lab loader already checks both `delta` shapes against this contract:
 | `delta` value | a list of declared states; any number of targets, including none |
 | missing key | no arrow: read with `.get(key, [])` |
 
-The two `a` arrows out of `q0` are the nondeterminism; no arrow means no key.  Before writing NFA code, encode this ends-in-`ab` NFA ([class-notes trace of `aab`](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#12)); Step 2.2 checks your `run_nfa` against it.
+The two `a` arrows out of `q0` are the nondeterminism; no arrow means no key.  Before writing NFA code, encode this ends-in-`ab` NFA ([class-notes trace of `aab`](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2.md#12)); Step 2.2 checks your `run_nfa` against it.
 
 ![NFA diagram for ends-in-ab; transitions match the table above.]({{ site.baseurl }}/files/dotty/example_nfa_ends_in_ab.svg)
 
@@ -101,7 +101,7 @@ The two `a` arrows out of `q0` are the nondeterminism; no arrow means no key.  B
 | q1 | ∅ | {q2} |
 | q2 | ∅ | ∅ |
 
-A key reads as "from `q0` on `a`, go to `q0` or `q1`", and the machine sits in a set of states (`set`, `.update`, `in`, `sorted`, `frozenset`; [NFA example](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#10) and [set examples](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#11)).
+A key reads as "from `q0` on `a`, go to `q0` or `q1`", and the machine sits in a set of states (`set`, `.update`, `in`, `sorted`, `frozenset`; [NFA example](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2.md#10) and [set examples](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2.md#11)).
 
 **Build:** `machines/ends_in_ab_nfa.json` (a test file).  Run `python3 -c "import simulator; simulator.load_machine('machines/ends_in_ab_nfa.json')"`
 
@@ -123,11 +123,11 @@ A key reads as "from `q0` on `a`, go to `q0` or `q1`", and the machine sits in a
 
 ### Step 2.2: Write `run_nfa` Without ε-Moves
 
-Get the set of states working first, on a machine with no ε-moves ([class-notes trace of `aab`](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#12)).
+Get the set of states working first, on a machine with no ε-moves ([class-notes trace of `aab`](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2.md#12)).
 
 **Build / run:** `nfa_move` and `run_nfa` in `simulator.py`, below `run_dfa` and above `main`.  `run_nfa` has the same shape as your `run_dfa`, with a set of states where `run_dfa` had one; the trace prints stay as shown.
 
-**One move is a union.** Every active state moves, and the next set keeps everything any of them can reach ([class-notes rule](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#12)).  Here is `{q0, q1}` reading `b`:
+**One move is a union.** Every active state moves, and the next set keeps everything any of them can reach ([class-notes rule](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2.md#12)).  Here is `{q0, q1}` reading `b`:
 
 ```text
 active state     lookup                 targets
@@ -179,7 +179,7 @@ reject
 
 ### Step 2.3: Add ε-Moves
 
-Your `run_nfa` never takes an ε-move: it reads no input.  Watch it fail on [`ab?` from the class notes](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#12), an `a` optionally followed by a `b`.
+Your `run_nfa` never takes an ε-move: it reads no input.  Watch it fail on [`ab?` from the class notes](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2.md#12), an `a` optionally followed by a `b`.
 
 ```text
 q0 --a--> q1 --b--> q2 (accepts)
@@ -238,7 +238,7 @@ python3 -c "import simulator as s; m = s.load_machine('machines/eps_cycle.json')
 
 > **If it fails.**  The command never finishes: the `if` check is missing, so the cycle runs forever.  Press Ctrl+C to stop it.  Only `['q0']`: new states are not going onto the frontier.
 
-**Close after each move, and at the start.** Free moves can happen at any time, so the active set must always include them ([the *move, then ε-close* rule](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#12)).  Change the loop of `run_nfa`, then run all three:
+**Close after each move, and at the start.** Free moves can happen at any time, so the active set must always include them ([the *move, then ε-close* rule](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2.md#12)).  Change the loop of `run_nfa`, then run all three:
 
 ```bash
 python3 simulator.py machines/ab_optional.json a --trace

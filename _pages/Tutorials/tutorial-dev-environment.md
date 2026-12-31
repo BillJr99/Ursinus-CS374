@@ -159,9 +159,9 @@ The commands below fetch all three into the right place.  Run them from your clo
 cd ~/cs374-work
 mkdir -p .devcontainer
 cd .devcontainer
-curl -fsSL -o Dockerfile https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/files/devcontainer/Dockerfile
-curl -fsSL -o docker-compose.yml https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/files/devcontainer/docker-compose.yml
-curl -fsSL -o devcontainer.json https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/files/devcontainer/devcontainer.json
+curl -fsSL -o Dockerfile https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/files/devcontainer/Dockerfile
+curl -fsSL -o docker-compose.yml https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/files/devcontainer/docker-compose.yml
+curl -fsSL -o devcontainer.json https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/files/devcontainer/devcontainer.json
 cd ..
 ls -la .devcontainer
 ```

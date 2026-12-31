@@ -3,7 +3,7 @@ author:   William Mongan
 language: en
 narrator: US English Male
 
-comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-memory-ownership.md
+comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-memory-ownership.md
 
 import: https://raw.githubusercontent.com/liascript/CodeRunner/master/README.md
 
@@ -51,7 +51,7 @@ By the end of this activity, you will be able to:
 
 Work in your POGIL team with your rotated roles (**Manager**, **Recorder**, **Presenter**, **Reflector**).  Before you read each output block, predict the output in writing: which lines print, and in what order.  The order of the "drop" and "destroy" lines is where most predictions go wrong, so compare yours carefully.  The Recorder posts your answers to the Class Activity Questions discussion board, and the Presenter reports out wherever your team disagreed.
 
-Every program in this deck is in the course repository under [files/examples/memory/](https://github.com/BillJr99/Ursinus-CS374-Fall2026/tree/gh-pages/files/examples/memory).  Each output shown here is the real output of that file, built with `rustc 1.100.1 (20ddd0171 2026-11-25)` and `g++ (Debian 14.2.0-19) 14.2.0`.  Addresses and process ids change from run to run.  The outputs were made in the C locale; under a UTF-8 locale, `g++` prints curly quotes where they show straight ones.
+Every program in this deck is in the course repository under [files/examples/memory/](https://github.com/BillJr99/Ursinus-CS374/tree/gh-pages/files/examples/memory).  Each output shown here is the real output of that file, built with `rustc 1.100.1 (20ddd0171 2026-11-25)` and `g++ (Debian 14.2.0-19) 14.2.0`.  Addresses and process ids change from run to run.  The outputs were made in the C locale; under a UTF-8 locale, `g++` prints curly quotes where they show straight ones.
 
 ---
 
@@ -1140,7 +1140,7 @@ In your notebook: Rust rejects some programs that would have run correctly, beca
 
 ## Building and Running These Examples
 
-The folder [files/examples/memory/](https://github.com/BillJr99/Ursinus-CS374-Fall2026/tree/gh-pages/files/examples/memory) has every program from this deck and a script, `run.sh`, that builds each one and saves its output (or its expected compile error) in `out/`.  You need `rustc`, `gcc` and `g++`.  The `rust` Docker image has all three:
+The folder [files/examples/memory/](https://github.com/BillJr99/Ursinus-CS374/tree/gh-pages/files/examples/memory) has every program from this deck and a script, `run.sh`, that builds each one and saves its output (or its expected compile error) in `out/`.  You need `rustc`, `gcc` and `g++`.  The `rust` Docker image has all three:
 
 ```bash
 cd files/examples/memory
