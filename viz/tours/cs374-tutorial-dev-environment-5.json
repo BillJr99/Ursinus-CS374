@@ -1,5 +1,5 @@
 {
- "code": "cd ~/cs374-work\nmkdir -p .devcontainer\ncd .devcontainer\ncurl -fsSL -o Dockerfile https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/files/devcontainer/Dockerfile\ncurl -fsSL -o docker-compose.yml https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/files/devcontainer/docker-compose.yml\ncurl -fsSL -o devcontainer.json https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/files/devcontainer/devcontainer.json\ncd ..\nls -la .devcontainer",
+ "code": "cd ~/cs374-work\nmkdir -p .devcontainer\ncd .devcontainer\ncurl -fsSL -o Dockerfile https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/files/devcontainer/Dockerfile\ncurl -fsSL -o docker-compose.yml https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/files/devcontainer/docker-compose.yml\ncurl -fsSL -o devcontainer.json https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/files/devcontainer/devcontainer.json\ncd ..\nls -la .devcontainer",
  "description": "These commands create .devcontainer and download the three course container files into it.",
  "example": "cs374-tutorial-dev-environment-5",
  "lang": "shell",
