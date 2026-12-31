@@ -3,7 +3,7 @@ author:   William Mongan
 language: en
 narrator: US English Male
 
-comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-derivationsambiguity.md
+comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-derivationsambiguity.md
 
 import: https://raw.githubusercontent.com/liascript/CodeRunner/master/README.md
 
@@ -631,7 +631,7 @@ In your notebook: precedence conventions are pure social agreement, and mathemat
 - Douglas Thain.  *Introduction to Compilers and Language Design*, Chapter 4.
 - Robert Nystrom.  *Crafting Interpreters*, "Representing Code" and "Parsing Expressions" (online), the same layering with clear diagrams.
 - Aho, Lam, Sethi, Ullman.  *Compilers: Principles, Techniques, and Tools*, section 4.3, for the formal treatment.
-- [BNF/EBNF Tester](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tools/BNFTester): the course's own grammar tester.  Enter a grammar and a string, and it prints the leftmost derivation and parse tree.  When a string has two parse trees it says so and shows both, which makes it a quick way to confirm an ambiguity you have found by hand.
+- [BNF/EBNF Tester](https://www.billmongan.com/Ursinus-CS374/Tools/BNFTester): the course's own grammar tester.  Enter a grammar and a string, and it prints the leftmost derivation and parse tree.  When a string has two parse trees it says so and shows both, which makes it a quick way to confirm an ambiguity you have found by hand.
 
 ---
 

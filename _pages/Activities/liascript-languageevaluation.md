@@ -3,7 +3,7 @@ author:   William Mongan
 language: en
 narrator: US English Male
 
-comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-languageevaluation.md
+comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-languageevaluation.md
 
 import: https://raw.githubusercontent.com/liascript/CodeRunner/master/README.md
 
@@ -156,7 +156,7 @@ is_ancestor(X, Y) :- parent(X, Y).                     % base case: one step
 is_ancestor(X, Y) :- parent(X, Z), is_ancestor(Z, Y).  % take one step, then follow the rest
 ```
 
-`?- is_ancestor(tom, jim).` is true, through `bob` and `ann`.  `?- is_ancestor(jim, tom).` is false.  The [SWISH tutorial](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/Prolog) has more, if you would like to keep going.
+`?- is_ancestor(tom, jim).` is true, through `bob` and `ann`.  `?- is_ancestor(jim, tom).` is false.  The [SWISH tutorial](https://www.billmongan.com/Ursinus-CS374/Tutorials/Prolog) has more, if you would like to keep going.
 
 ### Check: Implement `is_prereq`
 
@@ -524,7 +524,7 @@ There is no precedence table, because prefix notation does not need one: the nes
 
 ## Model 4: Your First Scheme
 
-Get a REPL in front of you before you read the code.  [try.scheme.org](https://try.scheme.org) needs no install and works in a browser tab; the course's own [Scheme warmup exercise](https://www.billmongan.com/Ursinus-CS374-Fall2026/Modules/Scheme/Warmup/Exercise) runs Scheme in the page and checks your answer.  If you would rather install it locally, the *Functional Programming in Scheme* activity opens with four routes, and the Scheme assignment walks all of them.
+Get a REPL in front of you before you read the code.  [try.scheme.org](https://try.scheme.org) needs no install and works in a browser tab; the course's own [Scheme warmup exercise](https://www.billmongan.com/Ursinus-CS374/Modules/Scheme/Warmup/Exercise) runs Scheme in the page and checks your answer.  If you would rather install it locally, the *Functional Programming in Scheme* activity opens with four routes, and the Scheme assignment walks all of them.
 
 <!-- run: id=cs374-liascript-languageevaluation-5 viz=env -->
 ```scheme
@@ -684,7 +684,7 @@ In your notebook: recall the language feature that most confused you as a beginn
 - Tony Hoare.  "Null References: The Billion Dollar Mistake" (talk, 2009, online).
 - Python PEP 20, "The Zen of Python": `import this` in any Python interpreter.
 - Gary Bernhardt.  "Wat" (talk, 2012, online): four minutes of coercion comedy with a serious lesson.
-- [Prolog in the Browser with SWISH](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/Prolog): logic programming, covering family-tree facts and rules, Robinson unification, SLD resolution and backtracking, bidirectional list predicates, a complete mini-Prolog interpreter in Python, and the miniKanren connection.  Backs the Team Language Project's optional Logic Programming extension.
+- [Prolog in the Browser with SWISH](https://www.billmongan.com/Ursinus-CS374/Tutorials/Prolog): logic programming, covering family-tree facts and rules, Robinson unification, SLD resolution and backtracking, bidirectional list predicates, a complete mini-Prolog interpreter in Python, and the miniKanren connection.  Backs the Team Language Project's optional Logic Programming extension.
 
 ---
 

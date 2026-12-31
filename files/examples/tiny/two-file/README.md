@@ -1,6 +1,6 @@
 # tiny.y and tiny.l
 
-The same grammar as `../tiny.y`, with its hand-written `yylex` moved into a Flex scanner, `tiny.l`. The grammar in `tiny.y` is unchanged. The [Flex and Bison tutorial](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/FlexAndBison) walks through both versions and the no-`%left` experiment.
+The same grammar as `../tiny.y`, with its hand-written `yylex` moved into a Flex scanner, `tiny.l`. The grammar in `tiny.y` is unchanged. The [Flex and Bison tutorial](https://www.billmongan.com/Ursinus-CS374/Tutorials/FlexAndBison) walks through both versions and the no-`%left` experiment.
 
 Run Bison first, because `tiny.l` includes the `tiny.tab.h` header that `bison -d` writes:
 

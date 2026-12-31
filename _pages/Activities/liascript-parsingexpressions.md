@@ -3,7 +3,7 @@ author:   William Mongan
 language: en
 narrator: US English Male
 
-comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-parsingexpressions.md
+comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-parsingexpressions.md
 
 import: https://raw.githubusercontent.com/liascript/CodeRunner/master/README.md
 
@@ -585,7 +585,7 @@ In your notebook: the hardest conceptual move in the descent half was seeing tha
 
 ## Build Stage 3: The Ladder in `parser.py`
 
-This part continues the build from Part VI of [Abstract Syntax Trees](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-ast.md) and Part IV of [Recursive Descent](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-recursivedescent.md).  Finish Build Steps 1 to 22 there first.  When you finish Build Step 32 here, go back to Part VII of Abstract Syntax Trees for the last stage.
+This part continues the build from Part VI of [Abstract Syntax Trees](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-ast.md) and Part IV of [Recursive Descent](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-recursivedescent.md).  Finish Build Steps 1 to 22 there first.  When you finish Build Step 32 here, go back to Part VII of Abstract Syntax Trees for the last stage.
 
 As before, each step is one slide, you type the fragment, `____P1____` is a blank answered in the **Answer Key** at the end of this page, and you run each check from inside `cs374-parser/`.
 
@@ -1101,7 +1101,7 @@ PASS test_mismatched_paren
 
 > **CTQ B32** The LR table in *Parsing, Part 2* decides that `*` binds tighter than `+` in one cell.  Find the place in your `parser.py` where the same decision lives.  Is it a line, or something about how the functions call each other?
 
-**Stage 3 is done.**  You have a complete parser.  Go back to Part VII of [Abstract Syntax Trees](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-ast.md), Build Step 33, for the unparser and the round trip that test the whole thing.
+**Stage 3 is done.**  You have a complete parser.  Go back to Part VII of [Abstract Syntax Trees](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-ast.md), Build Step 33, for the unparser and the round trip that test the whole thing.
 
 ---
 

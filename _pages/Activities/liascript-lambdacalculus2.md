@@ -3,7 +3,7 @@ author:   William Mongan
 language: en
 narrator: US English Male
 
-comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-lambdacalculus2.md
+comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-lambdacalculus2.md
 
 import: https://raw.githubusercontent.com/liascript/CodeRunner/master/README.md
 
@@ -115,7 +115,7 @@ The remaining lambda ignores its input, returning the identity that returns the 
 ->β b                  y := b
 ```
 
-From here on, a Python `assert` follows each derivation (same code in [`files/examples/lambda/church.py`](https://www.billmongan.com/Ursinus-CS374-Fall2026/files/examples/lambda/church.py)).
+From here on, a Python `assert` follows each derivation (same code in [`files/examples/lambda/church.py`](https://www.billmongan.com/Ursinus-CS374/files/examples/lambda/church.py)).
 
 **In Python:**
 
@@ -2079,16 +2079,16 @@ In your notebook: numbers, booleans, pairs, and conditionals all dissolved into 
 - Raul Rojas.  "A Tutorial Introduction to the Lambda Calculus" (online), sections on encodings.
 - Kate Morley.  [Boolean logic in the lambda calculus](https://web.archive.org/web/20210302223731/https://code.iamkate.com/lambda-calculus/boolean-logic/).
 - [Church numerals and the successor, CS 312 recitation notes, Cornell University](http://www.cs.cornell.edu/courses/cs312/2008sp/recitations/rec26.html).
-- [Build a Lambda Calculus Reducer](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/LambdaCalculusReducer): builds the derivation from Part IV one step at a time in Python, from a factorial that takes a copy of itself through to the machinery separated out, and then implements the reducer that checks your hand reductions mechanically.  The Team Language Project's optional [lambda-calculus core extension](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/LanguageExtensions) builds on the Church encodings from this activity.
-- `call/cc`: capturing the rest of the computation as a value, and deriving break, return, exceptions, cooperative schedulers, generators, and backtracking from it.  The Team Language Project's optional [continuations extension](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/LanguageExtensions) builds on this.
+- [Build a Lambda Calculus Reducer](https://www.billmongan.com/Ursinus-CS374/Tutorials/LambdaCalculusReducer): builds the derivation from Part IV one step at a time in Python, from a factorial that takes a copy of itself through to the machinery separated out, and then implements the reducer that checks your hand reductions mechanically.  The Team Language Project's optional [lambda-calculus core extension](https://www.billmongan.com/Ursinus-CS374/Tutorials/LanguageExtensions) builds on the Church encodings from this activity.
+- `call/cc`: capturing the rest of the computation as a value, and deriving break, return, exceptions, cooperative schedulers, generators, and backtracking from it.  The Team Language Project's optional [continuations extension](https://www.billmongan.com/Ursinus-CS374/Tutorials/LanguageExtensions) builds on this.
 - The Curry-Howard correspondence: propositions as types, products and sums, the empty type and absurdity, and a glimpse of dependent types.  Philip Wadler, *Propositions as Types*.
 
 ## Going Further (at home)
 
 The core lesson above stands on its own.  Two self-paced tutorials extend today's mechanism into runtime territory that feeds the team project:
 
-- [Coroutines and Generators: Pausable Computation](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/CoroutinesAndGenerators): how `yield` freezes a stack frame, how `async`/`await` desugars to a state machine, and how to add generator objects to your interpreter
-- [Error Handling: From Return Codes to Algebraic Effects](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/ErrorHandling): return codes, exceptions, Option/Maybe, Result/Either, and designing error propagation for your interpreter
+- [Coroutines and Generators: Pausable Computation](https://www.billmongan.com/Ursinus-CS374/Tutorials/CoroutinesAndGenerators): how `yield` freezes a stack frame, how `async`/`await` desugars to a state machine, and how to add generator objects to your interpreter
+- [Error Handling: From Return Codes to Algebraic Effects](https://www.billmongan.com/Ursinus-CS374/Tutorials/ErrorHandling): return codes, exceptions, Option/Maybe, Result/Either, and designing error propagation for your interpreter
 
 ---
 
@@ -2855,7 +2855,7 @@ Up next: the Lambda Calculus lab puts today's ideas to work, and *From Calculato
 
 # Part V: The Same Ideas, Running in JavaScript and Python
 
-Everything in this deck so far has run in Python.  Here is the same material twice over, in Python and in JavaScript: the combinator birds, composition, Church booleans, Church numerals with counting, pairs, and factorial through the Z combinator.  Each program is curried (every function takes one argument), exactly as the calculus insists, and each one prints its results so that you can check it against the expected output.  The files are in the course repository as [`lambda.py`](https://www.billmongan.com/Ursinus-CS374-Fall2026/files/examples/lambda/lambda.py) and [`lambda.js`](https://www.billmongan.com/Ursinus-CS374-Fall2026/files/examples/lambda/lambda.js).
+Everything in this deck so far has run in Python.  Here is the same material twice over, in Python and in JavaScript: the combinator birds, composition, Church booleans, Church numerals with counting, pairs, and factorial through the Z combinator.  Each program is curried (every function takes one argument), exactly as the calculus insists, and each one prints its results so that you can check it against the expected output.  The files are in the course repository as [`lambda.py`](https://www.billmongan.com/Ursinus-CS374/files/examples/lambda/lambda.py) and [`lambda.js`](https://www.billmongan.com/Ursinus-CS374/files/examples/lambda/lambda.js).
 
 ## Birds, Booleans, Numerals, Pairs, and Z in Python
 

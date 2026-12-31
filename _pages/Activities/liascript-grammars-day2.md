@@ -3,7 +3,7 @@ author:   William Mongan
 language: en
 narrator: US English Male
 
-comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-grammars-day2.md
+comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-grammars-day2.md
 
 import: https://raw.githubusercontent.com/liascript/CodeRunner/master/README.md
 
@@ -16,7 +16,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 Today you write grammars.  Day 1 defined what a grammar is and placed programming languages in the Chomsky hierarchy.  In this session you will build grammars for real language constructs, decide which nonterminal owns each decision, and learn to spot left recursion.  Left recursion is the pattern that will break the parser you write in three weeks.
 
-> This is the second of two sessions on this topic.  If you have not done Day 1, start there: [Grammars](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-grammars.md).
+> This is the second of two sessions on this topic.  If you have not done Day 1, start there: [Grammars](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-grammars.md).
 
 # Part II: Writing Context-Free Grammars (Day 2)
 
@@ -482,7 +482,7 @@ In your notebook: the hierarchy says that more expressive power costs more recog
 - Michael Sipser.  *Introduction to the Theory of Computation*, Chapters 1 and 2, for the proofs we only sketched.
 - [The JSON Grammar](https://www.json.org/json-en.html): a real, readable CFG you can finish in under 15 minutes.
 - [The Python Reference Grammar](https://docs.python.org/3/reference/grammar.html): a PEG variant; compare it to what you wrote in Model 2.
-- [BNF/EBNF Tester](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tools/BNFTester): the course's own grammar tester.  Check the grammars you write here against strings you expect to be accepted and rejected, in either the angle-bracket notation or the token notation with UPPERCASE token names.
+- [BNF/EBNF Tester](https://www.billmongan.com/Ursinus-CS374/Tools/BNFTester): the course's own grammar tester.  Check the grammars you write here against strings you expect to be accepted and rejected, in either the angle-bracket notation or the token notation with UPPERCASE token names.
 
 ---
 

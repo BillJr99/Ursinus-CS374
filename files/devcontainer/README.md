@@ -10,7 +10,7 @@ commit, push, and package submissions from inside the container, and `less`,
 `nano`, and `curl` so you can page, edit, and fetch without leaving it.
 
 The full walk-through (with GitHub setup, credential options, practice steps,
-and troubleshooting) is the course [Development Environment tutorial](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/DevEnvironment).
+and troubleshooting) is the course [Development Environment tutorial](https://www.billmongan.com/Ursinus-CS374/Tutorials/DevEnvironment).
 This README is the quickstart version.
 
 ## Files
@@ -52,7 +52,7 @@ This README is the quickstart version.
 These are a **copy**, and they do not update themselves. The image carries a
 datestamp you can read from the container prompt with
 `echo $CS374_IMAGE_VERSION`; when it is older than the one in Step 3 of the
-[tutorial](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/DevEnvironment),
+[tutorial](https://www.billmongan.com/Ursinus-CS374/Tutorials/DevEnvironment),
 re-download the three files over your copies, `docker compose build`, and commit.
 
 The bind mount in `docker-compose.yml` (and the `workspaceMount` in
@@ -142,4 +142,4 @@ If you cannot run Docker, install the tools directly:
   retry. It lives in the container's `~/.gitconfig`, so a `--rm` container needs
   it again next session.
 - Push rejected / authentication failures: see the credential section of the
-  [Development Environment tutorial](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/DevEnvironment).
+  [Development Environment tutorial](https://www.billmongan.com/Ursinus-CS374/Tutorials/DevEnvironment).

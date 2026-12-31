@@ -31,7 +31,7 @@ LABEL org.opencontainers.image.title="CS374 course development environment" \
       org.opencontainers.image.description="Python 3.11 with pytest/hypothesis/ply and uv, plus flex, bison, gcc, and make for the CS374 language-pipeline assignments and generator-toolchain directions, and Scheme (guile, and mit-scheme where Debian builds it) for the functional programming assignment" \
       org.opencontainers.image.authors="CS374 course staff" \
       org.opencontainers.image.version="$CS374_IMAGE_VERSION" \
-      org.opencontainers.image.url="https://www.billmongan.com/Ursinus-CS374-Fall2026/"
+      org.opencontainers.image.url="https://www.billmongan.com/Ursinus-CS374/"
 
 # The same stamp, readable from inside the container without docker commands.
 ENV CS374_IMAGE_VERSION=$CS374_IMAGE_VERSION

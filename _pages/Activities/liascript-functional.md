@@ -3,7 +3,7 @@ author:   William Mongan
 language: en
 narrator: US English Male
 
-comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-functional.md
+comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-functional.md
 
 import: https://raw.githubusercontent.com/liascript/CodeRunner/master/README.md
 
@@ -1644,7 +1644,7 @@ Answer these in your course notebook if you work through the metacircular evalua
 
 ### Further reading on metacircular evaluation
 
-- **Runnable example archive**: [SchemeInterpreter.zip](https://www.billmongan.com/Ursinus-CS374-Fall2026/files/replit/SchemeInterpreter.zip): a complete reference implementation of this activity's evaluator.  Explore it after you have attempted the activity yourself.
+- **Runnable example archive**: [SchemeInterpreter.zip](https://www.billmongan.com/Ursinus-CS374/files/replit/SchemeInterpreter.zip): a complete reference implementation of this activity's evaluator.  Explore it after you have attempted the activity yourself.
 
 - **SICP Chapter 4**: Abelson & Sussman, *Structure and Interpretation of Computer Programs*, 2nd ed.  The original metacircular evaluator.  MIT Press open access: [https://sarabander.github.io/sicp/](https://sarabander.github.io/sicp/)
 
@@ -1671,16 +1671,16 @@ Purity forbids a function from leaving traces on the world.  That makes it trust
 - **Python `functools` documentation**: `reduce`, `partial`, `lru_cache`
 - **Haskell Tour**: for seeing what pure FP looks like at full scale: https://www.haskell.org/tutorial/
 - **"Structure and Interpretation of Computer Programs"**: online at https://sarabander.github.io/sicp/
-- [Haskell Essentials](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/HaskellEssentials): the Haskell behind this unit, covering functions, pattern matching, algebraic data types, and higher-order style.
-- [Parser Combinators: Parsers as First-Class Values](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/ParserCombinators): parsers themselves as composable higher-order functions.
-- Monads (Maybe, List, IO), the monad laws, do-notation, thunks, and infinite streams: not covered in the course materials.  The [Coroutines and Generators tutorial](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/CoroutinesAndGenerators) covers lazy, pausable computation with generators in Python.
+- [Haskell Essentials](https://www.billmongan.com/Ursinus-CS374/Tutorials/HaskellEssentials): the Haskell behind this unit, covering functions, pattern matching, algebraic data types, and higher-order style.
+- [Parser Combinators: Parsers as First-Class Values](https://www.billmongan.com/Ursinus-CS374/Tutorials/ParserCombinators): parsers themselves as composable higher-order functions.
+- Monads (Maybe, List, IO), the monad laws, do-notation, thunks, and infinite streams: not covered in the course materials.  The [Coroutines and Generators tutorial](https://www.billmongan.com/Ursinus-CS374/Tutorials/CoroutinesAndGenerators) covers lazy, pausable computation with generators in Python.
 - Abelson and Sussman.  *Structure and Interpretation of Computer Programs*, Chapter 1 (free online).
 - The Racket Guide, chapters 1 through 4: https://docs.racket-lang.org/guide/
 - Paul Graham.  "The Roots of Lisp" (online essay): eval in a page.
-- [Build a Complete Interpreter in Python](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/BuildAnInterpreter): its metacircular Scheme evaluator section covers s-expression parsing, environment chains, the evaluator core, the global environment, and tail-call optimization via trampoline.  You can use the same architecture for a Mini language in the Team Language Project.
+- [Build a Complete Interpreter in Python](https://www.billmongan.com/Ursinus-CS374/Tutorials/BuildAnInterpreter): its metacircular Scheme evaluator section covers s-expression parsing, environment chains, the evaluator core, the global environment, and tail-call optimization via trampoline.  You can use the same architecture for a Mini language in the Team Language Project.
 
 ---
-- Continuation-passing style returns as the optional [continuations extension](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/LanguageExtensions#continuations-and-first-class-control) of the Team Language Project.
+- Continuation-passing style returns as the optional [continuations extension](https://www.billmongan.com/Ursinus-CS374/Tutorials/LanguageExtensions#continuations-and-first-class-control) of the Team Language Project.
 
 ---
 

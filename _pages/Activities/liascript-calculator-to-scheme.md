@@ -3,7 +3,7 @@ author:   William Mongan
 language: en
 narrator: US English Male
 
-comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-calculator-to-scheme.md
+comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-calculator-to-scheme.md
 
 import: https://raw.githubusercontent.com/liascript/CodeRunner/master/README.md
 
@@ -56,7 +56,7 @@ Work in your POGIL team with your rotated roles (**Manager**, **Recorder**, **Pr
 | Step 3: Define | Run the cell, and answer CTQ 3.1 |
 | Step 4: If | Predict first, run the cell, and answer CTQs 4.1 and 4.2 |
 | Where this goes | Read the Interpreter connection, and name what is still missing |
-| Mock technical interview (last 25 minutes) | Pair with someone from another team, and use the question bank in the [Demo Day Guide](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/DemoDayGuide) |
+| Mock technical interview (last 25 minutes) | Pair with someone from another team, and use the question bank in the [Demo Day Guide](https://www.billmongan.com/Ursinus-CS374/Tutorials/DemoDayGuide) |
 | After class: Step 5, Quote | Run the cell, and answer CTQs 5.1 and 5.2 on your own |
 
 ---
@@ -427,7 +427,7 @@ With Step 5, you have numbers, names, conditionals, and lists in about fifty lin
 
 ---
 
-**In-class work on this activity stops here.**  The last 25 minutes of class are the mock technical interview, in the [Demo Day Guide](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/DemoDayGuide).  Finish Step 5 after class.  Everything below is self-paced.  It is the same evaluator built with explicit AST node classes in place of lists, with control flow, statements, and a REPL, for a language with ordinary syntax.
+**In-class work on this activity stops here.**  The last 25 minutes of class are the mock technical interview, in the [Demo Day Guide](https://www.billmongan.com/Ursinus-CS374/Tutorials/DemoDayGuide).  Finish Step 5 after class.  Everything below is self-paced.  It is the same evaluator built with explicit AST node classes in place of lists, with control flow, statements, and a REPL, for a language with ordinary syntax.
 
 # Extension: Evaluation Is a Fold over an AST (self-paced)
 
@@ -1970,7 +1970,7 @@ In Python, `0 or "fallback"` evaluates to `"fallback"`. This shows that Python's
 - Robert Nystrom.  *Crafting Interpreters*, "Evaluating Expressions" and "Statements and State" (online): our exact path, expanded.
 - Shriram Krishnamurthi.  *PLAI*, the interpreter chapters, for the denotational view.
 - Python's `ast.NodeVisitor`: the standard library's version of the visitor pattern you just wrote by hand.
-- [Build a Complete Interpreter in Python](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/BuildAnInterpreter): the whole pipeline assembled as one program, covering tokenizer, parser, evaluator, statement executor, error reporting, closures, and a REPL.  The start-to-finish companion for interpreter work in the Team Language Project.
+- [Build a Complete Interpreter in Python](https://www.billmongan.com/Ursinus-CS374/Tutorials/BuildAnInterpreter): the whole pipeline assembled as one program, covering tokenizer, parser, evaluator, statement executor, error reporting, closures, and a REPL.  The start-to-finish companion for interpreter work in the Team Language Project.
 - Operational semantics: specifying a language with inference rules, big-step and small-step judgments, and derivation trees.  Chapter 3 of Benjamin Pierce's *Types and Programming Languages*.
 - Douglas Thain.  *Introduction to Compilers and Language Design*, Chapter 6 and 7 notes on control flow.
 - Robert Nystrom.  *Crafting Interpreters*, "Control Flow" (online), including the break-via-exception trick.

@@ -3,7 +3,7 @@ author:   William Mongan
 language: en
 narrator: US English Male
 
-comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-lambdacalculus1-practice.md
+comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-lambdacalculus1-practice.md
 
 import: https://raw.githubusercontent.com/liascript/CodeRunner/master/README.md
 
@@ -611,8 +611,8 @@ In your notebook: Church built this system in 1936 to study what "computable" me
 - Henk Barendregt and Erik Barendsen.  "Introduction to Lambda Calculus" (online notes), for the formal substitution definition.
 - Gabriel Lebec.  "Lambda as JS, or A Flock of Functions" (talk and slides), which Part 2 follows: https://speakerdeck.com/glebec/lambda-as-js-or-a-flock-of-functions-combinators-lambda-calculus-and-church-encodings-in-javascript
 - **Lambda-Py / pycombinator**: combinators and Church encodings in Python.  Run the calculus interactively in your browser: https://finsberg.github.io/pycombinator/docs/lambda-talk.html, and try the reductions from today's module without installing anything.
-- [Implementing a Lambda Calculus Reducer](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/LambdaCalculusReducer): combinatory logic and the SKI calculus (S, K, I, B, C, W), deriving B and C from S and K, bracket abstraction, and point-free programming.  The Team Language Project's optional [lambda-calculus core extension](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/LanguageExtensions) builds on this.
-- [Typing Disciplines](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/TypingDisciplines): product and sum types.  Pattern matching on nested structures is in the Modern Language Features material; safe lookups, Maybe-style values, and symbolic differentiation over an expression tree make good self-study exercises.
+- [Implementing a Lambda Calculus Reducer](https://www.billmongan.com/Ursinus-CS374/Tutorials/LambdaCalculusReducer): combinatory logic and the SKI calculus (S, K, I, B, C, W), deriving B and C from S and K, bracket abstraction, and point-free programming.  The Team Language Project's optional [lambda-calculus core extension](https://www.billmongan.com/Ursinus-CS374/Tutorials/LanguageExtensions) builds on this.
+- [Typing Disciplines](https://www.billmongan.com/Ursinus-CS374/Tutorials/TypingDisciplines): product and sum types.  Pattern matching on nested structures is in the Modern Language Features material; safe lookups, Maybe-style values, and symbolic differentiation over an expression tree make good self-study exercises.
 
 ---
 
@@ -623,7 +623,7 @@ Up next: *Lambda Calculus II* builds booleans, numbers, and arithmetic from noth
 
 # Part IV: Practical Lambdas in Python and JavaScript
 
-The `lambda` in the calculus and the `lambda` in Python are the same idea: an anonymous function.  This part shows what that is good for outside the theory: transforming, filtering and combining lists with a short function written right where it is needed.  The programs are in the course repository as [`pythonic.py`](https://www.billmongan.com/Ursinus-CS374-Fall2026/files/examples/lambda/pythonic.py) and [`arrays.js`](https://www.billmongan.com/Ursinus-CS374-Fall2026/files/examples/lambda/arrays.js).
+The `lambda` in the calculus and the `lambda` in Python are the same idea: an anonymous function.  This part shows what that is good for outside the theory: transforming, filtering and combining lists with a short function written right where it is needed.  The programs are in the course repository as [`pythonic.py`](https://www.billmongan.com/Ursinus-CS374/files/examples/lambda/pythonic.py) and [`arrays.js`](https://www.billmongan.com/Ursinus-CS374/files/examples/lambda/arrays.js).
 
 ## Pythonic Lambdas
 

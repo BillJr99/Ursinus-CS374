@@ -3,7 +3,7 @@ author:   William Mongan
 language: en
 narrator: US English Male
 
-comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata.md
+comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata.md
 
 import: https://raw.githubusercontent.com/liascript/CodeRunner/master/README.md
 
@@ -30,7 +30,7 @@ A regular expression *describes* a set of strings.  A finite automaton *recogniz
 
 > **Before You Begin**, make sure you can:
 > - Describe what a regular expression *denotes* (the set of strings it matches), rather than only writing one
-> - Create and look up values in a Python `dict`, including a dict whose values are themselves dicts ([Python for Language Work](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/PythonForLanguageWork) covers dictionaries and sets, if you want a refresher)
+> - Create and look up values in a Python `dict`, including a dict whose values are themselves dicts ([Python for Language Work](https://www.billmongan.com/Ursinus-CS374/Tutorials/PythonForLanguageWork) covers dictionaries and sets, if you want a refresher)
 > - Trace a simple `for` loop by hand, tracking the value of one variable through each iteration
 
 ---
@@ -651,7 +651,7 @@ Worked answers to the *mechanical* questions.  The design questions (2, 3, 4, 7)
 
 # Further Reading
 
-- [Python for Language Work](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/PythonForLanguageWork): dictionaries, sets, f-strings, and JSON, which this activity and the DFA Simulator lab use.
+- [Python for Language Work](https://www.billmongan.com/Ursinus-CS374/Tutorials/PythonForLanguageWork): dictionaries, sets, f-strings, and JSON, which this activity and the DFA Simulator lab use.
 
 - Allison, Chapter 2 §2.1-2.2, on deterministic and non-deterministic finite automata.
 - Allison, Chapter 2 §2.4, on machines with output and lexical analysis.
@@ -662,4 +662,4 @@ Worked answers to the *mechanical* questions.  The design questions (2, 3, 4, 7)
 
 ---
 
-> **Continued next session.**  Day 2 picks up from here: [Finite Automata, Day 2: Nondeterminism and Equivalence](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md).
+> **Continued next session.**  Day 2 picks up from here: [Finite Automata, Day 2: Nondeterminism and Equivalence](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2.md).

@@ -134,7 +134,7 @@ Each part below gives you one worked example. Copy its pattern for the rows you 
 
 ### Part 1: AND and OR
 
-1. Review [Church Booleans](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-lambdacalculus2.md#11) in the Lambda Calculus II activity. A Church boolean is a function that picks one of two arguments:
+1. Review [Church Booleans](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-lambdacalculus2.md#11) in the Lambda Calculus II activity. A Church boolean is a function that picks one of two arguments:
 
    ```text
    TRUE  = λa.λb. a      picks the first argument
@@ -179,7 +179,7 @@ XOR is true when exactly one of its inputs is true:
 
 ### Part 3: SUCC and ADD
 
-1. Review [Church Numerals](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-lambdacalculus2.md#16) in the Lambda Calculus II activity. A Church numeral is a function that applies `f` that many times. The number *is* the repetition:
+1. Review [Church Numerals](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-lambdacalculus2.md#16) in the Lambda Calculus II activity. A Church numeral is a function that applies `f` that many times. The number *is* the repetition:
 
    ```text
    ZERO = λf.λx. x

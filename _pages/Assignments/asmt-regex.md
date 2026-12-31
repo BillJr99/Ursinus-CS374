@@ -444,7 +444,7 @@ PASS MARKDOWN_LINK (3 positive, 3 negative)
 
 ### Step 3.1: Groups and Group References
 
-A *capture group* `(...)` remembers its text, and a *group reference* such as `\1` puts it back.  Work through [Capture Groups and Group References]({{ site.baseurl }}/Tutorials/PythonForLanguageWork#capture-groups-and-group-references) before Step 3.2; the [activity's Part III](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-regex.md#21) has more worked examples.
+A *capture group* `(...)` remembers its text, and a *group reference* such as `\1` puts it back.  Work through [Capture Groups and Group References]({{ site.baseurl }}/Tutorials/PythonForLanguageWork#capture-groups-and-group-references) before Step 3.2; the [activity's Part III](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-regex.md#21) has more worked examples.
 
 ### Step 3.2: Text Transformer
 

@@ -3,7 +3,7 @@ author:   William Mongan
 language: en
 narrator: US English Male
 
-comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-lambdacalculus1.md
+comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-lambdacalculus1.md
 
 import: https://raw.githubusercontent.com/liascript/CodeRunner/master/README.md
 
@@ -206,7 +206,7 @@ I = lambda x: x
 assert I("z") == "z"
 ```
 
-From here on, each reduction is followed by a Python block whose `assert` states the same result. The same code is in [`files/examples/lambda/church.py`](https://www.billmongan.com/Ursinus-CS374-Fall2026/files/examples/lambda/church.py), so running that file checks every one.
+From here on, each reduction is followed by a Python block whose `assert` states the same result. The same code is in [`files/examples/lambda/church.py`](https://www.billmongan.com/Ursinus-CS374/files/examples/lambda/church.py), so running that file checks every one.
 
 **Do:** Write this reduction on the board, then run the Python.
 
@@ -518,7 +518,7 @@ The term has normal form I, and applicative order never reaches it. Python and S
 
 ## Watch a Machine Do It
 
-Open [the step tracer](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-lambdacalculus1-practice.md#3) in the practice deck. It represents lambda terms as Python tuples and applies the beta rule one step at a time.
+Open [the step tracer](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-lambdacalculus1-practice.md#3) in the practice deck. It represents lambda terms as Python tuples and applies the beta rule one step at a time.
 
 **Do:** Before you run it, predict the output for the first two examples. Then run it and match each printed line to a step on your board.
 

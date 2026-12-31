@@ -56,7 +56,7 @@ In this lab the class DFA becomes a **program**: a simulator that reads any DFA 
 
 ## Background in the Class Notes
 
-The class notes cover every idea this lab uses.  Read these before Part 0: [Python for Language Work]({{ site.baseurl }}/Tutorials/PythonForLanguageWork) and the [automata activity](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata.md#5).
+The class notes cover every idea this lab uses.  Read these before Part 0: [Python for Language Work]({{ site.baseurl }}/Tutorials/PythonForLanguageWork) and the [automata activity](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata.md#5).
 
 ---
 
@@ -80,7 +80,7 @@ On `x1` both accept; on `1x` both reject.  Choose a different token class for yo
 
 **You write (on paper, then in `writeup.md` under the same `## Part 0` heading):** a partial subset-construction table and one accepted string.  No code.
 
-The subset construction makes one DFA state per set of NFA states ([worked example](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#16)).
+The subset construction makes one DFA state per set of NFA states ([worked example](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2.md#16)).
 
 Use this NFA over `{a, b}` for strings whose second-to-last symbol is `a` (start `q0`, accept `q2`, no ε-moves); on each `a`, `q0` may guess that this is the second-to-last symbol:
 
@@ -171,7 +171,7 @@ Save the JSON as `machines/even_ones.json`, then trace both strings by hand befo
 
 #### Before You Code: How a DFA Lives in Python
 
-`json.load` turns each JSON object into a dictionary, so `delta[state][symbol]` is two lookups ([walkthrough](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata.md#15)).
+`json.load` turns each JSON object into a dictionary, so `delta[state][symbol]` is two lookups ([walkthrough](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata.md#15)).
 
 **Build / run:** `machines/even_ones.json` (above) and a new file, `dfa_core.py`.  Run `python3 dfa_core.py 0110` and `python3 dfa_core.py 100`.
 
@@ -416,7 +416,7 @@ accept
 
 ### Step 1.4: Design the Ends-in-ab DFA
 
-To design a DFA, decide what each state remembers: here, how much of the suffix `ab` the machine has just seen.  Each state stands for one fact about the input so far; every state needs an arrow on both `a` and `b`.  ([The class notes build the mirror image, ends in `ba`.](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-automata-day2.md#16))
+To design a DFA, decide what each state remembers: here, how much of the suffix `ab` the machine has just seen.  Each state stands for one fact about the input so far; every state needs an arrow on both `a` and `b`.  ([The class notes build the mirror image, ends in `ba`.](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2.md#16))
 
 > **Do this.** Design a DFA for **Ends in ab**; draw it on paper, then encode it as `machines/ends_in_ab.json`; annotate each state in `writeup.md`; test four accepts and four rejects.
 

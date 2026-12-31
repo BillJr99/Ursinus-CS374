@@ -3,7 +3,7 @@ author:   William Mongan
 language: en
 narrator: US English Male
 
-comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-recursivedescent.md
+comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-recursivedescent.md
 
 import: https://raw.githubusercontent.com/liascript/CodeRunner/master/README.md
 
@@ -34,8 +34,8 @@ Recursive descent is a way to write a parser by hand: **one function per nonterm
 
 > **Prerequisites.  Make sure you are comfortable with these before proceeding:**
 >
-> - **EBNF/BNF Grammars**: you need to read a grammar and trace derivations.  Review: [Syntax and BNF/EBNF Activity](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-syntaxbnf.md)
-> - **Abstract Syntax Trees (ASTs)**: you need to understand what the parser is building.  Review: [AST Activity](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-ast.md)
+> - **EBNF/BNF Grammars**: you need to read a grammar and trace derivations.  Review: [Syntax and BNF/EBNF Activity](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-syntaxbnf.md)
+> - **Abstract Syntax Trees (ASTs)**: you need to understand what the parser is building.  Review: [AST Activity](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-ast.md)
 >
 > **Why this matters:** Recursive descent is the technique you will use to write the parser for your final project.  Every grammar rule you write becomes one Python function using the pattern below.  Once you know this pattern, the rest of the parser follows from the grammar.
 
@@ -1165,7 +1165,7 @@ print("meaning * is evaluated first -- this is how precedence is encoded in the 
 - Douglas Thain.  *Introduction to Compilers and Language Design*, Chapter 4.
 - Robert Nystrom.  *Crafting Interpreters*, "Parsing Expressions" (online).
 - Wirth, Niklaus.  *Compiler Construction* (online), the classic minimalist treatment.
-- [Build an Interpreter](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/BuildAnInterpreter): a complete recursive-descent parser (Stage 3) wired into a lexer and an evaluator.
+- [Build an Interpreter](https://www.billmongan.com/Ursinus-CS374/Tutorials/BuildAnInterpreter): a complete recursive-descent parser (Stage 3) wired into a lexer and an evaluator.
 - Panic-mode error recovery and synchronization points, for a parser that reports several syntax errors in one run: the "Synchronizing a recursive descent parser" section of *Crafting Interpreters*.  A strong stretch goal for your team language.
 
 ---
@@ -1180,7 +1180,7 @@ In your notebook: recursive descent works because the code's shape *is* the gram
 
 ## Build Stage 2: From Models to `parser.py`
 
-This part continues the build that started in Part VI of [Abstract Syntax Trees](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-ast.md).  Finish Build Steps 1 to 9 there first, because `parser.py` imports your `ast_nodes.py`.  When you finish Build Step 22 here, go on to Part V of [Parsing Expressions](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-parsingexpressions.md).
+This part continues the build that started in Part VI of [Abstract Syntax Trees](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-ast.md).  Finish Build Steps 1 to 9 there first, because `parser.py` imports your `ast_nodes.py`.  When you finish Build Step 22 here, go on to Part V of [Parsing Expressions](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-parsingexpressions.md).
 
 As in Stage 1, each step is one slide, you type the fragment, `____R1____` is a blank answered in the **Answer Key** at the end of this page, and you run each check from inside `cs374-parser/`.
 
@@ -1787,7 +1787,7 @@ PASS test_error_position_on_later_line
 
 > **CTQ B22** `let y = ;` reports the semicolon, on line 2, column 9.  No line of `parse_let_stmt` mentions an expression error.  Follow the calls from `parse_let_stmt` down, and name the line that raised it.
 
-**Stage 2 is done.**  Your parser reads every statement form, as long as every expression is one number or one name.  Stage 3 replaces the stand-in: go on to Part V of [Parsing Expressions](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-parsingexpressions.md), Build Step 23.
+**Stage 2 is done.**  Your parser reads every statement form, as long as every expression is one number or one name.  Stage 3 replaces the stand-in: go on to Part V of [Parsing Expressions](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-parsingexpressions.md), Build Step 23.
 
 ---
 

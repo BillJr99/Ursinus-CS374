@@ -290,7 +290,7 @@ Trace this grammar on paper first, in `notes.md`.  Every function you write does
 2  E  -> n
 ```
 
-Items, closure, and lookaheads are worked on a smaller grammar in [LR(1) items, by hand]({{ site.baseurl }}/Tutorials/LRConstruction#lr1-items-by-hand), and the shift-reduce idea in [Bottom-Up in One Picture](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-parsing2.md#5).
+Items, closure, and lookaheads are worked on a smaller grammar in [LR(1) items, by hand]({{ site.baseurl }}/Tutorials/LRConstruction#lr1-items-by-hand), and the shift-reduce idea in [Bottom-Up in One Picture](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-parsing2.md#5).
 
 An **LR(1) item** is a production, a dot showing how much of it the parser has seen, and a lookahead: the token that must come next once the production is complete.  `[E -> E . + n, $]` means "I have seen an `E`, I expect `+ n`, and after that I expect `$`."
 

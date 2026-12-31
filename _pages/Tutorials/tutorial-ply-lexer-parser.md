@@ -24,7 +24,7 @@ tags:
 ---
 # Lexing and Parsing with PLY (Python Lex-Yacc)
 
-> **Note:** this activity's code cells install PLY at runtime.  In the browser CodeRunner this may fail without network access, so if a cell errors, download the code and run it locally.  This activity is a companion to the [Flex and Bison tutorial](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/FlexAndBison).
+> **Note:** this activity's code cells install PLY at runtime.  In the browser CodeRunner this may fail without network access, so if a cell errors, download the code and run it locally.  This activity is a companion to the [Flex and Bison tutorial](https://www.billmongan.com/Ursinus-CS374/Tutorials/FlexAndBison).
 
 PLY (Python Lex-Yacc) is Flex and Bison reimplemented in pure Python: you write the same declarative grammar rules and get the same LALR(1) parsing power, but without a C toolchain, a build step, or generated `.c` files to manage.  Think of it as Flex/Bison with Python as the host language; the concepts translate one-to-one, and every rule you write here has a direct counterpart in a `.l` or `.y` file.  That makes PLY a good fit for rapid prototyping in this course: you can explore a grammar idea, run it instantly in the browser, and see the token stream or AST before committing to a full C-based toolchain.
 

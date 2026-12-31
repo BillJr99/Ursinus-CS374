@@ -3,7 +3,7 @@ author:   William Mongan
 language: en
 narrator: US English Male
 
-comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-regex.md
+comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-regex.md
 
 import: https://raw.githubusercontent.com/liascript/CodeRunner/master/README.md
 
@@ -943,10 +943,10 @@ Write a paragraph about another finite description of an infinite set that you r
 - Allison, Chapter 3 §3.1-3.2, on regular expressions and their equivalence to finite automata.
 - Allison, Chapter 4, on the pumping lemma (the standard tool for proving that a language is *not* regular, by showing that every long enough string in it has a piece you can repeat).  We work one example in class; it is background for the regular-versus-context-free boundary.
 - The Python [`re` HOWTO](https://docs.python.org/3/howto/regex.html), which Day 2 works through in five verbs.
-- [The Shell for Language Development](https://www.billmongan.com/Ursinus-CS374-Fall2026/Tutorials/ShellForLanguageDev), whose grep appendix goes further than Part IV: named capture groups and a full log-triage walkthrough that turns unstructured log lines into structured records.
+- [The Shell for Language Development](https://www.billmongan.com/Ursinus-CS374/Tutorials/ShellForLanguageDev), whose grep appendix goes further than Part IV: named capture groups and a full log-triage walkthrough that turns unstructured log lines into structured records.
 - [regex101](https://regex101.com/): an interactive tester that explains every piece of a pattern and highlights each match.  Set the Flavor to Python so it behaves like `re`; its step-by-step debugger, which shows the engine backtracking, runs only in the PCRE flavor.
 - [pythex](https://pythex.org/): tests a pattern with Python's own `re` module, running in your browser, so what it reports is exactly what your code will do.
 
 ---
 
-> **Where to practice next.**  Part III gave you a first look at groups and replacement.  The rest of the practice (Python's `re` in five verbs and watching the engine backtrack) opens the [Regular Expressions assignment](https://www.billmongan.com/Ursinus-CS374-Fall2026/Assignments/Regex).  Parts 1 and 2 are written as a walkthrough: run every cell, then vary it.
+> **Where to practice next.**  Part III gave you a first look at groups and replacement.  The rest of the practice (Python's `re` in five verbs and watching the engine backtrack) opens the [Regular Expressions assignment](https://www.billmongan.com/Ursinus-CS374/Assignments/Regex).  Parts 1 and 2 are written as a walkthrough: run every cell, then vary it.

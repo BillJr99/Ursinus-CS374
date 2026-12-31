@@ -3,7 +3,7 @@ author:   William Mongan
 language: en
 narrator: US English Male
 
-comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374-Fall2026/gh-pages/_pages/Activities/liascript-scheme.md
+comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scheme.md
 
 import: https://raw.githubusercontent.com/liascript/CodeRunner/master/README.md
 
@@ -90,7 +90,7 @@ Here is a plain-English glossary of the terms this activity uses.  Please come b
 
 You cannot learn this by reading it.  Get a prompt in front of you before the first model, using whichever of these is least painful on your machine.
 
-**No install, right now.**  Open [try.scheme.org](https://try.scheme.org) in a browser tab.  It gives you a full Scheme REPL with nothing to set up, and it is the fastest way to be typing in the next thirty seconds.  The course's own [Scheme warmup exercise](https://www.billmongan.com/Ursinus-CS374-Fall2026/Modules/Scheme/Warmup/Exercise) also runs Scheme directly in the page and checks your answer.
+**No install, right now.**  Open [try.scheme.org](https://try.scheme.org) in a browser tab.  It gives you a full Scheme REPL with nothing to set up, and it is the fastest way to be typing in the next thirty seconds.  The course's own [Scheme warmup exercise](https://www.billmongan.com/Ursinus-CS374/Modules/Scheme/Warmup/Exercise) also runs Scheme directly in the page and checks your answer.
 
 **Install it locally**, which you will want eventually:
 
@@ -1094,6 +1094,6 @@ Scheme paid for its uniformity.  Name one thing about today that was genuinely h
 - [Structure and Interpretation of Computer Programs](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html) (Abelson and Sussman), sections 3.1 and 3.2: where `make-account` comes from, and the source of the argument that a closure and an object are the same idea seen from two sides
 - [QuickSort in Scheme](https://riptutorial.com/scheme/example/10903/quicksort): eight lines, and worth reading beside your own sorting code
 - [Implementing Python as Syntax Rules for Racket](https://github.com/pedropramos/PyonR/): what "one syntax rule" buys you, taken to its logical end
-- Runnable course archives: [SchemeSumList.zip](https://www.billmongan.com/Ursinus-CS374-Fall2026/files/replit/SchemeSumList.zip), [SchemeLargestElement.zip](https://www.billmongan.com/Ursinus-CS374-Fall2026/files/replit/SchemeLargestElement.zip), [czrEmptyListScheme.zip](https://www.billmongan.com/Ursinus-CS374-Fall2026/files/replit/czrEmptyListScheme.zip), [ApplyScheme.zip](https://www.billmongan.com/Ursinus-CS374-Fall2026/files/replit/ApplyScheme.zip), [ClosureStateScheme.zip](https://www.billmongan.com/Ursinus-CS374-Fall2026/files/replit/ClosureStateScheme.zip), [QuickSortScheme.zip](https://www.billmongan.com/Ursinus-CS374-Fall2026/files/replit/QuickSortScheme.zip)
+- Runnable course archives: [SchemeSumList.zip](https://www.billmongan.com/Ursinus-CS374/files/replit/SchemeSumList.zip), [SchemeLargestElement.zip](https://www.billmongan.com/Ursinus-CS374/files/replit/SchemeLargestElement.zip), [czrEmptyListScheme.zip](https://www.billmongan.com/Ursinus-CS374/files/replit/czrEmptyListScheme.zip), [ApplyScheme.zip](https://www.billmongan.com/Ursinus-CS374/files/replit/ApplyScheme.zip), [ClosureStateScheme.zip](https://www.billmongan.com/Ursinus-CS374/files/replit/ClosureStateScheme.zip), [QuickSortScheme.zip](https://www.billmongan.com/Ursinus-CS374/files/replit/QuickSortScheme.zip)
 
 Up next: *Functional Programming and Higher-Order Functions*, where the ideas you just met in Scheme show up in Python, and where a program turns out to be a list you can take apart and rewrite.
