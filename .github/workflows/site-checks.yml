@@ -41,6 +41,9 @@ jobs:
       - name: Audit pages
         run: python3 .github/scripts/audit_pages.py
 
+      - name: Check scope chains deck and tutorial
+        run: python3 .github/scripts/test_scope_chains_content.py
+
       # Every one-redex-per-line derivation in the lambda decks (the ```text blocks
       # with a redex marked ⟦ ⟧) is re-reduced: each ->β line must be the
       # contraction of the marked redex, and each block must end at its normal form.
