@@ -362,7 +362,7 @@ Scheme gives you `symbol?` to test the second case, the way `number?` tests the 
 
 The fix is a closure, as in `make-counter`: hand `map` a one-argument `lambda` that calls `evaluate` with the element **and** the environment captured from the surrounding scope. In the write-up, say what was captured and where it lives.
 
-**One subtle trap.** Symbols are now a case your evaluator handles, so test the symbol case after separating the operator: keep `+` on the `lookup-op` path and evaluate only operands.
+**One subtle trap.** The operator in `(+ x 1)` is a symbol too. If you map `evaluate` over the whole list, it looks for `+` in the environment and reports it as unbound. Keep the operator on the `lookup-op` path and evaluate only the operands, `(cdr expr)`.
 
 **Test these.** A bare variable `'x`, a nested variable `'(* x (+ y 1))`, an unbound variable, and an expression with no variables.
 
