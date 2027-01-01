@@ -40,7 +40,7 @@ This tutorial is a companion to the **Parser assignment**, where you build LR(1)
 
 You already know recursive descent from Part 2.  This tutorial takes you from "I wrote one function per non-terminal" to "I built the table a generator emits, and I know why each cell holds what it holds."
 
-Two companions sit beside it: the [Parsing, Part 2 activity]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-parsing2.md) builds the assignment's larger grammar by hand (the answer key for Part 4), and the [Flex and Bison tutorial]({{ site.baseurl }}/Tutorials/FlexAndBison) generates a parser with real tools.
+Two companions sit beside it: the [Parsing, Part 2 activity]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-parsing2.md) builds the assignment's larger grammar by hand (the answer key for the assignment's Part 1), and the [Flex and Bison tutorial]({{ site.baseurl }}/Tutorials/FlexAndBison) generates a parser with real tools.
 
 Throughout, the grammar is:
 

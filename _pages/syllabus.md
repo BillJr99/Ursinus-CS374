@@ -312,7 +312,7 @@ schedule:
     rubricpath: "_pages/Assignments/asmt-scheme.md"
   - dtitle: "Programming Assignment: Scheme 2: Functions as Values and an Evaluator Handed Out"
     dlink: "Assignments/SchemeEvaluator"
-    points: "55"
+    points: "30"
     rubricpath: "_pages/Assignments/asmt-scheme-evaluator.md"
   readings:
   - rtitle: "Try Scheme"
@@ -335,8 +335,12 @@ schedule:
   deliverables:
   - dtitle: "Programming Assignment: Scheme 2: Functions as Values and an Evaluator Due"
     dlink: "Assignments/SchemeEvaluator"
-    points: "55"
+    points: "30"
     rubricpath: "_pages/Assignments/asmt-scheme-evaluator.md"
+  - dtitle: "Programming Assignment: Scheme Problems Due"
+    dlink: "Assignments/SchemeProblems"
+    points: "25"
+    rubricpath: "_pages/Assignments/problems-scheme.md"
   - dtitle: "Lab: BNF Workshop Handed Out"
     dlink: "Assignments/BNFWorkshop"
     points: "15"
@@ -382,7 +386,7 @@ schedule:
   deliverables:
   - dtitle: "Programming Assignment: Regular Expressions Handed Out"
     dlink: "Assignments/Regex"
-    points: "100"
+    points: "65"
     rubricpath: "_pages/Assignments/asmt-regex.md"
 - week: "5"
   date: "1"
@@ -436,7 +440,7 @@ schedule:
     rubricpath: "_pages/Assignments/lab-automata-nfa.md"
   - dtitle: "Programming Assignment: Build a Lexer Handed Out"
     dlink: "Assignments/Lexer"
-    points: "100"
+    points: "65"
     rubricpath: "_pages/Assignments/asmt-lexer.md"
   - dtitle: "Participation: One-on-One Interview"
     dlink: "Assignments/Interview"
@@ -546,7 +550,7 @@ schedule:
     rubricpath: "_pages/Assignments/asmt-parser.md"
   - dtitle: "Programming Assignment: Parser 2: Flex, Bison, and Variables Handed Out"
     dlink: "Assignments/ParserFlexBison"
-    points: "62"
+    points: "37"
     rubricpath: "_pages/Assignments/asmt-parser-flexbison.md"
   readings:
   - rtitle: "Allison, Ch. 6 §6.1-6.2: Context-Free Grammars, Derivation Trees, and Expression Trees"
@@ -587,8 +591,12 @@ schedule:
   deliverables:
   - dtitle: "Programming Assignment: Parser 2: Flex, Bison, and Variables Due"
     dlink: "Assignments/ParserFlexBison"
-    points: "62"
+    points: "37"
     rubricpath: "_pages/Assignments/asmt-parser-flexbison.md"
+  - dtitle: "Programming Assignment: Parser Problems Due"
+    dlink: "Assignments/ParserProblems"
+    points: "25"
+    rubricpath: "_pages/Assignments/problems-parser.md"
   readings:
   - rtitle: "Lambda Calculus I: Practice and Going Further (after class)"
     rlink: "Activities/liascript-lambdacalculus1-practice.md"
@@ -625,7 +633,7 @@ schedule:
   - rtitle: "Tutorial: Flex and Bison from Zero to a Working Language"
     rlink: "Tutorials/FlexAndBison"
   - rtitle: "Lambda Calculus II, finished: exact derivations from Church numerals to factorial"
-    rlink: "Activities/liascript-lambdacalculus2.md"
+    rlink: "Activities/liascript-lambdacalculus2.md#finishing-the-lambda-calculus-from-numerals-to-factorial-exactly"
     liapage: true
 - week: "14"
   date: "0"

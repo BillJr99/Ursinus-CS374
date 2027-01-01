@@ -87,7 +87,7 @@ Two directions, one deliverable.
 | [**Hand-rolled Python**]({{ site.baseurl }}/Assignments/LexerPython) (the core direction) | The `Lexer` yourself, in Python, on top of the `re` module, following Parts 1-3 | Python 3.10 or newer and the standard library | You want the component built directly on `re`, following Parts 1-3.  Most students take this direction. |
 | [**Generator toolchain**]({{ site.baseurl }}/Assignments/LexerToolchain) (Flex or PLY) | The same component from a generator specification: a Flex `.l` file (for C) or a PLY `tokens`/`t_*` module (for Python), wrapped behind the same `peek`/`advance`/`expect` contract | Flex with a C compiler and `make`, or the PLY package for Python | You want hands-on time with the tools that produce the scanners inside major compilers, and you are comfortable mapping Parts 1-3 onto a generator yourself. |
 
-The generator direction swaps the *vehicle* of Parts 1 and 2 for a generator specification; Part 3, the deliverables, and the rubric apply the same way.  The generator pathway has its own page: [The Lexer, Generator Toolchain Direction]({{ site.baseurl }}/Assignments/LexerToolchain).
+The generator direction swaps the *vehicle* of Parts 1 and 2 for a generator specification; Part 3, the deliverables, and the rubric apply the same way (Parts 2 and 3 are written on the [hand-rolled Python page]({{ site.baseurl }}/Assignments/LexerPython)).  The generator pathway has its own page: [The Lexer, Generator Toolchain Direction]({{ site.baseurl }}/Assignments/LexerToolchain).
 
 ---
 
@@ -163,7 +163,7 @@ Answer three written questions from the Tokens and Scanning session in `readme.m
 
 ## First Draft
 
-The first draft is a complete attempt at Parts 0 through 3: the hand-worked Part 0 answers, the token specification, the `Lexer` component, error modes, and the test suite. Submit the same files you will submit at the final, in their draft state.  Its rules and rubric are on the shared [first draft page]({{ site.baseurl }}/Assignments/Draft): complete earns 10, incomplete or late earns zero.  Name the feedback that changed your work in the final readme.
+The first draft is a complete attempt at Parts 0 and 1 on this page and Parts 2 and 3 on the [hand-rolled Python page]({{ site.baseurl }}/Assignments/LexerPython): the hand-worked Part 0 answers, the token specification, the `Lexer` component, error modes, and the test suite. Submit the same files you will submit at the final, in their draft state.  Its rules and rubric are on the shared [first draft page]({{ site.baseurl }}/Assignments/Draft): complete earns 10, incomplete or late earns zero.  Name the feedback that changed your work in the final readme.
 
 ## Deliverables
 

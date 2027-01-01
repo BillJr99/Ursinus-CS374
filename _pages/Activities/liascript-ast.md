@@ -1067,7 +1067,7 @@ Part VI starts a build that runs across three activities.  When it ends, your `c
 |---|---|---|---|
 | 1 | *Abstract Syntax Trees*, Part VI (here) | 1 to 9 | every node class and `pretty` in `ast_nodes.py` |
 | 2 | [Recursive Descent](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-recursivedescent.md), Part IV | 10 to 22 | `ParseError`, `expect`, and every statement in `parser.py`, plus `test_parser.py` |
-| 3 | [Parsing Expressions](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-parsingexpressions.md), Part V | 23 to 32 | the whole expression ladder |
+| 3 | [Parsing Expressions](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-parsingexpressions.md), Part III | 23 to 32 | the whole expression ladder |
 | 4 | *Abstract Syntax Trees*, Part VII (this page) | 33 to 40 | `unparse`, the round-trip tests, and a finished suite |
 
 Each step is one slide with one small addition, one check, and one question or small piece for you to write.  Type each fragment rather than pasting it, because the point of the build is to notice what each line does.  A fragment's first comment names its step, its file, and where the lines go.
@@ -1465,7 +1465,7 @@ Program
 
 ## Build Stage 4: From the Tree Back to Source
 
-Come here after [Parsing Expressions](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-parsingexpressions.md), Part V.  Your parser now reads every construct, so the last stage goes the other way, as Part IV's `unparse` did, and then checks both directions against each other.
+Come here after [Parsing Expressions](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-parsingexpressions.md), Part III.  Your parser now reads every construct, so the last stage goes the other way, as Part IV's `unparse` did, and then checks both directions against each other.
 
 Part IV's cell handled four node types and passed a precedence number down the tree.  Your version handles every node and puts the decision in one helper, `unparse_child`, where the two extra rules this language needs are easy to find: comparisons do not chain, and `not` is a word.  It goes in `ast_nodes.py`, below `pretty`.
 
@@ -1844,7 +1844,7 @@ PASS test_random_expression_round_trip
 
 > **CTQ B40** A fixed seed makes this test repeat exactly.  What does that cost you compared with a fresh seed on every run, and which tool in the Property-Based Testing tutorial deals with that cost and also makes a failing tree small?
 
-**The build is complete.**  You typed `ast_nodes.py`, `parser.py`, and `test_parser.py`.  The Parser assignment still asks for things this build does not give you: the Part 0 sketches, the grammar and the theory answers in your readme, your lookahead and dangling-else notes, the call trace in Step 2d, your ten error messages in Step 3d, the Hypothesis test and your shrunk counterexample in Step 3e, the `fun_stmt`, `call`, and type-annotation productions from Part 1, and all of Part 4.
+**The build is complete.**  You typed `ast_nodes.py`, `parser.py`, and `test_parser.py`.  The Parser assignment still asks for things this build does not give you: the Part 1 steps 1.1 to 1.8 on the Parser 1 page, which build the LR(1) tables by hand, Parts 2 and 3 on the Parser 2 page, and the `calculator.py` and `notes.md` deliverables with your hand trace.
 
 ---
 

@@ -131,7 +131,7 @@ print x;                 # step 19
 print y;                 # step 20
 ```
 
-> **Do this.**  Work the program by hand.  In `notes.md` under `Step 1.4`, write the six values that `print` produces, in order.  Then run `python3 test_scope_lab.py --trace`.  For each value you missed, write one sentence naming the rule you misapplied.
+> **Do this.**  Work the program by hand.  In `notes.md` under `Predict the Scope Trace, Then Run It`, write the six values that `print` produces, in order.  Then run `python3 test_scope_lab.py --trace`.  For each value you missed, write one sentence naming the rule you misapplied.
 
 ---
 
@@ -143,7 +143,7 @@ Submit a ZIP with the files below, with your name (and your partner's, if any) a
 |------|---------------|------------|
 | `scope_lab.py` | `define`, `lookup`, and `assign` | The Scope Table |
 | `test_output.txt`, made with `python3 test_scope_lab.py > test_output.txt 2>&1` (or a screenshot) | all six tests passing | The Scope Table |
-| `notes.md`, Step 1.4 | six predictions written before the run, and one sentence per miss | Predicting the Scope Trace |
+| `notes.md`, `Predict the Scope Trace, Then Run It` | six predictions written before the run, and one sentence per miss | Predicting the Scope Trace |
 
 The [optional extensions]({{ site.baseurl }}/Tutorials/EnvironmentsExtensions) earn no points.
 

@@ -38,7 +38,7 @@ Same component, built with a lexer generator instead of a hand-rolled `re` loop.
 
 ### Part 1 equivalent: the rule specification
 
-Write a Flex `.l` file (or a PLY `tokens`/`t_*` module) covering every token in the specification table on the [main Lexer page]({{ site.baseurl }}/Assignments/Lexer).  Generators resolve ties by rule order (Flex) or by definition order and pattern length (PLY), so keywords trailing `IDENT` or `<` preceding `<=` break here too.  Your specification must handle:
+Write a Flex `.l` file (or a PLY `tokens`/`t_*` module) covering every token in the specification table on the [hand-rolled Python page]({{ site.baseurl }}/Assignments/LexerPython).  Generators resolve ties by rule order (Flex) or by definition order and pattern length (PLY), so keywords trailing `IDENT` or `<` preceding `<=` break here too.  Your specification must handle:
 
 - **Numeric literals**: integers and floats (`[0-9]+\.[0-9]*` and `[0-9]*\.[0-9]+`), with FLOAT tried before INT.
 - **String literals** in double quotes with `\"`, `\\`, `\n`, `\t` escape sequences, decoded at scan time (in Flex, store the decoded string via `strdup`; in PLY, set `t.value` to the decoded text while keeping the raw lexeme available).

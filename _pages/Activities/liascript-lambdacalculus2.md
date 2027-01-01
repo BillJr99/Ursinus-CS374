@@ -36,7 +36,7 @@ By the end of this activity, you will be able to:
 > - Apply curried functions
 > - Read/write Python functions returning inner functions
 >
-> Review [Lambda Calculus I](liascript-lambdacalculus1.md) first if shaky.
+> Review [Lambda Calculus I](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-lambdacalculus1.md) first if shaky.
 
 ---
 
@@ -419,7 +419,7 @@ Every numeral has shape $n = \lambda f.\lambda x.\, f^{n}(x)$: `THREE f x` is `(
 | `THREE f` | an intermediate function, $\lambda x.\, f^{3}(x)$, waiting for `x` | `THREE(increment)` |
 | `THREE f x` | a value, $f^{3}(x)$ | `THREE(increment)(0)` |
 
-Each call binds one parameter ([Calculus I](liascript-lambdacalculus1.md) warm-up `(λx.λy.x) 3`); a free `y` renames first, giving `λz.y`.
+Each call binds one parameter ([Calculus I](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-lambdacalculus1.md) warm-up `(λx.λy.x) 3`); a free `y` renames first, giving `λz.y`.
 
 <!-- church-py: curry-steps -->
 ```python

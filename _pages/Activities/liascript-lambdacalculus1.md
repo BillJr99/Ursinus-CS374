@@ -536,7 +536,7 @@ The tracer does exactly what we did by hand, including the capture check. It fin
 
 **After class:**
 
-- Work through the [practice deck](liascript-lambdacalculus1-practice.md): the step tracer, more models, quiz questions, exercises and practical lambdas in Python and JavaScript.
+- Work through the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-lambdacalculus1-practice.md): the step tracer, more models, quiz questions, exercises and practical lambdas in Python and JavaScript.
 - *Lambda Calculus II* builds booleans, numbers and arithmetic out of nothing but these functions, and the Lambda Calculus lab has you reduce them by hand.
 
 <details><summary>Speaker notes</summary>
