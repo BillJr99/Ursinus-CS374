@@ -208,9 +208,9 @@ The complete `calc.y` above is the file you edit. Start with the three Part 2 TO
 
 A rule's action runs on reduction. In `expr '+' term`, `$1` is the value of `expr`, `$2` corresponds to the `'+'` token (it has no numeric value to read), and `$3` is the value of `term`. `$$` is the value the action sets for the left side. Read the surrounding alternatives before moving each commented rule into the grammar; replace its `...` with the action.
 
-1. **2.1**, in `expr`: model the subtraction action on addition. Use `$1` for the left operand and `$3` for the right. The left `expr` preserves the grouping in `8 - 3 - 2`, which prints `3`.
-2. **2.2**, in `term`: keep `factor` as the base case. The new rules take a `term` on the left and a `factor` on the right, so the actions again read the first and third values. `8 / 2 / 2` prints `2`; `1 + 2 * 3` prints `7` because multiplication belongs to `term`.
-3. **2.3**, in `factor`: the numeric value comes from `$2`, the `expr` between the literal parentheses. The parentheses affect how the parser groups the input but contribute no numeric value. `(1 + 2) * 3` prints `9`. Leave the `T_ID` alternative inactive until Part 3.
+1. **2.1**, in `expr`: subtraction uses `$1 - $3`; the left recursion gives `8 - 3 - 2 = 3`.
+2. **2.2**, in `term`: add `*` and `/` with `term` on the left and `factor` on the right, so `8 / 2 / 2 = 2` and `1 + 2 * 3 = 7`.
+3. **2.3**, in `factor`: the parenthesized alternative passes through `$2`; `(1 + 2) * 3 = 9`. Leave `T_ID` inactive.
 
 [Flex and Bison]({{ site.baseurl }}/Tutorials/FlexAndBison) has more examples. [From the Table to Flex and Bison](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-parsing2.md#14) connects Bison's work to Part 1.
 
@@ -234,9 +234,7 @@ printf '1 + 2 * 3\n(1 + 2) * 3\n8 - 3 - 2\n8 / 2 / 2\n' | ./calc
 
 ## Part 3: Add Variable Assignment and Lookup
 
-Try reading `a = b = 2` and `a + b` as two lines. The first line stores a value under each name. The second reads both values. The *symbol table* is where the calculator keeps those bindings between lines. [Calculator with Variables](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-calculator-variables.md#7) offers another example; you do not need it to finish this step.
-
-Give assignment its own level above arithmetic: `A` above `E` in Python and `assign` above `expr` in Bison. If `id = E` were an alternative in `E`, then after `x = 1`, a `+` could continue the right side or follow a completed assignment. The separate level keeps those choices apart. The right side of assignment can be another assignment, so the inner `b = 2` finishes first and supplies `2` to the outer `a = ...`.
+The *symbol table* holds name bindings between lines: `a = b = 2` stores both names, and `a + b` reads them. Give assignment its own level above arithmetic (`A` above `E`, `assign` above `expr`). Folding `id = E` into `E` would leave a `+` after `x = 1` ambiguous; the separate level keeps the choices apart. Assignment is right-recursive, so `b = 2` finishes before the outer `a = ...`.
 
 ### Step 3.1: Variables in Python
 
@@ -271,8 +269,8 @@ NONTERMINALS = {"S'", "E", "T", "F"}
 SYMBOLS = ["E", "T", "F", "num", "+", "-", "*", "/", "(", ")"]
 ```
 
-- **3.1.1**, at `PRODUCTIONS`: change production 0 to start from `A` and enable 9, 10, and 11 at the end of the list. The old indices still select the arithmetic reductions. Production 9 is recursive on the right. Production 10 lets an ordinary expression stand in for an assignment line. Production 11 lets an identifier stand in for a number-like operand.
-- **3.1.2**, at the symbol lists: put `A` in `NONTERMINALS` so closure predicts its rules and table construction classifies its edges as GOTO. Append `A`, `id`, and `=` in that order to `SYMBOLS` so state construction tries those edges. `id` and `=` are terminals and stay out of `NONTERMINALS`. The check should now find 36 states and no conflicts.
+- **3.1.1:** Change production 0 to start from `A` and enable productions 9 (`A -> id = A`, right-recursive), 10 (`A -> E`), and 11 (`F -> id`) at the end.
+- **3.1.2:** Add `A` to `NONTERMINALS`; append `A`, `id`, `=` in that order to `SYMBOLS`. Expect 36 states and no conflicts.
 
 The other edit site is `reduce_value` and the lines just above it. Keep the arithmetic cases you added in Part 1. The excerpt below shows how the file was supplied.
 
@@ -297,8 +295,8 @@ def reduce_value(p, v):
     raise NotImplementedError(f"production {p}")
 ```
 
-- **3.1.3:** In `calculator.py`, find `# VARIABLES = {}` just above `reduce_value`. Remove the leading `#` so the module creates an empty dictionary. If you are working from an older starter without that line, add `VARIABLES = {}` in the same place. Keep it outside both functions so `x = 3` and a later `x + 1` can use the same dictionary in one Python process. The next TODO handles storing and looking up names.
-- **3.1.4**, inside `reduce_value` before `NotImplementedError`: for production 9, the name is `v[0]`, `v[1]` is `'='`, and the value of the right-hand `A` is `v[2]`. Store the value by name (an existing key gets a new value), and return the same value so the next assignment can use it. Production 10 passes through the `E` value. Production 11 reads the name at `v[0]`; check whether it exists before returning its value. On a missing name, raise `NameError` with the message `undefined name <name>`. Don't treat a stored zero as a missing name.
+- **3.1.3:** Uncomment `VARIABLES = {}` above `reduce_value`, outside the functions, so one process shares it.
+- **3.1.4:** Production 9 stores `v[2]` under `v[0]` and returns it; 10 passes through; 11 looks up `v[0]` and raises `NameError("undefined name <name>")` when absent. Do not treat a stored zero as missing.
 
 `calculate` rebuilds the tables from the new grammar without changing `first_sets`, `lookaheads`, `closure`, `goto`, `build_states`, `build_tables`, or `run`. The check keeps the calls in one process so `VARIABLES` persists. `x = x + 1` first reads the old `x` and then stores the new one. `a + b` checks that both names from the chain can be read afterward.
 
@@ -361,7 +359,7 @@ In [`calc.l`]({{ site.baseurl }}/files/starters/parser/flexbison/calc.l), work i
 ```
 
 - **3.2.1:** Enable `<string.h>` to get the declaration for `strdup` before the scanner uses it. `calc.tab.h` is a different header: Bison generates it and the scanner includes it for token and value declarations.
-- **3.2.2:** Enable the two patterns at the marker, ahead of the catch-all `.` rule. `[a-zA-Z_]` matches the first character; `[a-zA-Z0-9_]*` allows zero or more letters, digits, or underscores afterward. `yytext` is the current matched text, and Flex reuses its storage. Use `strdup` on `yytext` and put the resulting stable pointer in `yylval.name` before returning `T_ID`. Simply pointing into `yytext` could lose `a` while the parser scans `b`. The quoted `"="` matches one equals sign; return `T_ASSIGN` without reading or writing a semantic value for it. The scanner then returns `T_ID`, `T_ASSIGN`, `T_ID`, `T_ASSIGN`, `NUM`, and the newline for this line. The `NUM` value is still in `yylval.number`.
+- **3.2.2:** Enable the two patterns ahead of the catch-all `.`. Match `[a-zA-Z_][a-zA-Z0-9_]*`, `strdup(yytext)` into `yylval.name` (Flex reuses `yytext`, so a bare pointer could lose `a` while scanning `b`), and return `T_ID`. For `"="`, return `T_ASSIGN` with no semantic value.
 
 #### Keep one binding per name
 
@@ -393,8 +391,8 @@ static void set(char *name, double value) {
 ```
 
 - **3.2.3:** Remove the `#if 0` and `#endif` around the block in Part 3. Leave the helpers above the grammar actions so the generated parser can call them. Here `<string.h>` declares `strcmp`, and the existing `<stdlib.h>` declares `malloc` and `exit`.
-- **3.2.4:** In `lookup`, walk from `table` through `next` until the pointer is `NULL` or `strcmp` returns zero for the two names. Compare the text, not the addresses; the two scans of `x` can produce distinct pointers. Return the matching binding's `value`. If you run off the list, the supplied error prints the missing name and exits, as in the check on `z`.
-- **3.2.5:** In `set`, search for a match the same way. If you find one, change its `value` and return without inserting another node. If there is no match, `malloc` space for one `Binding`, fill its `name` with the scanner's stable pointer and its `value` with the supplied number, point its `next` at the old head, and make it the new head. The first assignment to `x` inserts; `x = x + 1` updates; `x * y` reads the updated value. The starter uses the bindings for the lifetime of this calculator process.
+- **3.2.4:** In `lookup`, walk `table` via `next` until `NULL` or `strcmp` is zero; compare text, not addresses. Return the binding's value, or fall through to the supplied error.
+- **3.2.5:** In `set`, update a match's `value` or insert a new `Binding` at the head, using the scanner's stable pointer. First assignment inserts; `x = x + 1` updates; `x * y` reads.
 
 [C for Flex and Bison]({{ site.baseurl }}/Tutorials/CForFlexAndBison) gives a separate example of using pointers and a linked list.
 
@@ -472,9 +470,9 @@ factor:
     ;
 ```
 
-- **3.2.8:** In `line`, keep the blank alternative and printing action. Replace the `expr` before the newline with `assign`, so `$1` is now the value of either an assignment or a plain expression.
-- **3.2.9:** In `T_ID T_ASSIGN assign`, `$1` is the name, `$2` is the equals token with no value to use, and `$3` is the already-reduced right side. Pass the name and value to `set` and make `$$` carry that same number. In the `expr` alternative, pass its value through to `$$`. For `a = b = 2`, that alternative first supplies `2` to the inner assignment; the inner action stores `b` and returns `2`, then the outer action stores `a` and returns `2`. The line prints once.
-- **3.2.10:** In `factor: ... | T_ID`, `$1` is the name to give to `lookup`. Set the numeric `$$` to the returned value. The two names in `a + b` use this alternative; neither target in `a = b = 2` does. If a bare `z` doesn't produce the undefined-name error, check that this action calls `lookup` and that its missing-name path runs only after the list is exhausted.
+- **3.2.8:** In `line`, replace `expr` before the newline with `assign`, so `$1` is an assignment or expression value.
+- **3.2.9:** In `T_ID T_ASSIGN assign`, call `set($1, $3)` and set `$$` to that value; the `expr` alternative passes its value through. For `a = b = 2`, the inner action stores `b` and returns `2`, then the outer stores `a` and returns `2`.
+- **3.2.10:** In `factor: ... | T_ID`, set `$$` to `lookup($1)`. `a + b` uses this alternative; the targets in `a = b = 2` do not.
 
 With those actions in place, use the existing check to exercise insertion, lookup, reassignment, and the chain in one run.
 
