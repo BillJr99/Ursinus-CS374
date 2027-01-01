@@ -14,6 +14,8 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # Grammars and the Chomsky Hierarchy
 
+> **This is a self-paced reading**, the Week 3 Date 0 companion to the in-class *Syntax and BNF/EBNF* activity.  Work through it on your own; the questions are practice, not team or board work.
+
 ## Learning Goals
 
 By the end of this activity, you will be able to:
@@ -42,9 +44,9 @@ Grammars are the technical foundation for recursive descent, LL(1) parsing table
 
 ---
 
-## Directions and Group Roles
+## How to Read This
 
-Work in your POGIL (Process Oriented Guided Inquiry Learning) team with your rotated roles: Manager, Recorder, Presenter, and Reflector.  Derive on paper first, every time.  Run the code only after that, to check yourself.  The by-hand pass is where the understanding forms; the machine is the referee.  The Recorder posts your answers to the Class Activity Questions discussion board.  The Presenter reports out wherever your team disagreed or found another approach.
+Work through this reading on your own.  Derive on paper first, then run the code to check yourself: the by-hand pass forms the understanding, and the machine is the referee.  Answer the critical thinking questions in your notebook; they are practice, not discussion-board posts.
 
 ---
 
@@ -76,7 +78,7 @@ Here is what each row means, starting from the most restricted type.
 
 > **Watch out!**  Counting nonterminals is not the Type 3 test.  A nonterminal's *position* matters just as much, and every production must place it on the same side.  Keep it always at the far right ($A \rightarrow aB$) or always at the far left ($A \rightarrow Ba$) and the grammar is linear, so it is regular.  Mix the two shapes and you can leave the regular languages behind: $S \rightarrow aA$ is right-linear and $A \rightarrow Sb \mid b$ is left-linear, and together they generate $\{a^n b^n \mid n \ge 1\}$, which Part II shows is not regular.
 
-Each type strictly contains the type with the higher number: every regular language is also context-free, and every context-free language is also context-sensitive.  The engineering meaning is direct.  The weaker the grammar class, the faster and simpler the recognizer.  Implementers always reach for the weakest class that suffices.
+Each type strictly contains the type above it: every regular language is also context-free, and every context-free language is also context-sensitive.  The weaker the class, the faster and simpler the recognizer, so implementers reach for the weakest class that suffices.
 
 ## Examples: Three Telltale Languages, Derived by Hand
 
@@ -518,7 +520,7 @@ Expected output: the first three strings should accept and the last three should
 
 ---
 
-**In-class work stops here.**  The Check Your Understanding, the Exercises, the Reflection and the Further Reading are homework.
+**End of the core reading.**  The Check Your Understanding, the Exercises, the Reflection and the Further Reading are optional practice.
 
 # Check Your Understanding
 
@@ -597,4 +599,4 @@ Where else have you run into a problem that became easy the moment you could kee
 
 ---
 
-> **Continued next session.**  Day 2 picks up from here and turns these ideas into grammars you write yourself: [Grammars, Day 2: Writing Context-Free Grammars](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-grammars-day2.md).
+> **Continued in the next reading.**  Day 2 picks up from here and turns these ideas into grammars you write yourself: [Grammars, Day 2: Writing Context-Free Grammars](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-grammars-day2.md).
