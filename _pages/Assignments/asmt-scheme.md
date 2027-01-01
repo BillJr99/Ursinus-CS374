@@ -99,9 +99,9 @@ You need a Scheme prompt. Any of these gives you one, and the first three need n
 - **The course's own runner**: the [Scheme warmup exercise]({{ site.baseurl }}/Modules/Scheme/Warmup/Exercise) runs Scheme directly in the page and checks your answer. Do that one first; it takes two minutes and confirms your browser is not the problem.
 - **A Python Scheme, no package manager needed**: `git clone https://github.com/BillJr99/scheme-interpreter.git` gives you a `scheme.py` you run as `python scheme.py <your scheme file>`.
 - **A real local install**, which is what I would like you to end up with:
-  * **Cygwin (Windows):** install `guile` from the Cygwin installer
-  * **Ubuntu (Linux):** `sudo apt install mit-scheme`
-  * **Mac:** `brew install mit-scheme`, or `brew install guile`, provided you have installed [homebrew](https://brew.sh/). Either one is a fine Scheme for this assignment; guile is the safer bet on Apple Silicon, where MIT/GNU Scheme is not always available
+  - Cygwin (Windows): install `guile` from the Cygwin installer
+  - Ubuntu (Linux): `sudo apt install mit-scheme`
+  - Mac: `brew install mit-scheme`, or `brew install guile`, provided you have installed [homebrew](https://brew.sh/). Either one is a fine Scheme for this assignment; guile is the safer bet on Apple Silicon, where MIT/GNU Scheme is not always available
 
 Whichever you pick, get to the point where you can run a file rather than only type at a prompt. Every exercise below wants a file you can hand in.
 
