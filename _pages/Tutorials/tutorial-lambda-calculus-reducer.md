@@ -1466,7 +1466,7 @@ print(I(I)(42))       # 42  -- identity of identity is still identity
 
 ---
 
-### 3.  The Kestrel, **K** (Constant)
+### 3.  The Kestrel, K (Constant)
 
 The Kestrel is the "ignore and keep" brick.  You hand it a value, and no matter what else you stack on top, it will always return that original value.  This turns out to encode the Boolean *true* in Church encodings, because `if true then x else y` means "take two branches, return the first."  Connect to the LEGO analogy: K is a brick with a trap door; everything that enters the second slot falls straight through and disappears.
 
@@ -1494,7 +1494,7 @@ print(KI("ignored")("returned"))  # returned -- K(I) behaves as false / second-s
 
 ---
 
-### 4.  The Bluebird, **B** (Compose)
+### 4.  The Bluebird, B (Compose)
 
 The Bluebird is the pipeline brick.  Snap two bricks together end-to-end: the output of the second feeds into the input of the first.  This is Haskell's `.` operator, and it is how real functional programs are built: not by writing big monolithic functions, but by composing small single-purpose ones.  Notice that the argument order matters: $$\mathbf{B}\ f\ g$$ means "do $$g$$ first, then $$f$$," which is the standard mathematical right-to-left composition.
 
@@ -1527,7 +1527,7 @@ print(B_from_SK(add_one)(double)(5))  # 11 -- same as B(add_one)(double)(5)
 
 ---
 
-### 5.  The Cardinal, **C** (Flip)
+### 5.  The Cardinal, C (Flip)
 
 The Cardinal is the "swap the inputs" brick.  When you have a two-argument function and the arguments are arriving in the wrong order (perhaps you want to partially apply the *second* argument first), the Cardinal flips them for you.  Haskell calls this `flip`, and it appears constantly when adapting library functions for use in pipelines and point-free style.
 
@@ -1556,7 +1556,7 @@ print(C_from_SK(subtract)(10)(3))   # -7
 
 ---
 
-### 6.  The Starling, **S** (the Power Bird)
+### 6.  The Starling, S (the Power Bird)
 
 The Starling is the "fork and merge" brick, the one that makes the calculus powerful enough to compute anything.  Given $$x$$, it routes $$x$$ down two separate paths simultaneously: one path feeds $$x$$ into $$f$$, producing a function; the other path feeds $$x$$ into $$g$$, producing an argument; then the results are merged by application.  This is the combinator encoding of *sharing*: the same input reaches two different parts of a computation.  Without some way to share (S, or another duplicating bird such as W), every term could use each input at most once; that fragment of the calculus always terminates, so it cannot express general recursion.
 
@@ -1586,7 +1586,7 @@ print(succ(10))  # 11
 
 ---
 
-### 7.  The Mockingbird, **M** (Self-Application)
+### 7.  The Mockingbird, M (Self-Application)
 
 The Mockingbird is the "danger" brick; handle with care.  It takes whatever you hand it and makes it eat itself.  Applied to a safe function, this produces interesting behavior (self-duplication, mirroring).  Applied to itself, it produces $$\Omega$$: the combinator equivalent of an infinite loop.  The Mockingbird is the combinatory seed from which fixed-point combinators and recursion grow; it demonstrates that non-termination is an intrinsic feature of any sufficiently expressive system.
 
@@ -1622,7 +1622,7 @@ print("M is the self-application bird")
 
 ---
 
-### 8.  The Warbler, **W** (Duplicate)
+### 8.  The Warbler, W (Duplicate)
 
 The Warbler is the "copy and double-feed" brick.  It takes a two-argument function and collapses its two inputs into one: whatever you hand it, it hands to $$f$$ twice.  This is subtly different from the Mockingbird: M makes $$x$$ eat *itself*, while W feeds $$x$$ to an *external* two-argument function $$f$$. The Warbler is how you derive "diagonal" operations (squaring, equality-with-self, duplication) without ever naming the argument twice.
 
