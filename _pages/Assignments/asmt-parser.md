@@ -382,8 +382,8 @@ For **1.4.2**, compute `first_sets()` once and copy `items` into a working set. 
 
 1. Skip items whose dot is at the end or before a terminal; otherwise `rhs[dot]` is the predicted nonterminal.
 2. Call `lookaheads(rhs[dot + 1:], a, first)`.
-3. Add `(q, 0, b)` for every production `q` of that nonterminal and every lookahead `b`, into a pending set.
-4. Return a `frozenset` when nothing is new; otherwise add and repeat.
+3. Add `(q, 0, b)` for every production `q` of that nonterminal and every lookahead `b`, into a pending set. Dot `0`: none of the predicted production has been read yet.
+4. Return a `frozenset` when nothing is new; otherwise add and repeat. Do not change the working set while you loop over it.
 
 #### Work through state 0
 
