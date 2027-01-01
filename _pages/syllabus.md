@@ -2,6 +2,8 @@
 layout: syllabus
 tags: [syllabus]
 permalink: /
+redirect_from:
+  - /Tutorials/DeliverableCalendar
 title: "CS374: Principles of Programming Languages"
 
 info:

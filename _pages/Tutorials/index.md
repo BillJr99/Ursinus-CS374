@@ -20,7 +20,6 @@ These tutorials are where you go for depth on your own schedule.  They are worke
 - [Python for Language Work](PythonForLanguageWork): lists, dictionaries, sets, f-strings, JSON, classes, dataclasses, exceptions, generators, `unittest`, and capture groups, for every programming assignment
 - [Parser Combinators: Parsers as First-Class Values](ParserCombinators): companion to Recursive Descent Parsing
 - [Building a Lexer and Parser with PLY](PLYLexerAndParser): the generator-toolchain route through the Lexer assignment, and the reading for the first interpretation session
-- [Grammars in Python](GrammarsInPython): CFGs as dictionaries, left-recursion detection, parse trees as data, a derivation tracer, and an ambiguity detector
 - [Your Course Development Environment: Docker, Git, and GitHub](DevEnvironment), *anchors required work*, the recommended setup route in the Overview assignment: the course container, a GitHub-backed workspace, and the commit/push workflow
 - [Build an Interpreter](BuildAnInterpreter): start-to-finish companion for the From Calculator to Scheme activity
 - [Type Inference: Implementing Hindley-Milner](TypeInference): for a team language that wants static checks

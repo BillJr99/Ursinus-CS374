@@ -1686,41 +1686,6 @@
    "line": 437
   },
   {
-   "id": "cs374-tutorial-grammars-in-python-1",
-   "page": "_pages/Tutorials/tutorial-grammars-in-python.md",
-   "line": 55
-  },
-  {
-   "id": "cs374-tutorial-grammars-in-python-2",
-   "page": "_pages/Tutorials/tutorial-grammars-in-python.md",
-   "line": 155
-  },
-  {
-   "id": "cs374-tutorial-grammars-in-python-3",
-   "page": "_pages/Tutorials/tutorial-grammars-in-python.md",
-   "line": 265
-  },
-  {
-   "id": "cs374-tutorial-grammars-in-python-4",
-   "page": "_pages/Tutorials/tutorial-grammars-in-python.md",
-   "line": 371
-  },
-  {
-   "id": "cs374-tutorial-grammars-in-python-5",
-   "page": "_pages/Tutorials/tutorial-grammars-in-python.md",
-   "line": 448
-  },
-  {
-   "id": "cs374-tutorial-grammars-in-python-6",
-   "page": "_pages/Tutorials/tutorial-grammars-in-python.md",
-   "line": 538
-  },
-  {
-   "id": "cs374-tutorial-grammars-in-python-7",
-   "page": "_pages/Tutorials/tutorial-grammars-in-python.md",
-   "line": 631
-  },
-  {
    "id": "cs374-tutorial-lambda-calculus-reducer-1",
    "page": "_pages/Tutorials/tutorial-lambda-calculus-reducer.md",
    "line": 45
@@ -2656,12 +2621,6 @@
    "line": 660,
    "viz": "cast",
    "lang": "shell"
-  },
-  {
-   "page": "_pages/Tutorials/tutorial-grammars-in-python.md",
-   "line": 40,
-   "viz": "lambda",
-   "lang": "lambda"
   },
   {
    "page": "_pages/Tutorials/tutorial-lambda-calculus-reducer.md",
