@@ -31,8 +31,6 @@ By the end of this activity, you will be able to:
 - Explain what a closure captures, and compare a closure with an object
 - Build an object out of a closure by dispatching on a message, and capture a table rather than a number to memoize a function
 
-> Parts I through Part III, Model 5 are done in class.  Models 5.5 through 9, which carry the last four goals, are below the stop line.
-
 > **Before You Begin:** This activity assumes you can:
 >
 > - Write and call a function in Python, including one that calls itself recursively
@@ -58,7 +56,7 @@ Today's path runs **get a REPL open $\rightarrow$ one syntax rule $\rightarrow$ 
 
 Work in your POGIL team with your rotated roles (**Manager**, **Recorder**, **Presenter**, **Reflector**).  Today is hands-on, so the Manager drives the REPL and everyone predicts before running.  Please think each model through on your own first, then talk it over with your group.  The Recorder posts your answers to the Class Activity Questions discussion board, and the Presenter reports out wherever you disagreed or found another approach.
 
-> **How today runs.**  Parts I through Part III Model 5 are the in-class core: the REPL, the one syntax rule, recursion, and functions as values through `map`, `apply`, and `oplist`.  Models 5.5 through 9 and the Check Your Understanding are below the stop line as homework for the Scheme assignment.  Read the closure models there with care: "compare closures and objects" is the question that pays off when your team designs its language.
+> **How today runs.**  This deck serves two meetings.  Meeting 1 covers Parts I and II and Part III through Model 5: the REPL, the one syntax rule, recursion, and functions as values through `map`, `apply`, and `oplist`.  Meeting 2 covers Models 5.5 through 9: `let` and association lists, convolution, closures, message passing, and memoization.  The Check Your Understanding and the exercises are homework.  Read the closure models with care: "compare closures and objects" is the question that pays off when your team designs its language.
 
 ---
 
@@ -520,7 +518,7 @@ There are two functions here.  The outer one is named `plusminus` and takes `a` 
 
 ---
 
-**In-class work stops here.**  Parts I through Part III, through Model 5, are the in-class core.  Models 5.5 through 9, the Check Your Understanding, the exercises and the further reading below are the homework path.
+**End of Meeting 1.**  Parts I and II and Part III through Model 5 are the first meeting: the REPL, the one syntax rule, recursion, and functions as values through `map`, `apply`, and `oplist`.  Meeting 2 begins here with Model 5.5, `let` and association lists, and runs through the closure models.
 
 ## Model 5.5: `let`, Association Lists, and `assq` vs. `assoc`
 
@@ -985,6 +983,8 @@ print("fib(25) memoized :", fast(25), "in", calls["fast"], "calls")
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
 
 ---
+
+**In-class work stops here.**  Everything below is the homework path.
 
 # Part IV: Synthesis
 
