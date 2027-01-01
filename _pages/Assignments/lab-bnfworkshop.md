@@ -59,39 +59,43 @@ This **lab** is your first practice at writing grammars.  It is a walkthrough, n
 
 Three words you need before you start:
 
-- A **grammar** says which strings belong to a language; **BNF** is the notation; **EBNF** adds repetition, optionality and grouping.
+- A **grammar** is a set of rules that says which strings belong to a language.
+- **BNF**, or Backus-Naur Form, is a notation for writing those rules.
+- **EBNF**, or Extended BNF, adds operators for repetition, optional parts, and grouping, so the same rules take fewer lines.
 
-The language here is the Scheme you have been writing.  The *Syntax and BNF/EBNF* activity claimed four productions describe every legal Scheme program; Part 0 finds the hole, and `define`, `lambda`, `if` and quote are missing entirely.  Closing those gaps is the whole lab.
+The language here is the Scheme you have been writing.  The *Syntax and BNF/EBNF* activity claimed that four productions describe every legal Scheme program ever written.  That is very nearly true, and Part 0 asks you to find the hole in it.  The four productions also say nothing yet about `define`, `lambda`, `if`, or the quote mark that the [Scheme assignment]({{ site.baseurl }}/Assignments/Scheme) warned you about.  Closing those gaps is the whole lab.
 
-**Pair policy.**  You may work in pairs: one partner proposes a production, the other tries to break it.  See the course schedule for dates.
+**Pair policy.**  You may do this lab in pairs.  One partner proposes a production, which is a single grammar rule, and the other tries to break it with a string the rule handles wrongly.  Working alone is fine too.  See the course schedule for the assigned and due dates.
 
-**Left alone on purpose:** derivation trees, ambiguity, precedence and associativity belong to the next lab, the *Grammar and Derivations Workshop*.  Your only job here is productions that separate the language from everything outside it.
+**What this lab leaves alone, on purpose.**  Derivation trees, ambiguity, precedence, and associativity belong to the next lab, the *Grammar and Derivations Workshop*.  You do not need any of them here.  Your only job in this lab is to write productions that separate the strings in the language from the strings outside it.
 
 ---
 
 ## Getting Started
 
-Nothing to install or run.  Keep these open while you work:
+There is nothing to install and nothing to run for this lab.  Keep these open while you work:
 
-- [Syntax and BNF/EBNF]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-syntaxbnf.md) (Model 1.5 is the grammar you extend)
-- [Grammars and the Chomsky Hierarchy]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-grammars.md) (Part 2 draws on it)
-- [Scheme, Part 2]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-scheme.md)
+- [Syntax and BNF/EBNF]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-syntaxbnf.md), whose Model 1.5 is the grammar you are extending
+- [Grammars and the Chomsky Hierarchy]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-grammars.md), which Part 2 draws on
+- [Functional Programming in Scheme, Part 2]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-scheme.md), for the Scheme forms the grammar has to cover
 
-Paper or an editor; see the [dev environment]({{ site.baseurl }}/Tutorials/DevEnvironment) for VS Code.  Budget: Part 0 half an hour, Part 1 an hour (Step 1.3 longest), Part 2 forty-five minutes, plus the write-up.
+Work on paper or in any text editor.  If you want VS Code set up the way the rest of the course uses it, the [dev environment page]({{ site.baseurl }}/Tutorials/DevEnvironment) walks through it.
+
+> **Time budget.**  Expect about two and a half hours, plus the write-up.  Part 0 takes about half an hour, most of it reading the derivation and setting up your file.  Part 1 takes about an hour, and Step 1.3 takes longer than the rest of Part 1 together.  Part 2 takes forty to fifty minutes, most of it on the warm-up grammar.
 
 ### The EBNF Shortcuts We Use
 
-Notation: `::=`, `<name>`, `"x"`, `|`, `{ X }` zero-or-more, `[ X ]` optional, `( X | Y )`; the [slide](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-syntaxbnf.md#14) defines each.  Use brackets, define every right-hand-side nonterminal, and test with the [tester]({{ site.baseurl }}/Tools/BNFTester).
+Every grammar in this course uses one notation: `::=`, `<name>`, `"x"`, `|`, `{ X }` for zero or more, `[ X ]` for optional, and `( X | Y )` for grouping.  The [slide](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-syntaxbnf.md#14) defines each one with an example.  Use the bracket style for everything you write here.  Every nonterminal that appears on a right-hand side needs its own production.  The [BNF/EBNF Tester]({{ site.baseurl }}/Tools/BNFTester) reads this notation and can check your grammar.
 
 ---
 
 ## Part 0: Before You Start
 
-Do this part first, and alone if you like.  Until `<number>` and `<symbol>` are real productions, every derivation cheats exactly where the activity's does.  Read the grammar and the derivation, set your file up from the skeleton, then write the two rules.
+Do this part first, before the rest of the lab, and alone if you like.  It is small, and it is the piece the rest of the grammar rests on: until `<number>` and `<symbol>` are real productions, every derivation you write has to cheat exactly where the derivation below does.  So read the grammar and that derivation first, set your file up from the skeleton, and then write the two rules.
 
 ### The Grammar You Are Extending
 
-This is Model 1.5 from the *Syntax and BNF/EBNF* activity, pure BNF:
+This is Model 1.5 from the *Syntax and BNF/EBNF* activity, reproduced exactly.  It is written in pure BNF, with recursion doing the work that EBNF repetition will do later:
 
 ```ebnf
 <expr>  ::= <atom> | <list>
@@ -100,9 +104,9 @@ This is Model 1.5 from the *Syntax and BNF/EBNF* activity, pure BNF:
 <atom>  ::= <number> | <symbol>
 ```
 
-`<empty>` ends an alternative; the terminals are `(`, `)`, numbers and symbols, and `<expr>` is the start symbol.
+`<empty>` stands for the empty string, which is how BNF says "and this alternative contributes nothing," and it is what lets `<exprs>` stop.  The terminals are `(`, `)`, and the numbers and symbols themselves; `<expr>` is the start symbol.
 
-A leftmost derivation replaces the leftmost nonterminal at each step.  Here is `(+ 1 (* 2 3))` from the activity, production cited per line:
+A leftmost derivation starts from the start symbol and, at each step, replaces the leftmost nonterminal using one production.  Here is `(+ 1 (* 2 3))`, from the activity, with the production cited at the right of each line:
 
 ```text
 <expr>
@@ -135,11 +139,17 @@ A leftmost derivation replaces the leftmost nonterminal at each step.  Here is `
 => ( + 1 ( * 2 3 ) )                         [<exprs> ::= <empty>]
 ```
 
-Five steps (`<symbol> => +`, ...) stand on undefined rules; writing them is your job.  The trailing `<exprs>` is the outer list waiting for its `)`.
+Two things in that derivation are worth a second look.
+
+First, the lines that cheat.  `[<symbol> => +]`, `[<number> => 1]`, `[<symbol> => *]`, `[<number> => 2]`, and `[<number> => 3]` are not productions of this grammar, because no production defines `<symbol>` or `<number>`.  Five of the steps stand on a rule that does not exist, and writing that rule is your job in this part.
+
+Second, the `<exprs>` that rides along at the right-hand end for most of the derivation.  That is the outer list, still waiting for its closing parenthesis while the inner list is built.  Nothing may touch it until everything to its left is finished, and it is not discharged until the second-to-last line.  Hold on to that image: Part 2 asks what kind of memory a machine needs to keep an unbounded number of such obligations straight, and names it.
+
+Notice also what never happens anywhere in the derivation: no step has to *decide* what binds to what.  The parentheses already said it, and Step 1.4 comes back to why that matters.
 
 ### How to Prepare and Submit Your Writeup
 
-Submit `grammars.md` from the skeleton below (paper: scanned `grammars.pdf`).  One `## Part N` heading per part; grammars and derivations in fenced code blocks.  Each `> **Do this.**` list says what goes under its heading.
+You submit one file, `grammars.md`, started from the skeleton below.  If you worked on paper, scan or photograph the pages into a single PDF named `grammars.pdf` instead, in the same section order, with both names on the first page.  Either way, put one `## Part N` heading per part, and put every grammar and derivation inside a fenced code block (three backticks on their own line before and after).  Outside a code block, Markdown treats `<name>` as an HTML tag and `*` as italics, and your grammar vanishes from the rendered page.  Under each heading goes exactly what that part's `> **Do this.**` list produces; the Deliverables table at the end says what I look for in each section.
 
 ````text
 # CS374 Lab: BNF Workshop
@@ -169,15 +179,24 @@ Partners: <your name> and <partner name>   (or: worked alone)
 
 ### Writing the Number and Symbol Rules
 
-In Scheme `+` and `sum` are the same kind of thing: `<symbol>` accepts names, operators and `?`/`!` endings, and rejects numerics.
+`<symbol>` is harder than it looks.  In most languages you have used, `+` is punctuation and `sum` is a name, and different parts of the language handle each one.  In Scheme they are the same kind of thing; that is why `(define add +)` works in the Scheme assignment's first guided example, because `+` is an ordinary name bound to an ordinary value.
+
+So your `<symbol>` production must accept all of these:
+
+- ordinary names, such as `square` and `sumlist`
+- bare operators, such as `+` and `*`
+- comparison operators, such as `<=`
+- names ending in punctuation, such as `null?` and `set!`
+
+It must still reject anything that should have been a number.
 
 > **Do this.**
-> 1. Write `<number>` to terminals: optional sign, digits, optional `.` plus digits; define `<digit>`.
-> 2. Write `<symbol>` from smaller productions, starting characters separate from following ones so a leading digit is impossible (alphabet: letters, digits, `+ - * / < > = ? !`).
-> 3. Check both against `42`, `-3.5`, `null?`, `<=`, `+`, `2x`: accepted or not, as what, which production decides.
-> 4. Name your least-certain rule and bring it to class.
+> 1. Write `<number>` in EBNF, down to terminals.  It needs an optional leading sign, one or more digits, and an optional fractional part (a `.` followed by one or more digits).  Define `<digit>` too; an undefined nonterminal here is the same flaw you are fixing.
+> 2. Write `<symbol>` in EBNF, down to terminals.  One way in is to build it from smaller productions and then say `<symbol>` is any of them.  Decide which characters may *start* a symbol and which may appear after that, and write those as two separate sets so that a leading digit is impossible.  The characters you must account for are the letters, the digits, and the extended set `+ - * / < > = ? !`.
+> 3. Check both productions against these six strings: `42`, `-3.5`, `null?`, `<=`, `+`, and `2x`.  For each one, say whether your grammar accepts it, as what, and name the production that decides.  Two of these are the interesting cases, and if all six come out the way you first expected, look at `+` and `2x` again.
+> 4. Name the rule you are least sure about, and bring it to class with that uncertainty marked.  Rough edges are expected here, and the uncertain rule is usually the best discussion of the day.
 
-> **Watch out.** A leading digit in `<symbol>` makes `42` derivable as both `<number>` and `<symbol>`.
+> **Watch out.** A `<symbol>` production that allows a digit in the first position makes `42` ambiguous: it is now derivable both as a `<number>` and as a `<symbol>`, and your grammar no longer says which.  Keeping the first character and the following characters in separate sets is what prevents that.
 
 ---
 
@@ -187,27 +206,27 @@ Work the five steps in order on one running grammar and show it again whenever i
 
 ### Step 1.1: The EBNF Rewrite
 
-`<exprs>` plus `<empty>` is BNF for "zero or more"; EBNF's operator removes that production.
+The grammar you were given is pure BNF, and `<exprs>` is the giveaway: a rule that mentions itself, plus an `<empty>` alternative, is BNF's way of saying "zero or more."  EBNF has an operator for that, and using it makes an entire production disappear.
 
 > **Do this.**
-> 1. Rewrite `<list>` with `{ }`, delete `<exprs>`.
-> 2. One sentence: which production disappeared and which alternative collapsed.
-> 3. Name a string both versions generate and say why `()` stays legal.
+> 1. Rewrite `<list>` using EBNF repetition so that `<exprs>` is no longer needed, and delete `<exprs>` from the grammar.  You should end up with a `<list>` production that reads in one line as "an open parenthesis, zero or more expressions, a close parenthesis."
+> 2. Write one sentence naming exactly what the EBNF bought you here: which production disappeared, and which alternative of it collapsed.
+> 3. Confirm you have not changed the language.  Name one string the BNF version generates and check that the EBNF version generates it too, and say in one line why `()` is still legal under your rewrite.  If your rewrite makes `()` illegal, you have written `{ }` where you meant it, or `<expr> { <expr> }` where you did not.
 
 ### Step 1.2: Booleans and the Quote
 
-Two things you type repeatedly are missing: `#t`/`#f` and quote.
+Two things you have typed repeatedly are not in the grammar yet.  The booleans `#t` and `#f` are atoms, and adding them is a one-token change.  The quote is more interesting.
 
 > **Do this.**
-> 1. Add booleans to `<atom>`; `#t` cannot be a `<symbol>` under reasonable Part 0 productions.
-> 2. Add quote as an `<expr>` alternative: terminal `'` then any expression.
-> 3. **Does your grammar reject `(1 2 3)`?**  Trace it, name the deciding production, write two sentences on what a grammar can rule out.
+> 1. Add the booleans to `<atom>`.  Decide whether they belong as a new alternative or inside `<symbol>`, and say which you chose in one line.  (`#t` cannot be a `<symbol>` under most reasonable Part 0 productions, and noticing why is the point of the question.)
+> 2. Add a production for the quote.  `'(1 2 3)` is a quote mark followed by any expression, and the quote mark is a terminal, so the production is short.  Add it as a new alternative of `<expr>` and write it out.
+> 3. Now the question this step exists for.  The Scheme assignment warned you that `(1 2 3)` produces `application: not a procedure`, and that forgetting the quote is the most common beginner error in the language.  **Does your grammar reject `(1 2 3)`?**  Answer it by tracing the string against your productions, name the production that accepts or rejects it, and then write two or three sentences on what that tells you about the difference between what a grammar can rule out and what it cannot.
 
-**No.**  `(1 2 3)` is a well-formed `<list>`; whether its first element is a procedure is a run-time fact, so no production sees it.  Hence separate lexer, parser and interpreter.
+**The answer is no, and that is the point.**  `(1 2 3)` is a perfectly well-formed `<list>`: an open parenthesis, three expressions, and a close parenthesis.  No grammar of Scheme rejects it, and none should.  Whether the first element happens to be a procedure is not a fact about the *shape* of the text; it is a fact about the value `1` has when the expression runs, and no set of productions can see that.  This is why the course builds a lexer, a parser, and an interpreter as three separate programs: each one decides a different class of question, and later in the course which of the three reported an error tells you what kind of mistake you made.
 
 ### Step 1.3: The Special Forms
 
-Check it against real code:
+This is the step where you make a language design decision.  Look at the grammar as it now stands and check it against code you wrote last week:
 
 ```scheme
 (define square
@@ -215,11 +234,28 @@ Check it against real code:
     (* n n)))
 ```
 
-It also accepts `(if)`, `(define 5 x)`, `(lambda)`; a form-aware grammar rejects them.  Write `define`, `lambda`, `if` (same method for `cond`/`let`).
+That derives fine.  `define` is a `<symbol>`, `square` is a `<symbol>`, and the `lambda` expression is a `<list>` whose first element is the `<symbol>` `lambda`.  The grammar sees an ordinary list of three expressions and is perfectly happy.  So is the grammar finished?
 
-**Method:** mark each piece *fixed* (quoted terminal) or *varies* (nonterminal); count one/`{ }`/`[ ]`.
+It depends what you want the grammar to catch.  Under the current grammar, all three of these derive:
 
-**Form 1: `define`.**  Example `(define square (lambda (n) (* n n)))`; `(define x (+ 3 2))` is the same shape.
+- `(if)`, an `if` with nothing to test
+- `(define 5 x)`, a definition whose name is a number
+- `(lambda)`, a function with no parameter list and no body
+
+Each one is just a list of expressions, so the grammar accepts it.  A grammar that knew about these forms would reject all three before the program ran.  Writing that grammar is Step 1.3.
+
+You will do three forms: `define`, `lambda`, and `if`.  Three is enough to see the pattern and to feel the cost.  The same method extends to `cond` and `let` whenever you want them.
+
+**The method.**  Use the same four steps for each form.
+
+1. Write down the example.
+2. Sort every piece of it into one of two bins.  A piece is *fixed* if it is always exactly those characters.  It *varies* if a different program could put something else there.
+3. Turn each fixed piece into a terminal in quotes.  Turn each varying piece into a nonterminal.
+4. Count how many times each varying piece may appear: exactly one, zero or more (`{ }`), or optional (`[ ]`).
+
+This procedure produces the production almost mechanically.
+
+**Form 1: `define`.**  The example is `(define square (lambda (n) (* n n)))`, and `(define x (+ 3 2))` from Example 1 is the same shape.
 
 | Piece | Fixed or varies | How many |
 |---|---|---|
@@ -228,12 +264,13 @@ It also accepts `(if)`, `(define 5 x)`, `(lambda)`; a form-aware grammar rejects
 | the name being defined (`square`, `x`) | varies, and it is always a name | exactly one |
 | the value (`(lambda …)`, `(+ 3 2)`) | varies, and it can be any expression | exactly one |
 
+Reading straight down the table gives you the production.  Write it out; it is five symbols between the parentheses.
 
-**Form 2: `lambda`.**  Parameters are in their own required parentheses: `"(" { <symbol> } ")"`.
+**Form 2: `lambda`.**  The example is `(lambda (n) (* n n))`, and Example 2's `pow` is `(lambda (n k) …)`.  This one has a wrinkle: the parameters live inside *their own* pair of parentheses, which are part of the syntax and not optional, and there may be one parameter, two, or none at all.  So the parameter list is a fixed `(`, then zero or more names, then a fixed `)`.  Use `{ }` for "zero or more."
 
-**Form 3: `if`.**  Test and then-branch required, else optional (`[ ]`).
+**Form 3: `if`.**  The example is `(if (= k 0) 1 (* n (pow n (- k 1))))`.  Three expressions follow the keyword: the test, the value when the test is true, and the value when it is false.  Scheme lets you leave off the last one, so exactly two are required and the third is optional.  Use `[ ]` for the optional piece.
 
-Everything else is `<application>`.
+**Everything else: `<application>`.**  An `<application>` is a function call: any parenthesized list whose first element is not a reserved word such as `define`, `lambda`, or `if`.  Those three are handled by the special-form productions above, so `<application>` covers `(+ 1 2)`, `(sumlist (list 1 2 3))`, and every other call.
 
 > **Do this.**
 > 1. Fill the skeleton: replace every `TODO` with an EBNF right-hand side; each must derive its example.
@@ -255,52 +292,55 @@ Everything else is `<application>`.
 >    <application> ::= TODO
 >    ```
 >
-> 2. Check each production against its example token by token.
-> 3. Name a rejected string (`(if)` or `(define 5 x)`) and its blocking production.
-> 4. Count your productions against four; what happens when `cond`/`let` arrives?
-> 5. `(define x 5)` matches both `<define>` and `<application>`; how would you resolve it?
+> 2. Read each production against its example token by token, the way you checked the six strings in Part 0.  Start at the leftmost `(` and walk right, ticking off one symbol of the production per piece of the example, and confirm you run out of both at the same moment.
+> 3. Name one string your tightened grammar now rejects that the four-production grammar accepted, and trace it to the production that blocks it.  `(if)` and `(define 5 x)` are both fair game.
+> 4. Name one cost you just paid.  Count the productions you now have against the four you started with, and say what happens to the grammar the next time the language gains a form such as `cond` or `let`.
+> 5. `(define x 5)` matches `<define>`, and it also matches `<application>`, since `define` is a `<symbol>` and `x` and `5` are expressions.  Your grammar as written is ambiguous about which one it is.  Say how you would resolve it, in one or two sentences.  You do not have to rewrite the grammar to fix it; you have to notice it and say what you would do.
 
-> **Watch out.** No productions for `+ - * /`: `<application>` covers them because the operator is a symbol in first position.
+> **Watch out.** Do not write productions for `+`, `-`, `*`, and `/`.  Look at `<application>` again: a list whose first element is an expression already covers `(+ 1 2)`, `(* n n)`, and `(- k 1)`, because the operator is just a symbol in the first position.  Step 1.4 is about why that works.
 
 ### Step 1.4: Arithmetic, Without a Precedence Ladder
 
-Derive `(* (+ 2 3) 4)`: Scheme source is already the parse tree.
+The Scheme assignment's Part 4 opened with `(* (+ 2 3) 4)` and the observation that Scheme's source code is already the tree your parser will have to build later in the course.  Now derive it and watch that happen.
 
 > **Do this.**
-> 1. Leftmost derivation against your grammar, one step per line, production cited; stop at `<number>`/`<symbol>`.
-> 2. Count productions naming `+ - * /`: zero.
-> 3. One sentence: what would make `2 + 3 * 4` mean 14?
+> 1. Write a leftmost derivation of `(* (+ 2 3) 4)` against your own grammar, in the format of the worked derivation above: one step per line, always expanding the leftmost nonterminal, with the production cited at the right of each line.  You may stop expanding `<number>` and `<symbol>` once you reach them, citing them as in the worked example, since you defined them in Part 0.
+> 2. Count.  How many productions in your grammar mention `+`, `-`, `*`, or `/` by name?
+> 3. Name in one sentence what you would have to add to *your* grammar to write `2 + 3 * 4` and have it mean 14.  The *Syntax and BNF/EBNF* activity's Derivation 2 shows the shape of the answer, with its `<expr>`, `<term>`, and `<factor>` ladder.
 
-Prefix notation puts the operator where an expression belongs and the parentheses say what groups with what: the parens are the parse tree.
+The answer to question 2 is zero, and that is the whole point of this step.  Your grammar handles every arithmetic operator in the language without mentioning a single one, because prefix notation puts the operator where the grammar already expects an expression, and the parentheses have already said what groups with what.  Put it another way: the parens are the parse tree.
 
 ### Step 1.5: Verify Your Grammar by Hand
 
 > **Do this.**
-> 1. Write the final grammar complete in one code block; confirm every right-hand-side name has its own production.
-> 2. Three accepted strings, path noted; include `()` or zero-parameter `lambda`.
-> 3. Two rejected strings and their blocking production.  For `(+ 3 4`: only `<list>` introduces `)`, one per `(`, so it cannot terminate.  Second: something Step 1.3 rejects and the old grammar accepted.
+> 1. Write out your final grammar, complete, in one code block.  Read every right-hand side and confirm that every name in it has its own production.  This is the single most common way to lose points on this part.
+> 2. Choose three strings your grammar accepts, and note the path through the productions in a few words for each.  Make at least one of them hit a boundary: the empty list `()`, a `lambda` with no parameters, or an application nested three deep.
+> 3. Choose two strings it rejects, and for each one name the production that blocks it.  Use `(+ 3 4` as one of them, and argue it from the rules rather than from intuition: `<list>` is the only production that introduces a `)`, and it introduces exactly one for every `(`, so no sequence of rule applications terminates without the closing parenthesis.  For the second, use something your Step 1.3 grammar rejects that the four-production grammar would have accepted.
 
-> **Confirm with the tester:** paste the grammar into the [BNF/EBNF Tester]({{ site.baseurl }}/Tools/BNFTester) (*Allow EBNF*), run your five strings, and reconcile disagreements before submitting.
+> **Then confirm with the tester.**  Paste your finished grammar into the [BNF/EBNF Tester]({{ site.baseurl }}/Tools/BNFTester) with *Allow EBNF* ticked and run your five strings.  If it disagrees with your hand analysis on any of them, find the production responsible before you submit: that disagreement is exactly the kind of flaw this step exists to catch.
 
 ---
 
 ## Part 2: Grammar Construction and Chomsky Classification
 
-The Chomsky hierarchy ranks languages by recognizer memory; each level contains the one below.
+The Chomsky hierarchy ranks languages by how much memory a machine needs to recognize them.  Each level is the level below it plus one more kind of memory, so each level *contains* the ones beneath it.  Four levels matter here:
 
-- **Regular:** finitely many states, fixed before input.
-- **Context-free:** adds a stack for nesting; regular ⊂ context-free.
-- **Context-sensitive:** rewritable tape proportional to input, enough for three counts.
-- **Recursively enumerable:** unbounded Turing tape.
+- **Regular** languages need only **finite memory, and that memory is a finite number of states**.  The recognizer is a finite automaton, and the only thing it knows at any moment is which of its states it is in.  You fix how many states there are before you see the input, and the number never grows with it.
+- **Context-free** languages need a **stack, in addition to** that finite state machine.  The recognizer is a pushdown automaton, which is just a finite automaton that has been handed a stack; it still has states, and now it can also push a symbol and pop it later.  That is what lets it match or nest symbols that must be unwound in reverse order, to a depth it does not know in advance.  Because a pushdown automaton is free never to push anything at all, every finite automaton is a pushdown automaton ignoring its stack, and so **every regular language is also context-free**.
+- **Context-sensitive** languages need more than a stack.  The recognizer is a **linear bounded automaton**, a Turing machine whose tape is restricted to a region proportional to the length of the input, which is where the name comes from.  The defining difference from a pushdown automaton is what it may reach: a stack shows you only its top and destroys whatever you pop, while a linear bounded automaton can read and rewrite any cell of its working region as often as it likes.  That is what lets it compare counts in three separate places rather than two.
+- Above those sit the **recursively enumerable** languages, which need a Turing machine with an **unbounded** tape.  That is the machine a classical computer implements.
 
-Build one grammar first so "finite states" is pointable.
+Those four descriptions are easy to nod at and hard to use.  So before you classify anything, build one of these grammars yourself.  Then "a finite number of states" becomes something you can point at on the page.
 
 ### Warm-up: Write the Grammar for Even-Parity Binary Strings
 
-Strings over `0`/`1` with even parity of `1`s (`0`, `11`, `1001`, `''` belong; `1`, `10`, `111` do not).
+The language is every string of `0`s and `1`s containing an even number of `1`s.  `0`, `11`, `1001`, and the empty string all belong to it; `1`, `10`, and `111` do not.  You are going to write a grammar that generates exactly this language, and the route there is four questions.
 
-1. Only the parity of the count so far matters: two states.
-2. Give each its own nonterminal, `<even>`/`<odd>`; `0` stays, `1` flips.  Fill:
+**Question 1: reading left to right, what is the only thing you must remember?**  Not the string, and not how many `1`s you have seen.  Only whether the count of `1`s *so far* is even or odd, because that is the only fact that can still change the answer.  Two possibilities, so one bit.  That is what a finite number of states means, concretely: this recognizer needs exactly two, and it would still need exactly two if the input were a million characters long.
+
+**Question 2: give each thing you must remember its own nonterminal.**  Two possibilities, two nonterminals.  Call them `<even>` and `<odd>`, and read each one as "the rest of a string that is legal from here, given the parity I have seen so far."
+
+**Question 3: what does each character do to the thing you remember?**  Reading a `0` changes nothing, so you stay where you are.  Reading a `1` flips the parity, so you cross over.  Each production therefore consumes exactly one terminal and then names the nonterminal for where you have landed:
 
 ```ebnf
 <even> ::= "0" <even>    (* a zero does not change the parity *)
@@ -310,17 +350,39 @@ Strings over `0`/`1` with even parity of `1`s (`0`, `11`, `1001`, `''` belong; `
          | "1" <even>
 ```
 
-4. Only `<even>` gets `<empty>`; say what breaks if `<odd>` does too.  Start symbol `<even>`.
+**Question 4: where are you allowed to stop?**  Only where the string you have produced so far is already legal, which here is only the even state.  So exactly one of these two nonterminals gets an `<empty>` alternative, and the other must not have one, or the grammar would generate strings it should reject.  Fill in the `TODO` and say in one line what would go wrong if you gave `<odd>` an `<empty>` alternative too.
 
-Terminal plus at most one rightmost nonterminal is **right-linear**, and a language is regular exactly when such a grammar generates it.  Left-linear works equally; never mix them.
+The start symbol is `<even>`, because before you have read anything you have seen zero `1`s, and zero is even.
+
+**Why this settles the classification.**  Look at the shape of every production you just wrote: a terminal, then at most one nonterminal, and that nonterminal is at the far right end.  A grammar in which *every* production has that shape has a name.
+
+> **Right-linear grammar.**  A grammar is **right-linear** when every one of its productions has one of exactly three shapes, and no production has any other:
+>
+> | Shape | Example |
+> |---|---|
+> | one or more terminals, followed by a single nonterminal that is the **last symbol** on the right-hand side | `<even> ::= "0" <even>` |
+> | terminals alone, with no nonterminal at all | `<odd> ::= "1"` |
+> | `<empty>` | `<even> ::= <empty>` |
+>
+> The load-bearing rule is the *position*: at most one nonterminal per alternative, always at the far right end, with nothing after it.  `<list> ::= "(" <exprs> ")"` is therefore not right-linear, because `<exprs>` has a `)` after it, and `<define> ::= "(" "define" <symbol> <expr> ")"` is not either, for the same reason and twice over.
+
+A language is regular exactly when some right-linear grammar generates it.  So you have not merely asserted that this language is regular; you have exhibited the grammar that proves it.  That is the standard of argument the rest of Part 2 asks for.  The mirror image works too: a **left-linear** grammar, with the single nonterminal always at the far *left* end instead, generates exactly the same class of languages.  What you may not do is mix the two shapes inside one grammar, because a grammar that uses both can describe languages that are not regular at all.
 
 ### Before You Classify: Check Your Part 0 Productions
 
-Two languages below are your Part 0 productions; they must be right-linear or expand to it, with no nonterminal except at an alternative's end.
+Two of the languages below are the productions you wrote in Part 0, so this part goes badly if those productions are not in a shape you can argue about.  Check yours against this before you continue.
 
-> **Character-class nonterminals cost nothing:** `<digit>`, `<initial>` and `<subseq>` name terminal sets, so substituting them leaves single characters plus a rightmost nonterminal.  `<expr>` inside `<list>` can contain another list, so expansion never removes it; hence `<list>` needs a stack.
+What you want is a production that is right-linear in the sense just defined, or that can be read as one: built from terminals, alternation (`|`), concatenation, and `{ }` repetition, with no nonterminal ever sitting anywhere except at the end of an alternative.  Saying so is the whole argument.  What you do *not* want is a production that nests a nonterminal in the middle of a right-hand side, because that is the shape that needs a stack.
 
-If yours differ, use the reference versions below for Part 2 and say which you replaced; Part 0 was already graded.
+> **One kind of nonterminal costs you nothing, and Part 0 told you to write three of them.**  `<digit>` names a set of ten terminals and nothing more.  Substitute its definition back into `<number>` and it becomes a plain alternation of `"0"` through `"9"`.  A rule like `<number> ::= <digit> <number>` expands into ten rules of the form `<number> ::= "0" <number>`.  Every one of those is a terminal followed by a single nonterminal at the end.
+>
+> A nonterminal like this is a **character-class nonterminal**.  It has two properties: every alternative is a single terminal, or another character-class nonterminal; and it never refers back to itself, directly or through another name.  `<digit>` and `<initial>` qualify because each alternative is one terminal.  `<subseq> ::= <initial> | <digit>` qualifies under the second half of that first property, because its alternatives are themselves character classes, so expanding twice leaves only terminals.
+>
+> A character-class nonterminal may sit anywhere in a right-hand side without costing you right-linearity, because expanding it removes it.  When you make the argument, say that you are expanding these three, then point at the shape.
+>
+> This is not a loophole.  It is the difference between a name for a set of characters and a name for a structure.  `<expr>` inside `<list>` is a structure.  It can contain another `<list>`, so no amount of substitution ever removes it.  That is why `<list>` needs a stack.
+
+If your Part 0 productions do not have that shape, or you are not sure, you may use these as your reference versions for Part 2.  Say in one line that you did, and which of yours you replaced.  This costs you nothing: Part 0 was graded on the work you did there, and this is only so that Part 2 has something clean to reason about.
 
 ```ebnf
 <digit>   ::= "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"
@@ -335,25 +397,30 @@ Expanded, those are right-linear; `<list>` is not, because `<expr>` has a `)` af
 
 ### The Classification
 
-For each language, name the lowest Chomsky level and give a one-sentence reason naming the structural property.
+For each language, name the lowest Chomsky level that can describe it, with a one-sentence reason that names the structural property forcing that level.
 
-1.  Even-parity binary strings.
-2.  Your `<symbol>` language.
-3.  Your `<number>` language.
-4.  Well-formed s-expressions (`<list>`).
-5.  `a^n b^n`.
-6.  `a^n b^n c^n`.
+1.  Binary strings with an even number of `1`s, as you just built it.
+2.  The language of your `<symbol>` production.
+3.  The language of your `<number>` production.
+4.  Well-formed s-expressions, as your `<list>` production defines them.
+5.  Strings of the form `a^n b^n`: some number of `a`s followed by exactly as many `b`s.
+6.  Strings of the form `a^n b^n c^n`: equal counts of all three.
 
-> **Hints.** `a^n b^n`: at the first `b` you must remember an unbounded count of `a`s, which finite states cannot distinguish, so a stack is needed.  `a^n b^n c^n`: the stack count is consumed matching the `b`s, so comparing a third block needs a rewritable tape: context-sensitive.
+The last two are the ones worth slowing down for, and they are easier in this order than either is alone.
+
+> **A hint for language 5.**  Ask what you must remember at the instant the first `b` arrives.  You have to know how many `a`s came before it, and you do not find out how many that will be until they stop coming.  Now ask whether a finite number of states can hold that.  A machine with *k* states can tell at most *k* situations apart, so among the runs `a`, `aa`, `aaa`, and so on, two different lengths *i* and *j* must leave it in the same state.  From that state it cannot tell the two apart for the rest of the string, so whatever it does with `a^i b^i` it must also do with `a^j b^i`, and it accepts a string with mismatched counts.  Since *n* is unbounded, no fixed number of states is enough, however large you make it.  Name the kind of memory that *can* hold an unbounded count and where in the machine that memory sits, and you have named the level.
+>
+> **A hint for language 6.**  Now ask what changed.  A stack hands you the count exactly once: you push while reading the `a`s, and matching the `b`s pops it back off.  Work out what is left on the stack the moment the last `b` is matched, and whether the count is still anywhere the machine can reach when the `c`s start arriving.  Whatever kind of memory survives a *second* comparison is the level this language needs.  The list at the top of this part names that level and the machine that provides it; your job is to say which structural property of the language forces the jump.
 
 > **Do this.**
-> 1. Table: Language, Lowest level, Reason; reasons name the property, not the level name.
-> 2. Languages 1-3 point at right-linear rules.
-> 3. Language 4 reuses your `(+ 3 4` argument: depth is unbounded.
-> 4. 5-6 use the hints; one sentence on what the third block adds.
-> 5. Close with three sentences: atoms' level, s-expressions' level, lexer/parser split.
+> 1. Make a table with three columns: Language, Lowest level, Reason.
+> 2. For each language, ask what a recognizer must remember while reading the string, and write that structural property as the reason, in one sentence.  "It is context-free because it is a context-free language" restates the level name; "nested s-expressions need a stack to match each `)` to the `(` that opened it" names the property, and the rubric rewards the second form.
+> 3. For languages 1, 2, and 3, the argument is the one the warm-up gave you: point at the shape of the productions and say that every one of them is right-linear, so a fixed number of states suffices.  Name the specific rule you are pointing at.
+> 4. For language 4, reuse your Step 1.5 rejection of `(+ 3 4`.  You already argued that `<list>` introduces exactly one `)` for every `(` and that nothing terminates without it.  Say why counting those matches is something no fixed number of states can do, given that the nesting can be arbitrarily deep.
+> 5. For languages 5 and 6, work the two hints above.  For each one, name what the recognizer must remember and at which point in the string it must remember it, then name which of the four bullets at the top of this part supplies memory of that kind.  Finish with one sentence saying what `a^n b^n c^n` asks for that `a^n b^n` does not, since that single difference separates the two levels.
+> 6. Close with one sentence for each of these three questions.  Which level do Scheme's atoms (a number, a symbol, a boolean) need?  Which level do nested s-expressions need?  What does that split tell you about why a compiler has both a lexer and a parser?  The third sentence should connect the first two.
 
-Those sentences explain why *Build a Lexer* and *Parser* are separate assignments.
+Those three sentences are the point of this part, and they are the reason the next two assignments are two assignments.  The *Build a Lexer* assignment asks you for a program that recognizes exactly the level you named first, and the *Parser* assignment asks you for a program that recognizes the level you named second.  They are separate programs because they are separate problems, and you just proved it.
 
 ---
 
@@ -368,15 +435,20 @@ Those sentences explain why *Build a Lexer* and *Parser* are separate assignment
 
 ## Self-Check Before You Submit
 
-- [ ] Partners named, or "worked alone".
-- [ ] `<number>`/`<symbol>` reach terminals; symbol accepts `+`, `<=`, `null?`, rejects `2x`.
-- [ ] Every right-hand-side name has a production; `{ }`/`[ ]` used; special forms derive their examples; derivation cites a production per line.
-- [ ] Three accepted/two rejected strings checked; rejections name blocking productions.
-- [ ] Even-parity generates `''`, `0`, `11`, `1001` but not `1`, `10`; odd-empty consequence stated.
-- [ ] Part 2 reasons name property and memory; `a^n` answers state what is remembered; closing sentences and reflections answered.
+- [ ] Both partners are named at the top of `grammars.md` (or `grammars.pdf`), or the file says "worked alone".
+- [ ] Part 0 defines both `<number>` and `<symbol>` down to terminals, and your `<symbol>` accepts `+`, `<=`, and `null?` while rejecting `2x`.
+- [ ] In your final grammar, every nonterminal on a right-hand side has its own production, and repetition and optionality use `{ }` and `[ ]`, not words like "one or more".
+- [ ] Each of the three special forms derives the example given beside it in the skeleton.
+- [ ] The derivation of `(* (+ 2 3) 4)` cites a production on every line, and its last line is the original expression.
+- [ ] Three accepted and two rejected strings are checked against the productions by hand, and each rejection names the production that blocks it.
+- [ ] The even-parity grammar generates the empty string, `0`, `11`, and `1001`, and generates neither `1` nor `10`.
+- [ ] You said in one line what would go wrong if `<odd>` also had an `<empty>` alternative.
+- [ ] Every Part 2 reason names a structural property and the memory that supplies it, rather than restating the level name.
+- [ ] Your answers for `a^n b^n` and `a^n b^n c^n` say what each recognizer must remember and where.
+- [ ] The three closing sentences are present, and the Reflection Prompts are answered.
 
 ## Reflection Prompts
 
-- Which string broke your first production draft, and what fixed it?
-- Before tracing `(1 2 3)`, what did you expect, and did it change how you see parser limits?
-- Pair work: who did what, and what did your partner catch?
+- Which string broke your first draft of a production, and what change fixed it?
+- Step 1.2 asked whether your grammar rejects `(1 2 3)`.  Before you traced it, what did you expect the answer to be, and did tracing it change how you think about what a parser can catch?
+- If you worked in a pair, who did what, and name one thing your partner caught that you would have missed.  If you worked alone, note that instead.
