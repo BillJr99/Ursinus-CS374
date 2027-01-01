@@ -172,7 +172,7 @@ def test_short_circuit(rhs):
 
 Hypothesis will search for the operand shape that sneaks past a buggy short-circuit implementation.
 
-**What to report (Interpreter Step 2e):** at least four invariants (determinism, scope restoration, and short-circuit non-evaluation required, plus at least one more), and one that caught a real bug, or a reasoned all-clear with the properties and generator shown.
+**What to report:** at least four invariants (determinism, scope restoration, and short-circuit non-evaluation required, plus at least one more), and one that caught a real bug, or a reasoned all-clear with the properties and generator shown.
 
 ---
 

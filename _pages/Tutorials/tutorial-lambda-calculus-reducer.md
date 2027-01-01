@@ -31,9 +31,9 @@ By the end of this tutorial, you will have:
 - Implemented `free_vars` correctly and tested it on abstractions, applications, and variables bound vs. free in the same term
 - Implemented capture-avoiding substitution and verified it does not accidentally rename variables in the substituted term
 - Implemented both normal-order and applicative-order beta reduction strategies and observed on a concrete term where they differ
-- Built a step-tracer and REPL (read-eval-print loop) that interactively reduces lambda calculus terms, suitable for use in the Lambda Calculus assignment
+- Built a step-tracer and REPL (read-eval-print loop) that interactively reduces lambda calculus terms, for trying reductions on a computer
 
-This tutorial builds the lambda calculus reducer you need for the assignment: an AST of `Var`, `Lam`, and `App` nodes, `free_vars`, a capture-avoiding `substitute`, a normal-order and an applicative-order reducer, a step tracer, and a REPL.
+This tutorial builds the lambda calculus reducer as a hands-on companion to the Lambda Calculus activities: an AST of `Var`, `Lam`, and `App` nodes, `free_vars`, a capture-avoiding `substitute`, a normal-order and an applicative-order reducer, a step tracer, and a REPL.
 
 ---
 
