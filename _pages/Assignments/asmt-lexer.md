@@ -9,7 +9,7 @@ info:
   tilt:
     task: "Choose a direction, specify an ordered token grammar, build a reusable Lexer component with peek/advance/expect behind it, then add positioned error reporting and a full test suite."
     criteria: "I assess your work on a correctly ordered token spec, an idempotent side-effect-free Lexer interface, and precise error reporting with a full test suite. The rubric applies the same way to whichever direction you choose, and it lives on this page."
-  points: 75
+  points: 65
   goals:
     - To specify a complete token grammar for the project language using ordered regular-expression rules
     - To harden the class tokenizer into a reusable Lexer component with peek, advance, and expect interface methods
@@ -17,30 +17,36 @@ info:
     - To report lexical errors with precise line and column positions and support both fail-fast and collect-all error modes
     - To deliver a fully tested component that other code can import unchanged
   rubric:
-    - weight: 10
+    - weight: 9.5
       description: "Part 0: Before You Start - Tokens and Scanning"
       preemerging: The line is not tokenized and no token-class patterns are written
       beginning: The line is tokenized but tokens carry no types, or the awkward cases are not addressed
       progressing: The line is hand-tokenized with types and values and three patterns are written, but no overlapping pair is identified, or the 12foo and == cases are answered without reasoning
       proficient: x = 12 + foo(3) is hand-tokenized with a type and value per token; 12foo and = = versus == are each answered with a defended position; three token-class patterns are written and one overlapping pair is identified with a statement of which rule wins and why order matters
-    - weight: 27
+    - weight: 25.65
       description: "Token Specification (Goal 1: specify a complete token grammar using ordered regular-expression rules)"
       preemerging: Fewer than half the token types in the specification table are defined, or the patterns are so incorrect that the lexer cannot tokenize even simple programs
       beginning: Most token types are defined but several patterns are wrong (e.g., keywords not prioritized over identifiers, or operators missing from the spec)
       progressing: All required token types are defined with correct patterns, but the specification has a minor ordering or coverage gap (e.g., multi-character operators not listed before their single-character ones)
       proficient: Every token type in the specification table is defined in the correct priority order (keywords before IDENT, multi-character operators before their single-character prefixes, whitespace and comments skipped), showing command of ordered regular-expression rules; the spec is externalized in a loadable JSON file (or, in the generator-toolchain direction, expressed as an ordered Flex/PLY rule specification); and the lexing theory questions are answered with mechanism-level reasoning about maximal munch, keyword handling, and the lexer/parser division of labor
-    - weight: 36
+    - weight: 34.2
       description: "Lexer Implementation (Goal 2: harden the tokenizer into a reusable Lexer component with peek, advance, and expect)"
       preemerging: The Lexer class does not exist or the peek/advance interface is fundamentally broken
       beginning: The Lexer class exists with peek and advance, but one or both are incorrect (e.g., peek consumes input, or advance skips tokens)
       progressing: peek and advance work correctly for most inputs, but edge cases fail (e.g., repeated peek calls return different tokens, or EOF is not handled gracefully)
       proficient: The Lexer class implements peek, advance, and expect correctly; peek is idempotent, both return an EOF token at end of input, and expect raises a located LexError on mismatch, showing that the component is ready to be imported unchanged by the parser; the lexer has no side effects at import time
-    - weight: 27
+    - weight: 25.65
       description: "Error Handling, Positions, and Test Suite (Goals 3-5: escape sequences, precise error positions, collect-all mode, and a fully tested deliverable)"
       preemerging: Lexical errors crash Python with an unhandled exception, positions are absent, and no test suite exists
       beginning: Errors are caught and reported, but positions are missing or incorrect, and the test suite covers only a handful of token types
       progressing: Errors include line and column and the test suite covers most token types, but error recovery (collect-all mode) is missing or incorrect, and escape sequences are not fully tested
       proficient: Every error includes line, column, and the offending text; collect-all mode gathers every error in a single pass without stopping; string-literal escape sequences are fully implemented; and the test suite covers all token types, all escape sequences, all maximal-munch cases, and at least five deliberate error programs with expected messages verified, showing a deliverable that the team project can import unchanged
+    - weight: 5
+      description: "Using the First Draft Feedback"
+      preemerging: The final submission does not mention the draft feedback
+      beginning: The feedback is named, but the final work does not show the changes it prompted
+      progressing: The final work shows some of the feedback applied, with a note naming the changes
+      proficient: The final submission names the draft feedback that changed the work and shows the change in the code or readme
   readings:
     - rtitle: "Tokens and Scanning Activity"
       rlink: "Activities/liascript-tokensscanning.md"
@@ -59,10 +65,12 @@ tags:
 ---
 You turn the class tokenizer into a **component**: a module that other code imports unchanged.  You leave with a `Lexer` class behind a three-method contract (`peek`, `advance`, and `expect`), a token specification you can swap out with a JSON file, and a test suite that proves both.
 
+**Three hand-ins.** The [first draft]({{ site.baseurl }}/Assignments/Draft) (10 points, all or nothing) is a complete attempt at Parts 0 through 3, due on the draft date in the syllabus. The final code is 65 points and carries a row for using the draft feedback. The [written problems]({{ site.baseurl }}/Assignments/LexerProblems) are 25 points. 100 in all.
+
 - **Build:** Parts 1-3 step by step (hand-rolled direction), or the same component from a generator specification.
 - **Hand in:** one ZIP with `lexer.py`, `token_spec.json`, `token_spec_alt.json`, `test_lexer.py`, `test_output.txt`, and `readme.md`.  See [Deliverables](#deliverables).
 - **Run and test:** `python3 test_lexer.py`, from your project folder, after each test class.
-- **Graded on:** 75 points in all: the token spec (27 points), the `Lexer` class (36 points), errors, positions, and the test suite (27 points), and the warm-up below (10 points). Another 25 points are the [written problems]({{ site.baseurl }}/Assignments/LexerProblems).
+- **Graded on:** the final code is 65 points (token specification, `Lexer` class, errors/positions/test suite, warm-up, and using the first-draft feedback). The [first draft]({{ site.baseurl }}/Assignments/Draft) is 10 points and the [written problems]({{ site.baseurl }}/Assignments/LexerProblems) are 25. 100 in all.
 
 > **Time budget.** About 8 to 10 hours, plus 90 minutes for the [written problems]({{ site.baseurl }}/Assignments/LexerProblems): Set Up and Part 0 about 1, the token specification about 2, the Lexer component about 3 to 4, errors and the test suite about 2, and the readme about 0.5.
 
@@ -152,6 +160,10 @@ Answer three written questions from the Tokens and Scanning session in `readme.m
 3.  **The division of labor.**  `let 42 = x;` lexes without a single error.  In one sentence per stage, state why the lexer *must* accept it and which later pipeline stage rejects it, and say what this tells you about what a token stream does and does not promise.
 
 ---
+
+## First Draft
+
+The first draft is a complete attempt at Parts 0 through 3: the hand-worked Part 0 answers, the token specification, the `Lexer` component, error modes, and the test suite. Submit the same files you will submit at the final, in their draft state.  Its rules and rubric are on the shared [first draft page]({{ site.baseurl }}/Assignments/Draft): complete earns 10, incomplete or late earns zero.  Name the feedback that changed your work in the final readme.
 
 ## Deliverables
 
