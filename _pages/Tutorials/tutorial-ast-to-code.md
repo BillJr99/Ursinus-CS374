@@ -28,44 +28,15 @@ An AST is more than the parser's output, it is a value your programs can analyze
 
 ### Learning Goals
 
-By the end of this part of the tutorial, you will be able to:
-
-- Distinguish expressions from statements and explain the significance of treating `if` and `let` as expressions rather than statements
-- Implement `let`-binding as an expression form and trace how it extends the environment for the scope of its body
-- Construct a small expression evaluator that handles arithmetic, conditionals, and local variable binding
-- Compare strict (eager) and short-circuit (lazy) evaluation of boolean expressions and identify where each is semantically necessary
-- Analyze how sequencing is encoded as a language construct and explain its relationship to side effects
-
-
-Reference: PLAI (Programming Languages: Application and Interpretation) Ch. 7
-
-> **Before You Begin**
->
-> This part assumes you are comfortable with:
->
-> - Writing and calling Python functions, including lambda expressions
-> - Basic Python data structures (lists, dicts) and comprehensions
-> - The concept of *scope*: that a variable defined inside a function is not visible outside it
-> - Python's `dataclass` decorator (used in Models 4-5); a quick review: `@dataclass` auto-generates `__init__` from field annotations
->
-> You do **not** need prior exposure to Scheme or Haskell, though the tutorial will introduce small snippets of each.  If you have never seen Scheme syntax before, note that `(f a b)` means "call function `f` with arguments `a` and `b`": the function name comes first, inside the parentheses.
-
----
+By the end of Part 1 you can distinguish expressions from statements, treat `if` and `let` as expressions, build a small evaluator for them, and explain strict versus short-circuit evaluation.  Prerequisites: the *Abstract Syntax Trees* activity, comfort with Python functions, lambdas, dataclasses, and the idea of scope.  Reference: PLAI Ch. 7.
 
 ### Model 1: Expressions vs Statements
 
-*Intuition:* Imagine a vending machine.  You put in money (input), press a button (operation), and get a snack (value); the whole interaction *produces something*.  That is an expression.  Now imagine a light switch: you flip it (action) and a side effect occurs (light changes), but the switch itself does not hand you a value.  That is a statement.  Most languages mix both, but functional languages lean heavily toward the vending-machine model; nearly everything hands back a value.
+*Intuition:* A vending machine takes money and a button press and produces a snack; that is an expression.  A light switch performs an action and hands you nothing; that is a statement.  Functional languages lean toward the vending-machine model: nearly everything returns a value.
 
-> **Watch out!**  Python's `if` is a *statement* by default, so you cannot write `x = if cond: 5 else 10` directly.  Python provides the *ternary expression* `5 if cond else 10` as a separate syntax for cases where you need an expression.  These are two distinct constructs in Python, but they are unified into one `if`-expression in Haskell and Scheme.  Do not mix them up when answering the critical thinking questions.
+> **Watch out!**  Python's `if` is a *statement*; the ternary `5 if cond else 10` is the expression form.  Haskell and Scheme unify them into one `if`-expression.
 
-In programming language theory, a key distinction is between **expressions** and **statements**.
-
-- An **expression** is a syntactic form that *evaluates to a value*.  For example, `3 + 4` evaluates to `7`.
-- A **statement** is a syntactic form that *performs an action* (a side effect) and does not necessarily produce a value.  For example, a `print` call or an assignment statement.
-
-In many functional languages (Haskell, Scheme, ML), `if` is an **expression**; it always produces a value.  In Python, `if` is a **statement** by default, although Python provides a *conditional expression* (the ternary operator) as well.  Python 3.8+ also introduced the walrus operator (`:=`) as a limited form of assignment expression.
-
-The code below demonstrates these distinctions in Python and shows how we can simulate a strict if-expression.
+An **expression** evaluates to a value (`3 + 4` is `7`); a **statement** performs an action (`print(...)`, assignment).  In Haskell, Scheme and ML, `if` is an expression; in Python it is a statement, with the ternary and the walrus operator (`:=`) as limited expression forms.
 
 <!-- run: id=cs374-tutorial-ast-to-code-1 viz=env -->
 ```python
@@ -108,21 +79,11 @@ print(f"iif result: {result}")
 
 ### Model 2: Let Expressions and Local Binding
 
-*Intuition:* Think of a math proof that says "Let x = 5.  Then x + 3 = 8."  The word "let" introduces a local name that is only meaningful for the lines that follow: once the proof moves on, `x` is gone.  Functional `let` works exactly the same way: it binds a name to a value for the duration of one sub-expression (the *body*), and nowhere else.  This is fundamentally different from Python assignment, which drops the name into the surrounding function's scope and leaves it there.
+*Intuition:* "Let x = 5.  Then x + 3 = 8."  The name `x` is meaningful only for the lines that follow.  Functional `let` binds a name for one sub-expression and nowhere else, unlike Python assignment, which drops the name into the surrounding scope.
 
-> **Watch out!**  The Python simulation uses a `lambda` as the `body` argument.  This works, but it hides an important subtlety: the lambda's *parameters* act as the bound variables, not as normal function arguments.  When you see `let({"x": 5}, lambda x: x + 1)`, read it as "in the scope where x = 5, evaluate x + 1"; not as "call a function with argument 5."
+> **Watch out!**  The simulation passes a `lambda` as the body, so the lambda's parameters are the bound variables, not ordinary arguments: `let({"x": 5}, lambda x: x + 1)` means "where x = 5, evaluate x + 1".
 
-In functional languages like Scheme and Haskell, `let` is an **expression** that introduces local variable bindings.  For example, in Scheme:
-
-```
-(let ((x 5) (y 3)) (+ x y))
-```
-
-This evaluates to `8`: `x` is bound to `5`, `y` is bound to `3`, and the body `(+ x y)` is evaluated in that local scope.
-
-In Python, local binding is accomplished through assignment statements, which are not expressions.  However, we can *simulate* the semantics of `let` using a higher-order function to better understand what `let` means as a language construct.
-
-An important distinction: `let` (non-recursive) evaluates all binding values in the *outer* environment, while `letrec` (recursive let) allows the bindings to refer to each other, which is necessary for mutually recursive definitions.
+Scheme's `(let ((x 5) (y 3)) (+ x y))` evaluates to `8`.  Python has no `let` expression, so the simulation uses a higher-order function.  `let` evaluates its binding values in the outer environment; `letrec` lets the bindings refer to each other, which mutually recursive definitions need.
 
 <!-- run: id=cs374-tutorial-ast-to-code-2 viz=env -->
 ```python
@@ -233,15 +194,11 @@ print(f"Squares: {squares}")
 
 ### Model 4: Building an Expression Evaluator
 
-*Intuition:* An evaluator is a program that reads a tree of expression nodes and collapses it into a single value, the way a calculator reduces `(3 + 4) * 2` to `14` step by step.  The key ingredient is the *environment*: a dictionary mapping variable names to their current values.  When you encounter a `Var` node, you look its name up in the environment.  When you encounter a `LetExpr`, you extend the environment with a new binding for the duration of the body.  The environment grows as you go *in* to nested expressions and shrinks (is discarded) as you come *out*.
+*Intuition:* An evaluator reads a tree of expression nodes and collapses it to a value, the way a calculator reduces `(3 + 4) * 2` to `14`.  The environment maps names to values; a `Var` looks its name up, and a `LetExpr` extends the environment for its body.
 
-> **Watch out!**  In `eval_expr`, the `If` node evaluates its condition and then evaluates **only one branch**, the chosen one.  This is different from how `BinOp` works: `BinOp` evaluates *both* sub-expressions before applying the operator.  Keep this asymmetry in mind for the critical thinking questions about strict vs. lazy evaluation.
+> **Watch out!**  `If` evaluates its condition and then **only the chosen branch**, while `BinOp` evaluates both operands first.  Keep that asymmetry in mind.
 
-PLAI Ch. 7 focuses on building an interpreter for a language with conditionals and let bindings.  In this model, we implement a small evaluator for an expression language that includes arithmetic, booleans, conditionals (`If`), and local bindings (`LetExpr`).
-
-This interpreter models the *substitution model*: when we encounter a `LetExpr`, we extend the environment with the new binding rather than substituting directly.  This is a key concept in interpreter design.
-
-Notice that `If` only evaluates **one** branch, the correct branch based on the condition.  This is called *lazy* or *call-by-need* conditional evaluation.
+This evaluator gives the same results as the substitution model, but a `LetExpr` extends the environment instead of replacing each name in the body by its value.  `If` evaluates one branch, which is lazy conditional evaluation.
 
 <!-- run: id=cs374-tutorial-ast-to-code-4 viz=env -->
 ```python
@@ -344,14 +301,9 @@ print(f"let y=x*2 in if y>10 then y else 0 where x=7: {eval_expr(program2, env)}
 
 ### Model 5: Short-Circuit Evaluation and Lazy Conditionals
 
-*Intuition:* Imagine a security guard who checks two ID requirements: "Must be over 18 AND must have a valid badge."  If the visitor is clearly 10 years old, the guard does not bother asking for the badge, the first condition already determines the outcome.  Python's `and`/`or` operators work the same way: they stop evaluating as soon as the result is certain.  This is called *short-circuit* (or *lazy*) evaluation, and it is not just a performance trick; it is what makes patterns like `x is not None and x.value > 0` safe, because the right side is only reached when `x` is guaranteed non-None.
+*Intuition:* A security guard who sees a visitor is ten years old does not ask for the badge.  Python's `and`/`or` stop as soon as the result is certain: `A and B` skips `B` when `A` is false, and `A or B` skips `B` when `A` is true.  This is short-circuit evaluation, and it is what makes `x is not None and x.value > 0` safe.
 
-We saw in Model 4 that the `If` node only evaluates one branch.  Python's `and` and `or` operators exhibit similar behavior: they use **short-circuit evaluation** (also called *lazy* or *non-strict* evaluation).
-
-- `A and B`: if `A` is `False`, Python does **not** evaluate `B`.
-- `A or B`: if `A` is `True`, Python does **not** evaluate `B`.
-
-This is crucial for correctness (avoiding errors) and performance (avoiding expensive computations).  The code below demonstrates short-circuit evaluation and contrasts it with strict evaluation, then shows how to build a lazy conditional using thunks (zero-argument functions that delay evaluation).
+The code demonstrates short-circuit evaluation against strict evaluation, then builds a lazy conditional from thunks (zero-argument functions that delay evaluation).
 
 <!-- run: id=cs374-tutorial-ast-to-code-5 viz=env -->
 ```python
@@ -415,120 +367,24 @@ print(f"Result: {answer}")  # Only prints "evaluating THEN"
 
 ---
 
-### Multiple Choice
-
-**Question 1:** In a functional language where `if` is an expression, what must be true?
-
-- Only the condition is evaluated; neither branch is evaluated until explicitly called
-- Both branches exist syntactically, but only one is evaluated based on the condition
-- Both branches are always evaluated eagerly, and the result is selected after
-- The condition and both branches are always evaluated to check for errors
-
-<details><summary>Answer</summary>
-
-Both branches exist syntactically, but only one is evaluated based on the condition
-
-</details>
-
----
-
-**Question 2:** In Scheme, `let` binds all variables simultaneously using the *outer* environment. `letrec` allows bindings to refer to each other.  Which of the following **requires** `letrec` and cannot be expressed with plain `let`?
-
-- `(let ((x 1) (y 2)) (+ x y))`
-- `(let ((x 5)) (let ((y x)) y))`
-- `(letrec ((even? (lambda (n) (if (= n 0) #t (odd? (- n 1))))) (odd? (lambda (n) (if (= n 0) #f (even? (- n 1)))))) (even? 4))`
-- `(let ((f (lambda (x) (* x 2)))) (f 5))`
-
-<details><summary>Answer</summary>
-
-`(letrec ((even? (lambda (n) (if (= n 0) #t (odd? (- n 1))))) (odd? (lambda (n) (if (= n 0) #f (even? (- n 1)))))) (even? 4))`
-
-</details>
-
----
-
-**Question 3:** Consider the `BinOp` case in the expression evaluator from Model 4.  Both `eval_expr(expr.left, env)` and `eval_expr(expr.right, env)` are called before performing the operation.  What does this mean about the evaluator's strategy for `BinOp`?
-
-- It uses lazy evaluation; operands are evaluated only when needed
-- It uses strict (eager) evaluation: both operands are always evaluated before the operation
-- It uses short-circuit evaluation: the right operand may not be evaluated
-- It uses call-by-name: operands are substituted unevaluated into the operation
-
-<details><summary>Answer</summary>
-
-It uses strict (eager) evaluation: both operands are always evaluated before the operation
-
-</details>
-
----
-
-**Question 4:** Python's `or` operator short-circuits.  Given `result = f() or g()`, when is `g()` **not** called?
-
-- When `g()` would raise an exception
-- When both `f()` and `g()` return `True`
-- When `f()` returns a truthy value
-- When `f()` returns `False` or `None`
-
-<details><summary>Answer</summary>
-
-When `f()` returns a truthy value
-
-</details>
-
----
-
 ### Exercises
 
 **Exercise 1: While Loop as an Expression**
 
-Add a `While` loop to the expression evaluator from Model 4.  Define a new dataclass `WhileExpr(cond, body)`.  The evaluator should execute `body` repeatedly as long as `cond` evaluates to `True`, and return the **number of iterations** performed as its value.  Add it to `eval_expr` and test it with a small example (e.g., count from 1 to 5 using a mutable variable in the environment).
-
-*Hint:* You will need to allow the environment to be updated during the loop body, which means reconsidering the immutability of `env`.  Discuss with your group how to handle this while keeping the evaluator as clean as possible.
+Add a `While` loop to the evaluator from Model 4.  Define a `WhileExpr(cond, body)` dataclass; the evaluator runs `body` while `cond` is true and returns the number of iterations.  *Hint:* the environment must be updatable during the loop, so reconsider its immutability.
 
 **Exercise 2: Not and Cond**
 
-Extend the expression evaluator with two new constructs:
-
-- `NotExpr(expr)`: a unary operator that negates a boolean expression.
-- `CondExpr(clauses, else_expr)`: a multi-branch conditional, where `clauses` is a list of `(condition, result)` pairs.  It evaluates each condition in order and returns the result of the first truthy one; if none match, it evaluates `else_expr`.
-
-Add both to `eval_expr` and write a test that uses `CondExpr` to classify a number as "negative", "zero", or "positive".
-
-**Exercise 3: Sequential Let (let*)**
-
-In Scheme, `let*` allows each binding to see the bindings that came before it (sequential binding).  For example:
-
-```
-(let* ((x 2) (y (* x 3))) y)  ; y = 6, because y sees x
-```
-
-Write a Python function `let_star(bindings_list, body)` where `bindings_list` is a list of `(name, value)` pairs evaluated sequentially (each sees the previous ones) and `body` is a lambda taking keyword arguments for all bindings.  Test it with at least two bindings where the second depends on the first.
-
-**Exercise 4: Short-Circuit BinOp in the Evaluator**
-
-The `BinOp` case in the evaluator from Model 4 always evaluates both operands before performing the operation.  This means `'and'` and `'or'` are strict, not short-circuit.
-
-Modify `eval_expr` so that `BinOp` with `op='and'` and `op='or'` use short-circuit evaluation: for `'and'`, if the left side is `False`, do not evaluate the right side; for `'or'`, if the left side is `True`, do not evaluate the right side.
-
-Write a test that demonstrates the difference: construct an expression where strict evaluation would raise a `ZeroDivisionError` but lazy/short-circuit evaluation succeeds.
-
----
+Add `NotExpr(expr)` and `CondExpr(clauses, else_expr)` to the evaluator.  `CondExpr` evaluates each `(condition, result)` pair in order and returns the first truthy result, or `else_expr`.  Test it by classifying a number as negative, zero, or positive.
 
 ### Reflection Prompt
 
-In Python, `if` is a statement; in Haskell, `if` is an expression.  What practical difference does this make when writing code?  Write 3-4 sentences considering: where you can place an `if`, how it affects composability (e.g., can you use `if` inside a list comprehension, as a function argument, or inside another expression directly?), and whether you think expression-based `if` or statement-based `if` leads to clearer code in typical programming tasks.
-
----
+In Python, `if` is a statement; in Haskell, it is an expression.  What practical difference does this make when writing code?  Write 3-4 sentences on where you can place an `if`, how it affects composability, and which form leads to clearer code.
 
 ### Further Reading
 
-- **PLAI Ch. 7**: Conditionals and Bindings: the primary reference for this part of the tutorial.  Covers how interpreters handle `if` and `let` at the semantic level.
-- **"Structure and Interpretation of Computer Programs" (SICP) Ch. 1.1**, Expressions: introduces the expression-based model of computation in Scheme and motivates why everything being an expression simplifies reasoning.
-- **Python PEP 572**, Assignment Expressions (the walrus operator `:=`): the design rationale behind adding a limited expression-form assignment to Python, including discussion of the tradeoffs and rejected alternatives.
-- **Wadler, "Theorems for Free" (1989)**, A research paper explaining why purely expression-based (purely functional) languages have desirable mathematical properties, including the ability to reason about programs using equational reasoning.
-
-
----
+- **PLAI Ch. 7**: Conditionals and Bindings, the primary reference for this part.
+- **PEP 572**, Assignment Expressions: the design rationale for the walrus operator.
 
 ## Part 2: From Interpreter to Compiler: the Visitor Pattern and Transpilers
 
@@ -536,26 +392,7 @@ Your tree-walking interpreter already does the hard work, it understands the mea
 
 ### Learning Goals
 
-By the end of this tutorial, you will be able to:
-
-- Explain the architectural difference between a tree-walking interpreter, a transpiler, and a bytecode compiler, and identify which pipeline stages each shares and where they diverge
-- Implement a Visitor-pattern AST traversal that emits syntactically correct Python and JavaScript from a Mini-language AST, including correct operator precedence in the output
-- Run an end-to-end equivalence test confirming that the interpreter and the transpilers produce identical output for the same Mini-language program
-
-> **Before You Begin:** This part assumes you can:
-> - Explain what an abstract syntax tree (AST) is and describe the node types your course interpreter already handles
-> - Write a Python class with methods that dispatch based on the type of an argument
-> - Describe what a call stack is and what it means for a value to be "on top of the stack"
->
-> If any of these feel shaky, review them first.
-
-*"The difference between an interpreter and a compiler is not how smart they are about the language: it is when they do their work."*
-
-Your tree-walking interpreter evaluates an AST **at runtime**: it visits each node and immediately computes a value.  A **compiler** walks the same AST but, instead of computing values, **emits instructions**; for a virtual machine, a real CPU, or another programming language.  A **transpiler** (source-to-source compiler) emits valid code in a different high-level language.  All three share the same frontend (lexer, parser, AST builder); they diverge only in what the AST traversal produces.
-
-In this part we build the transpiler half of the bridge: starting from the interpreter you have already built, we add **transpilers** that emit valid Python, valid JavaScript, and valid Haskell.  You will be able to run programs in your language by transpiling them: without writing a new frontend.  (The bytecode/stack-machine half is the [Build a Bytecode VM](https://www.billmongan.com/Ursinus-CS374/Tutorials/BytecodeVM) tutorial.)
-
----
+By the end of Part 2 you can explain the difference between a tree-walking interpreter, a transpiler and a bytecode compiler, implement a Visitor traversal that emits Python and JavaScript, and run an equivalence test against the interpreter.  Prerequisites: the AST node types, a Python class with type dispatch, and the call stack.  The bytecode half is the [Build a Bytecode VM](https://www.billmongan.com/Ursinus-CS374/Tutorials/BytecodeVM) tutorial.
 
 #### 0.  Setup
 
@@ -590,15 +427,9 @@ print("AST nodes loaded.")
 
 #### 1.  Why We Need the Visitor
 
-Imagine you need to add a type-checker, an optimizer, and a pretty-printer to your interpreter, all traversing the same AST. Without the Visitor pattern, you end up with three copies of the same `if isinstance(...)` dispatch logic, and every new AST node type means updating all three copies.  The Visitor pattern solves this by making the traversal a single place and making each "what to do at each node" a separate, swappable object.
+Imagine adding a type-checker, an optimizer and a pretty-printer, all traversing the same AST.  Without the Visitor pattern you maintain three copies of the same `if isinstance(...)` dispatch, and every new node type means updating all three.  The Visitor makes the traversal one place and each operation a swappable object: the AST node calls back into the visitor, and a new operation is a new visitor class, not a change to the AST.
 
-Your tree-walking interpreter is a set of `if isinstance(node, ...)` branches inside a single `evaluate` function.  This works, but as soon as you want to **also** compile, and **also** type-check, and **also** transpile the same AST, you face a choice:
-
-- Add a second `emit_python` function with the same `if isinstance` structure (code duplication)
-- Bundle evaluate/emit/typecheck methods inside the AST node classes (breaks separation of concerns)
-- Use the **Visitor pattern**: define a `Visitor` interface where each node class calls back into the visitor
-
-The Visitor pattern separates the **what to do** (the visitor) from the **what to visit** (the AST).  Adding a new operation (e.g., a type checker, an optimizer, a pretty-printer) requires adding a new visitor class, not modifying the AST.
+The interpreter below is a visitor; the transpilers in the next sections are two more.
 
 <!-- run: id=cs374-tutorial-ast-to-code-7 viz=env -->
 ```python
@@ -1035,37 +866,14 @@ for idx, op in tc.source_map[:8]:
 
 ### Exercises and Further Reading
 
-#### 6.  Exercises
+1.  **Extend the transpilers.**  Add `FuncDef` and `Call` to all three transpilers and test `(lambda x: x * x)(5)`, which should evaluate to 25 in each target language.
+2.  **Optimizer: constant folding.**  Write a `ConstantFolder` visitor that turns `BinOp("+", Num(2), Num(3))` into `Num(5)` before code generation, and verify the emitted code is shorter.
 
-1.  **Extend the transpilers.**  Add support for `FuncDef` and `Call` nodes to all three transpilers (Python, JavaScript, Haskell).  Test with the AST for `(lambda x: x * x)(5)`, i.e., `Call(FuncDef("x", BinOp("*", Var("x"), Var("x"))), Num(5))`.  All three transpilers should produce expressions that evaluate to 25 in their respective languages.
-
-2.  **Boolean support.**  Add `Bool(value)` and `And(left, right)` / `Or(left, right)` nodes to the AST. Extend all three transpilers.  Python uses `and`/`or`; JavaScript uses `&&`/`||`; Haskell uses `&&`/`||`.  Test with `And(Bool(True), Bool(False))`.
-
-3.  **Optimizer: constant folding.**  Write a `ConstantFolder` visitor that transforms `BinOp("+", Num(2), Num(3))` into `Num(5)` before code generation.  This is the simplest compiler optimization: evaluating constant expressions at compile time.  Apply it to the AST before transpiling and verify the emitted code is shorter.
-
-4.  **Transpile your own mini-language.**  Take the parser you built for the mini-language assignment and add a `PythonTranspiler` backend.  The transpiler should translate your language's programs into valid Python.  Test by parsing a factorial program in your language and transpiling + executing it in Python.  Include one program that demonstrates your language's most distinctive feature.
-
-5.  **Reflection: when to interpret, when to compile, when to transpile.**  Write a one-page analysis of three real language implementation decisions: (a) why CPython compiles to `.pyc` bytecode rather than interpreting the source AST directly; (b) why TypeScript transpiles to JavaScript rather than compiling to machine code; (c) why HHVM (Facebook's PHP runtime) JIT-compiles rather than interpreting.  In each case, state the tradeoff and who benefits.
-
----
-
-#### 7.  Further Reading
-
-- Nystrom, Robert.  *Crafting Interpreters* (available free online).  Part III covers bytecode compilation with a full stack machine (Clox); the code in this module is a simplified version of that approach.
-- Thain, Douglas.  *Introduction to Compilers and Language Design*.  Chapters 8-10 cover intermediate representations, code generation, and optimization in depth.
-- Gamma, Erich et al. *Design Patterns* (Addison-Wesley, 1995).  Chapter on the Visitor pattern, the pattern that makes the transpiler architecture here work cleanly.
-- Cooper, Keith and Linda Torczon.  *Engineering a Compiler* (2nd ed., Morgan Kaufmann, 2011).  The most complete modern treatment of code generation, register allocation, and optimization.
-- Pereira, Fernando and Jens Palsberg.  "Register Allocation After Classical SSA Elimination is NP-Complete."  *FoSSaCS*, 2005.  A glimpse at why real compilers are hard, even after you have a correct code generator.
-
-# From the Abstract Syntax Trees Activity: Tree Transformations
-
-Constant folding is the first optimizer most people write, and it is a tree transformation, which is exactly what this tutorial is about.  It was previously embedded in the AST class session.
+**Further reading:** Nystrom, *Crafting Interpreters*, Part III (bytecode compilation); Gamma et al., *Design Patterns*, the Visitor chapter; Thain, *Introduction to Compilers and Language Design*, Chapters 8-10.
 
 ## Model 3: Tree Transformations: Your First Optimizer
 
-*What problem does this solve?*  A language implementer does not just read the AST, they sometimes want to *rewrite* it into a simpler or faster equivalent before evaluation.  Constant folding is the canonical first optimization: if both children of a `BinOp` are `Num` nodes, there is no reason to wait until runtime to compute the result.  This model introduces the pattern of a tree *transformation*: a function that takes a node and returns a (possibly different) node, recursing on children.  The same pattern underlies dead-code elimination, inlining, and virtually every compiler optimization you will study.
-
-Trees can be *transformed* as well as traversed.  The simplest transformation is **constant folding**: evaluating constant sub-expressions at compile time.
+Constant folding is the first optimizer most people write, and it is a tree transformation: a function that takes a node and returns a simpler equivalent node, recursing on children.  If both children of a `BinOp` are `Num` nodes, there is no reason to wait until runtime to compute the result.  The same pattern underlies dead-code elimination, inlining, and most compiler optimizations.
 
 <!-- run: id=cs374-tutorial-ast-to-code-12 viz=env -->
 ```python
@@ -1145,43 +953,10 @@ for t in tests:
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-ast-to-code-12) <!-- code-viz link -->
 
-> **Watch out!**  Constant folding is only safe for *pure* sub-expressions; ones with no side effects.  It is tempting to fold `f() + 0` to `f()` because "adding zero does nothing," but that reasoning only applies when `f()` has no side effects.  If `f()` prints to the screen or modifies a global, folding away the `+ 0` is correct *for the arithmetic* but changes the program's observable behavior in other ways.  When in doubt, only fold sub-trees made entirely of `Num`, `Bool`, and `Str` nodes with no `Call` or `Var` nodes anywhere inside.
+> **Watch out!**  Constant folding is only safe for *pure* sub-expressions.  Folding `f() + 0` to `f()` is correct for the arithmetic but changes the program if `f()` prints or mutates a global.  Only fold sub-trees made entirely of `Num`, `Bool`, and `Str` nodes with no `Call` or `Var` inside.
 
-> **CTQ 4.1** Constant folding is safe for pure expressions.  Why is it *unsafe* to fold `f() + 0` to `f()` if `f` has side effects?
-
-> **CTQ 4.2** The folding rule `x * 0 -> 0` is an algebraic simplification.  Why does this rule require checking `l.value == 0` rather than checking `isinstance(l, Num) and l.value == 0`?  (They're the same, but why does the type check matter for correctness?)
-
-> **CTQ 4.3** Dead code elimination is another tree transformation: `if true { body1 } else { body2 }` -> `body1`.  How would you extend `constant_fold` to handle this case?
-
----
-
-After upgrading the parser to emit AST nodes, the team's old torture tests still pass with identical tree shapes.  The best explanation is:
-
-- The grammar and parsing logic determine the shape; the node classes only changed the representation
-- Python tuples and dataclasses are interchangeable types
-- The lexer normalizes the input before parsing
-- Associativity moved into the node classes
-
-<details><summary>Answer</summary>
-
-The grammar and parsing logic determine the shape; the node classes only changed the representation
-
-</details>
-
----
-
-`constant_fold` is a tree *transformation* that returns a new tree.  What does this say about ASTs?
-
-- ASTs can only be read, not modified
-- The same tree-walking pattern used for evaluation and printing also supports transformation and optimization
-- Constant folding requires the evaluator to run first
-- Only leaf nodes can be transformed
-
-<details><summary>Answer</summary>
-
-The same tree-walking pattern used for evaluation and printing also supports transformation and optimization
-
-</details>
-
----
-
+> **CTQ 4.1** Why is folding `f() + 0` to `f()` unsafe when `f` has side effects?
+>
+> **CTQ 4.2** The rule `x * 0 -> 0` needs the type check `l.value == 0`, not just `isinstance(l, Num)`.  Why does the type check matter?
+>
+> **CTQ 4.3** Dead code elimination turns `if true { body1 } else { body2 }` into `body1`.  How would you extend `constant_fold` to do it?

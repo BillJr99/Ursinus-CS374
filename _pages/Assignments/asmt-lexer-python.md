@@ -5,7 +5,7 @@ title: "CS374: Principles of Programming Languages - The Lexer, Hand-Rolled Pyth
 
 info:
   coursenum: CS374
-  points: 75
+  points: 65
   purpose: "The hand-rolled Python pathway through the Lexer assignment: build the token specification and the Lexer class yourself on top of the re module."
   goals:
     - To write the ordered TOKEN_SPEC and its JSON configuration files

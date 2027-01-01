@@ -349,6 +349,8 @@ for source in ["print 42;", "let x = 7;", "let x 7;"]:
 
 ---
 
+**End of Day 1.**  Part I is the first meeting: the grammar-to-function mapping and a hand translation.  Day 2 begins here with Part II, left recursion and lookahead.
+
 # Part II: Left Recursion and Lookahead
 
 ## 2.  Left Recursion Kills Descent
@@ -737,6 +739,8 @@ When parsing a statement like `if ( cond ) stmt`, the parser's call sequence is:
    - Annotations explaining *why* each function was called (e.g., "called because stmt starts with 'let'")
 
 ---
+
+**In-class work stops here.**  Everything below is homework and going-deeper material: attempt the exercises before the related assignment.
 
 # Part III: Runnable Models (at home)
 
@@ -1154,8 +1158,6 @@ print("meaning * is evaluated first -- this is how precedence is encoded in the 
 > **CTQ 4.18** Extend the evaluator to support variables: add a `let x = expr` statement form (semicolon-terminated), a `dict` called `env`, and a `("var", name)` node type that looks up `name` in `env`.  Show the extended grammar, the new parser function, and the new evaluator case.
 
 ---
-
-**In-class work stops here.**  Everything below is homework and going-deeper material: attempt the exercises before the related assignment.
 
 > **Build your own parser at home.**  Part IV at the end of this page is Stage 2 of a step-by-step build that starts in Part VI of the *Abstract Syntax Trees* activity.  It turns the models above into your own `parser.py`, one statement form at a time.
 

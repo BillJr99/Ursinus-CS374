@@ -2,6 +2,8 @@
 layout: default-standard
 tags: [grammars]
 permalink: /Tools/BNFTester
+redirect_from:
+  - /Tutorials/GrammarsInPython
 title: "CS374: BNF/EBNF Tester"
 ---
 

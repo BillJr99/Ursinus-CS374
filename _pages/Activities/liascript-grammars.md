@@ -14,6 +14,8 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # Grammars and the Chomsky Hierarchy
 
+> **This is a self-paced reading.**  Read it before the class on *Syntax and BNF/EBNF*.  Work through it on your own; the questions are practice, not team or board work.
+
 ## Learning Goals
 
 By the end of this activity, you will be able to:
@@ -38,15 +40,13 @@ E -> E + T | T
 
 describes every legal arithmetic expression.  It cannot list them, because there are infinitely many.  Instead it gives a finite set of instructions for building them.  Your parser works in the opposite direction.  Given a sentence like `3 + 4 * 5`, it traces back through the same rules to find which steps produced that sentence.
 
-Every parser you use runs on a grammar like the ones in this activity: the Python interpreter that runs your code, the browser that renders this page, and the parser you will write in a few weeks.  Grammars are the technical foundation for recursive descent, LL(1) parsing tables, operator precedence, and abstract syntax trees.
-
-This two-day module puts BNF in its theoretical home.  Grammars come in classes of increasing power, and the class a language needs decides which machine can recognize it.  That is why your project has both a lexer (regular machinery) and a parser (context-free machinery).  Today covers four topics in order: formal grammars, the four-level hierarchy, what a stack buys you, and where programming language constructs live in the hierarchy.
+Grammars are the technical foundation for recursive descent, LL(1) parsing tables, operator precedence, and abstract syntax trees.  They come in classes of increasing power, and the class a language needs decides which machine can recognize it.  That is why your project has both a lexer (regular machinery) and a parser (context-free machinery).
 
 ---
 
-## Directions and Group Roles
+## How to Read This
 
-Work in your POGIL (Process Oriented Guided Inquiry Learning) team with your rotated roles: Manager, Recorder, Presenter, and Reflector.  Derive on paper first, every time.  Run the code only after that, to check yourself.  The by-hand pass is where the understanding forms; the machine is the referee.  The Recorder posts your answers to the Class Activity Questions discussion board.  The Presenter reports out wherever your team disagreed or found another approach.
+Work through this reading on your own.  Derive on paper first, then run the code to check yourself: the by-hand pass forms the understanding, and the machine is the referee.  Answer the critical thinking questions in your notebook; they are practice, not discussion-board posts.
 
 ---
 
@@ -72,23 +72,13 @@ Here is what each row means, starting from the most restricted type.
 - Type 1, context-sensitive: a production may rewrite a nonterminal only when particular symbols surround it, and the surrounding symbols stay in place.  A linear-bounded automaton, which is a Turing machine whose tape is limited to the length of the input, recognizes these languages.
 - Type 0, unrestricted: any string of symbols may rewrite to any other string.  A Turing machine recognizes these languages.  The languages at this level are called recursively enumerable: a machine can list every member, but it may never halt on a string that is not a member.
 
-> **Type 1 has two equivalent definitions, and the second one is easier to check.**  The table gives the *context-sensitive form*, $\alpha A \beta \rightarrow \alpha \gamma \beta$ with $\gamma \neq \varepsilon$.  You will also meet the *monotonic* (or noncontracting) form: $\alpha \rightarrow \beta$ with $|\alpha| \le |\beta|$.  It asks only that no production shrink its string.  Both forms generate exactly the same class of languages.  Reach for the second one when you are testing a grammar by hand, because comparing two lengths is easier than matching a context pattern.  One technical exception applies.  We permit $S \rightarrow \varepsilon$, so that a language may contain the empty string, provided $S$ appears on no right-hand side.
+> **Type 1 has two equivalent definitions, and the second one is easier to check.**  The table gives the *context-sensitive form*, $\alpha A \beta \rightarrow \alpha \gamma \beta$ with $\gamma \neq \varepsilon$.  The *monotonic* (noncontracting) form asks only that no production shrink its string, $|\alpha| \le |\beta|$; both generate the same class.  We permit $S \rightarrow \varepsilon$ provided $S$ appears on no right-hand side.
 >
-> **That length condition is the whole difference between Type 1 and Type 0.**  Because nothing shrinks, every sentential form on the way to a string of length $n$ has length at most $n$.  Only finitely many strings are that short.  A recognizer can therefore search that finite space and always halt, which makes membership **decidable**.  Drop the condition and productions may erase what they wrote.  A grammar can then use erasure as scratch paper, simulate an arbitrary Turing machine, and push membership past decidability.  That is why we call the Type 0 languages recursively enumerable rather than decidable.  Remember the distinction this way: noncontracting means no scratch paper, because every symbol you write must survive into the answer.
->
-> **Why "undecidable" is not an exaggeration: the halting problem.**  Suppose we had a function `halts(program, input)` that always answers correctly whether a program stops on an input.  We could then write this program:
->
-> ```text
-> paradox(p):
->     if halts(p, p): loop forever
->     else: stop
-> ```
->
-> Now ask what `paradox(paradox)` does.  If `halts` says it stops, it loops forever, and if `halts` says it loops, it stops.  Either answer is wrong, so no such function can exist.  That is why a machine at the top of the hierarchy may run forever, with no general way to detect it.
+> **That length condition is the whole difference between Type 1 and Type 0.**  Nothing shrinks, so every sentential form on the way to a string of length $n$ has length at most $n$, and a recognizer can search that finite space and always halt: membership is **decidable**.  Drop the condition and a grammar can erase what it wrote, use erasure as scratch paper, simulate a Turing machine, and push membership past decidability.  Noncontracting means no scratch paper, because every symbol you write must survive into the answer.
 
-> **Watch out!**  Counting nonterminals is not the Type 3 test.  "One nonterminal on the right" does not make a grammar regular by itself, because the nonterminal's *position* matters just as much, and every production in the grammar must place it on the same side.  Keep the nonterminal always at the far right ($A \rightarrow aB$) and the grammar is right-linear, so it is regular.  Keep it always at the far left ($A \rightarrow Ba$) and the grammar is left-linear, so it is regular too.  Mix the two shapes in one grammar and you can leave the regular languages behind entirely.  Here is the counterexample.  The production $S \rightarrow aA$ is right-linear and $A \rightarrow Sb \mid b$ is left-linear, and together they generate $\{a^n b^n \mid n \ge 1\}$, which Part II shows is not regular.  The BNF Workshop lab states this rule in its Part 2, and this grammar is why the rule exists.
+> **Watch out!**  Counting nonterminals is not the Type 3 test.  A nonterminal's *position* matters just as much, and every production must place it on the same side.  Keep it always at the far right ($A \rightarrow aB$) or always at the far left ($A \rightarrow Ba$) and the grammar is linear, so it is regular.  Mix the two shapes and you can leave the regular languages behind: $S \rightarrow aA$ is right-linear and $A \rightarrow Sb \mid b$ is left-linear, and together they generate $\{a^n b^n \mid n \ge 1\}$, which Part II shows is not regular.
 
-Each type strictly contains the type with the higher number: every regular language is also context-free, and every context-free language is also context-sensitive.  The engineering meaning is direct.  The weaker the grammar class, the faster and simpler the recognizer.  Implementers always reach for the weakest class that suffices.
+Each type strictly contains the type above it: every regular language is also context-free, and every context-free language is also context-sensitive.  The weaker the class, the faster and simpler the recognizer, so implementers reach for the weakest class that suffices.
 
 ## Examples: Three Telltale Languages, Derived by Hand
 
@@ -152,9 +142,7 @@ Each critical thinking question (CTQ) below builds on the derivations you did ab
 
 ## Model 1: A Grammar as Data, Derivations as Search
 
-A grammar is a finite set of rewriting rules.  That makes it a data structure, and you can search a data structure.  This model turns "derivable from $S$" from a claim into a test.  It stores the productions in a dictionary and runs a breadth-first search (BFS) over sentential forms.  A sentential form is any string of terminals and nonterminals you can reach from $S$.  BFS visits every form reachable in one step before any form reachable in two steps, and so on.
-
-Real parsers do not work this way (that topic is several weeks away), and this search is hopelessly slow on anything but toy inputs.  What it buys you is a check: the machine can now verify every derivation you did by hand above.
+A grammar is a finite set of rewriting rules, so it is a data structure you can search.  This model turns "derivable from $S$" into a test: it stores the productions in a dictionary and runs a breadth-first search (BFS) over sentential forms, visiting every form reachable in one step before any form reachable in two.  Real parsers do not work this way, and this search is hopelessly slow beyond toy inputs.  What it buys is a check on your hand derivations.
 
 <!-- run: id=cs374-liascript-grammars-1 viz=env -->
 ```python
@@ -226,12 +214,11 @@ for s in ["a", "aaa", "aab"]:
 
 ### Reading the Code
 
-- `L2 = {"S": ["aSb", "ab"]}` is the grammar $S \rightarrow aSb \mid ab$ written as data.  The dictionary key is the left-hand side.  The list holds the alternatives.
-- `expand_once` is one derivation step, done every possible way at once.  It walks the sentential form looking for a nonterminal.  For each one it finds, it substitutes each alternative in turn.  Your hand derivations picked *one* of these; the search tries all of them.
-- The `len(nxt) > limit` prune is what makes the search terminate.  Neither grammar has a production that shortens a form, so a sentential form longer than the target is a dead end forever.
-- `derive` returns the whole `path`.  That path is the `S => aSb => aaSbb => ...` chain you wrote by hand.  Compare the printed derivation for `aaabbb` against yours.
+- `L2 = {"S": ["aSb", "ab"]}` is the grammar $S \rightarrow aSb \mid ab$ as data: the key is the left-hand side, the list holds the alternatives.
+- `expand_once` applies one derivation step every possible way at once, substituting each alternative at each nonterminal.  Your hand derivations picked one; the search tries all.
+- The `len(nxt) > limit` prune makes the search terminate: neither grammar shortens a form, so anything longer than the target is a dead end.  `derive` returns the whole `path`, the chain you wrote by hand.
 
-> **Watch out!**  This BFS says "not derivable" only after it *exhausts the search space*, and that works only because the prune bounds the space.  Add a production like $S \rightarrow \varepsilon$ that shortens forms, or a rule with a nonterminal that can grow without bound, and the same code can run forever.  Deciding membership in general is much harder than this model suggests.  That difficulty is what the parsing unit is about.
+> **Watch out!**  This BFS says "not derivable" only after exhausting the search space, which the prune bounds.  Add a production that shortens forms, or a nonterminal that grows without bound, and the same code can run forever.  Deciding membership in general is much harder than this model suggests.
 
 ### Critical Thinking Questions
 
@@ -300,9 +287,9 @@ Expected output for a correct `MY_L1`: `a`, `aa`, and `aaaa` derivable; `ab` not
 
 The jump from Type 3 to Type 2 has one concrete mechanical meaning: a finite automaton has a fixed, finite memory, and a pushdown automaton has an unbounded stack.
 
-A finite automaton is a fixed set of states with no other storage.  To recognize $a^n b^n$, it would have to remember how many `a`s it has seen, so that it can demand the same number of `b`s.  But $n$ is unbounded, so no fixed number of states is enough.  Give the machine a stack, push one symbol per `a`, and pop one per `b`, and the problem disappears.  That stack is the difference, and that difference is Type 2.
+A finite automaton is a fixed set of states with no other storage.  To recognize $a^n b^n$ it must remember how many `a`s it has seen, and $n$ is unbounded, so no fixed number of states is enough.  A stack fixes it: push one symbol per `a`, pop one per `b`.  That stack is Type 2.
 
-Apply the same argument one level up.  To recognize $a^n b^n c^n$, you must count the `a`s twice: once against the `b`s and once against the `c`s.  The first comparison empties the single stack, so the count is gone by the time the `c`s arrive.  That is the Type 1 boundary.  It is also why "every variable must be declared before use" is not a syntax rule in any real compiler.  That check lives in a separate semantic analysis pass, which walks the tree after the parser builds it.
+Apply the same argument one level up.  To recognize $a^n b^n c^n$, you must count the `a`s twice: once against the `b`s and once against the `c`s.  The first comparison empties the single stack, so the count is gone by the time the `c`s arrive.  That is the Type 1 boundary.  It is also why "every variable must be declared before use" is not a syntax rule: that check lives in a semantic analysis pass after the parser builds the tree.
 
 Tokens are regular.  Structure is context-free.  Meaning is neither.  Your project pipeline (lexer, then parser, then semantic analysis) follows the hierarchy one level per stage.
 
@@ -320,22 +307,22 @@ Trace both machines on `aabb` before you run anything.  For the finite-state att
 
 Nothing bounds the right column except the input itself.  The middle column needs a *distinct state* for every count.  For arbitrary $n$, that means infinitely many states, and a finite automaton has finitely many by definition.  This gives an informal proof.
 
-**The same argument, made rigorous.**  The pigeonhole principle turns the table above into a proof.  Suppose some DFA $M$ with $k$ states accepts $\{a^n b^n \mid n \ge 1\}$.  Feed $M$ the $k+1$ strings $a, aa, \ldots, a^{k+1}$.  Each one drives $M$ into some state, and $M$ has only $k$ states to offer.  Two of these strings, $a^i$ and $a^j$ with $i \neq j$, therefore leave $M$ in the same state.  From that point $M$ cannot tell them apart, because its future behavior depends only on its current state and the input still to come.  Now append $b^i$ to each.  $M$ must accept $a^i b^i$ and reject $a^j b^i$, yet it treats both identically.  That contradiction rules out every such $M$, for every $k$.  The pumping lemma packages this reasoning into a reusable tool, and the Further Reading points you to it; the pigeonhole version above is the same idea without the machinery.
+**The same argument, made rigorous.**  Suppose some DFA $M$ with $k$ states accepts $\{a^n b^n \mid n \ge 1\}$.  Feed it $a, aa, \ldots, a^{k+1}$: two of these, $a^i$ and $a^j$, leave $M$ in the same state.  Appending $b^i$ forces $M$ to accept $a^i b^i$ and reject $a^j b^i$ while treating both identically, a contradiction.  The pumping lemma packages this reasoning; the pigeonhole version is the same idea without the machinery.
 
 ## Examples: Regular or Context-Free?  Six Grammars, Read Both Ways
 
-Two questions come up every time we draw this boundary.  Can every regular language be written as a right-linear (or left-linear) grammar?  And can a grammar of some other shape still describe a regular language?  The answer to both is yes, and the six examples below show why.  Every grammar here is in the BNF Workshop's notation, and each **Try it** link opens it in the course [BNF/EBNF Tester](https://www.billmongan.com/Ursinus-CS374/Tools/BNFTester) with a sample string loaded, so you can test strings of your own.
+Two questions come up at this boundary.  Can every regular language be written as a right-linear or left-linear grammar?  Can a grammar of some other shape still describe a regular language?  Yes to both.  Each **Try it** link opens the grammar in the course [BNF/EBNF Tester](https://www.billmongan.com/Ursinus-CS374/Tools/BNFTester) with a sample string loaded.
 
 The rule to carry out of this page is an asymmetry.  **A right-linear or left-linear grammar proves that a language is regular.**  A grammar of any other shape proves only that the language is context-free.  It says nothing about whether a simpler grammar exists.  To show that a language is *not* regular, you must make the memory argument from the table above: name what a recognizer would have to remember, and show that no fixed number of states can hold it.
 
-**1.  Some `a`s, then some `b`s, in any counts: $a^n b^m$.**  Regular.  The grammar is right-linear, and the recognizer only needs to know whether it has started reading `b`s.  Compare it with $a^n b^n$ above.  The two definitions differ by one requirement, that $m = n$, and that requirement is exactly what calls for a stack.  [Try it](https://www.billmongan.com/Ursinus-CS374/Tools/BNFTester#g=%3Cs%3E%20%3A%3A%3D%20%22a%22%20%3Cs%3E%20%7C%20%3Ct%3E%0A%3Ct%3E%20%3A%3A%3D%20%22b%22%20%3Ct%3E%20%7C%20%3Cempty%3E&n=course&e=0&w=0&s=s&i=aaabb)
+**1.  Some `a`s, then some `b`s, in any counts: $a^n b^m$.**  Regular: the grammar is right-linear, and the recognizer only needs to know whether it has started reading `b`s.  It differs from $a^n b^n$ by one requirement, $m = n$, and that is exactly what calls for a stack.  [Try it](https://www.billmongan.com/Ursinus-CS374/Tools/BNFTester#g=%3Cs%3E%20%3A%3A%3D%20%22a%22%20%3Cs%3E%20%7C%20%3Ct%3E%0A%3Ct%3E%20%3A%3A%3D%20%22b%22%20%3Ct%3E%20%7C%20%3Cempty%3E&n=course&e=0&w=0&s=s&i=aaabb)
 
 ```ebnf
 <s> ::= "a" <s> | <t>
 <t> ::= "b" <t> | <empty>
 ```
 
-**2.  Strings over `a` and `b` that end in `ab`, written both ways.**  Regular, and here is the same language as a right-linear grammar and as a left-linear one.  The right-linear grammar reads left to right and guesses where the final `ab` begins.  The left-linear grammar builds the string from its right end, peeling off `b`, then `a`, then anything at all.  Every regular language has a grammar of each kind, so either shape is a valid proof.  Mixing the two shapes in one grammar is what Part I's counterexample warned against.  [Try the right-linear one](https://www.billmongan.com/Ursinus-CS374/Tools/BNFTester#g=%3Cs%3E%20%3A%3A%3D%20%22a%22%20%3Cs%3E%20%7C%20%22b%22%20%3Cs%3E%20%7C%20%22a%22%20%3Ct%3E%0A%3Ct%3E%20%3A%3A%3D%20%22b%22&n=course&e=0&w=0&s=s&i=babab), and [try the left-linear one](https://www.billmongan.com/Ursinus-CS374/Tools/BNFTester#g=%3Cs%3E%20%20%20%3A%3A%3D%20%3Ca%3E%20%22b%22%0A%3Ca%3E%20%20%20%3A%3A%3D%20%3Cany%3E%20%22a%22%0A%3Cany%3E%20%3A%3A%3D%20%3Cany%3E%20%22a%22%20%7C%20%3Cany%3E%20%22b%22%20%7C%20%3Cempty%3E&n=course&e=0&w=0&s=s&i=babab).
+**2.  Strings over `a` and `b` that end in `ab`, written both ways.**  Regular, written both ways.  The right-linear grammar guesses where the final `ab` begins; the left-linear one peels from the right end.  Either shape proves regularity; mixing them is what Part I's counterexample warned against.  [Try the right-linear one](https://www.billmongan.com/Ursinus-CS374/Tools/BNFTester#g=%3Cs%3E%20%3A%3A%3D%20%22a%22%20%3Cs%3E%20%7C%20%22b%22%20%3Cs%3E%20%7C%20%22a%22%20%3Ct%3E%0A%3Ct%3E%20%3A%3A%3D%20%22b%22&n=course&e=0&w=0&s=s&i=babab), and [try the left-linear one](https://www.billmongan.com/Ursinus-CS374/Tools/BNFTester#g=%3Cs%3E%20%20%20%3A%3A%3D%20%3Ca%3E%20%22b%22%0A%3Ca%3E%20%20%20%3A%3A%3D%20%3Cany%3E%20%22a%22%0A%3Cany%3E%20%3A%3A%3D%20%3Cany%3E%20%22a%22%20%7C%20%3Cany%3E%20%22b%22%20%7C%20%3Cempty%3E&n=course&e=0&w=0&s=s&i=babab).
 
 ```ebnf
 (* right-linear: the nonterminal is always last *)
@@ -348,19 +335,19 @@ The rule to carry out of this page is an asymmetry.  **A right-linear or left-li
 <any> ::= <any> "a" | <any> "b" | <empty>
 ```
 
-**3.  Palindromes over `a` and `b`.**  Context-free, not regular.  The grammar puts a nonterminal in the middle, between two matching terminals.  That shape is not the proof, though; the memory argument is.  To check the second half, a recognizer must remember the entire first half, and with $k$ states it cannot tell apart more than $k$ of the $2^n$ possible first halves.  [Try it](https://www.billmongan.com/Ursinus-CS374/Tools/BNFTester#g=%3Cp%3E%20%3A%3A%3D%20%22a%22%20%3Cp%3E%20%22a%22%20%7C%20%22b%22%20%3Cp%3E%20%22b%22%20%7C%20%22a%22%20%7C%20%22b%22%20%7C%20%3Cempty%3E&n=course&e=0&w=0&s=p&i=abbba)
+**3.  Palindromes over `a` and `b`.**  Context-free, not regular.  To check the second half, a recognizer must remember the entire first half, and $k$ states cannot tell apart more than $k$ of the $2^n$ possible first halves.  [Try it](https://www.billmongan.com/Ursinus-CS374/Tools/BNFTester#g=%3Cp%3E%20%3A%3A%3D%20%22a%22%20%3Cp%3E%20%22a%22%20%7C%20%22b%22%20%3Cp%3E%20%22b%22%20%7C%20%22a%22%20%7C%20%22b%22%20%7C%20%3Cempty%3E&n=course&e=0&w=0&s=p&i=abbba)
 
 ```ebnf
 <p> ::= "a" <p> "a" | "b" <p> "b" | "a" | "b" | <empty>
 ```
 
-**4.  Equally many `a`s and `b`s, in any order.**  Context-free, not regular.  A recognizer must track the running difference between the two counts, and that difference is unbounded, exactly as $n$ was in $a^n b^n$.  This grammar is also ambiguous, and the tester will show you two trees for `abab`.  Ambiguity is a property of the grammar, not of the language, so it has no bearing on the classification.  [Try it](https://www.billmongan.com/Ursinus-CS374/Tools/BNFTester#g=%3Cs%3E%20%3A%3A%3D%20%22a%22%20%3Cs%3E%20%22b%22%20%3Cs%3E%20%7C%20%22b%22%20%3Cs%3E%20%22a%22%20%3Cs%3E%20%7C%20%3Cempty%3E&n=course&e=0&w=0&s=s&i=abba)
+**4.  Equally many `a`s and `b`s, in any order.**  Context-free, not regular.  A recognizer must track the running difference between the counts, and that difference is unbounded.  This grammar is also ambiguous (two trees for `abab`), but ambiguity is a property of the grammar, not the language.  [Try it](https://www.billmongan.com/Ursinus-CS374/Tools/BNFTester#g=%3Cs%3E%20%3A%3A%3D%20%22a%22%20%3Cs%3E%20%22b%22%20%3Cs%3E%20%7C%20%22b%22%20%3Cs%3E%20%22a%22%20%3Cs%3E%20%7C%20%3Cempty%3E&n=course&e=0&w=0&s=s&i=abba)
 
 ```ebnf
 <s> ::= "a" <s> "b" <s> | "b" <s> "a" <s> | <empty>
 ```
 
-**5.  Balanced parentheses nested at most two deep.**  Regular, even though unbounded balanced parentheses are the textbook context-free language.  A bound on the depth turns counting into a finite set of situations: depth 0, 1, or 2.  Each of the three nonterminals below is one of those states, and the grammar is right-linear.  Programming languages meet this boundary for real.  C's `/* */` comments do not nest, so a lexer can skip them with one regular expression.  Rust's and Haskell's block comments do nest to any depth, so their lexers keep a counter, which a pure finite automaton cannot do.  [Try it](https://www.billmongan.com/Ursinus-CS374/Tools/BNFTester#g=%3Cd0%3E%20%3A%3A%3D%20%22%28%22%20%3Cd1%3E%20%7C%20%3Cempty%3E%0A%3Cd1%3E%20%3A%3A%3D%20%22%28%22%20%3Cd2%3E%20%7C%20%22%29%22%20%3Cd0%3E%0A%3Cd2%3E%20%3A%3A%3D%20%22%29%22%20%3Cd1%3E&n=course&e=0&w=0&s=d0&i=%28%28%29%29%28%29)
+**5.  Balanced parentheses nested at most two deep.**  Regular, even though unbounded balanced parentheses are the textbook context-free language.  A depth bound turns counting into a finite set of states (depth 0, 1, 2), so the grammar is right-linear.  C's `/* */` comments do not nest, so a lexer skips them with one regular expression; Rust's and Haskell's nest to any depth, so their lexers keep a counter.  [Try it](https://www.billmongan.com/Ursinus-CS374/Tools/BNFTester#g=%3Cd0%3E%20%3A%3A%3D%20%22%28%22%20%3Cd1%3E%20%7C%20%3Cempty%3E%0A%3Cd1%3E%20%3A%3A%3D%20%22%28%22%20%3Cd2%3E%20%7C%20%22%29%22%20%3Cd0%3E%0A%3Cd2%3E%20%3A%3A%3D%20%22%29%22%20%3Cd1%3E&n=course&e=0&w=0&s=d0&i=%28%28%29%29%28%29)
 
 ```ebnf
 <d0> ::= "(" <d1> | <empty>
@@ -368,7 +355,7 @@ The rule to carry out of this page is an asymmetry.  **A right-linear or left-li
 <d2> ::= ")" <d1>
 ```
 
-**6.  The trap: one or more `a`s, written badly.**  Regular.  The language is $a^n$ for $n \ge 1$, the language of CTQ 1.1, but this grammar is neither right-linear nor left-linear: its right-hand side holds two nonterminals side by side, and it is ambiguous too.  None of that makes the language any harder.  `<s> ::= "a" <s> | "a"` generates exactly the same strings, and it is right-linear.  A grammar that is not linear proves nothing about whether the language is regular.  [Try it](https://www.billmongan.com/Ursinus-CS374/Tools/BNFTester#g=%3Cs%3E%20%3A%3A%3D%20%3Cs%3E%20%3Cs%3E%20%7C%20%22a%22&n=course&e=0&w=0&s=s&i=aaa)
+**6.  The trap: one or more `a`s, written badly.**  Regular.  The language is $a^n$, the language of CTQ 1.1, but this grammar is neither right-linear nor left-linear and is ambiguous too.  None of that makes the language harder: `<s> ::= "a" <s> | "a"` generates the same strings and is right-linear.  A non-linear grammar proves nothing about regularity.  [Try it](https://www.billmongan.com/Ursinus-CS374/Tools/BNFTester#g=%3Cs%3E%20%3A%3A%3D%20%3Cs%3E%20%3Cs%3E%20%7C%20%22a%22&n=course&e=0&w=0&s=s&i=aaa)
 
 ```ebnf
 <s> ::= <s> <s> | "a"
@@ -474,9 +461,9 @@ print("No FIXED number of states works for ALL n. That is the Type 3 ceiling.")
 
 ### Reading the Code
 
-- `MAX_STATES = 3` is the honest part of the simulation.  A real DFA has no `count` variable; its state *is* the count.  A machine with three counting states can tell apart "seen one a," "seen two a's," and "seen three a's," and nothing beyond that.
+- `MAX_STATES = 3` is the honest part: a real DFA has no `count` variable, its state *is* the count.  Three counting states tell apart one, two, and three a's, and nothing beyond.
 - `finite_state_recognizer` returns `False` on `aaaabbbb` with the reason "ran out of states."  That string is *in* the language.  The machine is not wrong about the string; it is too small to hold the question.
-- `stack_recognizer` never counts anything.  It pushes and pops, and the emptiness of the stack at the end is the answer.  Nothing else happens, which is why the $L_2$ grammar's recursion depth was the memory in Part I.
+- `stack_recognizer` never counts: it pushes and pops, and the empty stack at the end is the answer.  That is why the $L_2$ grammar's recursion depth was the memory in Part I.
 - The `phase` variable enforces that all `a`s come before all `b`s.  Without it, the machine would accept `abab`, because the pushes and pops balance.
 
 > **Watch out!**  It is tempting to say "use a counter instead of states."  A counter that can hold arbitrary $n$ *is* unbounded memory, which is exactly what a finite automaton is defined not to have.  The moment you allow one, you have left Type 3.  The restriction is the definition, not an oversight.
@@ -532,6 +519,8 @@ print("gone by the time the first 'c' arrived.")
 Expected output: the first three strings should accept and the last three should reject, and you will not manage that with one stack.  Write down the sentence that explains why.  That sentence is the answer to CTQ 1.3.
 
 ---
+
+**End of the core reading.**  The Check Your Understanding, the Exercises, the Reflection and the Further Reading are optional practice.
 
 # Check Your Understanding
 
@@ -610,4 +599,4 @@ Where else have you run into a problem that became easy the moment you could kee
 
 ---
 
-> **Continued next session.**  Day 2 picks up from here and turns these ideas into grammars you write yourself: [Grammars, Day 2: Writing Context-Free Grammars](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-grammars-day2.md).
+> **Continued in the next reading.**  Day 2 picks up from here and turns these ideas into grammars you write yourself: [Grammars, Day 2: Writing Context-Free Grammars](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-grammars-day2.md).

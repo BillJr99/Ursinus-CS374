@@ -26,47 +26,36 @@ tags:
 
 > **Note:** this activity's code cells install PLY at runtime.  In the browser CodeRunner this may fail without network access, so if a cell errors, download the code and run it locally.  This activity is a companion to the [Flex and Bison tutorial](https://www.billmongan.com/Ursinus-CS374/Tutorials/FlexAndBison).
 
-PLY (Python Lex-Yacc) is Flex and Bison reimplemented in pure Python: you write the same declarative grammar rules and get the same LALR(1) parsing power, but without a C toolchain, a build step, or generated `.c` files to manage.  Think of it as Flex/Bison with Python as the host language; the concepts translate one-to-one, and every rule you write here has a direct counterpart in a `.l` or `.y` file.  That makes PLY a good fit for rapid prototyping in this course: you can explore a grammar idea, run it instantly in the browser, and see the token stream or AST before committing to a full C-based toolchain.
+PLY (Python Lex-Yacc) is Flex and Bison reimplemented in pure Python: the same declarative rules and LALR(1) parsing power, without a C toolchain, build step or generated `.c` files.  Every rule here has a direct counterpart in a `.l` or `.y` file, which makes PLY good for trying a grammar idea instantly before committing to C.
 
 ## Learning Goals
 
 By the end of this activity, you will be able to:
 
-- Write PLY lexer rules using regular-expression strings and docstring-regex functions, and explain how PLY selects among competing rules
-- Write PLY parser rules as LALR(1) grammar productions with semantic actions that construct an AST
-- Declare operator precedence and associativity in PLY to resolve shift-reduce conflicts without rewriting the grammar
-- Trace a PLY-generated parser on a given input token stream and predict the AST it produces
-- Translate an equivalent Flex/Bison grammar into its PLY form and identify the structural correspondences between the two tools
-- Implement error recovery in a PLY parser and explain how error tokens allow parsing to resume after a syntax error
+- Write lexer rules as regex strings and docstring-regex functions, and explain how PLY picks among competing rules
+- Write parser rules as LALR(1) productions whose actions build an AST
+- Declare precedence and associativity to resolve shift-reduce conflicts
+- Trace a parser on a token stream and predict its AST
+- Translate an equivalent Flex/Bison grammar into PLY
+- Implement error recovery with `error` tokens
 
 ## What You Need to Know Before Starting
 
-Make sure you are comfortable with the following before starting this activity:
-
-- **Python decorators and docstrings**: PLY uses docstrings as the grammar-rule specification language, and it relies on Python's function-object mechanism to collect rules at module load time.  If docstrings feel unfamiliar, review how `def f(): """..."""` exposes `f.__doc__` before proceeding.
-- **BNF / EBNF grammar notation**: You should be able to read a production such as `expr : expr PLUS term | term` and identify the non-terminal on the left, the symbols on the right (terminals such as `PLUS` and non-terminals such as `term`), and what "alternative" means.  PLY's docstrings use this notation directly.
-- **What a token is**: A token is a (type, value) pair produced by the lexer.  For example, the string `42` becomes `(NUMBER, 42.0)`.  The parser never sees raw characters; it works entirely with the token stream.
+Make sure you are comfortable with **Python decorators and docstrings** (PLY uses a function's docstring as its rule), **BNF/EBNF notation** (`expr : expr PLUS term | term`), and **what a token is**: a `(type, value)` pair such as `(NUMBER, 42.0)`, never raw characters.
 
 ## How to Work Through This Activity
 
-This POGIL (Process Oriented Guided Inquiry Learning) activity teaches lexical analysis and parsing using **PLY (Python Lex-Yacc)**, a pure-Python library that implements the same algorithms as the classic Flex and Bison tools you have studied.  Every code example runs directly in your browser, so you can experiment with grammars, tokens, and abstract syntax trees without a C compiler or build system.
-
-Work in groups of 3-4.  Read each Model carefully, run the code, observe the output, and then answer the Critical Thinking Questions (CTQs) before moving to the next Model.  The Exercises at the end require you to write new code.
+This POGIL activity teaches lexical analysis and parsing with PLY.  Work in groups of 3-4: read each Model, run the code, observe the output, then answer its CTQs before moving on.  The Exercises at the end ask you to write new code.
 
 ---
 
 ## Model 1: Lexer Basics, Token Recognition
 
-A **lexer** (or scanner) converts a raw character stream into a sequence of **tokens**.  Picture it as a bouncer at a door: it looks at each character, decides what kind of thing it is (a number, an identifier, an operator), and stamps it with a type before passing it on to the parser.  In Flex you write those rules in a `.l` file; in PLY you write them as Python variables and functions inside a normal `.py` file.  The code below is the direct Python equivalent of a Flex `.l` file: string variables play the role of bare Flex patterns, and functions with docstrings play the role of Flex pattern-action pairs.
+A **lexer** (scanner) turns a raw character stream into **tokens**.  In Flex the rules live in a `.l` file; in PLY they are string variables and docstring functions in a `.py` file.  String variables (`t_PLUS = r'\+'`) handle simple tokens; docstring functions (`def t_NUMBER(t): r'\d+(\.\d+)?'`) transform the matched value or take a special action.
 
-The two mechanisms PLY provides are:
+> **Watch out!** PLY uses a function's **docstring** as its regex: `def t_NUMBER(t): r'\d+'` means the docstring *is* the pattern.  A pattern in a comment or plain string variable is silently ignored.
 
-- **String variables** (`t_PLUS = r'\+'`) for simple tokens that need no extra processing.
-- **Functions with docstring regexes** (`def t_NUMBER(t): r'\d+(\.\d+)?'`) when you need to transform the matched value or take a special action.
-
-> **Watch out!**  PLY uses a function's **docstring** as its grammar or lexer rule: `def t_NUMBER(t): r'\d+'` means the docstring `r'\d+'` *is* the regex pattern.  This is unusual Python; it has nothing to do with documentation.  If you accidentally put the pattern in a comment or a regular string variable, PLY will silently ignore the rule.
-
-PLY does **not** simply take the longest match.  It combines all of your rules into one master regex in a fixed order: first the function rules, in the order they are defined in the file, then the string rules, sorted by decreasing regex length.  At each input position, the first rule in that order that matches wins.  (Sorting the string rules longest first is what lets `==` beat `=`.)
+PLY does not simply take the longest match.  It combines all rules into one master regex in a fixed order: function rules first in definition order, then string rules by decreasing length.  At each position the first matching rule wins, which is what lets `==` beat `=`.
 
 <!-- run: id=cs374-tutorial-ply-lexer-parser-1 viz=show -->
 ```python
@@ -133,27 +122,25 @@ for tok in lexer:
 
 ### CTQs, Model 1
 
-1.  In Flex, lexer rules are regex patterns written in a `.l` file with the form `pattern   { action }`.  How does PLY represent the same information, and where does the "action" live in PLY's approach?
+1.  In Flex a rule is `pattern   { action }`.  How does PLY represent the same information, and where does the action live?
 
-2.  Why does PLY use function-based rules (with docstrings) for some tokens and string variables for others?  When would you choose each form?
+2.  When would you use a function rule instead of a string variable?
 
-3.  What does PLY do with the `reserved` dictionary inside `t_ID`?  Without it, how would PLY treat the word `if` in the input stream?
+3.  What does the `reserved` dictionary inside `t_ID` do?  Without it, how would PLY treat the word `if`?
 
-4.  What does the `t_error` function allow you to do with an illegal character?  What happens if you remove the `t.lexer.skip(1)` call?
+4.  What does `t_error` let you do with an illegal character?  What happens without `t.lexer.skip(1)`?
 
 ---
 
 ## Model 2: Handling Whitespace, Comments, and Strings
 
-Every real source file contains text the parser should never see: spaces, newlines, comments, and the quotation marks around string literals.  A lexer has to consume all of it without crashing or leaking junk tokens downstream.  This model shows the three PLY techniques for doing that, plus line-number tracking, which PLY does not do for you; you maintain it yourself with `t.lexer.lineno`.  That pays off the first time an error message has to tell a user which line of their program is wrong.
+Real source files contain text the parser should never see: spaces, newlines, comments and quote marks.  A lexer consumes it without crashing or leaking junk tokens.  Three mechanisms do that, and none of them manages line numbers for you: you update `t.lexer.lineno` yourself so later errors can name a line.
 
-PLY provides three mechanisms for silent consumption:
+- `t_ignore`: a string of single characters, skipped with no function call.
+- A function rule that returns `None` (or falls off the end): consumed, not emitted.
+- A function rule that modifies `t.value`: useful for stripping string delimiters.
 
-- `t_ignore`: a string of single characters; each is skipped with no function call.
-- A function rule that returns `None` (or falls off the end): the token is consumed but not emitted.
-- A function rule that modifies `t.value` before returning: useful for stripping delimiters from string literals.
-
-> **Watch out!**  Always define both `t_error` (in the lexer) and `p_error` (in the parser).  PLY only prints a warning when you build a lexer or parser without them, but the defaults are unhelpful: without `t_error`, the lexer raises a `LexError` the moment it meets an illegal character, and without `p_error`, the parser writes a terse `yacc: Syntax error ...` line to stderr and tries to keep going.  Define both, even if the body is just a `print` statement (and, in `t_error`, a call to `t.lexer.skip(1)`).
+> **Watch out!** Always define both `t_error` and `p_error`.  Without `t_error`, an illegal character raises `LexError`; without `p_error`, the parser prints a terse `yacc: Syntax error ...` and stumbles on.  Define both, even if the body is just a `print` (and `t.lexer.skip(1)` in `t_error`).
 
 Observe how the code below tracks line numbers using the `t.lexer.lineno` attribute, which PLY does *not* manage automatically.
 
@@ -218,25 +205,23 @@ for tok in lexer:
 
 ### CTQs, Model 2
 
-1.  How does `t_ignore` simplify whitespace handling compared to writing an explicit rule?  What kinds of characters are *not* suitable for `t_ignore`?
+1.  How does `t_ignore` simplify whitespace handling, and which characters are *not* suitable for it?
 
-2.  The `t_COMMENT` function has `pass` instead of `return t`.  Why does this cause the comment to disappear from the token stream?  What would happen if you wrote `return t` instead?
+2.  Why does `pass` in `t_COMMENT` remove the comment from the token stream?  What would `return t` do instead?
 
-3.  PLY orders function-based rules by the order they appear in the source file and string rules by pattern length (longest first).  Given that both `t_ID` and `t_NUMBER` can match at the start of a new input position, how does PLY decide which one to try first for the input `42`?
+3.  For input `42`, how does PLY decide whether `t_ID` or `t_NUMBER` runs first?
 
-4.  The `t_NEWLINE` function increments `t.lexer.lineno`.  Why is tracking line numbers important for error messages produced later, during parsing?
+4.  Why track line numbers for error messages produced during parsing?
 
 ---
 
 ## Model 3: An LALR(1) Parser in PLY, Arithmetic Expressions
 
-A **parser** checks that a token stream conforms to a grammar and, optionally, computes a value or builds a data structure.  PLY's parser works exactly like Bison: you write grammar productions (here, as docstrings), declare operator precedence, and PLY generates an **LALR(1)** parse table behind the scenes, using the same algorithm as GNU Bison.  For now the parser evaluates arithmetic directly, with no AST, so you can focus on the grammar rules and precedence declarations before adding tree construction in Model 4.
+A **parser** checks a token stream against a grammar and optionally computes a value or builds a data structure.  PLY works exactly like Bison: productions as docstrings, precedence declarations, and LALR(1) tables generated behind the scenes.  This model evaluates arithmetic directly, so the grammar and precedence are clear before Model 4 adds an AST.
 
-Each grammar rule is a Python function whose **docstring** is the production.  The body sets `p[0]` (the left-hand side) from the indexed components `p[1]`, `p[2]`, ... (the right-hand side symbols, left to right).
+Each rule is a function whose **docstring** is the production; the body sets `p[0]` from `p[1]`, `p[2]`, ... .  **Operator precedence** is a tuple of tuples: earlier entries bind looser, later entries tighter, mirroring `%left`/`%right`/`%nonassoc`.
 
-**Operator precedence** is declared as a tuple of tuples.  Earlier entries have *lower* precedence; later entries have *higher* precedence.  This exactly mirrors the `%left` / `%right` / `%nonassoc` declarations in a Bison file.
-
-> **Watch out!**  Token type names in PLY are **case-sensitive** and must match exactly between the lexer and the parser.  If you name a token `Plus` in the `tokens` tuple but write `t_PLUS = r'\+'` in the lexer, PLY will silently define two different tokens and your grammar rules will never fire.  The convention is ALL_CAPS for token names throughout.
+> **Watch out!** Token names are case-sensitive and must match exactly between lexer and parser.  `Plus` in `tokens` and `t_PLUS` in the lexer define two different tokens and the rules never fire.  Use ALL_CAPS throughout.
 
 <!-- run: id=cs374-tutorial-ply-lexer-parser-3 viz=show -->
 ```python
@@ -321,21 +306,21 @@ for expr in tests:
 
 ### CTQs, Model 3
 
-1.  In the grammar rule `expr : expr PLUS expr`, both `expr` sub-expressions look identical.  How does PLY know which one is the left operand and which is the right?  Why would this rule be ambiguous without the `precedence` tuple?
+1.  In `expr : expr PLUS expr`, how does PLY tell the left operand from the right?  Why is the rule ambiguous without `precedence`?
 
-2.  What does `%prec UMINUS` do in `'expr : MINUS expr %prec UMINUS'`?  Why is a "phantom token" needed to handle unary minus, rather than a token that actually appears in the input?
+2.  What does `%prec UMINUS` do, and why is a phantom token needed for unary minus?
 
-3.  How do the entries `('left', 'PLUS', 'MINUS')` and `('left', 'TIMES', 'DIVIDE')` in the `precedence` tuple resolve a shift-reduce conflict?  Trace what happens when the parser has seen `3 + 4` on its stack and sees `*` as the next token.
+3.  Trace `3 + 4` on the stack followed by `*`: how do the two precedence rows resolve it?
 
-4.  PLY uses LALR(1) parsing internally, just like Bison.  What does "LALR(1)" stand for?  What does the "(1)" mean in practical terms?
+4.  What do "LALR" and the "(1)" mean in practical terms?
 
 ---
 
 ## Model 4: Building an AST with PLY
 
-Direct evaluation in parser actions (as in Model 3) is convenient for a pocket calculator, but it throws away all structure the moment it computes a number.  Compilers and interpreters need a data structure they can analyze, optimize, or interpret later.  An **Abstract Syntax Tree (AST)** captures the hierarchical structure of a program without the concrete syntax details (parentheses, commas, keywords as punctuation).  This model replaces `p[0] = p[1] + p[3]` with `p[0] = BinOp('+', p[1], p[3])`, a tiny change in the code that changes a great deal about what you can do with the result downstream.
+Direct evaluation in parser actions throws away structure as soon as it computes a number.  Compilers and interpreters need a tree they can analyze, optimize or interpret later.  An **Abstract Syntax Tree (AST)** captures hierarchical structure without concrete syntax details.  Replacing `p[0] = p[1] + p[3]` with `p[0] = BinOp('+', p[1], p[3])` is a tiny code change that changes what you can do downstream.
 
-PLY is well suited to AST construction: each `p_*` function sets `p[0]` to whatever Python object you like, including a dataclass node.  The parent rule receives that object through its own `p[i]` slot.
+PLY suits this: each `p_*` function sets `p[0]` to any Python object, including a dataclass node, and parent rules receive it through their own `p[i]` slot.
 
 <!-- run: id=cs374-tutorial-ply-lexer-parser-4 viz=show -->
 ```python
@@ -457,21 +442,21 @@ for src in sources:
 
 ### CTQs, Model 4
 
-1.  Why is building an AST generally better than evaluating immediately inside parser actions?  Give at least two reasons that matter for a real programming language implementation.
+1.  Give two reasons an AST beats evaluating immediately in parser actions.
 
-2.  In `p_expr_binop`, `p[0]` is assigned a `BinOp` node.  How does PLY pass this value up to a rule that references `expr` as one of its right-hand-side symbols?
+2.  How does a `BinOp` assigned to `p[0]` reach a parent rule through its `p[i]` slot?
 
-3.  The AST for `x = 3 + 4 * 2` should be `Assign('x', BinOp('+', Num(3.0), BinOp('*', Num(4.0), Num(2.0))))`.  Verify this by tracing the precedence rules.  Which sub-tree is constructed first, and why?
+3.  For `x = 3 + 4 * 2`, which sub-tree is constructed first, and why?
 
-4.  What would you need to add to this grammar (lexer tokens, parser rules, and AST nodes) to handle an `if/else` expression of the form `if cond then a else b`?
+4.  What lexer tokens, parser rules and AST nodes would `if cond then a else b` need?
 
 ---
 
 ## Model 5: A Complete Mini Language, Flex/Bison -> PLY Translation
 
-This model builds a small but complete language in which the lexer, parser, AST, and evaluator all work as a unit.  Its main job is to make the Flex/Bison-to-PLY translation concrete.  Inline comments in the code label every PLY construct with its Bison or Flex counterpart, so you can read the two tool families side by side and see exactly what changed.  After this model you should be able to take a `.l`/`.y` grammar you have already written and port it to PLY, or go the other direction.
+This model builds a small but complete language (lexer, parser, AST, evaluator) whose main job is making the Flex/Bison-to-PLY translation concrete.  Comments label each PLY construct with its Bison or Flex counterpart, so you can port a `.l`/`.y` grammar either direction.
 
-The mini language supports variables, `let` bindings, `if-else` conditionals, and a `print` statement.  After parsing, an evaluator walks the AST and computes the result, cleanly separated from the parser.
+The language supports variables, `let`, `if-else` and `print`; an evaluator walks the AST after parsing.
 
 <!-- run: id=cs374-tutorial-ply-lexer-parser-5 viz=show -->
 ```python
@@ -650,26 +635,21 @@ for prog in tests:
 
 ### CTQs, Model 5
 
-1.  The code comments show Flex/Bison equivalents side by side with their PLY counterparts.  For the `let` expression rule, map each element of the Bison action `$$ = make_let($2,$4,$6)` to the corresponding PLY code.  What are `$2`, `$4`, and `$6` in PLY notation?
+1.  Map the Bison action `$$ = make_let($2,$4,$6)` to PLY: what are `$2`, `$4` and `$6` as `p[i]` indices?
 
-2.  In the `p_expr_if` rule `'expr : IF expr expr ELSE expr'`, there is no explicit delimiter between the condition and the "then" branch.  How does PLY (and Bison) determine where the condition expression ends and the then-expression begins?  When would this be ambiguous?
+2.  In `'expr : IF expr expr ELSE expr'`, how does PLY find the end of the condition?  When is this ambiguous?
 
-3.  What does `yacc.NullLogger()` suppress, and why is suppressing it acceptable here but might be a bad idea during grammar development?
+3.  What does `yacc.NullLogger()` suppress, and when is suppressing it a bad idea?
 
-4.  The language currently has no `lambda` expression.  Write the PLY grammar rule (the function with docstring) for a lambda of the form `fun x -> body`.  What new tokens would you need to add to the lexer?
+4.  Write the PLY rule for `fun x -> body` and name the new tokens.
 
 ---
 
 ## Model 6: Error Recovery and Diagnostics
 
-So far every model assumed the input was valid.  Real programs are not: users make typos, forget closing parentheses, and write `3 + * 2` by accident.  A production compiler does not stop at the first syntax error; it tries to **recover** and keep parsing so it can report several errors in one run.  PLY does that through a special `error` token that can appear on the right-hand side of grammar rules, which is the same mechanism Bison uses and one of the closest structural parallels between the two tools.
+Real programs contain typos and missing parentheses.  A production compiler does not stop at the first error; it **recovers** and keeps parsing to report several at once.  PLY uses the same special `error` token as Bison.
 
-When PLY's parser encounters an unexpected token:
-
-1.  It calls `p_error(p)` with the offending token.
-2.  It enters "error mode" and pops states off the parse stack until it finds a state that can shift an `error` token.
-3.  If a rule like `'expr : error'` matches, parsing resumes from that point.
-4.  Calling `parser.errok()` (the parser object returned by `yacc.yacc()`) resets the error state so the next error will also be reported.  PLY attaches `.lexer` to the offending token, not `.parser`, so reach for the parser you built rather than for anything hanging off `p`.
+On an unexpected token: (1) `p_error(p)` runs; (2) PLY pops states until one can shift `error`; (3) a rule such as `'expr : error'` matches and parsing resumes; (4) `parser.errok()` resets error state so the next error is also reported.  `errok` lives on the parser you built, not on `p`.
 
 <!-- run: id=cs374-tutorial-ply-lexer-parser-6 viz=show -->
 ```python
@@ -780,13 +760,13 @@ for prog in programs:
 
 ### CTQs, Model 6
 
-1.  What is "error recovery" in parsing, and why is it preferable to stopping at the first error when compiling a large source file?
+1.  What is error recovery, and why prefer it over stopping at the first error?
 
-2.  The rule `'expr : error'` allows the parser to consume a bad expression and substitute a placeholder value.  What does PLY do internally when it encounters the special `error` token in a rule's right-hand side?
+2.  What does PLY do internally when a rule's right-hand side contains the special `error` token?
 
-3.  What does `parser.errok()` do, and what would happen if you removed it?  Run the code with it removed (you can add a `# ` to comment out that line) to observe the difference.
+3.  What does `parser.errok()` do?  Remove it and observe the difference.
 
-4.  When would you want a parser to **stop immediately** on the first error (as an interpreter might), rather than recovering and continuing (as a batch compiler does)?
+4.  When should a parser stop at the first error instead of recovering?
 
 ---
 
@@ -822,21 +802,6 @@ It shifts `*` because `TIMES` has higher precedence than `PLUS`.
 
 ---
 
-LALR(1) and LL(1) are both parsing strategies that use one token of lookahead.  Which statement correctly distinguishes them?
-
-- LL(1) is bottom-up; LALR(1) is top-down.
-- Both are top-down; LALR(1) uses a larger lookahead set.
-- LL(1) is top-down (predictive); LALR(1) is bottom-up (shift-reduce) and handles a larger class of grammars.
-- LALR(1) requires the grammar to be right-recursive; LL(1) requires left-recursion.
-
-<details><summary>Answer</summary>
-
-LL(1) is top-down (predictive); LALR(1) is bottom-up (shift-reduce) and handles a larger class of grammars.
-
-</details>
-
----
-
 Why is building an Abstract Syntax Tree (AST) in the parser generally better than evaluating expressions directly in parser actions?
 
 - ASTs are faster to build than direct evaluation.
@@ -856,20 +821,14 @@ An AST can be traversed multiple times for different purposes (type checking, op
 
 ### Exercise 1: Add a `while` Loop
 
-The mini language from Model 5 has `let` and `if-else` but no looping construct.  Add a `while` loop with the syntax `while cond do body`, where `cond` and `body` are each an `expr`.  Change only the Model 5 code; keep its existing tokens, rules, and node names.
+The mini language from Model 5 has `let` and `if-else` but no loop.  Add `while cond do body`, changing only Model 5 code:
 
-1.  Add two entries to the `reserved` dict: `'while': 'WHILE'` and `'do': 'DO'`.  Because `tokens` is built from `reserved.values()`, and `t_ID` already looks words up in `reserved`, you need no new `t_` rule.
-2.  Add a `While` dataclass with fields `cond` and `body`, next to `IfExpr` and `Let`.
-3.  Add the parser rule `p_expr_while` with the docstring `'expr : WHILE expr DO expr'`, building `While(p[2], p[4])`.  Like `let ... in body`, the body extends as far to the right as it can, so `while c do x + 1` loops over `x + 1`.  Use parentheses, as in `(while c do x) + 1`, to end the loop sooner.
-4.  Add the `While` case to `evaluate`.  Use the same truth test as `IfExpr` (any nonzero number is true).  `while` is an expression in this language: it returns the value of the last evaluation of `body`, or `0.0` if the condition is false the first time it is checked.
+1.  Add `'while': 'WHILE'` and `'do': 'DO'` to `reserved`; no new `t_` rule is needed.
+2.  Add a `While(cond, body)` dataclass next to `IfExpr` and `Let`.
+3.  Add `p_expr_while` with docstring `'expr : WHILE expr DO expr'`, building `While(p[2], p[4])`.  Like `let ... in body`, the body extends as far right as it can, so parenthesize to end it sooner: `(while c do x) + 1`.
+4.  Add the `While` case to `evaluate`, using the same truth test as `IfExpr`; it returns the last body value, or `0.0` if the condition was false immediately.
 
-Test your solution with these programs, adding them to the `tests` list:
-
-- `let x = 7 in while x < 5 do x` should evaluate to `0.0` (the condition is false at the start).
-- `while 0 do 1 + 2` should evaluate to `0.0`.
-- `let x = 7 in (while x < 5 do x) + 1` should evaluate to `1.0`.
-
-Do not test a loop whose condition starts out true, such as `let x = 1 in while x < 5 do x`: it never ends.  Then explain why it never ends.  (Hint: `let` creates a new binding rather than updating `x`, and the language has no other way to change a variable.)  What would the language need for a `while` loop to be useful?
+Test: `let x = 7 in while x < 5 do x` -> `0.0`; `while 0 do 1 + 2` -> `0.0`; `let x = 7 in (while x < 5 do x) + 1` -> `1.0`.  Do not test a loop whose condition starts true, such as `let x = 1 in while x < 5 do x`: explain why it never ends (`let` binds rather than updates, and nothing else changes `x`), and what the language would need for a useful `while`.
 
 ### Exercise 2: Strings and Concatenation
 
@@ -884,16 +843,9 @@ Test with: `let s = "hello" in s ++ " world"` and `"abc" ~= "abc"`.
 
 ### Exercise 3: A Type-Checking Pass
 
-The parser from Model 4 builds an AST over `Num`, `Var`, `BinOp`, and `Assign` nodes.  Write a function `type_check(node, env=None)` that walks the AST and raises a `TypeError` if:
+The Model 4 AST has `Num`, `Var`, `BinOp` and `Assign`.  Write `type_check(node, env=None)` that walks the tree, raises `TypeError` when a `+`, `-`, `*` or `/` operand is non-numeric or a `Var` is not in `env`, and returns the expression's Python type (`float` or `str`) so the parent can check compatibility.
 
-- A `BinOp` with `+`, `-`, `*`, or `/` has a non-numeric operand (where "numeric" means the operand's inferred type is `float`).
-- A `Var` is referenced but not in `env`.
-
-The function should return the Python type (`float` or `str`) of the expression it checks, so that the parent rule can verify compatibility.
-
-Demonstrate your type checker on:
-- `x = 3 + 4 * 2` (should pass)
-- An AST you manually construct where `+` is applied to a `StrLit` and a `Num` (should raise `TypeError`).
+Demonstrate on `x = 3 + 4 * 2` (passes) and a manually built AST applying `+` to a `StrLit` and a `Num` (raises).
 
 ### Exercise 4: Collect All Errors
 

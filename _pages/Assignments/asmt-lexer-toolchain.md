@@ -5,7 +5,7 @@ title: "CS374: Principles of Programming Languages - The Lexer, Generator Toolch
 
 info:
   coursenum: CS374
-  points: 75
+  points: 65
   purpose: "The generator-toolchain pathway through the Lexer assignment: the same Lexer component, built from a Flex .l file or a PLY tokens module and wrapped behind the peek/advance/expect contract."
   goals:
     - To write an ordered rule specification covering every token type
@@ -130,4 +130,4 @@ Flex pairs with Bison (or PLY's `yacc` module); that half is out of scope here. 
 
 ---
 
-This assignment is 75 points and the [written problems]({{ site.baseurl }}/Assignments/LexerProblems) are 25 points: 100 in all. The problems are six paper questions, due with this assignment.
+The final code is 65 points, the [first draft]({{ site.baseurl }}/Assignments/Draft) is 10 points, and the [written problems]({{ site.baseurl }}/Assignments/LexerProblems) are 25 points: 100 in all. The problems are six paper questions, due with the final.

@@ -27,13 +27,7 @@ Error handling is a language design decision, and it shapes every program anyone
 
 [Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain&tour=walkthrough#cs374-tutorial-error-handling-1) <!-- code-viz walkthrough link -->
 
-By the end of this tutorial, you will be able to:
-
-- Compare error-handling strategies (return codes, checked/unchecked exceptions, Option/Maybe, Result/Either) and identify the tradeoffs each makes in static safety, composability, and caller burden
-- Implement the Option and Result types in Python and use them to propagate errors without exceptions
-- Apply monadic chaining (`flatMap`/`bind`) to thread errors through a pipeline without nested conditionals
-- Analyze how a language's error strategy shapes the user experience of writing and reading code in that language
-- Design error handling for a mini interpreter, choosing an appropriate strategy and justifying the choice
+The five objectives in the front matter are the learning goals; the models below build each one in turn.
 
 > **Prerequisites:** Python programming, familiarity with exceptions, basic type system concepts
 > **Goal:** Compare how different languages approach errors (return codes, checked/unchecked exceptions, Option/Maybe, Result/Either, monadic propagation) and understand how each choice shapes language design and user experience.

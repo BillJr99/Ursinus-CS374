@@ -53,11 +53,9 @@ tags:
   - paradigms
 ---
 
-This is the first half of the Functional Programming with Scheme assignment: **Scheme 1: List Recursion**. It covers Part 0, Part 1, and Part 2. The second half, [Scheme 2: Functions as Values and an Evaluator]({{ site.baseurl }}/Assignments/SchemeEvaluator), covers Part 3, the short tools primer, and Part 4.
+This is the first half of the Functional Programming with Scheme assignment: **Scheme 1: List Recursion**.  It covers Parts 0, 1, and 2.  The second half, [Scheme 2: Functions as Values and an Evaluator]({{ site.baseurl }}/Assignments/SchemeEvaluator), covers Part 3, the short tools primer, and Part 4.
 
-You have seen most of these ideas at the board and in the activity decks. Now you write the code yourself and run it in a real Scheme interpreter.
-
-Work it in order. Part 0 is a short warmup in a language you already know, and you should do it before you start Part 1. Part 1 gets Scheme running and walks four examples with you. Part 2 is built directly on those examples.
+You have seen most of these ideas at the board and in the activity decks.  Now you write the code yourself and run it in a real Scheme interpreter.  Work it in order: Part 0 is a short warmup in a language you already know, and you should do it before you start Part 1.  Part 1 gets Scheme running and walks four examples with you.  Part 2 is built directly on those examples.
 
 > **Time budget.** About 4 to 5 hours: Part 0 about 0.5, Part 1 about 1 to 1.5 (the install is the step that can eat time), Part 2 about 2, and the write-up about 0.5.
 
@@ -72,7 +70,7 @@ Work it in order. Part 0 is a short warmup in a language you already know, and y
 ---
 ## Part 0: Before You Start - The Functional Rewrite
 
-Do this one first, in **Python or whatever language you reach for by default**, not in Scheme. It takes about twenty minutes, and its whole purpose is to make you notice your own habits before a new language starts rearranging them.
+Do this first, in **Python or whatever language you reach for by default**, not in Scheme.  Its purpose is to make you notice your own habits before a new language rearranges them.
 
 Find a loop you have actually written: something from a previous course, a script, anything with a `for` in it that does real work. Rewrite it using `map`, `filter`, and `reduce` (in Python, `functools.reduce`, and comprehensions count as `map`/`filter` if you say so).
 
@@ -94,22 +92,22 @@ If your loop refuses to translate cleanly, that is the best possible outcome her
 
 You need a Scheme prompt. Any of these gives you one, and the first three need no new install at all:
 
-- **The course dev container**: if you built the [course container]({{ site.baseurl }}/Tutorials/DevEnvironment) in the Overview assignment, Scheme is already installed. Run `guile` for a REPL, or `guile your_file.scm` to run a file. `mit-scheme` is in there too, on the CPU architectures Debian builds it for. Report whichever one you use, and its version, in the write-up.
-- **[try.scheme.org](https://try.scheme.org)**: a full Scheme REPL in a browser tab. Nothing to set up, and the fastest way to be typing in thirty seconds. There is no file to load here: the page evaluates whatever you paste into it, in the order you paste it. So paste a function's `define` and run it *first*, and only then paste the call that uses it. Pasting `(square 5)` before `(define square ...)` gives you an unbound-variable error that looks like a problem with Scheme and is really a problem with the order.
-- **The course's own runner**: the [Scheme warmup exercise]({{ site.baseurl }}/Modules/Scheme/Warmup/Exercise) runs Scheme directly in the page and checks your answer. Do that one first; it takes two minutes and confirms your browser is not the problem.
-- **A Python Scheme, no package manager needed**: `git clone https://github.com/BillJr99/scheme-interpreter.git` gives you a `scheme.py` you run as `python scheme.py <your scheme file>`.
-- **A real local install**, which is what I would like you to end up with:
-  - Cygwin (Windows): install `guile` from the Cygwin installer
-  - Ubuntu (Linux): `sudo apt install mit-scheme`
-  - Mac: `brew install mit-scheme`, or `brew install guile`, provided you have installed [homebrew](https://brew.sh/). Either one is a fine Scheme for this assignment; guile is the safer bet on Apple Silicon, where MIT/GNU Scheme is not always available
+- **The course dev container**: if you built the [course container]({{ site.baseurl }}/Tutorials/DevEnvironment) in the Overview assignment, Scheme is already installed.  Run `guile` for a REPL, or `guile your_file.scm` to run a file; `mit-scheme` is in there too, on the CPU architectures Debian builds it for.  Report which one you use, and its version, in the write-up.
+- **[try.scheme.org](https://try.scheme.org)**: a full Scheme REPL in a browser tab, and nothing to set up.  There is no file to load here; the page evaluates whatever you paste into it, in the order you paste it.  So paste a function's `define` and run it first, and only then paste the call that uses it.  Pasting `(square 5)` before `(define square ...)` gives you an unbound-variable error that looks like a problem with Scheme and is really a problem with the order.
+- **The course's own runner**: the [Scheme warmup exercise]({{ site.baseurl }}/Modules/Scheme/Warmup/Exercise) runs Scheme directly in the page and checks your answer.  Do that one first; it takes two minutes and confirms your browser is not the problem.
+- **A Python Scheme, no package manager needed**: `git clone https://github.com/BillJr99/scheme-interpreter.git`, which gives you a `scheme.py` you run as `python scheme.py <your scheme file>`.
+- **A real local install**, which is what you should end up with:
+  - Cygwin (Windows): install `guile` from the Cygwin installer.
+  - Ubuntu (Linux): `sudo apt install mit-scheme`.
+  - Mac: `brew install mit-scheme`, or `brew install guile`, provided you have [Homebrew](https://brew.sh/) installed.  Either one is a fine Scheme for this assignment; guile is the safer bet on Apple Silicon, where MIT/GNU Scheme is not always available.
 
-Whichever you pick, get to the point where you can run a file rather than only type at a prompt. Every exercise below wants a file you can hand in.
+Whichever route you pick, get to the point where you can run a file rather than only type at a prompt.  Every exercise below wants a file you can hand in.
 
 ### Making your program print something
 
-A REPL echoes the value of every expression you type, so at a prompt `(square 5)` shows you `25` on its own. Running a *file* is different: nothing is echoed, and a file full of correct definitions prints absolutely nothing. That silence is the single most common "my Scheme is broken" report I get, and the fix is one procedure. `display` prints a value, and `newline` ends the line.
+A REPL echoes the value of every expression you type, so at a prompt `(square 5)` shows you `25` on its own.  Running a *file* is different: nothing is echoed, and a file full of correct definitions prints absolutely nothing.  That silence is the most common "my Scheme is broken" report, and the fix is one procedure.  `display` prints a value, and `newline` ends the line.
 
-Always follow a `display` with a `(newline)`. It separates your output, and it also matters for a reason that is easy to miss: some interpreters buffer what you print and only flush a line once it is terminated, so a `display` with no `newline` after it can leave your last result sitting in the buffer, unprinted, even though the program ran correctly. If output is missing and you are sure the code is right, a missing `(newline)` is the first thing to check.
+Always follow a `display` with a `(newline)`.  It separates your output, and some interpreters buffer what you print and only flush a line once it is terminated, so a `display` with no `newline` after it can leave your last result sitting in the buffer, unprinted, even though the program ran correctly.  If output is missing and you are sure the code is right, a missing `(newline)` is the first thing to check.
 
 ```scheme
 (define square
@@ -122,9 +120,9 @@ Always follow a `display` with a `(newline)`. It separates your output, and it a
                       ; and so a buffering interpreter actually flushes it to the terminal
 ```
 
-Every exercise below wants a file you can hand in, so wrap the results you want to see in `display` and follow each one with `newline`. If an interpreter you are using does echo top-level values, `display` is still correct and still worth writing, because it is what makes the same file behave the same way everywhere.
+Every exercise wants a file, so wrap results in `display`/`newline`; it makes the same file behave the same everywhere.
 
-> **Watch out!** Forgetting the quote before a list literal is the most common beginner error in this language. `(1 2 3)` tells Scheme to call the function named `1` with arguments `2` and `3`, and since `1` is not a function you get `application: not a procedure` or similar. Write `'(1 2 3)` when you mean data. Trigger this error on purpose once and read the message; the write-up asks you about it.
+> **Watch out!** Forgetting the quote before a list literal is the most common beginner error in this language.  `(1 2 3)` tells Scheme to call the function named `1` with arguments `2` and `3`, and since `1` is not a function you get `application: not a procedure` or a similar message.  Write `'(1 2 3)` when you mean data.  Trigger this error on purpose once and read the message; the write-up asks you about it.
 
 ### The four guided examples
 
@@ -302,5 +300,5 @@ Submit a ZIP containing `part0.md` (both loop versions, their output, and your r
 
 ## Reflection Prompts
 
-- Which was harder: getting Scheme installed, or getting your first recursion to terminate? What does your answer suggest about where the real cost of a new language sits?
+- Which was harder: getting Scheme installed, or getting your first recursion to terminate?  What does your answer suggest about where the real cost of a new language sits?
 - Name one thing that was easier here than it would have been in Python, and one thing that was harder.
