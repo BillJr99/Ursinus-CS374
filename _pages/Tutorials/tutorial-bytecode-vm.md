@@ -28,13 +28,13 @@ tags:
 
 By the end of this tutorial, you will have:
 
-- Defined a Mini instruction set architecture (`Opcode` enum and `Instruction` dataclass) and explained why a flat instruction list is more cache-friendly than an AST
-- Implemented a compiler that walks the Mini AST and emits bytecode instructions with a constant pool and jump backpatching
-- Implemented a stack-based VM dispatch loop that executes bytecode using a value stack and a call stack of frames
-- Implemented upvalues (the Lua trick) so that closures in the VM correctly capture variables from enclosing frames
-- Verified that the VM produces identical output to the tree-walking interpreter on all provided test programs and measured the speedup
+- Instruction set: an `Opcode` enum and `Instruction` dataclass; a flat list is more cache-friendly than an AST
+- Compiler: one AST walk that emits bytecode, with jump backpatching
+- VM: a dispatch loop with a value stack and call frames
+- Closures: upvalues (the Lua trick) capture enclosing-frame variables
+- Verification: the VM matches the tree-walker on every test and measures the speedup
 
-Your tree-walking interpreter is correct and elegant, but every time it evaluates `x + 1` it traverses three abstract syntax tree (AST) nodes, looks up `x` in the environment dictionary, allocates a new addition result, and works its way back up.  For programs with tight loops or deeply recursive functions, this overhead adds up.  **Bytecode virtual machines (VMs)** solve this by translating the AST once into a flat sequence of simple instructions, then running those instructions in a tight loop.  This is the architecture behind CPython, the Java Virtual Machine, Lua, Ruby's YARV, and dozens of other production runtimes.
+A tree-walker is correct but slow: each `x + 1` traverses three AST nodes, looks up `x`, allocates a result and returns.  A **bytecode VM** translates the AST once into a flat instruction list and runs it in a tight loop.  CPython, the JVM, Lua and Ruby's YARV use this architecture.
 
 This tutorial builds a complete bytecode VM for Mini in six phases:
 
@@ -67,11 +67,11 @@ Bytecode VMs hit the sweet spot: they are much faster than tree-walkers in pract
 
 Every major dynamic language uses a bytecode VM:
 
-- **CPython**: Python's reference implementation; compiles `.py` to `.pyc` bytecode for the CPython VM
-- **JVM**: Java, Kotlin, Scala, Clojure all compile to `.class` files (JVM bytecode)
-- **Lua 5.x**: direct AST-to-bytecode compiler; used in game engines and embedded systems
-- **Ruby's YARV**: Yet Another Ruby VM, introduced in Ruby 1.9
-- **V8 (JavaScript)**: starts with bytecode (Ignition), then JIT-compiles hot paths (TurboFan)
+- **CPython**: compiles `.py` to `.pyc` bytecode
+- **JVM**: Java, Kotlin, Scala and Clojure target `.class` bytecode
+- **Lua 5.x**: direct AST-to-bytecode compiler, common in game engines and embedded systems
+- **Ruby's YARV**: the VM behind Ruby 1.9+
+- **V8**: starts with Ignition bytecode, then JIT-compiles hot paths (TurboFan)
 
 ### Peeking at CPython's Bytecode
 
@@ -99,7 +99,7 @@ except Exception as e:
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-bytecode-vm-1) <!-- code-viz link -->
 
-You will see instructions like `LOAD_FAST`, `BINARY_OP`, `RETURN_VALUE`.  These map almost directly to what we will build.  The key observation: **each instruction is just a small integer (the opcode) plus an optional integer operand**.  No tree traversal needed at runtime.
+You will see instructions like `LOAD_FAST`, `BINARY_OP`, `RETURN_VALUE`, which map almost directly onto what we build.  Each instruction is a small integer opcode plus an optional operand; no tree traversal at runtime.
 
 ### The Core Insight: Separation of Compilation and Execution
 
@@ -119,7 +119,7 @@ Source code
     VM     --> Result                                <- run many times
 ```
 
-The compiler runs once.  The VM runs the same bytecode repeatedly, or, in the case of a REPL (read-eval-print loop), compiles each expression and immediately runs it.  The bytecode can also be serialized to disk (like `.pyc` files) so that compilation cost is paid only when the source changes.
+The compiler runs once; the VM runs the same bytecode repeatedly.  A REPL compiles each expression and runs it at once, and `.pyc` files serialize bytecode so compilation happens only when the source changes.
 
 ---
 
@@ -609,7 +609,7 @@ Compiling `if` and `while` requires **forward jumps**: jumps to an address that 
 3.  Now we know the target address: `len(chunk)` (the next instruction to be emitted)
 4.  Overwrite the placeholder with the real address: `chunk.patch(jump_idx, len(chunk))`
 
-This is the same technique used in production compilers.  In the code above, `compile(If(...))` uses `jump_false` and `jump_end` as the patch-back indices.
+This is the same technique production compilers use.  `compile(If(...))` records `jump_false` and `jump_end` as the patch-back indices.
 
 ---
 
@@ -1355,7 +1355,7 @@ except Exception as e:
 | Used for top-level functions | Used for nested functions and lambdas |
 | Operand: the inner `Chunk` | Operand: `(inner Chunk, upvalue_descriptors)` |
 
-In Lua's VM, `CLOSURE` is a single instruction that creates a closure object and immediately reads the following pseudo-instructions to populate the upvalue list (in Lua 5.1, one `MOVE` per captured local of the enclosing function and one `GETUPVAL` per variable the enclosing function itself captured; later Lua versions store these descriptors in the function prototype instead).  CPython uses a different approach: it pre-compiles which variables are "cell variables" (captured by inner functions) vs "free variables" (captured from outer functions) and generates `MAKE_CELL`, `COPY_FREE_VARS` instructions.
+Lua's `CLOSURE` also reads following pseudo-instructions for each captured local (Lua 5.1; later versions store the descriptors in the prototype).  CPython instead marks variables as cell or free at compile time and emits `MAKE_CELL` and `COPY_FREE_VARS`.
 
 ---
 
@@ -1956,26 +1956,25 @@ except Exception as e:
 
 ### Test Checklist
 
-Before submitting your bytecode VM implementation, verify all of the following:
+Before submitting, verify:
 
-- [ ] **Arithmetic**: `(2 + 3) * 4 - 1` evaluates to `19`
-- [ ] **Comparison**: `5 >= 5` evaluates to `True`; `5 > 5` evaluates to `False`
-- [ ] **Short-circuit `and`**: `false and explode()` does not call `explode`
-- [ ] **Short-circuit `or`**: `true or explode()` does not call `explode`
-- [ ] **If / else**: `if 3 > 2 { print("yes"); } else { print("no"); }` prints `yes`
-- [ ] **While loop**: count from 1 to 5, printing each value
-- [ ] **Function call**: `fun square(x) { return x * x; }` then `square(7)` returns `49`
+- [ ] **Arithmetic**: `(2 + 3) * 4 - 1` is `19`
+- [ ] **Comparison**: `5 >= 5` is `True`; `5 > 5` is `False`
+- [ ] **Short-circuit `and`/`or`**: `false and explode()` and `true or explode()` do not call `explode`
+- [ ] **If / else**: prints `yes` for `3 > 2`
+- [ ] **While loop**: counts 1 to 5
+- [ ] **Function call**: `square(7)` returns `49`
 - [ ] **Recursion**: `fib(10)` returns `55`
-- [ ] **Nested functions**: a function returning a closure correctly captures its upvalues
-- [ ] **Disassembler**: `disassemble(chunk)` produces readable output for all of the above
+- [ ] **Nested functions**: a returned closure captures its upvalues
+- [ ] **Disassembler**: readable output for all of the above
 
 ### What Is Next: GC and JIT
 
-**Garbage Collector**: the VM currently never frees memory.  Add a mark-and-sweep garbage collector (GC): the GC roots are the value stack, all call frames, and the globals table.  Everything reachable from roots is live; everything else can be reclaimed.  See the Garbage Collection tutorial for a complete implementation over a simulated heap.
+**Garbage Collector**: the VM never frees memory now.  Add a mark-and-sweep GC rooted at the value stack, call frames and globals; see the Garbage Collection tutorial.
 
-**Just-in-Time Compilation**: modern VMs (V8, LuaJIT, PyPy) profile which bytecode sequences run most frequently ("hot paths") and compile those sequences to native machine code at runtime.  What makes this work is that the JIT can specialize on observed types: if `ADD` has only ever seen integers, the JIT emits a single native `ADD` instruction instead of a general dispatch.  CPython applies the same type-specialization idea inside its interpreter (the specializing adaptive interpreter, added in Python 3.11), and Python 3.13 added an experimental "copy-and-patch" JIT, off by default, that builds on those specialized instructions.
+**Just-in-Time Compilation**: V8, LuaJIT and PyPy profile hot bytecode and compile it to native code, specializing on observed types.  CPython 3.11 added a specializing interpreter and 3.13 an experimental copy-and-patch JIT.
 
-**Register-Based VMs**: Lua 4.0 used a stack-based VM; Lua 5.0 switched to a **register-based** VM, which reduces instruction count by 20-30% by keeping intermediate values in named registers rather than pushing and popping them.  CPython, by contrast, still uses a stack-based bytecode.
+**Register-Based VMs**: Lua 5.0 switched from a stack VM to a register VM, cutting instruction count by 20-30%.  CPython remains stack-based.
 
 ---
 
@@ -1998,41 +1997,28 @@ The architecture you built is not academic: it is the same design used by Lua, C
 
 ## Appendix: Compiler Optimizations, Making Programs Faster
 
-This appendix supports the Team Language Project's **Bytecode Compiler and Stack VM** extension: once your compiler emits bytecode, these optimization passes are the natural next step for making the programs it produces run faster.
-
-Think of a compiler optimizer as an editor who rewrites a paragraph to say the same thing in fewer words: the meaning is preserved, but the form is tightened.  A compiler does the same thing to your program: it replaces slow, verbose code with fast, compact code while guaranteeing that every possible input still produces the same output.  You will build five such "editors" (constant folding, dead-code elimination, common subexpression elimination (CSE), inlining, and tail-call optimization), each implemented as a tree rewrite over the AST you have been building throughout the course.
+This appendix supports the Team Language Project's **Bytecode Compiler and Stack VM** extension.  An optimizer rewrites code to run faster while preserving its meaning.  You build five passes over the AST: constant folding, dead-code elimination, common subexpression elimination (CSE), inlining and tail-call optimization.
 
 ### Learning Goals
 
 By the end of this section, you will be able to:
 
-- Implement constant folding and dead-code elimination as AST-to-AST rewrite passes, and state the correctness condition that distinguishes valid from invalid optimizations
-- Implement common subexpression elimination (CSE) by identifying redundant computations in an expression and rewriting the AST to share them
-- Implement function inlining as an AST substitution pass, and explain when inlining improves and when it hurts performance
-- Recognize tail calls in recursive functions, apply the tail-call optimization transformation, and explain why it enables constant-stack recursion
+- Implement constant folding and dead-code elimination, and state the correctness condition that separates valid from invalid optimizations
+- Implement CSE by sharing redundant computations
+- Implement inlining, and say when it helps and when it hurts
+- Recognize tail calls, apply TCO, and explain the constant-stack result
 
-> **Before You Begin: Prerequisites**
->
-> You should be comfortable with the following before starting this section:
->
-> - **AST representation**: you know how to represent a program as a tree of dataclass nodes (`Num`, `BinOp`, `Let`, `If`, etc.) and how to walk that tree recursively.
-> - **Pattern matching** (`match`/`case`): Python 3.10+ structural pattern matching, used throughout every optimizer below.
-> - **Pure vs. side-effectful functions**: you can distinguish between an expression that always produces the same value and one that prints, raises, or mutates state.
-> - **Variable scope and substitution**: you understand what "free variable" and "bound variable" mean, and how substituting one expression for another can go wrong (variable capture).
->
-> If any of these feel shaky, re-read the functional programming and lambda calculus notes before proceeding; the safety proofs in this section rely on all four.
+> **Before You Begin:** You should be comfortable with AST trees of dataclass nodes (`Num`, `BinOp`, `Let`, `If`) and recursive walks; Python 3.10 `match`/`case`; pure versus side-effectful expressions; and free versus bound variables, including capture-safe substitution.  Review the functional programming and lambda calculus notes if any feel shaky; the safety proofs rely on all four.
 
 > **"The first 90% of the code accounts for the first 90% of the development time.  The remaining 10% of the code accounts for the other 90% of the development time."** - Tom Cargill
 >
-> Optimizations speed up programs *without changing their meaning*.  In this appendix you will implement five core optimizations: constant folding, dead code elimination, common subexpression elimination, inlining, and tail call optimization.  Each operates on the AST or an intermediate representation (IR), the same data structures you've been building throughout the course.
+> Optimizations speed up programs *without changing their meaning*.  The five passes below operate on the AST, the same structures you have built all course.
 
 ---
 
 ### Model 1: What Makes an Optimization Valid?
 
-**Intuition.**  Before you can speed anything up, you need a safety rule: *when is a transformation allowed?*  The answer is deceptively simple: a transformation is valid if and only if every valid input still produces the same observable output.  "Observable" is the key word: printing to the screen is observable; computing an unused intermediate value is not.  This section builds the mental checklist that every later optimizer will depend on.
-
-An optimization is **valid** if it *preserves program semantics*: the optimized program produces the same observable results as the original for all valid inputs.
+**Intuition.**  A transformation is valid exactly when every valid input still produces the same observable output.  Printing is observable; an unused intermediate value is not.  An optimization is **valid** if it preserves program semantics for all valid inputs.  Every later pass depends on this rule.
 
 <!-- run: id=cs374-tutorial-bytecode-vm-14 viz=env -->
 ```python
@@ -2069,19 +2055,19 @@ print("x =", x, "  y =", y)
 
 **Critical Thinking Questions (CTQs)**
 
-> **CTQ 1.1** What property of an expression makes it safe to evaluate at compile time?  (Hint: think about the "pure function" discussion from the functional programming module.)
+> **CTQ 1.1** What property of an expression makes it safe to evaluate at compile time?
 
-> **CTQ 1.2** The optimizer must prove that `f()` has no observable side effects before it can eliminate `f() + 0`.  What information would the optimizer need to know about `f`?  Where would it get that information?
+> **CTQ 1.2** The optimizer must prove `f()` has no observable side effects before eliminating `f() + 0`.  What must it know about `f`, and where does it get that?
 
-> **CTQ 1.3** Name three operations that are NEVER safe to optimize away, even if their result is unused.  (Think: division, function calls, I/O.)
+> **CTQ 1.3** Name three operations that are never safe to optimize away, even when their result is unused.
 
-> **Watch out!**  It is tempting to think "if the result is unused, we can delete it."  This is only safe for *pure* expressions. `f() + 0` cannot become `0` if `f` prints, writes to a file, raises an exception, or mutates global state, even though the arithmetic result is discarded.  Always ask: "What happens if I remove this entirely?" before applying any optimization.
+> **Watch out!**  "If the result is unused, delete it" is only safe for *pure* expressions.  `f() + 0` cannot become `0` if `f` prints, writes, raises or mutates state.  Ask what happens if you remove it entirely.
 
 ---
 
 ### Model 2: Constant Folding and Propagation
 
-**Intuition.**  Suppose your program contains `let x = 3 in x + 2`.  A human reader sees immediately that `x + 2` must equal `5`; there is no need to wait until run time to add those two numbers.  Constant folding does this mechanically: whenever both operands of an arithmetic node are already `Num` literals, replace the whole `BinOp` with the computed `Num`.  Constant propagation extends this: once we know `x = 3`, we can substitute `3` for every occurrence of `x` before folding, enabling further reductions downstream.  Together the two passes can collapse an entire chain of `let` bindings into a single number.
+**Intuition.**  In `let x = 3 in x + 2`, a reader sees `5` at once.  **Constant folding** replaces a `BinOp` whose operands are both `Num` literals with the computed `Num`.  **Constant propagation** substitutes a known constant for each use of its variable before folding, so a whole chain of `let` bindings can collapse to one number.
 
 **Constant folding**: evaluate constant sub-expressions at compile time.
 **Constant propagation**: substitute known constant values for variables.
@@ -2196,17 +2182,17 @@ for t in tests:
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-bytecode-vm-15) <!-- code-viz link -->
 
-> **CTQ 2.1** The first test case propagates `x=3` into the body, evaluates `y=5`, then folds `3*5=15`.  What is the final result?  Is there any variable left in the output?
+> **CTQ 2.1** In the first test case, what is the final result and are any variables left?
 
-> **CTQ 2.2** Dead code elimination fires when the `If` condition folds to a known constant.  The `2 > 0` case reduces to `Num(1)` (true).  But our code doesn't fold `BinOp('>', Num(2), Num(0))`; fix the `fold_and_propagate` function to handle comparison operators.
+> **CTQ 2.2** The `2 > 0` case should fold to true.  Fix `fold_and_propagate` to handle comparison operators.
 
-> **CTQ 2.3** Constant propagation extends the `const_env` when a `let`-bound name gets a constant value.  Why do we use `new_env = dict(const_env)` (a copy) rather than mutating `const_env` directly?
+> **CTQ 2.3** Why copy `const_env` (`new_env = dict(const_env)`) instead of mutating it?
 
 ---
 
 ### Model 3: Common Subexpression Elimination (CSE)
 
-**Intuition.**  Imagine writing `(x + 1) * (x + 1)` on paper.  You would not reach for your calculator twice; you would compute `x + 1` once, write down the answer, then square it.  CSE does exactly that: it scans the expression tree for sub-trees that appear more than once (with no intervening mutation), names the shared sub-computation with a fresh `let` binding, and replaces every duplicate occurrence with that name.  The original two additions collapse into one, halving the work.  The trick is identifying "same expression" in a way that is both correct and efficient; that is what `expr_key` does below.
+**Intuition.**  In `(x + 1) * (x + 1)` you compute `x + 1` once, not twice.  CSE finds repeated pure sub-expressions, binds each once with a fresh `let`, and replaces the duplicates with that name.  `expr_key` below gives each expression a canonical string so repeats are recognizable.
 
 If the same expression appears twice and has no side effects in between, compute it once and reuse the result.
 
@@ -2310,19 +2296,19 @@ print(f"  {pretty(optimized)}")
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-bytecode-vm-16) <!-- code-viz link -->
 
-> **CTQ 3.1** After CSE, `(x+1)*(x+1)` should become `let _cse1 = (x+1) in _cse1 * _cse1`.  Only ONE addition is computed instead of two.  How many operations were eliminated?
+> **CTQ 3.1** How many operations did CSE eliminate in `(x+1)*(x+1)`?
 
-> **CTQ 3.2** Why does CSE only apply to *pure* expressions?  Give an example where applying CSE to an impure expression would change the program's behavior.
+> **CTQ 3.2** Why does CSE apply only to *pure* expressions?  Give an example where CSE on an impure one changes behavior.
 
-> **CTQ 3.3** CSE requires checking if two expressions are "the same."  The `expr_key` function produces a canonical string.  What's wrong with this approach if expressions contain variable names that were renamed by earlier passes?
+> **CTQ 3.3** What breaks if an earlier pass renamed variables before `expr_key` runs?
 
-> **Watch out!**  CSE introduces new variable bindings (`_cse1`, `_cse2`, ...).  If you run CSE before constant propagation, those new variables will block the propagation pass from recognizing constants.  If you run CSE after constant propagation, some sub-expressions that *looked* identical before may differ because their variables were replaced by different constants.  Order matters; design your pipeline intentionally.
+> **Watch out!** CSE adds `_cseN` bindings.  Run it before constant propagation and they block constant recognition; run it after and formerly identical sub-expressions may no longer match.  Order the pipeline deliberately.
 
 ---
 
 ### Model 4: Function Inlining
 
-**Intuition.**  Every function call costs something: push arguments onto the stack, jump to the callee, eventually jump back, clean up.  For a tiny function like `double(x) = x + x`, the bookkeeping overhead may actually exceed the cost of the addition.  Inlining copies the function body to the call site, replacing the parameter with the actual argument; the call vanishes entirely.  As a bonus, the inlined body is now visible to the surrounding optimizations, so constant folding or CSE may fire again on the merged code.  The danger: inlining a large function (or worse, a recursive one) causes code-size explosion, so every production inliner has a size threshold.
+**Intuition.**  A call has overhead: push arguments, jump, return, clean up.  For `double(x) = x + x` that can exceed the addition.  **Inlining** copies the body to the call site and substitutes arguments for parameters, removing the call and exposing the code to later passes.  Inlining a large or recursive function explodes code size, so production inliners set a size threshold.
 
 **Inlining** replaces a function call with the function body, substituting arguments for parameters.  This eliminates call overhead and enables further optimizations.
 
@@ -2428,17 +2414,17 @@ print(f"Inlined: {pretty(inlined2)}")
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-bytecode-vm-17) <!-- code-viz link -->
 
-> **CTQ 4.1** Inlining `double(5)` produces `5 + 5`.  Can we further fold this?  What optimization would you chain after inlining?
+> **CTQ 4.1** `double(5)` inlines to `5 + 5`.  Which optimization would you chain next?
 
-> **CTQ 4.2** The inline limit `inline_limit=5` prevents inlining large functions.  Why?  What happens to code size if you inline aggressively without a limit?
+> **CTQ 4.2** Why does `inline_limit=5` exist?  What happens to code size without a limit?
 
-> **CTQ 4.3** Inlining a recursive function directly would loop forever.  How does the limit protect against this?  What more sophisticated check would be needed for a production compiler?
+> **CTQ 4.3** How does the limit stop infinite inlining of recursion?  What stronger check does a production compiler need?
 
 ---
 
 ### Model 5: Tail Call Optimization (TCO)
 
-**Intuition.**  Consider a recursive function where the very last thing it does before returning is call itself.  At the moment that recursive call happens, the current stack frame has no remaining work to do; it will just forward whatever the callee returns.  That frame is wasted space.  TCO exploits this: instead of pushing a new frame, the compiler converts the call into a backward jump that reuses the existing frame, effectively turning the recursion into a loop.  A tail-recursive function compiled with TCO uses *constant* stack space no matter how deep the recursion goes.  Scheme's language standard requires proper tail calls, and Erlang and Haskell implementations (the BEAM VM and GHC) rely on them as well; Python does not implement it natively, but you can simulate it with a trampoline.
+**Intuition.**  When a function's last action is a call, its frame has no work left after the callee returns.  TCO turns that tail call into a backward jump that reuses the frame, so tail recursion runs in constant stack.  Scheme requires proper tail calls; Erlang and Haskell rely on them.  Python has no native TCO, but a trampoline simulates it.
 
 A **tail call** is a function call that is the *last* action of a function.  Instead of creating a new stack frame, we can *reuse* the current frame.
 
@@ -2522,13 +2508,13 @@ print(f"\nfact body has tail call to 'fact': {is_tail_call(fact_body, 'fact')}")
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-bytecode-vm-18) <!-- code-viz link -->
 
-> **CTQ 5.1** `factorial_no_tco` has `return n * factorial_no_tco(n-1)`.  Why is this NOT a tail call?  What computation happens after the recursive call returns?
+> **CTQ 5.1** Why is `return n * factorial_no_tco(n-1)` NOT a tail call?  What runs after it returns?
 
-> **CTQ 5.2** `factorial_tco_helper` has `return factorial_tco_helper(n-1, n*acc)`.  Why IS this a tail call?  What does "last action" mean precisely?
+> **CTQ 5.2** Why is `return factorial_tco_helper(n-1, n*acc)` a tail call?  What does "last action" mean precisely?
 
-> **CTQ 5.3** Trampolining achieves tail call optimization without changing the language runtime; it works in Python, Java, or any language.  What is the tradeoff compared to a language that natively supports TCO (like Scheme or Haskell)?
+> **CTQ 5.3** Trampolining works in any language.  What does it cost compared with native TCO (Scheme, Haskell)?
 
-> **Watch out!**  Not every recursive call in a tail position belongs to a *tail-recursive* function.  Mutual recursion (`f` calls `g`, which calls `f`) also creates tail calls, and TCO applies there too, but detecting it requires tracking which functions are in the current call chain.  The simple `is_tail_call` detector above only checks for self-recursion.  A production compiler needs to handle the mutual case, which is why Scheme's TCO guarantee covers all proper tail calls, not just self-calls.
+> **Watch out!** Mutual recursion (`f` calls `g`, which calls `f`) also creates tail calls, and TCO applies there too, but detecting it needs the current call chain.  The simple detector only checks self-recursion; Scheme's guarantee covers every proper tail call.
 
 ---
 
@@ -2544,21 +2530,6 @@ Which optimization is UNSAFE to apply to `result = print("hello") or True`?
 <details><summary>Answer</summary>
 
 Replacing `print("hello")` with its constant value (it returns `None`)
-
-</details>
-
----
-
-Constant propagation extends the environment with `{x: 3}` when `let x = 3`.  Why is it safe to propagate this constant throughout the body?
-
-- Because x is an integer
-- Because `let` creates an immutable binding: x's value cannot change in the body
-- Because 3 is small enough to inline
-- Because the compiler checked for side effects
-
-<details><summary>Answer</summary>
-
-Because `let` creates an immutable binding: x's value cannot change in the body
 
 </details>
 
@@ -2588,9 +2559,9 @@ Extend `fold_and_propagate` from Model 2 to handle comparison operators (`>`, `<
 #### Exercise 2: Strength Reduction (20 min)
 
 **Strength reduction** replaces expensive operations with cheaper ones:
-- `x * 2` -> `x + x` (addition is faster than multiplication on some CPUs)
-- `x * 4` -> `x << 2` (shift is faster than multiplication by a power of 2)
-- `x / 2` -> `x >> 1` (for integer division)
+- `x * 2` -> `x + x`
+- `x * 4` -> `x << 2`
+- `x / 2` -> `x >> 1`
 
 Implement `strength_reduce(node)` as a tree transformation.  Test on `y * 8` and `z / 4`.
 
@@ -2603,7 +2574,7 @@ let x = expensive_computation() in 42
 -> 42  (if x is never used)
 ```
 
-But be careful: only eliminate if the binding expression is pure!
+Only eliminate when the binding expression is pure.
 
 #### Exercise 4: Optimization Pipeline (25 min)
 
@@ -2624,28 +2595,28 @@ Test the pipeline on a program that contains all four optimization opportunities
 
 #### Exercise 5: Mini TCO (30 min, harder)
 
-Add tail call optimization to your Mini interpreter:
-1.  Write `is_tail_position(node, current_fn_name)` that returns True if a node is a tail call
-2.  Modify your evaluator: when a tail call is detected, instead of recursing, update the parameters and loop (use a `while True` loop in the evaluator)
-3.  Demonstrate: `fact(10000)` works without stack overflow after TCO, but fails without it
+Add TCO to your Mini interpreter:
+1.  Write `is_tail_position(node, current_fn_name)`.
+2.  In the evaluator, replace a detected tail call with updated parameters and a loop.
+3.  Show `fact(10000)` works with TCO and fails without it.
 
 ---
 
 ### Reflection
 
-1.  **Safety vs. speed**: Every optimization in this module requires a safety proof ("this is valid because...").  What does this tell you about the relationship between semantics and optimization?  Could you optimize a language you don't have a formal semantics for?
+1.  **Safety vs. speed**: Every optimization needs a safety proof.  What does that say about semantics and optimization?  Could you optimize a language without a formal semantics?
 
-2.  **Optimization order matters**: We ran constant folding *after* inlining.  Why?  Could you run them in the opposite order and get the same result?  What does this say about the design of an optimization pipeline?
+2.  **Optimization order matters**: We fold constants *after* inlining.  Why?  Would the opposite order give the same result?
 
-3.  **Your final project**: Which of these optimizations would you add to your Mini language?  Which would require the most implementation effort?  Pick one and sketch the implementation.
+3.  **Your final project**: Which optimization would you add to Mini, which costs the most, and sketch one.
 
 ---
 
 ### Further Reading
 
-- **"Engineering a Compiler"**: Cooper & Torczon, Chapters 8-10: the canonical compiler optimization textbook
-- **"Compilers: Principles, Techniques, and Tools"**: Aho, Lam, Sethi, Ullman (Dragon Book): Chapters 9-10
-- **"Compiling with Continuations"**: Appel: how continuation-passing style (CPS) enables many optimizations uniformly
-- **GCC optimization flags**: `gcc -O2` enables ~50 optimizations; the manual lists them all
-- **LLVM passes**: each LLVM optimization is a separate pass; the source code is readable: https://llvm.org/docs/Passes.html
-- **"Hacker's Delight"**: Henry Warren: arithmetic tricks behind strength reduction
+- **"Engineering a Compiler"**: Cooper & Torczon, Chapters 8-10, the canonical optimization text
+- **"Compilers: Principles, Techniques, and Tools"**: Aho, Lam, Sethi, Ullman (Dragon Book), Chapters 9-10
+- **"Compiling with Continuations"**: Appel, on how CPS enables many optimizations uniformly
+- **GCC optimization flags**: `gcc -O2` enables about 50 passes; the manual lists them
+- **LLVM passes**: each optimization is a separate pass: https://llvm.org/docs/Passes.html
+- **"Hacker's Delight"**: Henry Warren, the arithmetic behind strength reduction

@@ -29,19 +29,17 @@ tags:
 
 # Shell Skills for Language Development
 
-This tutorial teaches the shell skills you need to build, test, and ship your CS374 final-project interpreter.  You already know Python, so what we are closing here is the gap between "I can run it in my IDE" and "I can run, test, and debug it confidently from the command line."
+This tutorial teaches the shell skills to build, test and ship your CS374 interpreter: run it, capture output, write a PASS/FAIL harness, standardize it with a Makefile, and wire it into CI.  Work through it at a terminal; each step ends with a **Try it** box.
 
-Please work through this at a terminal rather than in a chair.  Each step below ends with a **Try it** box, which is a small concrete thing to run against your own interpreter before you move on.  By the last step you will have an executable interpreter, a test harness that reports PASS/FAIL, a Makefile that standardizes how your language is invoked, and a CI job that fails the build when a test regresses.
-
-**What you need before you start.**  For Step 0, a terminal and nothing else.  For Steps 1 through 6, a working interpreter you can run (even one that only prints a token stream is enough to follow along) and a terminal in the [course development environment]({{ site.baseurl }}/Tutorials/DevEnvironment).
+**What you need before you start.**  Step 0 needs only a terminal.  Steps 1 through 6 need an interpreter you can run (even one that only prints a token stream) and the [course development environment]({{ site.baseurl }}/Tutorials/DevEnvironment).
 
 ## If you are here from the Overview assignment
 
 [Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain&tour=walkthrough#cs374-tutorial-shell-for-language-dev-7) <!-- code-viz walkthrough link -->
 
-Part 1.5 of the [Overview assignment]({{ site.baseurl }}/Assignments/Overview) needs only **Step 0** of this page: how to open a terminal, move between folders, save a file, and search it with `grep`.  Step 0 needs no interpreter, and its *Try it* box is the Overview's Part 1.5, Step 1.  Come back for Steps 1 through 6 when the first programming assignment gives you an interpreter to test.
+Part 1.5 of the [Overview assignment]({{ site.baseurl }}/Assignments/Overview) needs only **Step 0**: open a terminal, move between folders, save a file, search it with `grep`.  Step 0 needs no interpreter, and its *Try it* box is the Overview's Part 1.5, Step 1.  Come back for Steps 1 through 6 when your first programming assignment gives you an interpreter to test.
 
-**The running example.**  Your interpreter is invoked as `python3 mylang.py <sourcefile>`, your source files use the extension `.ml`, test cases live in `tests/`, and expected outputs live in `expected/`.  Adapt the paths to match your actual layout as you go.
+**The running example.**  Your interpreter runs as `python3 mylang.py <sourcefile>`; sources end in `.ml`, tests live in `tests/`, expected output in `expected/`.  Adapt paths to your layout.
 
 | Step | You will build | Time |
 |---|---|---|
@@ -63,14 +61,14 @@ This step needs no interpreter.  It is the terminal footing that Part 1.5 of the
 
 | System | How to open it | What the prompt looks like |
 |---|---|---|
-| macOS | Press Cmd+Space, type `Terminal`, press Enter | `you@laptop ~ %` |
-| Windows, PowerShell | Open the Start menu, type `PowerShell`, press Enter (not "Command Prompt") | `PS C:\Users\you>` |
-| Windows, WSL2 Ubuntu | Open the Start menu, type `Ubuntu`, press Enter (Step 1 of the Development Environment tutorial installs it) | `you@laptop:~$` |
-| Linux | Press Ctrl+Alt+T, or open Terminal from the applications menu | `you@laptop:~$` |
-| VS Code, on any system | Press Ctrl+` (backtick), or **View > Terminal**.  It opens in the folder you have open | one of the above |
-| The course container | `docker compose run --rm cs374` from `cs374-work/.devcontainer/`, or **Reopen in Container** in VS Code | `student@a1b2c3d4e5f6:/workspace$` |
+| macOS | Cmd+Space, type `Terminal`, Enter | `you@laptop ~ %` |
+| Windows, PowerShell | Start menu, type `PowerShell`, Enter (not "Command Prompt") | `PS C:\Users\you>` |
+| Windows, WSL2 Ubuntu | Start menu, type `Ubuntu`, Enter (installed by Dev Environment Step 1) | `you@laptop:~$` |
+| Linux | Ctrl+Alt+T, or Terminal from the apps menu | `you@laptop:~$` |
+| VS Code, any system | Ctrl+` (backtick) or **View > Terminal**; opens in the current folder | one of the above |
+| Course container | `docker compose run --rm cs374` from `cs374-work/.devcontainer/`, or **Reopen in Container** | `student@a1b2c3d4e5f6:/workspace$` |
 
-The shell we assume is `bash` or `zsh`.  PowerShell accepts many of the same command names (`pwd`, `ls`, `cd`, `cat`, `mkdir`, `rm`, `echo`) as aliases for its own, and the differences that matter are noted as they come up.  Running everything from WSL2 or Git Bash keeps every command on this page as written.
+We assume `bash` or `zsh`.  PowerShell aliases most command names (`pwd`, `ls`, `cd`, `cat`, `mkdir`, `rm`, `echo`); the differences that matter are noted as they come up.  WSL2 or Git Bash keeps every command on this page as written.
 
 ### Find where you are, and move
 
@@ -88,23 +86,23 @@ cd tests          # go into a folder named tests, relative to where you are
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-shell-for-language-dev-1) <!-- code-viz link -->
 
-`~` is your home folder: `/Users/you` on macOS, `C:\Users\you` in PowerShell, and `/home/you` in WSL2 Ubuntu.  From WSL2, your Windows files are under `/mnt/c/Users/you`.  `~` does *not* work in the old Windows Command Prompt, which is one reason to use PowerShell or Ubuntu instead.  Paths that begin with `/` are absolute; paths without it are relative to the current folder; `.` is the current folder and `..` its parent.  Press **Tab** to complete a name you have started typing, and the up arrow to recall the previous command.
+`~` is home (`/Users/you`, `C:\Users\you`, `/home/you`); WSL2 sees Windows files under `/mnt/c/Users/you`.  `/`-paths are absolute, others relative; `.` is here, `..` its parent.  **Tab** completes; the up arrow recalls the previous command.
 
 ### Save a file from the terminal
 
 When a step says "save this as `sample.txt`," first `cd` into the folder the file belongs in, then use one of these:
 
-- **nano**, on macOS, Linux, WSL2, and inside the course container.  Run `nano sample.txt`, paste the contents (Cmd+V on macOS; right-click or Ctrl+Shift+V in Ubuntu), press **Ctrl+O** then **Enter** to write the file, then **Ctrl+X** to exit.
-- **vim**, present on every Unix system.  Run `vim sample.txt`, press **i** to enter insert mode, paste, press **Esc**, then type `:wq` and press **Enter** to write and quit.  If you get stuck, press **Esc**, type `:q!`, and press **Enter** to leave without saving.
-- **VS Code**, on any system.  From the folder, run `code .` to open it (or **File > Open Folder**), then **File > New File**, paste, and press **Ctrl+S** (Cmd+S on macOS) to save under the name the step gives.  Type the name with its extension and check that the editor did not add `.txt`.
-- **A redirect**, for a line or two.  `printf 'let x = 1;\n' > sample.txt` writes the file without an editor; `>` overwrites and `>>` appends, which Step 2 covers in full.
-- **PowerShell without nano.**  Run `notepad sample.txt`, click **Yes** to create the file, paste, save, and close Notepad.  For a one-line file, `Set-Content sample.txt "let x = 1;"` writes it directly.
+- **nano** (macOS, Linux, WSL2, container): `nano sample.txt`, paste, **Ctrl+O**, **Enter**, **Ctrl+X**.
+- **vim**: `vim sample.txt`, **i**, paste, **Esc**, `:wq` **Enter**.  Stuck?  **Esc** then `:q!` **Enter**.
+- **VS Code**: `code .`, **File > New File**, paste, **Ctrl+S**.  Check the name kept its extension and gained no extra `.txt`.
+- **A redirect**, for a line or two: `printf 'let x = 1;\n' > sample.txt`; `>` overwrites, `>>` appends (Step 2).
+- **PowerShell without nano**: `notepad sample.txt`, or `Set-Content sample.txt "let x = 1;"`.
 
-Confirm it landed: `ls` must show the name, and `cat sample.txt` must show the contents.  If `ls` does not show it, you saved into a different folder than the one you are in, and `pwd` tells you which one that is.
+Confirm it landed: `ls` shows the name and `cat` shows the contents.  If not, you saved into a different folder; `pwd` tells you which.
 
 ### Search a file with grep
 
-`grep` prints every line of a file that matches a pattern, and `-n` prefixes each with its line number, which is what you want when the file is source code:
+`grep` prints every matching line; `-n` adds line numbers.  In PowerShell use `Select-String let sample.txt`.  The Appendix covers character classes, anchors and `-E`.
 
 ```bash
 grep -n "let" sample.txt          # lines containing let, with line numbers
@@ -112,11 +110,11 @@ grep -rn "def eval_" src/         # the same, recursively through a folder
 grep -c "TODO" interpreter.py     # count matching lines instead of printing them
 ```
 
-In PowerShell, `Select-String let sample.txt` does the first of these.  The Appendix at the end of this page covers character classes, anchors, and the one flag (`-E`) that most often trips people up.
+In PowerShell, `Select-String let sample.txt` does the same.  The Appendix covers character classes, anchors and the `-E` flag.
 
 ---
 
-> **Try it.**  This is the Overview assignment's Part 1.5, Step 1, start to finish:
+> **Try it.**  This is the Overview assignment's Part 1.5, Step 1:
 >
 > ```bash
 > mkdir -p ~/cs374 && cd ~/cs374 && pwd && ls -la
@@ -125,7 +123,7 @@ In PowerShell, `Select-String let sample.txt` does the first of these.  The Appe
 > grep -n "let" sample.txt
 > ```
 >
-> Expected: `pwd` prints a path ending in `cs374`, `cat` prints the three lines, and `grep -n` prints `1:let x = 1;` and `2:let y = x + 2;`.  In PowerShell, `mkdir ~/cs374; cd ~/cs374; pwd; ls`, then `Set-Content sample.txt "let x = 1;","let y = x + 2;","print y;"`, then `Select-String let sample.txt`.  If `grep` prints nothing, `cat` the file first: a search over an empty file matches nothing.
+> Expected: `pwd` ends in `cs374`, `cat` shows three lines, and `grep -n` shows lines 1 and 2.  In PowerShell: `mkdir ~/cs374; cd ~/cs374; pwd; ls`, then `Set-Content sample.txt "let x = 1;","let y = x + 2;","print y;"`, then `Select-String let sample.txt`.  If `grep` prints nothing, `cat` first: an empty file matches nothing.
 
 ---
 
@@ -139,13 +137,13 @@ The simplest way to run your interpreter on a source file:
 python3 mylang.py tests/fibonacci.ml
 ```
 
-If your project is organized as a Python package (a directory with `__init__.py`), you can invoke it as a module instead:
+If your project is a Python package (`__init__.py`), run it as a module instead; that resolves the package root regardless of where you `cd`.
 
 ```bash
 python3 -m mylang tests/fibonacci.ml
 ```
 
-Both forms work fine.  The module form is slightly more portable because Python resolves the package root automatically regardless of where you `cd`.
+Both forms work; the module form resolves the package root regardless of where you `cd`.
 
 ### Making your interpreter executable directly
 
@@ -167,7 +165,7 @@ Now you can invoke it without spelling out `python3`:
 ./mylang.py tests/fibonacci.ml
 ```
 
-The `./` prefix is required because the current directory is not on your `PATH` by default.  If you copy the file somewhere on your `PATH` (e.g., `~/.local/bin/`), you can drop the `./` entirely.
+`./` is required because the current directory is not on `PATH`; copy the file to `~/.local/bin/` to drop it.
 
 ### Exit codes, why they matter
 
@@ -186,7 +184,7 @@ def main():
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-shell-for-language-dev-2) <!-- code-viz link -->
 
-Exit code `0` means success.  Any non-zero code means failure.  The shell, CI systems, and your test harness all read this code to decide whether the run passed.  If you forget to set it, Python exits with `0` even when your interpreter crashed internally; your test harness will then falsely report every run as a pass.
+Exit code `0` means success; non-zero means failure.  The shell, CI and your harness read it.  Without it Python exits `0` even after a crash, so every run reports as a pass.
 
 Check the exit code of the last command with `$?`:
 
@@ -197,7 +195,7 @@ echo $?          # prints 1 if your interpreter exited with sys.exit(1)
 
 ---
 
-> **Try it.**  Add a shebang to your interpreter, `chmod +x` it, and run it as `./mylang.py` on a test program.  Then run it on a program with a deliberate syntax error and check `echo $?`; if it prints `0`, your interpreter is lying about failure, and every harness you build later will believe it.  Fix that now with `sys.exit(1)`.
+> **Try it.**  Add a shebang, `chmod +x`, and run `./mylang.py` on a test program.  Run it on a syntax error and check `echo $?`; if it prints `0`, fix it with `sys.exit(1)`.
 
 ---
 
@@ -225,19 +223,17 @@ python3 mylang.py tests/bad.ml > output.txt 2>&1
 
 ### Comparing output with diff
 
-The `diff` command reports every line that differs between two files.  A zero exit code means the files are identical; non-zero means they differ:
+`diff` reports differing lines.  Exit `0` means identical; non-zero means different.
 
 ```bash
 diff expected/fibonacci.txt output.txt
 ```
 
-You can skip the intermediate file entirely using a **process substitution** `<(...)`.  Everything inside `<(...)` runs in a subshell (a separate copy of the shell), and its stdout is presented to the outer command as if it were a file:
+`<( ... )` runs in a subshell and presents its stdout as a file.  This is the pattern your harness uses for every test.
 
 ```bash
 diff expected/fibonacci.txt <(python3 mylang.py tests/fibonacci.ml)
 ```
-
-This is the pattern your test harness will use for every test case.
 
 ### Appending vs overwriting
 
@@ -307,21 +303,21 @@ chmod +x test_runner.sh
 
 ### Line-by-line explanation
 
-**`for test in tests/*.ml`**: The shell expands the glob `tests/*.ml` into a list of matching file paths before the loop starts.  Each iteration assigns one path to the variable `test`.
+**`for test in tests/*.ml`**: the glob expands to matching paths before the loop; each iteration binds one to `test`.
 
-**`name=$(basename "$test" .ml)`**: `$()` runs a command in a subshell and captures its stdout as a string. `basename` strips the directory prefix and, when given a second argument, also strips that suffix.  So `tests/fibonacci.ml` becomes `fibonacci`.
+**`name=$(basename "$test" .ml)`**: `$()` captures a command's stdout.  `basename` strips the directory and, with a second argument, the suffix: `tests/fibonacci.ml` becomes `fibonacci`.
 
-**`actual=$(python3 mylang.py "$test" 2>&1)`**: Runs your interpreter and captures both stdout and stderr into the variable `actual`.  The quotes around `"$test"` prevent word-splitting if the filename contains spaces.
+**`actual=$(python3 mylang.py "$test" 2>&1)`**: run the interpreter and capture stdout and stderr; the quotes prevent word-splitting on filenames with spaces.
 
-**`diff -q <(echo "$actual") "$expected" > /dev/null 2>&1`**: `diff -q` exits with `0` if the files are identical and `1` if they differ, but prints nothing (`-q` is "quiet" mode).  We discard any remaining output with `> /dev/null 2>&1`.  The condition `[ -f "$expected" ]` guards against test cases that do not yet have a corresponding expected file.
+**`diff -q <(echo "$actual") "$expected" > /dev/null 2>&1`**: `diff -q` exits `0` when identical and `1` when different, printing nothing.  `[ -f "$expected" ]` skips tests with no expected file.
 
-**`((PASS++))`**: Arithmetic in bash uses `(( ))`.  This increments the counter.
+**`((PASS++))`**: `(( ))` is bash arithmetic.
 
-**`[ $FAIL -eq 0 ]`**: This is the last command in the script, so its exit code becomes the script's exit code.  If `FAIL` is zero the condition is true and the script exits `0`.  If any tests failed it exits `1`.  CI tools pick this up automatically.
+**`[ $FAIL -eq 0 ]`**: the script's last command sets its exit code: `0` when `FAIL` is zero, `1` otherwise.  CI reads it.
 
 ### Creating the expected/ directory
 
-Run this once after you are confident your interpreter produces the right output:
+Run this once when your interpreter output is correct:
 
 <!-- run: id=cs374-tutorial-shell-for-language-dev-5 viz=show -->
 ```bash
@@ -333,7 +329,7 @@ done
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-shell-for-language-dev-5) <!-- code-viz link -->
 
-Commit both `tests/` and `expected/` to git so the test harness has something to compare against.
+Commit `tests/` and `expected/` to git.
 
 ---
 
@@ -391,21 +387,19 @@ make clean                          # remove __pycache__ directories
 
 ### Makefile concept reference
 
-**`$(wildcard pattern)`**: expands to all files matching `pattern`.  Unlike shell globbing, this works inside variable assignments.
+**`$(wildcard pattern)`**: expands to all matches, including inside variable assignments.
 
-**`$(notdir paths)`**: strips the directory prefix from each path in the list. `tests/fibonacci.ml` becomes `fibonacci.ml`.
+**`$(notdir paths)`**: strips the directory: `tests/fibonacci.ml` -> `fibonacci.ml`.
 
-**`$(basename paths)`**: strips the file extension. `fibonacci.ml` becomes `fibonacci`.  Combining with `notdir` gives you bare test names.
+**`$(basename paths)`**: strips the extension: `fibonacci.ml` -> `fibonacci`.  With `notdir`, bare test names.
 
-**`$(addprefix prefix, list)`**: prepends `prefix` to every word in `list`. `$(addprefix test-, fibonacci sorting)` produces `test-fibonacci test-sorting`.
+**`$(addprefix prefix, list)`**: prepends `prefix`: `$(addprefix test-, fibonacci sorting)` -> `test-fibonacci test-sorting`.
 
-**Pattern rule `test-%`**: the `%` wildcard matches any string.  When make needs to build `test-fibonacci`, it matches this rule with `%` bound to `fibonacci`.  Inside the recipe, `$*` expands to the matched stem (`fibonacci`).
+**Pattern rule `test-%`**: `%` matches any stem; `$*` is that stem in the recipe.
 
-**`@` prefix**: suppresses echoing the command itself before running it.  Without `@`, make prints each command line before executing it; `@` hides it so your output is cleaner.
+**`@` prefix**: hides the command echo.
 
-**`$<` and `$@`**: `$@` is the target name; `$<` is the first prerequisite.  Useful in compilation rules (e.g., compiling `.c` to `.o`) but not needed in this Makefile.
-
-**`.PHONY`**: declares that `run`, `test`, `generate-expected`, and `clean` are not real files.  Without this, if a file named `test` existed in the directory, `make test` would do nothing because `test` would appear up to date.
+**`.PHONY`**: marks targets that are not files, so `make test` runs even if a file named `test` exists.
 
 ---
 
@@ -421,7 +415,7 @@ make clean                          # remove __pycache__ directories
 wc -l tests/*.ml
 ```
 
-Shows the line count of every test file plus a total.  Useful for a quick sanity check when adding new tests.
+Line counts of every test file plus a total; a quick sanity check.
 
 ### Find all evaluator functions
 
@@ -429,7 +423,7 @@ Shows the line count of every test file plus a total.  Useful for a quick sanity
 grep -rn "def eval_" src/
 ```
 
-`-r` searches recursively through the `src/` directory.  Prints every line matching `def eval_`, with the filename and line number prepended.  Replace `src/` with `.` to search the entire project.
+`-r` searches recursively and prefixes each match with file and line.  Replace `src/` with `.` to search the whole project.
 
 ### Quick inline REPL
 
@@ -437,7 +431,7 @@ grep -rn "def eval_" src/
 python3 -c "import mylang; print(mylang.tokenize('1+2'))"
 ```
 
-`-c` runs a Python expression directly without opening a file.  Useful for testing a single function in isolation without writing a scratch file.
+`-c` runs a Python expression without opening a file.
 
 ### Measure interpreter performance
 
@@ -445,7 +439,7 @@ python3 -c "import mylang; print(mylang.tokenize('1+2'))"
 time python3 mylang.py tests/fibonacci.ml
 ```
 
-Prints real (wall-clock), user (CPU), and sys (kernel) time after the program finishes.  If your fibonacci test takes more than a second, look for an accidental O(n²) algorithm.
+Prints real (wall-clock), user (CPU) and sys (kernel) time.  If fibonacci takes more than a second, look for an accidental O(n²) algorithm.
 
 ### Syntax-check a module without running it
 
@@ -453,7 +447,7 @@ Prints real (wall-clock), user (CPU), and sys (kernel) time after the program fi
 python3 -m py_compile lexer.py
 ```
 
-Parses `lexer.py` and reports any syntax errors, but does not execute the module.  Fast way to catch a typo before running the full test suite.
+Parses `lexer.py` and reports syntax errors without executing it; a fast typo check before the full suite.
 
 ### Step through an interpreter crash with pdb
 
@@ -472,7 +466,7 @@ Launches Python's built-in debugger.  Useful commands inside pdb:
 | `l` | List source lines around the current position |
 | `q` | Quit pdb |
 
-When your interpreter raises an unhandled exception, pdb drops you into a post-mortem prompt exactly at the crashing line.  Type `p` followed by any variable to inspect its value.
+On an unhandled exception, pdb opens a post-mortem prompt at the crashing line.  Type `p` and a variable name to inspect its value.
 
 ### Search for a keyword across all test programs
 
@@ -480,7 +474,7 @@ When your interpreter raises an unhandled exception, pdb drops you into a post-m
 grep -l "letrec" tests/*.ml
 ```
 
-`-l` prints only file names, not matching lines.  Useful for finding which test cases exercise a particular language feature.
+`-l` prints only file names.  Use it to find which tests exercise a language feature.
 
 ### Show differences between two runs
 
@@ -488,7 +482,7 @@ grep -l "letrec" tests/*.ml
 diff <(python3 mylang.py tests/scoping.ml) <(python3 mylang_old.py tests/scoping.ml)
 ```
 
-Both process substitutions run in parallel and their outputs are compared directly.  No temporary files needed.
+The two substitutions run in parallel and are compared directly; no temporary files.
 
 ---
 
@@ -570,7 +564,7 @@ Now `make debug FILE=tests/scoping.ml` runs the interpreter with debug output en
 
 ### CI integration with exit codes and env vars
 
-Most CI systems (GitHub Actions, GitLab CI, etc.) treat any non-zero exit code as a build failure.  Because `test_runner.sh` exits with `1` when any test fails, you can wire it directly into a CI job:
+Most CI systems treat any non-zero exit code as a build failure.  `test_runner.sh` exits `1` when a test fails, so wire it straight into a job; no extra configuration.
 
 <!-- run: id=cs374-tutorial-shell-for-language-dev-13 viz=show -->
 ```yaml
@@ -587,11 +581,10 @@ jobs:
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-shell-for-language-dev-13) <!-- code-viz link -->
 
-No additional configuration needed; the exit code from the script tells GitHub whether the job passed or failed.
 
 ---
 
-> **Try it.**  Add a `DEBUG` check to your interpreter that prints the token stream when `DEBUG=1` is set, and confirm `DEBUG=1 python3 mylang.py tests/scoping.ml` behaves differently from the plain invocation.  Then commit the CI workflow and watch the job run on a push, including one push where a test is deliberately broken, so you see it fail.
+> **Try it.**  Make `DEBUG=1` print the token stream, compare it with the plain run, commit the CI workflow, and watch one deliberately broken push fail.
 
 ---
 
@@ -621,7 +614,7 @@ No additional configuration needed; the exit code from the script tells GitHub w
 
 ## Appendix: grep in Depth and Capture Groups
 
-The *Regular Expressions* class session keeps a compact grep primer (the flag table and the BRE-vs-ERE trap) because the Overview assignment grades a grep transcript.  The longer material lives here, in the order you need it: grep's character classes and anchors, then a log-triage walkthrough that uses capture groups to turn unstructured log lines into structured records, then the named-group lexer.
+The *Regular Expressions* session keeps a compact grep primer (flag table and the BRE-vs-ERE trap) because the Overview assignment grades a grep transcript.  The longer material lives here: character classes and anchors, then log triage with capture groups, then the named-group lexer.
 
 ### Character classes and anchors behave as you expect
 
@@ -633,21 +626,13 @@ grep -nE "[0-9]+\.[0-9]+" lexer.py   # a float literal; note the escaped dot
 grep -nE "[[:alpha:]_][[:alnum:]_]*" lexer.py   # POSIX class = an identifier
 ```
 
-Two portability notes worth knowing now rather than at 2am: `\d` and `\w` are **not** POSIX and may not work in every `grep`; the portable spellings are `[0-9]` and `[[:alnum:]_]`.  And `.` still means "any character," so a literal dot needs escaping: `[0-9]+\.[0-9]+` matches `3.14`, while `[0-9]+.[0-9]+` would also match `3x14`.
+Two portability notes: `\d` and `\w` are **not** POSIX; use `[0-9]` and `[[:alnum:]_]`.  `.` means any character, so escape a literal dot: `[0-9]+\.[0-9]+` matches `3.14`, while `[0-9]+.[0-9]+` would also match `3x14`.
 
-**Check yourself.**  You run `grep -n "lexer|parser" src/main.py` and get no output, though the file plainly contains both words.  What went wrong?
-
-<details><summary>Answer</summary>
-
-Plain `grep` uses BRE, where `|` is a literal character; it searched for the string `lexer|parser`.  Use `grep -nE`, or escape it as `lexer\|parser`.
-
-</details>
-
-> **Watch out!** `grep` is line-oriented, so it cannot match a pattern that spans a newline.  When you find yourself wanting that ("find every function whose body contains `raise`") you have left `grep`'s regular-language territory and want a parser.  That is the same boundary the *Regular Expressions* class session draws between regular expressions and context-free grammars, and it shows up in your tools as well as in your theory.
+> **Watch out!** `grep` is line-oriented, so it cannot match a pattern that spans a newline.  Wanting that means you have left regular-language territory and need a parser, the same boundary the *Regular Expressions* session draws between regular expressions and context-free grammars.
 
 ---
 
-Capture groups are what turn a regex from a yes/no detector into a *parser of flat records*: each group carves out one field of the matched text, and named groups label the fields.  Log triage exercises this well: it is the daily chore of turning thousands of text lines into structured data you can count, filter, and sort.
+Capture groups turn a regex from a yes/no detector into a *parser of flat records*: each group carves out one field, and named groups label the fields.  Log triage turns thousands of text lines into structured data you can count, filter and sort.
 
 ### Log Triage: A Capture-Group Walkthrough
 
@@ -673,7 +658,7 @@ The engine walks left to right, and each group records the *span* of text it con
 | `level` | `[A-Z]+` | `WARN` | (20, 24) |
 | `msg` | `.*` | `disk usage 91%` | (25, 39) |
 
-Two details deserve attention.  First, `[A-Z]+` is greedy, yet it stops cleanly after `WARN`: the next character is a space, which is not in the class `[A-Z]`, so the quantifier has nothing more it is *allowed* to take.  The character class limits what the quantifier can consume, so no backtracking is needed.  Second, `.*` in `msg` is also greedy and *does* swallow spaces, running to the end of the line (`.` matches every character except newline).
+`[A-Z]+` stops cleanly after `WARN` because the next character is a space, outside the class, so the greedy quantifier has nothing more it may take.  `.*` in `msg` does swallow spaces and runs to end of line, because `.` matches everything except newline.
 
 <!-- run: id=cs374-tutorial-shell-for-language-dev-7 viz=env -->
 ```python
@@ -713,20 +698,12 @@ for r in records:
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-shell-for-language-dev-7) <!-- code-viz link -->
 
-**Check yourself.**  In `(?P<level>[A-Z]+) (?P<msg>.*)`, why does the `level` group stop at the end of `WARN`?
-
-<details><summary>Answer</summary>
-
-The next character is a space, which is not in `[A-Z]`, so the greedy `+` has nothing more it is allowed to consume.  It is not that `+` is reluctant (it is not), nor that named groups have a length limit (they do not).
-
-</details>
-
 ### Critical Thinking Questions
 
-1.  Both `[A-Z]+` and `.*` are greedy, yet one stops at a space and the other swallows spaces to the end of the line.  State the rule that predicts where any greedy quantifier stops.
-2.  Suppose a rogue line reads `2026-09-18 08:13:00 warning disk usage 92%` (lowercase level).  Trace the pattern against it: which group's sub-pattern fails first, and what does `finditer` do with the line as a whole?  Propose the smallest pattern change that would accept both spellings.
-3. `m.span(g)` gives each field's exact offsets, and `m.groupdict()` gives a dictionary per line.  In two sentences, relate this to your lexer: what plays the role of the token types here, and what plays the role of the token stream?
-4.  The `msg` group's `.*` would happily match an *empty* message (`.*` matches zero characters).  Is that a bug or a feature for log triage?  If your team decides empty messages are invalid, what one-character change enforces the decision?
+1.  State the rule that predicts where any greedy quantifier stops.
+2.  A lowercase `warning` line: which group fails first, what does `finditer` do, and what smallest pattern change accepts both spellings?
+3.  Relate `m.span(g)` and `m.groupdict()` to your lexer: what plays token types, and what plays the token stream?
+4.  `.*` matches an empty message.  Bug or feature?  What one-character change rejects it?
 
 ---
 
@@ -788,16 +765,16 @@ for tok in lex(src):
 ### Critical Thinking Questions
 
 {:start="5"}
-5.  The master pattern joins all specs with `|`.  Why must multi-character operators like `>=` appear before single-character `>`?  What happens to `>=` if you swap their order?
-6.  The `KEYWORD` pattern uses `\b` word boundaries.  What would happen to the identifier `iffy` if keywords were matched without `\b`?
-7.  The `ERROR` catch-all `.` matches any single character not matched by earlier patterns.  Why is this the *last* pattern rather than the first?  What role does it play in error reporting?
-8.  The `SKIP` handler tracks newlines to maintain `line` and `line_start`.  Why is accurate line/column tracking valuable for a language learner using your language?
+5.  Why must multi-character operators like `>=` appear before single-character `>`?  What happens if you swap them?
+6.  What would happen to the identifier `iffy` without the `\b` boundaries in `KEYWORD`?
+7.  Why is the `ERROR` catch-all the *last* pattern, and what role does it play in error reporting?
+8.  Why does accurate line and column tracking matter to a language learner?
 
 ---
 
-Two lessons to take from this appendix: greedy-versus-reluctant matching, made concrete so it never surprises you again, and the exact place where regular expressions run out of power.  They have different causes.  Where a greedy quantifier stops is decided by what its character class allows it to take; where regular expressions run out of power comes from a finite automaton having no stack, so it cannot count or remember how deeply it has nested.
+Two lessons: a greedy quantifier stops where its character class stops allowing it, and regular expressions run out of power because a finite automaton has no stack and cannot count nesting.
 
-> **Watch out!**  Regular expressions **cannot match balanced (nested) parentheses** in general: for example, the language $$\{(^n)^n \mid n \geq 0\}$$ (equal numbers of open and close parens) is context-free, not regular.  No matter how clever your regex, there exists a depth $$n$$ large enough to fool it.  When you need to match nested structure, you need a parser built from a context-free grammar, which is what the Parser assignment builds.
+> **Watch out!** Regular expressions **cannot match balanced (nested) parentheses** in general: $$\{(^n)^n \mid n \geq 0\}$$ is context-free, not regular, and for any regex there is a depth that fools it.  Nested structure needs a parser built from a context-free grammar, as the Parser assignment builds.
 
 ## Terminal Walkthrough
 

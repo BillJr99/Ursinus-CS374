@@ -14,7 +14,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # Syntax and BNF/EBNF
 
-Every programming language has rules about what a program may look like.  Plain English is too vague to state those rules exactly.  BNF (Backus-Naur Form) is the standard notation for writing the rules down precisely, and EBNF (Extended BNF) adds a few shortcuts to it.  A BNF grammar works like a set of recipe templates.  Each template describes the structure of one kind of dish (a statement, an expression, a declaration) without naming the specific ingredients, and a handful of templates can describe endless meals.  The analogy stops there: a grammar is exact where a recipe is loose.  In *Evaluating Languages* you judged languages by criteria.  Today you learn the notation those languages are defined in.
+Every programming language has rules about what a program may look like.  Plain English is too vague to state those rules exactly.  BNF (Backus-Naur Form) is the standard notation for writing them down precisely, and EBNF (Extended BNF) adds a few shortcuts.  In *Evaluating Languages* you judged languages by criteria; today you learn the notation those languages are defined in.
 
 ## Learning Goals
 
@@ -26,7 +26,7 @@ By the end of this activity, you will be able to:
 - Write a BNF or EBNF grammar for a simple programming language construct such as an integer literal, an identifier, or an arithmetic expression
 - Explain how EBNF constructs map directly to parser implementation patterns (while loop, if statement) in recursive descent
 
-A language definition cannot afford vagueness, so every modern language publishes its syntax in BNF or EBNF.  A parser translates that notation into code, rule by rule.  Today's path runs in four steps: why formal syntax matters, then BNF mechanics, then EBNF conveniences, then grammars for real constructs.
+Every modern language publishes its syntax in BNF or EBNF, and a parser translates that notation into code, rule by rule.  Today runs in four steps: why formal syntax matters, BNF mechanics, EBNF conveniences, then grammars for real constructs.
 
 > **Before You Begin:** This activity assumes you can:
 > - Read a Python function definition and identify its parts (name, parameters, body)
@@ -71,8 +71,6 @@ Look at `<digits>`.  Its second alternative uses `<digits>` itself, so the rule 
 
 > **Watch out:** beginners often confuse terminals and nonterminals.  Terminals (`0`, `1`, `+`, `-`) are the actual characters that appear in a valid program, and you cannot substitute them further.  Nonterminals (`<digit>`, `<digits>`, `<signed>`) are placeholders that you must eventually replace.  If you apply a rule to a terminal, or forget to replace a nonterminal, your derivation is invalid.
 
-To remember: a production rewrites one nonterminal into terminals and nonterminals.  A derivation applies productions one at a time until only terminals remain.
-
 ---
 
 ## Model 1: Derive It
@@ -105,7 +103,7 @@ Do CTQ 1 as a team first.  Write one rule application per line and name the rule
 Six steps.  For CTQ 2, count them by role: one step for `<signed>` and one for the sign.  Then a $d$-digit number needs $d$ applications of a `<digits>` rule and $d$ applications of `<digit>`.  The total is $2 + 2d$ steps.  For `-42` that gives $2 + 4 = 6$, which matches.  For `-12345` it predicts $2 + 10 = 12$.
 
 For CTQ 3: `4-2` cannot be derived.  The only rule that produces a `-` is `<sign> -> -`, and `<sign>` appears exactly once, at the very front of `<signed> -> <sign> <digits>`.  No production puts a `-` *between* digits, so no sequence of rule applications can reach `4-2`.  This grammar describes signed numerals, not subtraction.  The string `4-2` belongs to a different language.
-4.  Modify the grammar so that a signed number may also be written with no digits after the sign... wait, should it?  Decide as a team whether `-` alone should be a signed integer.  Notice that you are now doing *language design*.
+4.  Decide as a team whether `-` alone should be a signed integer, and amend the grammar to match your decision.  Notice that this is *language design*.
 
 ---
 
@@ -204,7 +202,7 @@ Eleven steps, not eight.  The lexical step is written on its own line here, so t
 
    > *Hint: `(+ 3 4` with no closing parenthesis.  `<list>` is the only production that introduces `)`, and it introduces exactly one for each `(`.  No sequence of rule applications terminates without it.*
 
-> **Coming attractions, not today's business.**  The infix grammar above is where ambiguity, precedence, and associativity live.  We are only foreshadowing them here.  *Derivations, Parse Trees, Ambiguity, and Precedence* takes them apart properly, and the parser you write later in the course is what turns this derivation into code.
+> **Coming attractions, not today's business.**  Ambiguity, precedence, and associativity live in that infix grammar.  *Derivations, Parse Trees, Ambiguity, and Precedence* takes them apart, and the parser you write later turns the derivation into code.
 
 ---
 
@@ -238,8 +236,6 @@ EBNF:  <ident_list> ::= <ident> { , <ident> }
 ```
 
 The two notations describe exactly the same languages.  EBNF is sugar, and the sugar matters to *you* as an implementer.  When we write the parser, `{ digit }` becomes a `while` loop and `[ sign ]` becomes an `if`.  That translation is so mechanical you will soon do it without thinking.
-
-To remember: braces mean repeat, brackets mean optional, and both can be rewritten as recursive BNF rules.  EBNF changes how a grammar reads, not what it can describe.
 
 The EBNF fragment `term { ("*" | "/") term }` describes:
 
@@ -535,6 +531,8 @@ else:
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-syntaxbnf-4) <!-- code-viz link -->
 
 Expected output as written: `expr` and `term` reported as left-recursive.  Keep rewriting until the detector reports clean.  A clean report is the precondition for the *Recursive Descent Parsing* session.
+
+**In-class work stops here.**  Part III and everything after it are homework: do them before the next session.
 
 # Part III: Synthesis and Practice (At Home)
 

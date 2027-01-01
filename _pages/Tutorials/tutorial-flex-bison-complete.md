@@ -28,20 +28,13 @@ tags:
 
 By the end of this tutorial, you will have:
 
-- Written a working Flex lexer file (`.l`) that tokenizes arithmetic expressions including integers, floats, identifiers, and operators
-- Written a working Bison grammar file (`.y`) that parses expressions with correct operator precedence and associativity
-- Built and run a complete calculator language that evaluates arithmetic expressions and stores variables
-- Extended the calculator grammar with at least one new construct (e.g., comparison operators or a print statement)
-- Connected the Flex/Bison toolchain to the hand-written lexer and recursive-descent parser you built in earlier assignments
+- A working Flex lexer (`.l`) for integers, floats, identifiers and operators
+- A working Bison grammar (`.y`) with correct precedence and associativity
+- A calculator that evaluates expressions and stores variables
+- One extension of your own (comparison operators or a print statement)
+- The link back to your hand-written lexer and recursive-descent parser
 
-This tutorial builds a complete, running calculator language step by step using **Flex** (fast lexer generator) and **Bison** (parser generator).  No prior knowledge of either tool is assumed.  By the end you will have:
-
-1.  A working `flex` lexer that tokenizes arithmetic expressions
-2.  A working `bison` grammar that parses them with correct precedence
-3.  A complete calculator that evaluates expressions including variables
-4.  The knowledge to extend this into a full language
-
-**Why Flex and Bison?**  Your hand-written lexer and recursive-descent parser give you deep understanding, but real languages use generated parsers for reliability and speed.  GCC used Bison until recently; PostgreSQL uses Bison for SQL; PHP, Ruby, and many other interpreters were born from Flex/Bison grammars.
+This tutorial builds a running calculator with **Flex** (lexer generator) and **Bison** (parser generator), then grows it toward a full language.  Your hand-written lexer and parser gave you understanding; real languages use generated parsers for reliability and speed (GCC, PostgreSQL, PHP and Ruby all used Flex/Bison grammars).
 
 ---
 
@@ -63,8 +56,7 @@ gcc --version     # any recent version
 
 ### Demo: Build and run the first Flex scanner
 
-Recorded output from the tutorial scanner build. The source file is shown before Flex and GCC run.
-The demo plays once when you scroll it into view. You can pause it. Reduced-motion settings show the finished transcript.
+Recorded build and output.  The demo plays once when it scrolls into view, and you can pause it.
 
 <iframe title="Build and run the first Flex scanner" loading="lazy"
   src="{{ site.baseurl }}/viz/?mode=terminal&embed=1#cs374-demo-first-scanner-build"
@@ -73,9 +65,6 @@ The demo plays once when you scroll it into view. You can pause it. Reduced-moti
 [Open this demo]({{ site.baseurl }}/viz/?mode=terminal#cs374-demo-first-scanner-build)
 
 ### Recorded terminal session
-
-Play the commands and their recorded output. Pause to inspect a result, or choose a marker to revisit a step.
-Build logs and version strings are sample output.
 
 <iframe title="A flex scanner, then the bison calculator" loading="lazy"
   src="{{ site.baseurl }}/viz/?mode=terminal&embed=1#cs374-tut-flex-bison-hello-calc-terminal"
@@ -352,7 +341,7 @@ echo "-3 * -4" | ./calc            # = 12
 
 ## 3.3 The Smallest Grammar, Two Ways: `tiny.y` With and Without a Flex Lexer
 
-The calculator above is a lot to take in at once.  Let's step back to the smallest useful Bison grammar, the course's own [`tiny.y`]({{ site.baseurl }}/files/examples/tiny/tiny.y): `+` and `*` over numbers, from Part III of *Parsing, Part 2*.  We will build it two ways.  First, as it is now, with the lexer written by hand inside `tiny.y`.  Then with the lexer broken out into a Flex file, `tiny.l`, so that `tiny.y` holds only the grammar.  The grammar is the same both times, and so is the output.  After that, we will break the grammar on purpose and read the conflict Bison reports.
+The calculator above is a lot at once.  Step back to the course's [`tiny.y`]({{ site.baseurl }}/files/examples/tiny/tiny.y), the smallest useful Bison grammar (`+` and `*` over numbers, from *Parsing, Part 2*).  Build it twice: first with the hand-written `yylex`, then with the lexer broken out into `tiny.l`.  Same grammar, same output.  Then delete `%left` on purpose and read Bison's conflict report.
 
 ### Version 1: one file, with `yylex` written by hand
 
@@ -384,7 +373,7 @@ int yylex(void) {
 int main(void) { return yyparse(); }
 ```
 
-Bison's parser is a C function called `yyparse`.  Every time `yyparse` needs the next token, it calls a function named `yylex`.  Here we wrote `yylex` ourselves at the bottom of the file: it skips spaces, reads a whole number with `scanf` and returns `NUM`, and returns any other character as its own token code (or `0` at the end of the input).  Notice that nothing builds a list of tokens: the parser pulls one token at a time, on demand.
+Bison's parser is `yyparse`; whenever it needs a token it calls `yylex`.  Here `yylex` is handwritten at the bottom: skip spaces, `scanf` a whole number and return `NUM`, return any other character as its own token code (`0` at end of input).  The parser pulls one token at a time; no token list is built.
 
 Build and run it.  There is no `.l` file, so there is no `flex` step:
 
@@ -447,11 +436,11 @@ The scanner, [`tiny.l`]({{ site.baseurl }}/files/examples/tiny/two-file/tiny.l),
 
 | Piece of `tiny.l` | What it does |
 |---|---|
-| `#include "tiny.tab.h"` | Pulls in the header that `bison -d` writes, which defines `NUM` and declares `yylval`. |
-| `%option noyywrap` | Tells Flex not to look for more input files at the end of the input, so you do not need `-lfl`.  `noinput nounput` silence two warnings about helper functions this file never uses. |
-| `[0-9]+ { yylval = atoi(yytext); return NUM; }` | The handoff to the parser: the number's value goes in `yylval`, and the token code `NUM` is the return value.  This value is the `$1` that `expr: NUM { $$ = $1; }` reads. |
-| `[+*\n] { return yytext[0]; }` | A single character is its own token code: `'+'` is 43, `'*'` is 42, and `'\n'` is 10.  That is why `tiny.y` writes `'+'` in quotes and never declares it with `%token`.  The newline matters, because it ends a line of `input`. |
-| `[ \t]+ { }` | No `return`, so Flex keeps scanning, and blanks never reach the parser. |
+| `#include "tiny.tab.h"` | Header written by `bison -d`: defines `NUM`, declares `yylval`. |
+| `%option noyywrap` | No extra input files at EOF, so `-lfl` is unnecessary. `noinput nounput` silence unused-helper warnings. |
+| `[0-9]+ { yylval = atoi(yytext); return NUM; }` | Handoff to the parser: value in `yylval`, token code returned. This is the `$1` in `expr: NUM`. |
+| `[+*\n] { return yytext[0]; }` | A single character is its own token code (`'+'` 43, `'*'` 42, newline 10), which is why `tiny.y` quotes them and never declares `%token`. The newline ends a line of `input`. |
+| `[ \t]+ { }` | No `return`, so blanks never reach the parser. |
 | `.` | Any other character: report it and keep going. |
 | (no `main`) | `yyparse` in `tiny.y` is the caller now. |
 
@@ -479,7 +468,7 @@ That is the same output as Version 1.  These are the lines of the generated `tin
 extern YYSTYPE yylval;
 ```
 
-Bison numbers named tokens from 258 up, so they never collide with a single character's code.  Both files agree on what `NUM` means because both see this header, and the token's value travels between them in the global `yylval`.  In classic yacc this header is called `y.tab.h`; Bison names it after your grammar file.
+Bison numbers named tokens from 258 up, so they cannot collide with a character code.  Both files see this header, and the token's value travels in the global `yylval`.  Classic yacc calls it `y.tab.h`; Bison names it after your grammar file.
 
 ### Version 3: take out `%left` and read the conflict
 
@@ -509,7 +498,7 @@ tiny.y: note: rerun with option '-Wcounterexamples' to generate conflict counter
 14
 ```
 
-The second line changed from `10` to `14`.  When nothing else says how to settle a shift/reduce conflict, Bison shifts (Part 7.1).  On `2*3+4`, the stack holds `expr(2) * expr(3)` when the `+` arrives, and the parser shifts the `+` instead of reducing.  At the newline, `3 + 4` reduces to `7`, then `2 * 7` gives `14`: the parser computed `2*(3+4)`.  The first line, `14`, is right only by luck, because shifting happens to be what `*` needed there.  This is why a conflict warning deserves your attention even when your first test passes.
+The second line changed from `10` to `14`.  With no precedence, Bison shifts a shift/reduce conflict (Part 7.1).  On `2*3+4` it shifts the `+`, then reduces `3+4=7` and computes `2*7=14`: it computed `2*(3+4)`.  The first `14` is right only by luck.  A conflict warning deserves attention even when the first test passes.
 
 To find the conflicts, search the report that `-v` wrote:
 
@@ -543,15 +532,15 @@ Read it one line at a time:
 
 | Line | What it says |
 |---|---|
-| `State 8` | The state the parser is in after it has seen `expr + expr`. |
-| `3 expr: expr . '+' expr` | An item from rule 3, with the dot after the first `expr`.  If a `+` comes next, this could be the start of a longer sum, so this item wants to shift `+`. |
-| `3     \| expr '+' expr .` | The same rule with the dot at the far right: a complete handle.  This item wants to reduce by rule 3.  A dot at the far right always means a reduce. |
-| `4     \| expr . '*' expr` | An item from rule 4: the second `expr` might be the left side of a product, so this item wants to shift `*`. |
+| `State 8` | The state after `expr + expr`. |
+| `3 expr: expr . '+' expr` | Dot before `'+'`: this item wants to shift `+`. |
+| `3     \| expr '+' expr .` | Dot at the far right: a complete handle, so reduce by rule 3. |
+| `4     \| expr . '*' expr` | Dot before `'*'`: this item wants to shift `*`. |
 | `'+'  shift, and go to state 6` | The move Bison kept for `+`: shift. |
 | `'*'  shift, and go to state 7` | The move Bison kept for `*`: shift. |
-| `'+'       [reduce using rule 3 (expr)]` | The brackets mark a move Bison threw away.  On `+`, reducing was also legal, and two legal moves on one token in one state make a conflict. |
+| `'+'       [reduce using rule 3 (expr)]` | Brackets mark the discarded move. Two legal moves on one token make a conflict. |
 | `'*'       [reduce using rule 3 (expr)]` | The same for `*`: this state's second conflict. |
-| `$default  reduce using rule 3 (expr)` | Any other token (here, the newline): reduce. |
+| `$default  reduce using rule 3 (expr)` | Any other token (the newline): reduce. |
 
 State 9 is the same situation after `expr * expr`, with rule 4 in place of rule 3, which accounts for the other two conflicts.  Its `'+'` row is the one that made `2*3+4` come out as `14`.
 
@@ -569,7 +558,7 @@ State 8
     $default  reduce using rule 3 (expr)
 ```
 
-There is one shift, on `*`, and every other token reduces.  There are no brackets, so there is no conflict.  (Bison numbers the states it shifts to a little differently here, so `*` goes to state 6 instead of 7.)  The fact that `*` binds tighter than `+` lives in the order of the two `%left` lines: a later line binds tighter, and `%left` makes two operators at the same level group to the left, so `2+3+4` is `(2+3)+4`.  In recursive descent, the same fact lived in which function calls which.
+With `%left` back there is one shift, on `*`, and every other token reduces: no conflict.  A later `%left` line binds tighter, and `%left` groups same-level operators to the left, so `2+3+4` is `(2+3)+4`.  Recursive descent encoded the same fact in which function calls which.
 
 **Try it:** put the `%left` lines back in the opposite order (`'*'` first, then `'+'`).  Predict what `2 + 3 * 4` prints before you rebuild, then check State 8 to see which move Bison kept.
 
@@ -693,7 +682,7 @@ expr:
 
 ## 4.4 A Complete Calculator: Build a Tree, Print It, Evaluate It
 
-Here is the whole idea in one small program.  The grammar builds a tree as it reduces, and only then do we print the tree and evaluate it.  The precedence here comes from the grammar levels (`expression`, `term`, `factor`), not from `%left` declarations, so you can compare it with the recursive descent parser, which has the same three levels.
+One small program: the grammar builds a tree as it reduces, then prints and evaluates it.  Precedence comes from grammar levels (`expression`, `term`, `factor`), like the recursive-descent parser.
 
 The tree, in `calc.h`:
 
@@ -880,14 +869,14 @@ The shape of the tree is the precedence: `Multiply` sits below `Add`, so it runs
 
 If C is new to you, [C for Flex and Bison]({{ site.baseurl }}/Tutorials/CForFlexAndBison) covers the structs, pointers, and strings used from here on.
 
-A variable needs two new tokens and two new grammar rules.  `x = 3` stores a value under a name, and `x` reads it back.  The place that holds the names is the *symbol table*.
+A variable needs two tokens and two rules: `x = 3` stores a value under a name, `x` reads it back.  Names live in a *symbol table*.
 
 ```c
 expr: T_ID T_ASSIGN expr line
 expr: T_ID
 ```
 
-In a calculator that computes as it parses, as in Part 3, the `T_ID` action looks up `$1` in the symbol table and sets `$$` to the value it finds there.  The `T_ASSIGN` action inserts `$1` into the symbol table with the value `$3`.  Our tree version waits: the `T_ID` action makes a variable node, and `eval` looks the name up when it reaches that node.
+In Part 3 the actions looked values up while parsing.  The tree version instead makes a variable node, and `eval` looks the name up when it reaches that node.
 
 Add these to the program in Section 4.4.  In `calc.l`, above the `"+"` rule, along with `#include <string.h>` at the top:
 
@@ -911,7 +900,7 @@ In `calc.y`, add `char *name;` to the `%union`, then:
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-flex-bison-complete-15) <!-- code-viz link -->
 
-In `calc.h`, add `NODE_VAR` to the enum and `char *name;` to `Node`, and declare the three new functions.  In `calc.c`, include `<string.h>`, add `case NODE_VAR: return get_var(node->name);` to `eval`, add a matching `case` to `print_tree`, and add the symbol table.  C has no dictionary, so a short linked list of name and value pairs stands in for one:
+In `calc.h`, add `NODE_VAR` and `char *name;` to `Node` and declare the new functions.  In `calc.c`, include `<string.h>`, add the `NODE_VAR` cases to `eval` and `print_tree`, and add the symbol table: a short linked list of name and value pairs, standing in for a dictionary.
 
 <!-- run: id=cs374-tutorial-flex-bison-complete-16 viz=show -->
 ```c
@@ -955,7 +944,7 @@ printf 'x = 3\nx = x + 4\nx * 2\n' | ./calc
 
 ## 4.6 Scope: A Linked List of Symbol Tables
 
-One symbol table has only one `x`, so a block cannot have its own `x` and then give the old one back.  The fix is one table per scope, with each table linked to the scope around it:
+One symbol table holds only one `x`, so a block cannot shadow it and restore it later.  Use one table per scope, each linked to the scope around it:
 
 ```text
 current --> [ x = 10 ]          the block's scope
@@ -964,9 +953,9 @@ current --> [ x = 10 ]          the block's scope
             [ x = 1, y = 20 ]   the global scope
 ```
 
-A lookup checks the current table, then follows the links outward, and stops at the first match.  That first match is why the inner `x` shadows the outer one.  Leaving a block moves `current` back to the parent, and the outer `x` is visible again.
+Lookup checks the current table, then walks outward and stops at the first match; that is why the inner `x` shadows the outer.  Leaving a block moves `current` back to the parent.
 
-We now need to tell a new variable from an update, so `let x = 3` defines `x` in the current scope, and `x = 3` walks outward and updates the `x` it finds.  Replace the symbol table in `calc.c` from Section 4.5 with this, and declare `define_var`, `push_scope`, and `pop_scope` in `calc.h`:
+`let x = 3` defines in the current scope; `x = 3` walks outward and updates the `x` it finds.  Replace the Section 4.5 table with this and declare `define_var`, `push_scope` and `pop_scope` in `calc.h`:
 
 <!-- run: id=cs374-tutorial-flex-bison-complete-17 viz=show -->
 ```c
@@ -1045,7 +1034,7 @@ In `calc.l`, above the `T_ID` rule, because `let` must win the tie against `T_ID
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-flex-bison-complete-18) <!-- code-viz link -->
 
-In `calc.y`, declare the tokens with `%token T_ASSIGN T_LET LBRACE RBRACE`, and make these the alternatives of `line`.  `push_scope()` is an action in the middle of a rule, so it runs as soon as the parser reads `{`.  This calculator runs each line as soon as it reduces, so the scope is correct when the block's lines run:
+In `calc.y`, declare `%token T_ASSIGN T_LET LBRACE RBRACE` and make these alternatives of `line`.  `push_scope()` sits mid-rule, so it runs as soon as `{` is read; lines run as they reduce, so the scope is correct.
 
 <!-- run: id=cs374-tutorial-flex-bison-complete-19 viz=show -->
 ```c
@@ -1087,7 +1076,7 @@ x + y
 
 ## 5.1 The `error` Token
 
-Bison provides a special `error` token for error recovery.  When a syntax error occurs, Bison pops the stack until it finds a state where `error` can shift, then discards tokens until it finds one the grammar expects.
+Bison provides an `error` token.  On a syntax error it pops the stack to a state that can shift `error`, then discards tokens until the grammar can continue.
 
 <!-- run: id=cs374-tutorial-flex-bison-complete-20 viz=show -->
 ```c
@@ -1102,7 +1091,7 @@ stmt:
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-flex-bison-complete-20) <!-- code-viz link -->
 
-With this rule, a syntax error on one line does not abort the entire session; the parser recovers and tries the next line.
+With this rule, one bad line does not abort the session; the parser recovers and tries the next line.
 
 ---
 
@@ -1157,9 +1146,7 @@ typedef struct { Ast *cond; Ast *body; } WhileNode;
 
 ## 7.1 Shift-Reduce Conflicts
 
-When Bison reports "N shift/reduce conflicts", it means the grammar is ambiguous in a way that one token of lookahead cannot resolve.  Bison's default is to **shift** (which is usually right for operator precedence, left recursion, and dangling else).
-
-**To see what's happening:** add `--report=all` to your bison command; it generates a `.output` file showing every state and every conflict.
+"N shift/reduce conflicts" means the grammar is ambiguous in a way one token of lookahead cannot resolve.  Bison's default is to **shift**.  That is right for the dangling else, but it ignores operator precedence, as the `2*3+4` experiment with `tiny.y` showed, so declare precedence with `%left` and `%right`.  Add `--report=all` to write `.output` with every state and conflict.
 
 ```bash
 bison -d --report=all calc.y
@@ -1177,7 +1164,7 @@ The grammar `if expr then stmt | if expr then stmt else stmt` has a classic shif
 
 ## 7.3 Memory in Semantic Values
 
-When you `strdup` a string in the lexer (`yylval.sval = strdup(yytext)`), the grammar rules that consume it are responsible for `free`-ing it.  Failing to do so is a memory leak.  In the AST approach, the AST takes ownership and `ast_free` handles deallocation.
+A string `strdup`-ed in the lexer is owned by the grammar rules that consume it; forgetting to `free` it leaks. In the AST approach, `ast_free` owns deallocation.
 
 ## 7.4 Debugging Flex Rules
 
@@ -1238,7 +1225,7 @@ The calculator is one step from a complete language.  The progression:
 | Blocks / sequencing | `";"` or newline | `stmt_list` production |
 | Lists | `"["`, `"]"`, `","` | `list_expr` production |
 
-Each addition requires: (1) updating the lexer rules, (2) updating the grammar, (3) adding AST node types, (4) adding eval cases.  The structure remains the same.
+Each addition needs lexer rules, grammar rules, AST nodes and eval cases; the structure stays the same.
 
 ---
 
@@ -1395,11 +1382,11 @@ error: division by zero
 
 ## Further Reading
 
-- Levine, John.  *Flex & Bison* (O'Reilly, 2009).  The definitive practical reference; covers everything in this tutorial and much more.
-- The Bison manual: `info bison` or online.  Covers LALR, GLR, push parsers, named references, and error recovery in depth.
-- The Flex manual: `info flex` or online.  Covers start conditions, multiple input files, `%option`, and C++ lexers.
-- Johnson, Stephen C. "Yacc: Yet Another Compiler-Compiler."  Bell Labs, 1975.  The original yacc paper; still readable and historically illuminating.
-- Aho, Lam, Sethi, Ullman.  *Compilers* (Dragon Book), Chapter 4: the theory behind what flex/bison generate.
+- Levine, John.  *Flex & Bison* (O'Reilly, 2009).  The definitive practical reference.
+- The Bison manual (`info bison`): LALR, GLR, push parsers, named references, error recovery.
+- The Flex manual (`info flex`): start conditions, multiple input files, `%option`, C++ lexers.
+- Johnson, Stephen C. "Yacc: Yet Another Compiler-Compiler" (Bell Labs, 1975).
+- Aho, Lam, Sethi, Ullman.  *Compilers* (Dragon Book), Chapter 4: the theory behind flex/bison.
 
 ---
 
@@ -1409,13 +1396,13 @@ This appendix is the theory behind the `--report=all` output you met in Part 7 a
 
 ## A.1 How Yacc Parses: LR Items, States, and the LALR(1) Idea
 
-Yacc builds a shift-reduce parser driven by a finite automaton over grammar items.  An **LR(0) item** is a production with a dot marking parsing progress, such as
+Yacc builds a shift-reduce parser as a finite automaton over grammar items.  An **LR(0) item** is a production with a dot marking progress, such as
 
 $$
 \texttt{expr} \rightarrow \texttt{expr} \cdot \texttt{'*'}\ \texttt{expr}
 $$
 
-which reads "we have parsed the left operand and will accept this production if `'*'` and another `expr` come next."  The parser generator closes sets of items into **states**, connects them with transitions on grammar symbols, and emits two tables: an **action** table (shift, reduce, accept, or error, indexed by state and lookahead token) and a **goto** table (next state after a reduction).  At run time the parser itself is tiny, which is the point: a loop, a stack, and table lookups, running in $O(n)$ time and using stack space proportional to the deepest nesting in the input.
+which reads "we have parsed the left operand and will accept this production if `'*'` and another `expr` come next."  The generator closes item sets into **states**, connects them on grammar symbols, and emits an **action** table (shift, reduce, accept or error, indexed by state and lookahead) and a **goto** table (next state after a reduction).  At run time the parser is tiny: a loop, a stack and table lookups, in $O(n)$ time with stack space proportional to nesting depth.
 
 ### Pseudocode
 
@@ -1441,9 +1428,9 @@ function LR-PARSE(tokens):
 
 ## A.2 A Shift-Reduce Parse You Can Watch
 
-**What you are about to see:** The pseudocode above describes LR parsing in the abstract; this model makes it concrete by running it step by step for a small arithmetic grammar.  You will see the two-stack (state stack + symbol stack) loop in action and read a printed trace of every shift and reduce decision.  Pay attention to the moment when the parser chooses to shift `*` rather than reducing an already-complete `+` expression; that single decision is where operator precedence lives in an LR parser, and spotting it in the trace will make the conflict discussion that follows much easier to understand.
+**What you are about to see:** the pseudocode is abstract; this model runs it step by step on `n + n * n`, printing every shift and reduce.  Watch the moment the parser shifts `*` instead of reducing the completed `+`; that single decision is where operator precedence lives in an LR parser.
 
-Before reading the bison output, run the algorithm yourself on a tiny grammar.  The code below simulates a shift-reduce parser for simple arithmetic expressions (`n + n * n`) with an explicit stack and action trace, the same algorithm bison generates for the calculator, just with a hand-written action table instead of a generated one.
+Run the algorithm yourself first.  The cell simulates a shift-reduce parser for `n + n * n` with a hand-written action table, the same algorithm Bison generates for the calculator.
 
 <!-- run: id=cs374-tutorial-flex-bison-complete-5 viz=env -->
 ```python
@@ -1531,34 +1518,34 @@ lr_parse(["n", "*", "n", "+", "n"])
 
 ### Questions to Consider
 
-- In the first trace (`n + n * n`), at what point does the parser shift `*` instead of reducing the first `n + n`?  What state and lookahead determine this decision?
-- In the RULES table, `"E->E+T": (3, "E")` pops 3 symbols.  What are those 3 symbols, and why does popping them from the stack correspond to "recognizing a complete E+T"?
-- If you added `"E->E+E"` to the grammar (making addition left-recursive in a second way), which `ACTION` table entry would conflict with an existing one?  This is a shift/reduce conflict; identify the state and the competing actions.
+- In the first trace (`n + n * n`), when does the parser shift `*` instead of reducing `n + n`?  What state and lookahead decide it?
+- In `"E->E+T": (3, "E")`, which three symbols are popped, and why is that "recognizing a complete E+T"?
+- Adding `"E->E+E"` creates which shift/reduce conflict?  Name the state and the competing actions.
 
 ---
 
-LALR(1) is LR(1) with merged states.  Full LR(1) tables distinguish states by lookahead and grow large; LALR(1) merges LR(1) states that share the same item cores, keeping the table compact at the cost of accepting a slightly smaller family of grammars.  The calculator grammar from Part 3 builds cleanly under LALR(1): the grammar is deliberately ambiguous (`expr '+' expr` and friends), but every conflict is resolved by the `%left`/`%right` precedence declarations.  You can verify with `bison -v calc.y`, which writes the full automaton, every state and item set, to `calc.output`, the same report `--report=all` produces in Part 7.1.  Reading that file once, slowly, will teach you more about LR parsing than any lecture, and the experiment below has you do exactly that.
+LALR(1) merges LR(1) states that share item cores, keeping tables compact at the cost of a slightly smaller grammar family.  The Part 3 calculator builds cleanly: its ambiguity is resolved by the `%left`/`%right` declarations.  Run `bison -v calc.y` and read `calc.output` once, slowly.
 
-Conflicts are the diagnostic signal.  A **shift/reduce conflict** means some state sees a lookahead for which both shifting and reducing are table-legal; a **reduce/reduce conflict** means two completed productions compete.  (Part 7.1 covers Bison's default resolution, shift, and how to inspect conflicts with `--report=all`.)  The calculator grammar produces no unresolved conflicts, but you will manufacture one, deliberately, in a moment, because learning to read conflict reports is the practical skill that separates people who can use parser generators from people who fight them.
+A **shift/reduce conflict** means one state and lookahead admit both shifting and reducing; a **reduce/reduce conflict** means two completed productions compete.  The calculator has no unresolved conflict, but you will manufacture one below to practice reading reports.
 
-> **Watch out!**  Bison resolves shift/reduce conflicts silently by defaulting to *shift*, but it still prints a warning.  Never ignore that warning: if your grammar has a conflict you did not anticipate, the silent default resolution may produce parse trees that are subtly wrong and very difficult to debug downstream.  Always read the `.output` file and confirm that the chosen resolution matches your intent.
+> **Watch out!** Bison resolves shift/reduce conflicts by defaulting to *shift* but still warns.  Never ignore the warning: an unexpected conflict can produce subtly wrong parse trees.  Read `.output` and confirm the resolution matches your intent.
 
 ---
 
 ### Try It: Manufacture a Conflict
 
-Make exactly one of the following edits to `calc.y` from Part 3, then rebuild with `bison -v calc.y`:
+Make one edit to `calc.y` from Part 3, then rebuild with `bison -v calc.y`:
 
-1.  Comment out the `%left '+' '-'` and `%left '*' '/'` precedence declarations.
-2.  Add a redundant second copy of the production `expr : '(' expr ')'`.
+1.  Comment out the `%left '+' '-'` and `%left '*' '/'` declarations.
+2.  Add a redundant second copy of `expr : '(' expr ')'`.
 
-Using only bison's stderr output and the `.output` file, identify which conflict type each edit produces (shift/reduce or reduce/reduce), and point to the state and item set where it arises.  Record the state number and one sentence of explanation, then undo the edit and confirm the conflicts disappear.
+From stderr and `.output`, identify each conflict type (shift/reduce or reduce/reduce) and the state and item set where it arises.  Record the state number and one sentence, then undo the edit and confirm the conflicts disappear.
 
 ---
 
 ## A.3 LR(0) Items and the Canonical Collection
 
-An LR(0) item is a production with a bookmark (the dot) that says "I have seen this much of the right-hand side so far."  The set of all possible bookmarked states the parser could be in, connected by transitions, forms a finite automaton, the "canonical collection."  Understanding this automaton is the key to understanding what shift-reduce conflicts mean and why some grammars are hard to parse.
+An LR(0) item is a production with a dot bookmark.  The set of all reachable bookmarked states, connected by transitions, is the canonical collection: a finite automaton that explains what shift-reduce conflicts mean and why some grammars are hard to parse.
 
 Two item positions matter most:
 
@@ -1573,7 +1560,7 @@ The **closure** of a set of items: if $$[A \to \alpha \bullet B \beta]$$ is in t
 
 The **goto** function: $$\mathrm{goto}(I, X)$$ = closure of all items in $$I$$ where the dot is advanced over $$X$$.
 
-> **Watch out!**  The closure operation adds items for every production of each nonterminal that appears after a dot, including transitively.  A single starting item can generate a large closure.  Students often compute closure for only the directly referenced nonterminal and miss the transitive additions.
+> **Watch out!** Closure adds every production of each nonterminal after a dot, transitively, so one starting item can generate a large closure.  Students often add only the directly referenced nonterminal.
 
 <!-- run: id=cs374-tutorial-flex-bison-complete-6 viz=env -->
 ```python
@@ -1638,4 +1625,4 @@ for sid, items in enumerate(states):
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-flex-bison-complete-6) <!-- code-viz link -->
 
-The ACTION and GOTO tables Bison emits are read straight off this automaton: transitions on terminals become shift entries, transitions on nonterminals become goto entries, and any state containing a dot-at-the-end item becomes a reduce, with the LALR(1) lookahead sets deciding *which* lookahead tokens trigger each reduction.  When two of those rules claim the same table cell, you get exactly the shift/reduce and reduce/reduce conflicts described in Part 7.1 and manufactured in the experiment above.
+Bison's ACTION and GOTO tables come straight off this automaton: terminal transitions become shifts, nonterminal transitions become gotos, and a dot-at-end item becomes a reduce keyed by LALR(1) lookahead.  Two rules claiming the same cell are exactly the shift/reduce and reduce/reduce conflicts described above.

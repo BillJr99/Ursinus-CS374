@@ -27,18 +27,7 @@ Do this on paper; you may do it alone even if you did the rest of the lab with a
 
 #### A.1: Trace the Shadowing Expression
 
-Evaluate this expression by hand, drawing the environment at each step.  The inner binding of `x` shadows (hides) the outer one.
-
-**You write (in `notes.md` under A.1):** the lexical trace table and the final value.  No code.
-
-```text
-let x = 2 in let x = x + 1 in x * x
-```
-
-> **Do this.**
-> 1. Copy the table below into `notes.md` (or draw it on paper).  Step 1 is done for you as a model.
-> 2. Fill in the chain and the result at every step.  Write chains innermost-first, each scope a box of bindings with an arrow to its parent, like `E1{x=2} -> E0{}` (`E0` is the empty top-level scope).  A drawn picture of boxes and arrows is just as good.
-> 3. Write the final value of the whole expression under the table.
+Evaluate `let x = 2 in let x = x + 1 in x * x` by hand, drawing the environment at each step.  The inner `x` shadows the outer one.  Write the lexical trace table and the final value in `notes.md`; no code.
 
 | Step | Expression being evaluated | Environment chain (lexical) | Result |
 |------|----------------------------|-----------------------------|--------|
@@ -50,43 +39,15 @@ let x = 2 in let x = x + 1 in x * x
 
 #### A.2: Predict It Under Dynamic Scope
 
-**You write (in `notes.md` under A.2):** the dynamic trace table and the step where the two tables first differ.  No code.
-
-> **Do this.**
-> 1. Copy the same table again, headed "Environment chain (dynamic)", and fill it in under the dynamic rule.
-> 2. Mark the exact step where the two tables first give different results.  If every row agrees for this expression, say so, and say what a program would have to contain before the two rules could disagree.
+Copy the same table under "Environment chain (dynamic)" and fill it in under the dynamic rule: a name refers to the most recent binding made by any caller still running.  Mark the exact step where the two tables first differ, or say what a program would need before they could.
 
 #### A.3: Decide the Unbound-Variable Behavior
 
-**You write (in `notes.md` under A.3):** your two-line expression, its trace, and one sentence naming the error and the moment it fires.  No code.
-
-> **Do this.**
-> 1. Write a two-line expression of your own that uses an unbound variable, a name no environment in the chain defines (for example, an outer `let` that binds `x` and a body that mentions `y`).
-> 2. Trace it the same way, and stop at the step where the chain runs out.
-> 3. Decide what error the evaluator should raise (name the class) and at what moment.  The class you built in Part 1 raises `LangNameError` for a missing name, so name that class unless you can argue for another; the moment is the real decision.  The choices are: when the program is read, when the enclosing `let` is entered, or when the lookup of the name actually runs.  Write the error and the moment as one sentence in `notes.md`.  Decide this now rather than let Python decide for you.
+Write a two-line expression that uses an unbound variable, trace it, and decide what error the evaluator should raise and at what moment: when the program is read, when the enclosing `let` is entered, or when the lookup runs.  The class raises `LangNameError`; the moment is the real decision.  Write the error and moment as one sentence in `notes.md`.
 
 #### A.4: Write Two Probe Programs for the Mystery Scoping Language
 
-In class you will run programs against an interpreter whose scoping rule is hidden and deduce the rule from the answers.  A probe program is one whose output differs depending on whether the language is lexically or dynamically scoped, so a program that prints the same thing under both rules tells you nothing.  Here is the shape of a probe, in pseudocode: a function reads a name it did not bind, and it is called from a place that rebinds that name.  This one is mine, so it does not count toward your two.
-
-```text
-let x = 1;
-fun show() { print x; }      # show reads x but does not bind it
-fun caller() {
-    let x = 2;               # rebinds x, then calls show
-    show();
-}
-caller();
-```
-
-**You write (in `notes.md` under A.4):** two probe programs and four predictions, one per program per rule.  No code.
-
-> **Do this.**
-> 1. Write two short programs of your own whose output differs depending on the scoping rule.  Make one of them as short as you can.
-> 2. For each program, write your prediction of what it prints under each rule: one line for lexical, one line for dynamic.
-> 3. If both predictions for a probe match, it cannot tell the rules apart, so change it.
-
-> **Have ready.** Both probe programs and all four predictions.  Run them against the Mystery Scoping Language interpreter in Part II of the *Binding and Scope* activity.
+A probe program's output differs under lexical and dynamic scope, so it can reveal a hidden rule.  The shape: a function reads a name it did not bind, and it is called from a place that rebinds that name.  Write two probes and four predictions (one per program per rule) in `notes.md`.  If both predictions match, the probe cannot tell the rules apart; change it.  Run them against the Mystery Scoping Language interpreter in Part II of the *Binding and Scope* activity.
 
 ### Extension B: The Full Trace Table
 
@@ -108,37 +69,19 @@ Step 1.4 asked only for the six printed values.  This extension traces the same 
 
 #### B.2: Run the Program Through Your Class and Compare
 
-You do not have an evaluator yet, so translate each step into a call on your class.  This is a preview of what `Let`, `Assign`, `Block`, and `Var` cases do in a Python interpreter for the Team Language Project.
-
-**You write:** `trace_run.py` - one line of Python per step of the trace program, steps 1 through 20, except the three "leave block" steps.
-**You run:** `python3 trace_run.py`, then compare with `python3 test_scope_lab.py --trace`.
-
-Each scope gets its own variable, named after it: `top` for the top level, `a` for block A, `b` for block B, and `c` for block C.  Each line calls a method on the variable for the scope that step runs in, the innermost block you are in at that moment.  The worked example in Step 1.1 already uses most of the calls you need.
-
-> **Do this.**
-> 1. Create `trace_run.py` next to `scope_lab.py`.  Import `Environment` with `from scope_lab import Environment`, and make `top`, the program's top-level scope, with no parent.
-> 2. Work down the listing one step at a time, starting at step 1.  For each step, decide which of the five kinds in the table below it is.
-> 3. Decide which scope the step runs in: the innermost block still open at that moment.  That scope's variable is the one you call the method on.
-> 4. Write the one line for that step.  End it with a comment holding the step number and the original line, so you can match your lines against the `--trace` output later.
-> 5. For the three "leave block" steps (13, 16, and 18), write only a comment.  Leaving a block takes no call: from that step on, your lines use the parent's variable instead.
-> 6. Run `python3 trace_run.py` and compare the six printed values with your predictions.  For any step where your prediction missed, write one sentence in `notes.md` naming the rule you misapplied (define versus assign, or which scope a lookup starts in).
-
-Every step of the program is one of five kinds:
+Translate each step into a call on your class; this previews the `Let`, `Assign`, `Block` and `Var` cases of a Python interpreter.  Write `trace_run.py` next to `scope_lab.py`: one line per step 1-20, except the three "leave block" steps, each ending with a comment holding the step number and the original line.  Import `Environment` with `from scope_lab import Environment`; name each scope's variable after it (`top`, `a`, `b`, `c`), and call the method on the innermost open scope.  Run `python3 trace_run.py` and compare the six printed values with `python3 test_scope_lab.py --trace`.
 
 | Kind of step | How to think about it |
 |---|---|
-| `{` (enter a block) | Make a new `Environment` whose parent is the variable of the block you are in now, and give it the new block's name.  Step 3 makes `a` inside `top`; step 6 makes `b` inside `a`; step 9 goes one level deeper. |
-| `let name = value;` (define) | A `let` is a `define` on the current scope, never on an outer one.  If the value is another variable, as in `let z = y;`, read that variable first with a `lookup` on the current scope. |
-| `name = expression;` (assign) | No `let` means `assign`.  Build the new value from `lookup` calls on the current scope, then call `assign` on the current scope too.  Do not call it on the scope you think holds the name; walking the chain is the job of `assign`. |
-| `print name;` | Print the result of a `lookup` on the innermost scope still open at that step. |
-| `}` (leave a block) | No call at all.  Switch to the parent's variable for every line after it. |
+| `{` (enter a block) | Make a new `Environment` whose parent is the current block's variable, named for the new block. |
+| `let name = value;` (define) | A `let` defines on the current scope, never an outer one.  Read another variable first with a `lookup`. |
+| `name = expression;` (assign) | Build the value from `lookup` calls, then call `assign` on the current scope and let it walk the chain. |
+| `print name;` | Print a `lookup` on the innermost open scope. |
+| `}` (leave a block) | No call.  Use the parent's variable for every line after it. |
 
-> **You should see.** Six lines of output, one integer per line, one per `print`, in the order of steps 12, 14, 15, 17, 19, and 20.  They must match the last six lines of `python3 test_scope_lab.py --trace`, and each row of your table must match the chain column of that output.
-
-> **If it fails.**
-> - `NameError: name 'b' is not defined` (or `'c'`): a line uses a block's variable before the `(enter)` line that creates it.  Check that steps 6 and 9 come first and use the names `b` and `c`.
-> - `LangNameError: line 0, col 0: Undefined variable 'z'`: a line after step 13 used a scope outside block B, where `z` lives.  Recheck which block is innermost at that step.
-> - Your run and the `--trace` output disagree on a value: one of your lines used `define` where the program has no `let`, or called a method on the wrong block's variable.  Find the first step where your values differ from the `--trace` row.  Its chain column shows which scope holds each name, so check whether your line for that step should have created a binding or updated one.
+> **You should see.** Six integers, in the order of steps 12, 14, 15, 17, 19 and 20, matching the last six lines of `--trace`.
+>
+> **If it fails.** `NameError: name 'b' is not defined` means a line uses a block variable before its `(enter)` line.  `LangNameError: ... 'z'` means a line after step 13 used a scope outside block B.  A value disagreement means a `define` where the program has no `let`, or a call on the wrong block's variable.
 
 ### Extension C: Worked Models of Type Systems
 
@@ -146,26 +89,14 @@ This extension opens with a short paper exercise, then four worked models: a run
 
 #### Type Systems on Paper
 
-Plan on about fifteen minutes with pencil and paper.  Everyone has an opinion about static typing; an example is what makes the argument worth having.
-
-**You write (at the top of `notes.md`, or on paper you photograph):** the annotated program, the rejected expression with your preference, and the guarantee and forbidden program.  No code.
-
-> **Do this.**
-> 1. Write a small program and annotate each subexpression with the type you expect it to have.
-> 2. Find one expression in it that a static type checker would reject but a dynamic language would run.  Say which behavior you prefer there, and why.
-> 3. State one guarantee a type system gives you, and one program it forbids that you wish it allowed.
-> 4. Write your answers at the top of `notes.md`, or put a photo of your page in the ZIP.
-
-> **Bring to class.**  The program you wish the checker had allowed, even if you could not settle the question.  The unsettled cases are the ones we argue about.
+Write a small program and annotate each subexpression with its type.  Find one expression a static checker would reject but a dynamic language would run, and say which behavior you prefer.  State one guarantee a type system gives and one program it forbids that you wish it allowed.
 
 #### Model 1: A Dynamically, Strongly Typed Core
 
-Your interpreter already evaluates binary expressions like `3.0 + 4.0`.  This model adds a gatekeeper at the top of that evaluation: before it touches the operands, it checks whether the combination makes sense and raises an error naming both types if it does not.  The language checks types at runtime and refuses silent coercion, the same choice Python makes.  Coercion is a conversion the language performs on its own, such as turning the number `5` into the string `"5"` so that it can be concatenated.  Refusing to coerce is what makes the typing *strong*; checking while the program runs, rather than before it starts, is what makes it *dynamic*.
+Your interpreter already evaluates `3.0 + 4.0`.  This model adds a gatekeeper: before touching the operands, it checks whether the combination makes sense and raises an error naming both types if not.  The language checks at runtime and refuses silent coercion, the choice Python makes.  Coercion is a conversion the language performs on its own; refusing it makes the typing *strong*, and checking while the program runs makes it *dynamic*.
 
 **You write:** `model1_strong.py` - the script below, pasted as is.  It is not submitted.
 **You run:** `python3 model1_strong.py`
-
-> **Do this.**  Create `model1_strong.py` in your lab folder, paste the script below into it, and run `python3 model1_strong.py`.
 
 <!-- run: id=cs374-tutorial-environments-extensions-1 viz=env -->
 ```python
@@ -231,34 +162,12 @@ A static checker produces the same kind of message, with two differences: it nam
 2.  We licensed `+` for two strings but not `*` for string and number.  Python licenses `"ab" * 3`.  Debate and record your project's policy on string repetition, and add it to `SEMANTICS.md` (your team language's semantics document).
 3.  Where would a *static* checker for your language live in the pipeline (between which two existing stages), and what would it walk?  You already own every data structure it needs; name them.
 
-Python raises a TypeError on `"5" - 1` at the moment the subtraction executes, never silently converting.  On the two axes, is Python statically and weakly typed, statically and strongly typed, dynamically and strongly typed, or dynamically and weakly typed?
-
-> **Answer.**  Dynamically and strongly typed.
-
-A language that deduces `n: int` from `let n = 5` without requiring the programmer to write the type annotation is using dynamic typing, weak typing, type inference, or duck typing?
-
-> **Answer.**  Type inference.
-
-> **Watch out.**  Duck typing (Python's "if it walks like a duck and quacks like a duck, treat it as a duck") is still a form of typing: a dynamic, structural one, where compatibility is checked by whether an object supports the required operations rather than by its declared class.  Saying a language "has no types" because it uses duck typing is incorrect.
-
 #### Model 2: Tracing the Runtime Checker on a Compound Expression
 
-A dynamically typed interpreter never checks anything in advance; every check rides along with evaluation.  Values form at the literals and meet at each operator, and at each meeting point the gatekeeper from Model 1 checks the pair before combining them.  This model slows that to one step at a time, so you can see when each check fires and what has already happened by the time a check fails.
-
-Evaluation is bottom-up (innermost first).  For `(3.0 + 4.0) < (2.0 * 6.0)` the checks fire at `+`, then `*`, then `<`: three checks, three passes, one final value.  The same trace for `(3.0 + 4.0) < ("total: " + 12.0)`:
-
-| Step | Node evaluated | Left value : type | Right value : type | Check performed | Result |
-|------|----------------|-------------------|--------------------|-----------------|--------|
-| 1 | `3.0 + 4.0` | `3.0` : number | `4.0` : number | `+` licensed | `7.0` |
-| 2 | `"total: " + 12.0` | `"total: "` : string | `12.0` : number | `+` **not** licensed for string, number | **TypeError** |
-| 3 | `... < ...` | - | - | never reached | - |
-
-Step 1 completed *before* the error, so its work cannot be undone, and the `<` at step 3 never runs.  That is dynamic checking in one picture: checks are interleaved with execution, so an error stops the program in flight rather than before takeoff.
+A dynamically typed interpreter never checks in advance; every check rides along with evaluation.  Values form at the literals and meet at each operator, where the gatekeeper checks the pair before combining them.  For `(3.0 + 4.0) < ("total: " + 12.0)`, step 1 completes, step 2 fails, and the `<` never runs.  Checks are interleaved with execution, so an error stops the program in flight rather than before takeoff.
 
 **You write:** `model2_trace.py` - the script below, pasted as is.  It is not submitted.
 **You run:** `python3 model2_trace.py`
-
-> **Do this.**  Create `model2_trace.py` in your lab folder, paste the script below into it, and run `python3 model2_trace.py`.
 
 <!-- run: id=cs374-tutorial-environments-extensions-2 viz=env -->
 ```python
@@ -345,14 +254,10 @@ An interpreter with dynamic (runtime) checking evaluates `(3.0 + 4.0) < ("a" + 1
 
 #### Model 3: Type Inference by Hand
 
-Type inference is the trick where the checker works out every variable's type from context alone: you write `let a = 2` and it deduces `a: int` without you saying so.  Mechanically, it is a tree walk.  Visit each node, compute the type it must produce, and pass that type upward.  When two branches disagree (for example, adding an `int` to a `str`), the checker reports an error *at that node*, which can be far from the actual mistake.
-
-The script below is a miniature of bottom-up type inference: it works out each `let` binding's type from its initializer, with no annotations.  It is not full Hindley-Milner inference, which adds type variables and unification so that it can also infer the types of function parameters; here every expression's type is fixed by its parts, so a single bottom-up walk is enough.  Each `if kind == ...` branch of `infer` is one typing rule, and the `let` branch is where the type environment grows.  This is the closest model to a static checker: it walks the same way and keeps the same kind of environment, but reads the type from the annotation on each `let` instead of deducing it from the initializer.
+Type inference works out each variable's type from context alone: `let a = 2` gives `a: int` with no annotation.  The script is a bottom-up walk: visit each node, compute the type it must produce, and pass it upward.  When two branches disagree, the checker reports the error at that node, which can be far from the mistake.  It is not full Hindley-Milner (no type variables or unification), but it walks the same way and keeps the same kind of environment.
 
 **You write:** `model3_infer.py` - the script below, pasted as is.  It is not submitted.
 **You run:** `python3 model3_infer.py`
-
-> **Do this.**  Create `model3_infer.py` in your lab folder, paste the script below into it, and run `python3 model3_infer.py`.
 
 <!-- run: id=cs374-tutorial-environments-extensions-3 viz=env -->
 ```python
@@ -439,23 +344,10 @@ Follow the environment through the good program.  It starts empty; `let a = 2` b
 
 #### Model 4: A Type-Error Postmortem
 
-Weak typing is dangerous because the program does not crash.  When a language coerces instead of refusing, a type mistake flows onward as a plausible-looking value, and the first symptom appears far from the cause, often outside the program entirely.
-
-**The incident.**  A checkout system written in a weakly typed language reads a price from a web form.  Form fields always arrive as *strings*, and nobody converted: `subtotal = "19.99"` is a string, `shipping = 5.00` is a number, and `total = (subtotal + shipping) * 1.06` adds shipping and then 6% tax.  The intended arithmetic is `(19.99 + 5.00) * 1.06 = 26.49`.  What the weak language actually computes, step by step:
-
-| Step | Expression | What a weak language does | Value after | What a strong language does |
-|------|-----------|----------------------------|-------------|------------------------------|
-| 1 | `subtotal = "19.99"` | stores the string | `"19.99"` (string) | the same; the mistake is still latent |
-| 2 | `subtotal + 5.00` | coerces `5.00` -> `"5"`, then *concatenates* | `"19.995"` (string) | **TypeError: cannot add string and number**, stops here |
-| 3 | `"19.995" * 1.06` | coerces `"19.995"` -> `19.995`, then multiplies | `21.1947` (number) | never reached |
-| 4 | charge the customer | charges `$21.19` with no error anywhere | wrong by `$5.30` | bug reported at step 2, with a line number |
-
-Note the direction flip: at step 2 the `+` coerced the *number toward the string*, but at step 3 the `*` coerced the *string toward the number*.  That inconsistency, not any single conversion, is what makes weak typing treacherous.  And the weak column contains no error at any step; the only symptom is money.
+Weak typing is dangerous because the program does not crash.  When a language coerces instead of refusing, a type mistake flows onward as a plausible-looking value, and the first symptom appears far from the cause.  A checkout system reads `subtotal = "19.99"` (a string from a form) and `shipping = 5.00`; the weak language adds shipping and then 6% tax, computing `("19.99" + 5.00) * 1.06` as `"19.995" * 1.06 = 21.1947`, charging $21.19 instead of $26.49 with no error anywhere.  The strong version stops at step 2 with a `TypeError`.
 
 **You write:** `model4_postmortem.py` - the script below, pasted as is.  It is not submitted.
 **You run:** `python3 model4_postmortem.py`
-
-> **Do this.**  Create `model4_postmortem.py` in your lab folder, paste the script below into it, and run `python3 model4_postmortem.py`.
 
 <!-- run: id=cs374-tutorial-environments-extensions-4 viz=env -->
 ```python
@@ -526,31 +418,13 @@ In a weakly typed language, `"19.99" + 5.0` yields `"19.995"` and `"19.995" * 1.
 
 ### Extension D: The Remaining Type Rules
 
-A static checker handles literals, variables, binary operators, and conditions.  The class language has three more constructs, and the starter's AST already includes their node classes: `Assign`, `LogicOp`, and `UnaryOp`.  Right now `check_stmt` and `check_expr` raise `NotImplementedError` for them.  Each rule below follows the same unknown-type rule: when a type it compares is `None`, it skips the check.
+The class language has three more constructs: `Assign`, `LogicOp`, and `UnaryOp`.  `check_stmt` and `check_expr` currently raise `NotImplementedError` for them.  Each rule follows the same unknown-type rule: when a type it compares is `None`, skip the check.
 
-**You write:** `scope_lab.py` - an `Assign` branch in `check_stmt`, and `LogicOp` and `UnaryOp` branches in `check_expr`.
+**`Assign` in `check_stmt`.**  Look up the declared type through the chain (catching `LangNameError`), type the new value, and if both are known and differ, raise `'<name>' declared <declared>, but assigned a value of type <actual>` at the node's line and column.  An assignment changes a value, never a type.
 
-**`Assign` in `check_stmt`.**  Input: an `Assign` node with `name`, `value`, `line`, and `col`.  Output: nothing.
+**`LogicOp` in `check_expr`.**  Type both operands; if both are known and either is not `Bool`, raise naming the operator and both types.  Return `Bool`.
 
-1. Look up the variable's declared type through the chain, catching `LangNameError` the way your `Var` rule does.
-2. Type the new value, `node.value`.
-3. If both types are known and they differ, raise at the `Assign` node's line and column.  The message has the form `'<name>' declared <declared>, but assigned a value of type <actual>`.
-4. Do not define anything.  An assignment changes a value, never a type.
-
-**`LogicOp` in `check_expr`.**  Input: a `LogicOp` node for `and` or `or`, with `op`, `left`, `right`, `line`, and `col`.  Output: `Bool`.
-
-1. Type both operands.
-2. If both are known and either one is not `Bool`, raise naming the operator and both operand types.
-3. Return `Bool`.
-
-**`UnaryOp` in `check_expr`.**  Input: a `UnaryOp` node with `op`, `operand`, `line`, and `col`.  Output: the type the operator wants.
-
-1. Type the single operand.
-2. Work out the wanted type: `not` wants `Bool`, and `-` wants `Num`.
-3. If the operand's type is known and differs from the wanted type, raise naming the operator, the wanted type, and the operand's type.
-4. Return the wanted type.
-
-A unary operator has only one operand, so "both types" in its message means the wanted type and the actual one.  Test each rule with a small tree built by hand, the way `test_scope_lab.py` builds its trees.
+**`UnaryOp` in `check_expr`.**  Type the operand, work out the wanted type (`not` wants `Bool`, `-` wants `Num`), and if the operand's type is known and differs, raise naming the operator, the wanted type and the actual type.  Return the wanted type.
 
 ### Extension E: Run the Checker on Real Source Files
 
@@ -575,97 +449,28 @@ if __name__ == "__main__":
 
 #### Carry the annotation from the source to the `Let` node
 
-Right now `let x: Num = 42;` may not get past the lexer yet, if yours has no token for `:`.  The annotation has to survive three stages to reach the checker: the lexer must produce a `COLON` token, the parser must read `COLON` and a type name inside `parse_let_stmt`, and the `Let` node must have a field to hold the name.  If your lexer and parser already do all three, skip to the twelve programs below, and read `node.annotation` as whatever your field is called.
+`let x: Num = 42;` must survive three stages: the lexer emits a `COLON` token, `parse_let_stmt` reads the colon and a type name, and the `Let` node holds the name.  If your lexer and parser already do all three, skip to the twelve programs and read `node.annotation` under whatever name your field has.
 
-**You write:** `lexer.py` - one new `COLON` entry in `TOKEN_SPEC`; `ast_nodes.py` - one new field on `Let`; `parser.py` - the annotation in `parse_let_stmt`.
-**You run:** `python3 -c "from parser import parse; print(parse('let x: Num = 42;'))"`
+Add a `COLON` entry to `TOKEN_SPEC` (copy the `SEMICOLON` shape), add an `annotation` field to `Let` as the last field with `Optional[str] = None`, and change `parse_let_stmt` to peek for a `COLON`, consume it and the following `IDENT`, and pass the text by keyword.
 
-> **Do this.**
-> 1. In `lexer.py`, add a `TOKEN_SPEC` entry named `COLON` whose pattern matches a single `:`.  Copy the shape of the `SEMICOLON` entry, and put the new one on the line after it.  No other token starts with `:`, so its position in the list does not matter.  The driver uses the default `TOKEN_SPEC`; if you also load `token_spec.json` somewhere, add the same entry there too.
-> 2. In `ast_nodes.py`, give `Let` a new field named `annotation`.  It holds a type name (`"Num"`, `"Str"`, or `"Bool"`) or nothing, so its type is `Optional[str]` with a default of `None`.  Import `Optional` from `typing` at the top of the file if it is not there.  Make it the *last* field, after `col`, so every existing `Let(name, value, line, col)` call keeps working.
-> 3. In `parser.py`, change `parse_let_stmt` to read an optional `: Type`.  The algorithm is below.
-
-`parse_let_stmt(self)` takes no arguments besides the parser and returns a `Let` node.  The usual version already does steps 1, 2, 4, and 5; step 3 is new.
-
-1. Expect a `LET` token.  Keep the token, because the `Let` node takes its line and column.
-2. Expect an `IDENT` token for the variable's name.
-3. Start with no annotation.  Peek at the next token without consuming it.  If it is a `COLON`, consume the colon, then expect an `IDENT` and keep that token's text as the annotation.
-4. Expect `EQ`, parse the initializer expression, and expect `SEMICOLON`, exactly as before.
-5. Build the `Let` node from the name, the value, and the `LET` token's line and column, and pass the annotation by keyword.
-
-| Step | How to think about it |
-|---|---|
-| step 3 | The type name is an ordinary `IDENT` token, the same kind as the variable's name.  The parser does not check that it is `Num`, `Str`, or `Bool`; it only carries the text along.  Peeking never consumes, so an unannotated `let x = 1;` still parses as before. |
-
-> **You should see.**  One `Program` whose `Let` node ends with `annotation='Num'`:
+> **You should see.** `Program(stmts=[Let(name='x', value=Num(value=42, line=1, col=14), line=1, col=1, annotation='Num')])`
 >
-> ```text
-> Program(stmts=[Let(name='x', value=Num(value=42, line=1, col=14), line=1, col=1, annotation='Num')])
-> ```
->
-
-> **If it fails.**
-> - `LexError at line 1, col 6: unexpected character ':'`: the `COLON` entry is missing from `TOKEN_SPEC`, or you added it only to `token_spec.json`.
-> - `ParseError at line 1, col 6: expected EQ, found COLON`: the lexer works, but `parse_let_stmt` does not consume the colon and the type name yet.
-> - `TypeError: Let.__init__() got an unexpected keyword argument 'annotation'`: the new field is not in the `Let` dataclass, or it has a different name there.
-> - `TypeError: non-default argument 'annotation' follows default argument 'col'` (the last name varies with your Python version and field order): the field has no `= None` default.  Every field after `line` and `col` needs a default.
+> **If it fails.** `unexpected character ':'` means the `COLON` entry is missing.  `expected EQ, found COLON` means the parser does not consume the colon yet.  `unexpected keyword argument 'annotation'` means the field is missing.  `non-default argument 'annotation' follows default argument 'col'` means the field needs `= None`.
 
 #### Run the twelve provided programs
 
-Verify your checker against the [twelve provided programs]({{ site.baseurl }}/files/starters/typechecker/programs/), which live in `files/starters/typechecker/programs/` in the course site repository.  Seven programs must pass silently.  One of them, `11-undeclared-variable.ml`, uses a name nothing declares; the checker leaves it to the evaluator.  Five ill-typed programs must each produce a positioned error; these include the classic `let x: Num = 1 + true;` (the error must appear *before* anything runs) and a shadowing case where an inner `let x: Str` legitimately changes the type of `x` for the inner scope only.
+Copy the [twelve programs]({{ site.baseurl }}/files/starters/typechecker/programs/) into `programs/` (keep your own tests in `mytests/`), then run the driver over all of them and save the log:
 
-**You write:** `runlog.txt`, produced by the command below.  No code changes, unless a program shows you a bug.
-**You run:** `for f in programs/*.ml; do echo "== $f"; python3 scope_lab.py "$f"; done | tee runlog.txt`
+```bash
+for f in programs/*.ml; do echo "== $f"; python3 scope_lab.py "$f"; done | tee runlog.txt
+```
 
-> **Do this.**
-> 1. If you have not already, copy all twelve provided programs into `programs/`.  They are named `01-` through `12-`, and the five whose names contain `bad-` are the ill-typed ones.  Keep your own test files in `mytests/`, so this loop sees only the twelve.
-> 2. Run the driver over every one of them and save the output.  The `for` loop runs the checker once per file, `echo` labels each run with its file name, and `tee` prints the output and writes it to `runlog.txt` at the same time.  If the provided programs use a different file extension, change `*.ml` to match.
->
->    ```bash
->    for f in programs/*.ml; do echo "== $f"; python3 scope_lab.py "$f"; done | tee runlog.txt
->    ```
->
-> 3. Read `runlog.txt` once, top to bottom, and confirm each well-typed program shows only its label and each ill-typed program shows its label and one `Type error` line.  Each of the five ill-typed programs breaks a *different* rule, so five identical messages means a branch is catching something it should not.
+Seven programs pass silently; five print exactly one `Type error at line L, col C: ...` naming two types.  Each of the five breaks a different rule, so five identical messages means a branch is catching too much.
 
-> **You should see.**  Twelve labels.  Seven are followed directly by the next label (silent acceptance).  Five are followed by exactly one `Type error at line L, col C: ...` line, and each of those names two types.  With the parser the activities build and the message forms from Steps 2.3 and 2.4, the whole log is exactly this.  Your positions must match; your wording after each colon may differ.
->
-> ```text
-> == programs/01-literals.ml
-> == programs/02-arithmetic.ml
-> == programs/03-comparison.ml
-> == programs/04-logic.ml
-> == programs/05-control.ml
-> == programs/06-shadowing.ml
-> == programs/07-bad-add-num-bool.ml
-> Type error at line 3, col 16: '+' requires Num operands, got Num and Bool
-> == programs/08-bad-annotation-mismatch.ml
-> Type error at line 3, col 1: 'total' declared Num, but its initializer has type Str
-> == programs/09-bad-compare-strings.ml
-> Type error at line 5, col 13: '<' requires Num operands, got Str and Str
-> == programs/10-bad-equality-mixed-types.ml
-> Type error at line 6, col 13: '==' requires operands of the same type, got Num and Str
-> == programs/11-undeclared-variable.ml
-> == programs/12-bad-shadow-escapes.ml
-> Type error at line 8, col 1: 'x' declared Num, but assigned a value of type Str
-> ```
-
-> **If it fails.**
-> - `06-shadowing.ml` reports `'+' requires Num operands, got Str and Num` on line 9: the inner `let x: Str` leaked into the outer scope.  Something is defining into the outer table instead of the block's child table.
-> - `12-bad-shadow-escapes.ml` is silent: the same leak in reverse.  After the block, `x` must look up as `Num` again, so the `Assign` of a `Str` must fail.
-> - A line starting `ParseError` or `LexError` appears: a program did not parse, usually because the annotation work above is incomplete.  Re-run the parse check from that step.
-> - More or fewer than twelve labels: the loop picked up extra files in `programs/`, or some of the twelve are missing.  Move your own tests to `mytests/`.
+> **If it fails.** `06-shadowing.ml` reports an error on line 9: the inner `let x: Str` leaked into the outer scope.  `12-bad-shadow-escapes.ml` is silent: after the block, `x` must look up as `Num` again.  A `ParseError` or `LexError` means the annotation work above is incomplete.
 
 ### Extension F: Theory Questions
 
-These four questions come from the *Binding and Scope*, *Scope Chains and Closures*, and *Type Systems* sessions.  Answer each in a few sentences.
+**Scope.**  Quote the line of your class that makes the language lexically scoped, and say what it would have to become for dynamic scope.  Re-predict the trace program's final output under dynamic scope and name the first diverging step, or say why it never diverges.
 
-**Scope.**
-
-> **Do this.**
-> 1. Which line of your class makes this language lexically scoped rather than dynamically scoped?  Quote the line and say what it would have to become for the rule to change.
-> 2. Re-predict the trace program's final output under dynamic scoping, where the lookup chain follows the callers rather than the enclosing text, and name the step where the two rules first diverge.  If you conclude that they never diverge for this program, say why, and say what the program would need to contain before they could.
-
-**Types.**
-
-1.  Place four languages (Python, C, Haskell, and JavaScript) on the static/dynamic × strong/weak quadrant, with one sentence of justification each.
-2.  Your checker makes the class language *gradually* typed in spirit: annotated declarations are checked, and unannotated territory is documented as unchecked.  State one benefit and one risk of that middle ground, using the mypy/TypeScript comparison from class.
+**Types.**  Place Python, C, Haskell and JavaScript on the static/dynamic x strong/weak quadrant with one sentence each.  Your checker is gradually typed in spirit; state one benefit and one risk of that middle ground.
