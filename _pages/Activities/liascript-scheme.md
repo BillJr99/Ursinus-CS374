@@ -522,7 +522,7 @@ There are two functions here.  The outer one is named `plusminus` and takes `a` 
 
 ## Model 5.5: `let`, Association Lists, and `assq` vs. `assoc`
 
-You have already seen `let` twice without stopping on it: `largest2` in Model 2 used it to avoid a doubled recursive call, and the "Watch out!" glossary entry called it "the tool for 'I need this value more than once.'"  Before Model 6 hands you a closure whose entire body is a `let`, it is worth slowing down on the syntax itself, and on the lookup table you will build with it here and reuse for the rest of this deck.
+You have already seen `let` twice: `largest2` in Model 2 used it to avoid a doubled recursive call, and the "Watch out!" glossary entry called it "the tool for 'I need this value more than once.'"  Before Model 6 hands you a closure whose body is a `let`, it is worth slowing down on the syntax and on the lookup table you will reuse for the rest of this deck.
 
 **The shape of `let`.**  `(let ((name expression)) body)` computes `expression` once, binds it to `name`, and then evaluates `body` with that binding visible.
 
@@ -615,7 +615,7 @@ Notice the shape: `(assq sym ops)` is used twice inside `lookup`, once in the `i
 
 - `let` trades a repeated computation for a single computation plus a name. It costs nothing and it is the difference between `largest` and `largest2`, and between a `lookup` that searches once and one that searches twice.
 - An alist is not a new kind of data; it is `cons`, `car`, and `cdr` arranged so each element carries a key and a value together.
-- `assq` and `assoc` answer the same question, "is this key already in the table," with two different notions of "the same key." Getting that choice backward, `assq` on structured keys, is a bug that silently returns `#f` instead of the pair you expected, because `eq?` says two equal-looking lists are different objects.
+- `assq` and `assoc` answer "is this key in the table" with two notions of "the same key." `assq` on structured keys silently returns `#f`, because `eq?` says two equal-looking lists are different objects.
 
 ### Critical Thinking Questions
 
@@ -628,9 +628,9 @@ Notice the shape: `(assq sym ops)` is used twice inside `lookup`, once in the `i
 
 ## Model 5.6: Convolution, Two Ways
 
-Everything so far now pays off on one small problem.  A **convolution** of two equal-length lists multiplies the first list against the *reverse* of the second and sums the products.  It is the arithmetic under a digital filter, under polynomial multiplication, and under the sliding window of a convolutional neural network, so it is worth meeting once in six lines.
+A **convolution** of two equal-length lists multiplies the first list against the *reverse* of the second and sums the products.  It is the arithmetic under a digital filter, polynomial multiplication, and the sliding window of a convolutional neural network, so it is worth meeting once in six lines.
 
-The recursive route uses the built-in `reverse` and `cxr` from Model 3: take the first of `x` with the *last* of `y`, which is `(car (reverse y))`, then recur on the rest of `x` and everything-but-the-last of `y`, walking the two lists toward each other from opposite ends.
+The recursive route uses `reverse` and `cxr` from Model 3: take the first of `x` with the last of `y`, then recur on the rest of `x` and everything-but-the-last of `y`.
 
 ```scheme
 (define convolution
@@ -643,7 +643,7 @@ The recursive route uses the built-in `reverse` and `cxr` from Model 3: take the
 (convolution '(1 2 2 3 3) '(1 2 3 4 5))   ; 28
 ```
 
-The combinator route builds it out of `map` and `apply` instead.  A dot product is exactly "multiply elementwise, then sum," which is one `map` and one `apply`:
+The combinator route builds it out of `map` and `apply`: a dot product is "multiply elementwise, then sum," one `map` and one `apply`:
 
 <!-- run: id=cs374-liascript-scheme-26 viz=env -->
 ```scheme
@@ -665,7 +665,7 @@ The combinator route builds it out of `map` and `apply` instead.  A dot product 
 - The two routes compute the same number and read nothing alike.  `convolution` says *how* to walk the lists; `dot` and `convolution2` say *what* the answer is and let `map`, `apply`, and `reverse` do the walking.  That is the declarative-versus-imperative split from *Evaluating Languages*, inside one file, on one problem.
 - `(map * x y)` walks two lists at once, which is the two-list `map` from Model 5 doing real work rather than demonstrating itself.
 - `convolution` consumes `y` from the back while it consumes `x` from the front, and it pays for that by reversing `y` at every level.  `convolution2` reverses once.
-- The base case is `0`, not `'()`, because the function returns a *number*.  A base case has to return the same kind of thing the recursive case returns, and forgetting that is the same mistake as `my-reverse` returning `(car L)` instead of `(list (car L))`.
+- The base case is `0`, not `'()`, because the function returns a number: a base case must return the same kind of thing the recursive case returns.
 
 ### Critical Thinking Questions
 
@@ -740,12 +740,12 @@ Question 21 asked what a closure's return value even *is* once there is more tha
 
 ### Reading the Code
 
-- `balance` is just the parameter of `make-account`, and `withdraw` and `deposit` were both created in the frame that holds it.  One variable, two procedures that can see it, and no way to reach it from outside.  That is the entire mechanism; there is nothing else in the box.
+- `balance` is the parameter of `make-account`, and `withdraw` and `deposit` were created in the frame that holds it.  One variable, two procedures that can see it, no way to reach it from outside: that is the whole mechanism.
 - The returned lambda is not an operation.  It is a *dispatcher*: hand it a symbol and it hands you back a procedure.  That is why the call reads `((acc 'deposit) 50)` with two sets of parentheses.  The inner call chooses the operation and the outer one runs it.
-- `eq?` on symbols is a pointer comparison rather than a string comparison, because the reader interns every symbol it reads.  Dispatching on `'deposit` therefore costs about what a jump table costs, which is roughly what a method lookup costs in a language that has methods.
+- `eq?` on symbols is a pointer comparison, because the reader interns every symbol it reads.  Dispatching on `'deposit` costs about what a jump table costs, like a method lookup.
 - `'balance` breaks the pattern: it hands back a *number* where the other two hand back *procedures*.  That is pleasant to type and unpleasant to use, and whether it is a convenience or a design error is question 23.
 
-> **Watch out!**  The double parentheses are where everyone stubs a toe the first time.  `(acc 'deposit)` gives you a procedure and does nothing at all to the account.  `((acc 'deposit) 50)` calls that procedure.  Forget the outer pair and Scheme will cheerfully print the procedure itself, which MIT Scheme renders as `#[compound-procedure deposit]` and Guile as `#<procedure deposit (a)>`, while your balance sits exactly where it was.
+> **Watch out!**  The double parentheses trip everyone the first time.  `(acc 'deposit)` gives you a procedure and does nothing to the account; `((acc 'deposit) 50)` calls it.  Forget the outer pair and Scheme prints the procedure itself (`#<procedure deposit (a)>` in Guile) while your balance sits where it was.
 
 ### Critical Thinking Questions
 
@@ -758,7 +758,7 @@ Question 21 asked what a closure's return value even *is* once there is more tha
 
 ## Model 8: `memoize`, When the Captured State Is Not a Number
 
-`make-counter` captured an integer and `make-account` captured a number that two procedures share.  Nothing requires the captured state to be small.  A closure can capture a whole table, which is all that memoization is: a function wrapped in a cache that only it can see.
+`make-counter` captured an integer and `make-account` captured a number two procedures share.  Nothing requires the captured state to be small.  A closure can capture a whole table, which is all memoization is: a function wrapped in a cache only it can see.
 
 ```scheme
 (define (memoize f)
@@ -799,13 +799,13 @@ Look hard at the body: it calls `fib-fast`, **not itself**.  That is the one sub
 ### Reading the Code
 
 - `assoc` walks the list looking for a pair whose `car` is `x`, and hands back that whole pair, or `#f` if there is no such pair.  `(cdr hit)` is therefore the cached answer.
-- This is `assoc`, not `assq`, and Model 5.5 is why: `assoc` compares with `equal?` rather than `eq?`.  `slow-square`'s keys happen to be plain numbers, where the two usually agree, but a general-purpose memoizer cannot assume its caller will only ever pass numbers or symbols.  The moment someone memoizes a function of a list or a string argument, `assq` would silently miss every cache hit, since two `equal?` lists are rarely `eq?` to each other.  `assoc` is the safe default here for exactly the reason `assq` was the right choice for `ops` in Model 5.5: `ops`'s keys are symbols, chosen once and interned by the reader, so `eq?` was guaranteed to work and `assq` was the cheaper, equally correct tool.
+- This is `assoc`, not `assq`: `assoc` compares with `equal?`, `assq` with `eq?`.  A general-purpose memoizer cannot assume its keys are numbers or symbols, and two `equal?` lists are rarely `eq?`, so `assq` would silently miss every hit on a list argument.  `assoc` is the safe default here, just as `assq` was right for the symbol keys of `ops` in Model 5.5.
 - Naming the lookup with `let` means the cache is searched once instead of twice.  That is the same move `largest2` made in Model 2 and `lookup` made in Model 5.5, and it is worth noticing that the fix looks identical in three completely different settings.
 - The cache is captured, not global.  Two calls to `memoize` build two independent caches, exactly as two calls to `make-counter` built two independent counters, and nothing else in the program can reach either one.
 - `set!` earns its keep here for the second time today.  A memo table you cannot update is an empty list forever.
-- **The recursive call has to go through the wrapper.**  `fib-fast`'s body names `fib-fast`, so every recursive call re-enters the memoized procedure and meets the cache.  Had the body called an inner, unmemoized copy of itself, only the outermost call would ever be cached, every recursive call would miss, and the running time would not move at all.  The cache has to sit *between* every call, not merely around the first one.  This is the mistake to expect when you memoize something of your own.
+- **The recursive call has to go through the wrapper.**  `fib-fast`'s body names `fib-fast`, so every recursive call re-enters the memoized procedure and meets the cache.  Had it called an unmemoized copy of itself, only the outermost call would be cached and the running time would not move.  The cache has to sit *between* every call, not around the first one.
 
-> **Watch out!**  An association list searches in $O(n)$, so this is a teaching cache rather than a production one.  MIT Scheme spells the real thing `(make-equal-hash-table)`, `(hash-table/get cache x #f)`, and `(hash-table/put! cache x result)`; Racket spells it `make-hash`; R7RS does not standardize hash tables at all, which is why the portable version above uses `assoc`.  Write the association list when you want the code to run in any Scheme, and reach for your dialect's hash table when the cache gets big.  The hash-table version also acquires a bug that this one does not have, and that bug is question 27.
+> **Watch out!**  An association list searches in $O(n)$, so this is a teaching cache.  MIT Scheme spells the real thing `(make-equal-hash-table)` and `(hash-table/get ...)`, Racket `make-hash`, and R7RS does not standardize hash tables at all, which is why the portable version above uses `assoc`.  The hash-table version also acquires a bug that this one does not have, and that bug is question 27.
 
 ### Critical Thinking Questions
 
@@ -862,7 +862,7 @@ print("fib(25) memoized :", fast(25), "in", calls["fast"], "calls")
 - **Why exactly 26.**  The memoized version evaluates the underlying function once for each distinct input from 0 through 25 inclusive, which is 26 evaluations.  Every other call is a cache hit and never reaches the counter.
 - The naive count is $2 \cdot \mathrm{fib}(n{+}1) - 1$, which for $n = 25$ is $2 \cdot 121393 - 1 = 242785$.  You can derive that on paper before running anything.
 - Both `fib_fast` and `fib_slow` name a *module-level* function in their recursive call rather than themselves, for the same reason the Scheme version names `fib-fast`: the wrapper has to be in the path of every call.
-- Put this beside `largest` and `largest2` from Model 2.  **Both are the same disease, recomputing a subresult you already had, and `let` and `memoize` are the small and the large cure.**  One names a value so it is computed once inside a single call; the other keeps a table so it is computed once across all calls.
+- Put this beside `largest` and `largest2` from Model 2: the same disease, recomputing a subresult you already had.  `let` names a value so it is computed once in a call; `memoize` keeps a table so it is computed once across calls.
 
 ---
 
@@ -984,8 +984,6 @@ print("fib(25) memoized :", fast(25), "in", calls["fast"], "calls")
 
 ---
 
-**In-class work stops here.**  Everything below is the homework path.
-
 # Part IV: Synthesis
 
 # Check Your Understanding
@@ -1070,6 +1068,8 @@ A cache that lives inside `memoize`'s `let` rather than at top level buys you:
 [( )] Thread safety, since each closure gets its own lock
 
 ---
+
+**In-class work stops here.**  Everything below is the homework path.
 
 ## 5.  Exercises
 
