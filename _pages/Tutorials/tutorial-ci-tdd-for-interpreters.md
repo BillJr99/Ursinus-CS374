@@ -58,7 +58,7 @@ By the end of this tutorial, you will have:
 - `coverage.py` HTML reports that reveal untested evaluator paths
 - An interpreter structured as independent, testable lexer, parser and evaluator functions
 
-Interpreters are hard to debug by hand; the bug could live in any stage.  A good test suite isolates each stage and catches regressions; CI then runs those tests on every push.  This tutorial covers CI, the foundation for delivery too.
+Interpreters are hard to debug by hand; the bug could live in any stage.  A good test suite isolates each stage and catches regressions; CI then runs those tests on every push.  This tutorial covers CI.
 
 **What you need:**
 
