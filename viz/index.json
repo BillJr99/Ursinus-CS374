@@ -1,7 +1,7 @@
 {
  "course": "cs374",
  "site": "https://billjr99.github.io/Ursinus-CS374",
- "built": "2027-01-01 06:05",
+ "built": "2027-01-01 06:27",
  "examples": [
   {
    "id": "cs374-liascript-ast-1",
@@ -2138,7 +2138,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-regex.md",
-   "line": 251,
+   "line": 246,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-regex.md",
    "error": null,
    "steps": 190,
@@ -2152,7 +2152,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-regex.md",
-   "line": 311,
+   "line": 306,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-regex.md",
    "error": null,
    "steps": 7,
@@ -2166,7 +2166,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-regex.md",
-   "line": 364,
+   "line": 326,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-regex.md",
    "error": null,
    "steps": 37,
@@ -2180,7 +2180,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-regex.md",
-   "line": 404,
+   "line": 366,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-regex.md",
    "error": null,
    "steps": 12,
@@ -2194,7 +2194,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-regex.md",
-   "line": 441,
+   "line": 403,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-regex.md",
    "error": null,
    "steps": 23,
@@ -2208,24 +2208,10 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-regex.md",
-   "line": 505,
+   "line": 467,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-regex.md",
    "error": null,
    "steps": 15,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-regex-11",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-regex.md",
-   "line": 541,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-regex.md",
-   "error": null,
-   "steps": 45,
    "modes": [
     "run",
     "explain"
@@ -2236,7 +2222,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-regex.md",
-   "line": 571,
+   "line": 503,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-regex.md",
    "error": null,
    "steps": 32,
@@ -2250,7 +2236,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-regex.md",
-   "line": 627,
+   "line": 559,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-regex.md",
    "error": null,
    "steps": 19,
@@ -2264,7 +2250,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-regex.md",
-   "line": 681,
+   "line": 613,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-regex.md",
    "error": null,
    "steps": 60,
@@ -2278,10 +2264,24 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-regex.md",
-   "line": 742,
+   "line": 674,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-regex.md",
    "error": null,
    "steps": 31,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-liascript-regex-11",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Activities/liascript-regex.md",
+   "line": 749,
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-regex.md",
+   "error": null,
+   "steps": 45,
    "modes": [
     "run",
     "explain"
@@ -2950,7 +2950,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-tokensscanning.md",
-   "line": 1012,
+   "line": 1014,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-tokensscanning.md",
    "error": null,
    "steps": 11,
@@ -4672,7 +4672,7 @@
    "line": 857,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/CoroutinesAndGenerators",
    "error": null,
-   "steps": 688,
+   "steps": 800,
    "modes": [
     "run",
     "explain"
