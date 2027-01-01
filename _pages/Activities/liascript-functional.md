@@ -47,7 +47,7 @@ Everything in this deck is Python except Part V, which returns to the Scheme you
 
 Work in your POGIL team with your rotated roles (Manager, Recorder, Presenter, Reflector).  Think each model and question through on your own first, then talk it over with your group.  The Recorder posts your answers to the Class Activity Questions discussion board.  The Presenter reports out wherever you disagreed or found another approach.
 
-> **How today runs.**  This deck serves two meetings.  Meeting 1 covers Parts I through III: purity, the big three combinators, and higher-order functions with currying.  Meeting 2 covers Part IV (recursion without loops) and Part V (code as data), which feed the Scheme assignment.  The Check Your Understanding and the exercises are homework.  The Scheme extension at the end is for whoever wants more Scheme than the Scheme assignment asks for.
+> **How today runs.**  This deck serves two meetings.  Meeting 1 covers Parts I through III: purity, the big three combinators, and higher-order functions with currying.  Meeting 2 covers Part IV (recursion without loops) and Part V (code as data), which feed the Scheme assignment.  Meeting 2 ends with Check Your Understanding.  The exercises are homework.  The Scheme extension at the end is for whoever wants more Scheme than the Scheme assignment asks for.
 
 ---
 
@@ -301,7 +301,9 @@ A loop is *imperative*: it tells the machine *how* to build the answer, one `app
 - Python: `[f(x) for x in S if p(x)]`
 - SQL: `SELECT f(x) FROM S WHERE p(x)`
 
-Python programmers call the comprehension *Pythonic*, which means idiomatic for this language, not merely short: a deeply nested comprehension is short and nobody calls it Pythonic.  You met this idea in *Programming Paradigms* as the fourth paradigm.
+All three name the source, the filter, and the transformation, and say nothing about the order of operations.  You met this declarative style in *Programming Paradigms* as the fourth paradigm.
+
+Python programmers call the comprehension *Pythonic*, which means idiomatic for this language, not merely short.
 
 > **CTQ 2.6** "Pythonic" and "short" clearly are not the same thing, since a deeply nested comprehension is short and nobody calls it Pythonic.  Propose a test a reader could apply to decide whether a given comprehension has crossed the line, and try it on the generator expression above.
 
@@ -614,7 +616,7 @@ print(f"process({data}) = {process(data)}")   # sum of elements > 0 after subtra
 
 ---
 
-**End of Meeting 1.**  Parts I through III are the first meeting: purity, the combinators, and higher-order functions.  Meeting 2 begins here with Part IV, recursion without loops, and Part V, code as data.
+**End of Meeting 1.**  Meeting 2 begins here with Part IV.
 
 # Part IV: Recursion Without Loops
 
