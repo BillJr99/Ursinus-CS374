@@ -523,7 +523,7 @@ Expected: a pytest version banner and `OK`.  Prefix course commands with `uv run
 
 ## Other Ways to Connect to GitHub
 
-The Overview assignment's Part 1.5 shows the command-line key and clone steps.  Two graphical routes do the same thing: the [GitHub CLI](https://cli.github.com/) (`gh auth login`, then `gh repo clone YOURUSERNAME/REPO`) and [GitHub Desktop](https://desktop.github.com/), which bundles Git for Windows and handles its own authentication.  Choose at most one, and verify with `ssh -T git@github.com` either way.  On native Windows without WSL2, `gh` is a separate install from GitHub Desktop; the Ubuntu or WSL2 route gives you the standard Unix tooling.
+The Overview assignment's Part 1.5 shows the command-line key and clone steps.  Two alternative routes do the same thing: the [GitHub CLI](https://cli.github.com/), a command-line tool (`gh auth login`, then `gh repo clone YOURUSERNAME/REPO`), and [GitHub Desktop](https://desktop.github.com/), which bundles Git for Windows and handles its own authentication.  Choose at most one.  Neither GitHub Desktop nor a default HTTPS `gh auth login` creates an SSH key, so create the key in Step 2 anyway, because the checklist asks for the `ssh -T git@github.com` output.  On native Windows without WSL2, `gh` is a separate install from GitHub Desktop; the Ubuntu or WSL2 route gives you the standard Unix tooling.
 
 ## Step 10: Troubleshooting
 
