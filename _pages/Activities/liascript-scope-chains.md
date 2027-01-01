@@ -29,7 +29,7 @@ By the end of this activity, you will be able to:
 
 > **Before You Begin:** You need *Binding and Scope*, *Tree-Walking Interpretation with Control Flow*, and Python classes with instance variables.
 
-> **Go deeper:** This deck is the in-class sequence. The matched [Scope Chains and Closures tutorial](https://www.billmongan.com/Ursinus-CS374/Tutorials/ScopeChains) carries every full explanation, the line-by-line readings, and the self-paced extensions. Read the matched section when a model feels thin.
+> **Go deeper:** This deck is the in-class sequence. The matched [Scope Chains and Closures tutorial](https://www.billmongan.com/Ursinus-CS374/Tutorials/ScopeChains) carries every full explanation and the line-by-line readings. Read the matched section when a model feels thin.
 
 ---
 
@@ -49,7 +49,7 @@ Work in your POGIL team with your rotated roles (**Manager**, **Recorder**, **Pr
 | Part IV: Functions in Our Scheme | Run the cell and trace `(add3 4)` |
 | Part V: Two Ways to Get What the Calculus Lacks | Read the section and answer CTQ 7.1 |
 
-If the period runs short, Part V and the Try It Yourself blocks move to homework. The full explanations and the self-paced extensions are in the [tutorial](https://www.billmongan.com/Ursinus-CS374/Tutorials/ScopeChains).
+If the period runs short, Part V and the Try It Yourself blocks move to homework. The full explanations and line-by-line readings are in the [tutorial](https://www.billmongan.com/Ursinus-CS374/Tutorials/ScopeChains).
 
 ---
 
@@ -852,7 +852,7 @@ The lambda calculus buys self-reference with a combinator and no names.  A closu
 
 > **CTQ 7.1** Scheme ships both mechanisms.  Write `factorial` twice, once with `define` and a self-reference, once with $\textbf{Z}$ and a generator.  Which one would you hand a first-year student, and which one would you rather implement in your evaluator?  Notice those may not be the same answer.
 
-**In-class work stops here.**  The full explanations, the line-by-line readings, and the self-paced extensions are in the [tutorial](https://www.billmongan.com/Ursinus-CS374/Tutorials/ScopeChains).
+**In-class work stops here.**  The full explanations and the line-by-line readings are in the [tutorial](https://www.billmongan.com/Ursinus-CS374/Tutorials/ScopeChains).
 
 ---
 
@@ -932,7 +932,7 @@ In the AST interpreter model (tutorial, Extension D), changing `base = fn.env` t
 
 ## Further Reading
 
-- [Scope Chains and Closures tutorial](https://www.billmongan.com/Ursinus-CS374/Tutorials/ScopeChains): the full explanations and self-paced extensions for every model in this deck.
+- [Scope Chains and Closures tutorial](https://www.billmongan.com/Ursinus-CS374/Tutorials/ScopeChains): the full explanations and line-by-line readings for every model in this deck.
 
 - Robert Nystrom.  *Crafting Interpreters*, "Statements and State," "Functions," and "Closures" (online).
 - Abelson and Sussman.  *Structure and Interpretation of Computer Programs*, section 3.2, the environment model, beautifully drawn.

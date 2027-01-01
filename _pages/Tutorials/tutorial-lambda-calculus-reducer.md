@@ -1585,7 +1585,7 @@ print(process("  Hello World  "))   # hello_world
 
 ---
 
-### 14.  Further Reading on Combinatory Logic
+### 13.  Further Reading on Combinatory Logic
 
 - Smullyan, Raymond.  *To Mock a Mockingbird* (Knopf, 1985).  The source of the bird names; a puzzle book that teaches combinatory logic through delightful ornithological fiction.
 - Lebec, Gabriel.  "Lambda as JS, or A Flock of Functions: Combinators, Lambda Calculus, and Church Encodings in JavaScript."  London Functional Programmers Meetup, 2016.  **This is the direct inspiration for this section.**  Slides: https://speakerdeck.com/glebec/lambda-as-js-or-a-flock-of-functions-combinators-lambda-calculus-and-church-encodings-in-javascript. Source: https://github.com/glebec/lambda-talk. Watch the recording; every combinator in this section appears there in JavaScript.
@@ -1598,7 +1598,7 @@ print(process("  Hello World  "))   # hello_world
 
 ---
 
-### 15.  Running the Flock: JavaScript and Python Examples
+### 14.  Running the Flock: JavaScript and Python Examples
 
 The files below run the whole story in both languages: [`lambda.py`]({{ site.baseurl }}/files/examples/lambda/lambda.py), [`lambda.js`]({{ site.baseurl }}/files/examples/lambda/lambda.js), [`pythonic.py`]({{ site.baseurl }}/files/examples/lambda/pythonic.py), [`arrays.js`]({{ site.baseurl }}/files/examples/lambda/arrays.js).  Run them with `python3 lambda.py` and `node lambda.js`.
 
