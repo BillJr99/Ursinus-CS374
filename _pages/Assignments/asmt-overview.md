@@ -86,35 +86,25 @@ This assignment is nine stages.  Each stage ends with one command whose output y
 
 ### Three things to know before you begin
 
-- **Do the stages in this order.**  Stage 0 comes first, and it needs no computer.  Stages 1 through 3 are the environment; Stages 4 through 7 use that environment; Stage 8 needs no tools and can be written while anything downloads.
-- **If a stage fails, document it and move on.**  A documented failure earns full credit for that stage: quote the error verbatim, state your hypothesis about the cause, and say what you tried.  Work down the Troubleshooting table at the end of this page before you post in the course channel.
-- **You need:** a laptop you can install software on, a GitHub account, and a few gigabytes of free disk.  If any of those is a problem, say so this week rather than in week four.
+- **Do the stages in order.**  Stage 0 needs no computer; Stages 1-3 set up the environment; 4-7 use it; Stage 8 needs no tools.
+- **If a stage fails, document it and move on:** quote the error, hypothesis, attempted fix.  Check Troubleshooting before posting.
+- **You need** an installable laptop, a GitHub account, and disk; flag problems this week.
 
 ---
 
 ## Part 0: Thinking About Languages You Already Know
 
-> **In this part:** Stage 0 of the map.  You will make two judgments about languages you already use, and translate a small snippet from one paradigm into another.  No computer needed.
+> **In this part:** Stage 0.  Two judgments about languages you use, and a snippet translated across paradigms.  No computer needed; do it first, in about fifteen minutes.
 
-Do this one **first**, before the rest of the assignment.  It takes about fifteen minutes and a pencil, and it is the only part of this assignment that has nothing to do with your toolchain.
-
-Readability and writability are easy words to nod at and hard to use well.  They only get sharp when you point them at code you have actually written, in languages you have actually argued about.
+Readability and writability only get sharp when pointed at code you have written.
 
 ### 1. Two languages you already know
 
-Pick two.  Write **one sentence each** naming a specific *design choice* that makes one of them more **readable** and the other more **writable**.  A design choice is something concrete: significant whitespace, mandatory type annotations, operator overloading, list comprehensions, semicolons, `null`.  It is not a mood.
-
-Then say which of the two criteria you would give up if you had to, and why.
+Pick two.  Write **one sentence each** naming a concrete *design choice* making one more **readable** and the other more **writable** (significant whitespace, type annotations, operator overloading, list comprehensions, semicolons, `null`), not a mood.  Then say which criterion you would give up, and why.
 
 ### 2. A snippet across paradigms
 
-Take about five lines of code in any language and classify the paradigm it primarily represents (imperative, object-oriented, functional, declarative).  Then rewrite it in a *different* paradigm, and name what the translation cost you: lines, clarity, performance, or something you could no longer express at all.
-
-If you cannot finish the translation, that is a real answer and it earns full credit, as long as you say precisely where it broke and why.  An argument you could not finish is more useful to me than a clean page.
-
-**What to bring to class:** the sticking point.  The translation that stalled, or the design choice you could not call good or bad.  That is what we start from.
-
-> **Paste into your submission:** both parts, under a heading `Part 0`.
+Take five lines in any language, classify their paradigm (imperative, OO, functional, declarative), rewrite them in a different paradigm, and name what the translation cost.  An unfinished translation with a precise statement of where it broke earns full credit.  Bring the sticking point to class.  Paste both parts under `Part 0`.
 
 ---
 
@@ -122,11 +112,11 @@ If you cannot finish the translation, that is a real answer and it earns full cr
 
 > **In this part:** Stages 1 to 3 of the map.  You will pick a route, learn (or refresh) a few terminal basics, check your Python version, run the starter script, and name the editor you'll use all semester.
 
-This course builds a language implementation in Python, incrementally, across six assignments.  The final pipeline connects a lexer, parser, AST, environments, and an evaluator; every stage uses `re` (regular expressions), `json` (configuration files), and Python's structural pattern matching (`match`/`case`, available in Python 3.10+).  Verify that all three work before the build begins.
+The course builds a language implementation in Python across six assignments.  Every stage uses `re`, `json` and `match`/`case` (Python 3.10+), so verify all three before the build begins.
 
 ### Which route should I take?
 
-A route decides *where* the three steps of this part run.  The steps are the same on both routes.
+A route decides *where* Steps 1-3 run; the steps are identical either way.
 
 | | Route A (recommended): the course dev container | Route B: native install |
 |---|---|---|
@@ -135,51 +125,29 @@ A route decides *where* the three steps of this part run.  The steps are the sam
 | Where Step 2 runs | Inside the container, at the `student@...:/workspace$` prompt | In your own terminal |
 | What you skip | Nothing; the tutorial's Step 4 toolchain checks go in your transcript as well | The tutorial |
 
-**You do not have to decide yet.**  Step 1 is identical on both routes: if `python3 --version` on your own machine says 3.10 or later, Route B already works.
-
-Route A is still the one I recommend, because the container carries the entire semester's toolchain (Python 3.11, pytest, hypothesis, PLY, `uv`, a Scheme for the Functional Programming with Scheme assignment, and flex/bison/gcc/make for the generator-toolchain directions) and every later assignment assumes it.
-
-Decide at Step 2: if Docker Desktop installs and the tutorial's `docker run hello-world` succeeds, run Step 2 inside the container; if Docker will not run on your machine, run it natively and say so in your transcript.
+**Decide at Step 2:** if Docker Desktop runs `hello-world`, use the container; otherwise go native and say so.  Route A is recommended because it carries the whole toolchain.
 
 ### Terminal Basics
 
-Every step on this page happens at a terminal, and several ask you to save a file.  [Step 0 of Shell Skills]({{ site.baseurl }}/Tutorials/ShellForLanguageDev#step-0-open-a-terminal-move-around-and-save-a-file) shows how to open a terminal, move around, and save a file on every system this course supports.  Come back to it whenever a step says "open a terminal," "`cd`," or "save it."
-
-Do all of this course's work in `~/cs374`, or in the `cs374-work` clone from the tutorial on Route A, so that every `cd ~/cs374` on this page lands in the same place.
-
-With those basics in hand, here are the three verification steps.
+Every step below happens at a terminal.  [Step 0 of Shell Skills]({{ site.baseurl }}/Tutorials/ShellForLanguageDev#step-0-open-a-terminal-move-around-and-save-a-file) covers opening one, moving around and saving a file on every supported system.  Work in `~/cs374` (or the Route A `cs374-work` clone) so the `cd` paths below agree.
 
 ### Step 1: Checking your Python version
 
-**Do this.**  Open a terminal and run:
+**Do this.**  Open a terminal and run the version command (PowerShell: `python --version`).
 
 ```bash
 python3 --version
 ```
 
-On Windows in PowerShell, the command is `python --version`, since Windows Python installs as `python`.
-
-**What you should see.**  `Python 3.10.x` or later.  Inside the course container, `Python 3.11.x`.
-
-> **Paste into your submission:** the version line, and the `python3 -m pip --version` line as well if you installed Python in the next section.
-
-**If it goes wrong.**  `command not found` on Windows usually means you typed `python3` where PowerShell wants `python`.  If the command is genuinely missing, or the version is earlier than 3.10, install a current Python by following *Installing Python and pip* just below, then rerun this step in a new terminal.  On Route A this can only happen on your host; the container's Python is 3.11 and needs nothing.
+**You should see** `Python 3.10.x` or later (`3.11.x` in the container); paste that line and the pip version if you installed below.  Older or missing Python: install per *Installing Python and pip* and rerun.
 
 #### Installing Python and pip
 
-Only do this if Step 1 came up short.  Install **Python 3.11 or later** (3.10 is the hard floor, because the course uses `match`/`case`); pip comes with it.  The [Development Environment tutorial]({{ site.baseurl }}/Tutorials/DevEnvironment) has the per-system commands: `brew install python@3.12` on macOS with Homebrew, the [python.org](https://www.python.org/downloads/) installer otherwise (check the **Add Python to PATH** box on Windows), or `sudo apt install python3 python3-pip python3-venv` on Ubuntu or WSL2.  Then open a new terminal and rerun `python3 --version` and `python3 -m pip --version` (PowerShell: `python` and `python -m pip`).
-
-**What you should see.**  In a new terminal, `python3 --version` prints `Python 3.12.x` (or whatever you installed), and `python3 -m pip --version` prints a pip version followed by the path of the Python it belongs to.  Check that the path points at the Python you just installed.
-
-> **Paste into your submission:** both version lines, with your Step 1 transcript.
-
-Always write `python3 -m pip` rather than a bare `pip`: a machine can hold several Pythons, and that form runs pip from inside the one you name, so the library lands where that Python looks for it.  `command not found` right after installing means the terminal predates the install; open a new one.
-
-> **A note on uv.**  `uv`, which Part 1.5 installs, can also fetch a Python of its own (`uv python install 3.12`) and run scripts with it (`uv run python warmup_check.py`).  Install a system Python first anyway, so that `python3` works in every terminal and every editor, and so that the `python -m venv` fallback has something to run.
+Only if Step 1 came up short.  Install **Python 3.11+** (3.10 is the floor for `match`/`case`).  Commands: `brew install python@3.12`, the [python.org](https://www.python.org/downloads/) installer (check **Add Python to PATH**), or `sudo apt install python3 python3-pip python3-venv`.  Rerun `python3 --version` and `python3 -m pip --version` in a new terminal (PowerShell: `python`); paste both.  Use `python3 -m pip`, not bare `pip`.  Install a system Python even though `uv` can fetch its own.
 
 ### Step 2: Saving and running the starter script
 
-**Do this.**  Save the script below as `warmup_check.py`, using any of the ways in [Step 0 of Shell Skills]({{ site.baseurl }}/Tutorials/ShellForLanguageDev#step-0-open-a-terminal-move-around-and-save-a-file).  On Route A, save it in your `cs374-work` repository, which is `/workspace` inside the container; on Route B, save it in `~/cs374`.  It exercises `re`, `json`, and `match`/`case`, and prints a confirmation banner if all three pass.
+**Do this.**  Save the script as `warmup_check.py` ([Step 0 of Shell Skills]({{ site.baseurl }}/Tutorials/ShellForLanguageDev#step-0-open-a-terminal-move-around-and-save-a-file)): Route A in `cs374-work` (`/workspace`), Route B in `~/cs374`.
 
 ```python
 # warmup_check.py: CS374 environment verification script
@@ -255,8 +223,7 @@ else:
     print(f"  {failed} check(s) failed. See above for details.")
     print("  Document each failure verbatim and bring it to class.")
 ```
-
-Then run it from the directory the file lives in:
+Run it from that directory:
 
 | Route | Where you run it | The commands |
 |---|---|---|
@@ -264,27 +231,13 @@ Then run it from the directory the file lives in:
 | B, macOS, Linux, or WSL2 | In your own terminal | `cd ~/cs374`, then `python3 warmup_check.py` |
 | B, Windows PowerShell | In PowerShell | `cd ~/cs374`, then `python warmup_check.py` |
 
-VS Code's Run button (the triangle in the top right, with the Python extension installed) runs the same command in its integrated terminal, and either transcript is fine for your submission.
+VS Code's Run button runs the same command; either transcript is fine.
 
-**What you should see.**  Five `[OK]` lines and the banner `CS374 environment verified. OK`.  On Windows consoles that garble the yes/no characters, run with `PYTHONIOENCODING=utf-8` or read the True/False values instead.
-
-> **Paste into your submission:** the full transcript: the prompt (including the container prompt on Route A), `python3 --version`, and the script's output.
-
-**If it goes wrong.**  `can't open file ... No such file or directory` means you are running from a different directory than the one you saved into; `ls` (or `dir`) shows which.  A `[FAIL]` on the Python version line means Step 1 needs another pass.  A `SyntaxError` at `match x:` means the Python that ran is older than 3.10, whatever `python3 --version` said in a different window.
+**You should see** five `[OK]` lines and `CS374 environment verified. OK`; paste the prompt, `python3 --version` and the output.
 
 ### Step 3: Choosing your editor
 
-**Do this.**  State which editor or IDE you will use for the semester and confirm that you can:
-
-- Open, edit, and save a Python file.
-- Run a Python file from within the editor (or from its integrated terminal).
-- Set a breakpoint and inspect a variable in the debugger.
-
-Recommended editors: VS Code (with the Python extension), PyCharm Community Edition, or any editor you already know.  On Route A, VS Code with the Dev Containers extension, opened inside the course container, is the recommended answer and satisfies all three bullets.
-
-Avoid IDEs that hide the command line entirely; you will need `python3`, `git`, and occasionally `pip` directly.
-
-> **Paste into your submission:** the editor's name and one sentence per bullet saying how you confirmed it.
+**Do this.**  Name your editor and confirm you can open/save Python, run it, and set a breakpoint.  VS Code + Python extension is recommended (with Dev Containers on Route A).  Do not pick an IDE that hides the command line; you need `python3`, `git` and `pip`.  Paste the name and one sentence per bullet.
 
 ### Wrapping up Part 1
 
@@ -294,32 +247,25 @@ Avoid IDEs that hide the command line entirely; you will need `python3`, `git`, 
 
 ### Get Scheme for the Functional Programming Unit
 
-Use [Try Scheme: a Scheme Interpreter in the Browser](https://try.scheme.org/) if you want to work without installing anything.  For a local interpreter, use MIT Scheme or Guile, the implementations used in the [Scheme assignment]({{ site.baseurl }}/Assignments/Scheme) and the course container:
+Use [Try Scheme](https://try.scheme.org/) in a browser, or install MIT Scheme/Guile as in the [Scheme assignment]({{ site.baseurl }}/Assignments/Scheme):
 
-- **Course container:** Scheme is already installed.  Run `guile` for a REPL, or `guile your_file.scm` to run a file.
-- **macOS:** with [Homebrew](https://brew.sh/) installed, run `brew install mit-scheme` or `brew install guile`.  Guile is the safer choice on Apple Silicon, where MIT Scheme is not always available.
-- **Windows:** in Ubuntu on WSL, run `sudo apt install mit-scheme`.  If you use Cygwin instead, install `guile` through its installer.
-- **Linux (Ubuntu):** run `sudo apt install mit-scheme`.
+- **Container:** already installed (`guile` / `guile file.scm`)
+- **macOS:** `brew install mit-scheme` or `brew install guile` (guile safer on Apple Silicon)
+- **Windows WSL:** `sudo apt install mit-scheme`; Cygwin: `guile`
+- **Ubuntu:** `sudo apt install mit-scheme`
 
-The [Scheme Essentials tutorial]({{ site.baseurl }}/Tutorials/SchemeEssentials) walks through using the interpreter.
+The [Scheme Essentials tutorial]({{ site.baseurl }}/Tutorials/SchemeEssentials) walks through it.
 
 ---
 
 ## Part 1.5: Getting Comfortable with the Shell and Git
 
-> **In this part:** Stages 4 to 7 of the map.  You will move around a shell and search a file, connect to GitHub with an SSH key, clone (or create) a repository and push a commit to it, and make a reproducible Python environment with uv.
+> **In this part:** Stages 4 to 7: shell navigation/search, GitHub SSH auth, clone/commit/push, uv environment.
 
-You will build one language across six assignments, each importing the previous stage's component *unchanged*, all from the terminal and all under version control.  This checkpoint confirms those underlying tools work before the pipeline depends on them.
+Tools you will use across six assignments; [Development Environment]({{ site.baseurl }}/Tutorials/DevEnvironment) and [Shell Skills]({{ site.baseurl }}/Tutorials/ShellForLanguageDev) go deeper.  Capture each step's output.
 
-You don't need to be a shell expert.  You need to navigate, version your work, and create a reproducible environment.
+> **Route A note.**  Git steps run inside the container against `cs374-work`; create the SSH key on your host; run uv on your host either way.
 
-The steps below are complete on their own.  Two tutorials go deeper when you want them: the [Course Development Environment]({{ site.baseurl }}/Tutorials/DevEnvironment) for the container, git identity, and the daily loop, and [Shell Skills for Language Development]({{ site.baseurl }}/Tutorials/ShellForLanguageDev), whose Step 0 covers opening a terminal, navigation, and `grep`, and whose later steps build the test harness you will want by the first programming assignment.  The **Handy References** links at the end of this part fill any remaining gaps.
-
-> **Route A note.**  Do the git steps of this checkpoint **from inside the course container**, against the `cs374-work` GitHub repository you created in the [Development Environment tutorial]({{ site.baseurl }}/Tutorials/DevEnvironment).  The tutorial's practice section (create `hello.py`, run, commit, push) is exactly this checkpoint, so its transcript satisfies the shell-navigation and git items below.
->
-> Create the SSH key in Step 2 on your host anyway, because that is where it belongs.  The `uv` step runs on your host on both routes; the container already pins the course packages, and `uv` is your reproducible-environment tool for everything outside the container.
-
-Complete each step and capture the terminal output.
 
 ### Step 1: Moving around and searching a file
 
@@ -329,16 +275,14 @@ Complete each step and capture the terminal output.
 mkdir -p ~/cs374 && cd ~/cs374 && pwd && ls -la
 ```
 
-The directory is empty at this point, so make a file for the search to find.  Redirecting a couple of lines into a file is the quickest way; typing them into an editor (`nano sample.txt`, or any of the ways in *Terminal Basics* above) or copying in a `.py` file you already have works just as well:
+The directory is empty; make a file to search:
 
 ```bash
 printf 'let x = 1;\nlet y = x + 2;\nprint y;\n' > sample.txt
 cat sample.txt
 ```
 
-`touch sample.txt` creates the file but leaves it empty, and a search over an empty file matches nothing, so put a line or two inside it.
-
-In native PowerShell, the equivalent is `Set-Content sample.txt "let x = 1;"`, since `printf` and `grep` are Unix shell tools, and `Select-String` is the PowerShell search command.  Running these from WSL2 or Git Bash keeps the commands as written.
+In PowerShell use `Set-Content sample.txt "let x = 1;"` and `Select-String`.
 
 Now run one search with `grep -n` (or `rg`):
 
@@ -346,17 +290,11 @@ Now run one search with `grep -n` (or `rg`):
 grep -n "let" sample.txt
 ```
 
-**What you should see.**  `pwd` prints a path ending in `cs374`, `cat` prints your three lines, and `grep` prints `1:let x = 1;` and `2:let y = x + 2;`, each with its line number.
-
-> **Paste into your submission:** every command above with its output.
-
-Searching text is the daily reality of lexer and parser work, the same regular expressions you will use in the Regex assignment, and [regex101](https://regex101.com/) is your friend there.
+**You should see** `pwd` ending in `cs374`, `cat` printing your lines, and `grep` printing both matches.  Paste every command and output.
 
 ### Step 2: Connecting to GitHub with an SSH key
 
-You will push to GitHub all semester, and GitHub has not accepted account passwords over HTTPS for years, so settle authentication now rather than discovering it at your first `git push`.
-
-SSH (Secure Shell) is the protocol; the key is a file pair, one half private and one half public.  Use a key you already have, or create one.  Follow 2a through 2d in order; the alternatives after Step 3 replace specific sub-steps, and you should choose at most one.
+GitHub no longer accepts account passwords over HTTPS, so settle SSH auth now rather than at your first `git push`.  A key is a private/public pair; use an existing one or create it.  Follow 2a-2d in order and choose at most one alternative below.
 
 #### 2a. Check for a key you already have
 
@@ -364,11 +302,11 @@ SSH (Secure Shell) is the protocol; the key is a file pair, one half private and
 ls -al ~/.ssh
 ```
 
-Look for a pair such as `id_ed25519` and `id_ed25519.pub`.  If a pair is there and you know it is registered with GitHub, jump to 2d.
+Look for `id_ed25519`/`id_ed25519.pub`; if registered with GitHub, jump to 2d.
 
 #### 2b. Create a key
 
-Ed25519 is the current default; use `ssh-keygen -t rsa -b 4096` instead only on a system too old to support it.
+Ed25519 is default (`ssh-keygen -t rsa -b 4096` only on old systems).  Accept `~/.ssh/id_ed25519`; a passphrase is optional, and load it into the agent (`ssh-add`).
 
 ```bash
 ssh-keygen -t ed25519 -C "your_email@example.com"
@@ -378,9 +316,7 @@ Accept the default path (`~/.ssh/id_ed25519`).  A passphrase is optional and wor
 
 #### 2c. Register the public key with GitHub
 
-Print it with `cat ~/.ssh/id_ed25519.pub` and copy the entire line, then on GitHub open **Settings -> SSH and GPG keys -> New SSH key**, title it so you can tell which machine it belongs to, and paste.
-
-Paste the `.pub` file and nothing else: the file *without* `.pub` is your private key, and it never leaves your machine, never goes in a repository, and never gets pasted into a web form.
+Print `cat ~/.ssh/id_ed25519.pub`, copy the line, and add it under **Settings -> SSH and GPG keys -> New SSH key** with a title naming the machine.  Paste only the `.pub` file: the private half never leaves your machine or a web form.
 
 #### 2d. Test it
 
@@ -388,17 +324,13 @@ Paste the `.pub` file and nothing else: the file *without* `.pub` is your privat
 ssh -T git@github.com
 ```
 
-**What you should see.**  The first connection asks you to confirm GitHub's host fingerprint; answering `yes` is expected.  Success looks like `Hi YOURUSERNAME! You've successfully authenticated, but GitHub does not provide shell access.`  That is the success message, not an error: GitHub is telling you the key works and that SSH to GitHub is only ever used for git, never for a login shell.
-
-> **Paste into your submission:** that output.
-
-From here on, use the SSH remote form, `git@github.com:YOURUSERNAME/REPO.git`, rather than the `https://` URL.  If you already cloned over HTTPS, switch the existing remote rather than re-cloning:
+**You should see** the fingerprint prompt (answer `yes`), then `Hi YOURUSERNAME! You've successfully authenticated...` (success, not an error).  Paste it.  Use SSH remotes from here on.
 
 ```bash
 git remote set-url origin git@github.com:YOURUSERNAME/REPO.git
 ```
 
-> **Route A and credentials inside the container.**  This key lives on your **host** machine, which is where you just made it.  Inside the container, Step 5 of the [Development Environment tutorial]({{ site.baseurl }}/Tutorials/DevEnvironment) recommends a repository-scoped personal access token (PAT) instead, and shows the read-only key mount if you would rather use this key there.  That is why the tutorial clones `cs374-work` over HTTPS: the token authenticates HTTPS pushes.  Either way, create and register the key here.
+> **Route A:** the key lives on your host; inside the container use the PAT in the [Development Environment tutorial]({{ site.baseurl }}/Tutorials/DevEnvironment), but still register the key here.
 
 ### Step 3: Cloning, committing, and pushing
 
@@ -408,9 +340,7 @@ Which command starts you off depends on where the repository already exists, and
 
 #### 3a. Get the repository onto your machine
 
-If the repository already exists on GitHub (your GitHub Classroom repository, or the `cs374-work` repository you created in the [Development Environment tutorial]({{ site.baseurl }}/Tutorials/DevEnvironment)), clone it.  Cloning downloads the full repository, sets `origin` to the URL you cloned from, and leaves you in a working copy that is already connected, so there is no `git remote add` afterward.
-
-Copy the address from the green **Code** button on the repository page, choosing the **SSH** tab so you get the `git@github.com:` form the key you just tested authenticates:
+If the repository exists on GitHub (Classroom or `cs374-work`), clone it; `origin` is set automatically.  Copy the address from **Code**, **SSH** tab:
 
 ```bash
 cd ~/cs374
@@ -419,11 +349,7 @@ cd REPO
 git remote -v
 ```
 
-`git clone` creates a *new folder* named after the repository, inside whatever directory you run it from, which is why you `cd` into it on the next line.  `git remote -v` should print your SSH URL twice, once for fetch and once for push; that is your evidence the working copy is wired to GitHub.
-
-A repository with no commits yet clones with a warning that it is empty, and that is fine, since the commit below is about to fill it.
-
-If you are starting from a folder on your machine instead, with no repository on GitHub yet, create the repository on GitHub first (**+ > New repository**, no README, which keeps the histories from conflicting), then `git init` locally and attach that remote by hand:
+`git clone` makes a new folder, so `cd` in; `git remote -v` shows your SSH URL twice.  Starting local instead? Create the repo on GitHub (no README), then `git init` and attach the remote.
 
 ```bash
 git init
@@ -432,7 +358,8 @@ git remote add origin git@github.com:YOURUSERNAME/REPO.git
 
 #### 3b. Commit and push
 
-Git versions files, so the repository needs at least one file in it before there is anything to commit; create that file the way you created `sample.txt` above, with a redirect, an editor, or a copy of something you already have:
+Git versions files, so put at least one file in the repository before committing:
+
 
 ```bash
 printf '# CS374 scratch repository\n' > README.md
@@ -441,15 +368,7 @@ git commit -m "first commit"
 git push -u origin main
 ```
 
-**What you should see.**  `git commit` prints a line beginning `[main` with your message, and `git push` ends with `main -> main` and does not prompt for a username or password.
-
-> **Paste into your submission:** the output of `git log --oneline`, run after the push.  Your team will live in git during the capstone, so start now.
-
-**If it goes wrong.**  Three things commonly go sideways here:
-
-- `git commit` without `-m` drops you into an editor, and `:q!` leaves it if that editor turns out to be `vim`.
-- `git push` complains if your default branch is not named `main`, which `git branch -M main` fixes.
-- A `git clone` that asks for a password means you copied the HTTPS address rather than the SSH one, so `git remote set-url origin git@github.com:YOURUSERNAME/REPO.git` puts it right without re-cloning.
+**You should see** `[main ...]` from `git commit` and `main -> main` from `git push`; paste `git log --oneline`.  Fixes: `git commit` without `-m` opens vim (`:q!`); rename branches with `git branch -M main`; an HTTPS clone asks for a password.
 
 ### Other ways to do Steps 2 and 3
 
@@ -457,7 +376,7 @@ If you would rather use the GitHub CLI, VS Code, or GitHub Desktop, [Other Ways 
 
 ### Step 4: Making a reproducible Python environment with uv
 
-**Do this.**  Install [uv](https://docs.astral.sh/uv/), the fast modern Python environment manager we standardize on this term, using the row for your system:
+**Do this.**  Install [uv](https://docs.astral.sh/uv/) with your system's row; confirm `uv --version`.
 
 | System | Install uv | Then |
 |---|---|---|
@@ -467,7 +386,7 @@ If you would rather use the GitHub CLI, VS Code, or GitHub Desktop, [Other Ways 
 | **Any system, through pipx** | `pipx install uv`.  pipx itself comes from `brew install pipx` on a Mac, `sudo apt install pipx` on Ubuntu or WSL2, or `python -m pip install --user pipx` on Windows, each followed by `pipx ensurepath` | Open a new terminal, so that pipx's `~/.local/bin` is on your `PATH` |
 | **Any system, through pip** | `python3 -m pip install uv` (PowerShell: `python -m pip install uv`) | Nothing, though on Ubuntu this meets the `externally-managed-environment` refusal described below, so use the `curl` or pipx row there |
 
-The two standalone installer lines, which do not fit in a table cell:
+The two standalone installer lines do not fit the table:
 
 ```bash
 # macOS, Linux, or WSL2 Ubuntu
@@ -481,15 +400,9 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
 
 Confirm the install with `uv --version`.
 
-> **pip, pipx, or uv?**  All three install packages from the [Python Package Index](https://pypi.org/), and they divide the work cleanly.  **pip** installs a library into one particular Python, for that Python's scripts to import.  **pipx** installs a *program* written in Python (uv, `ruff`, `black`, `jupyter`) into a private environment of its own and puts its command on your `PATH`, so tools never fight over versions.  **uv** does both jobs per project, and pins what it installed in `pyproject.toml` so a teammate can rebuild the same environment; that reproducibility is why the course standardizes on it.  `pytest` is the instructive case, because it is both a library your tests import and a program you run:
->
-> | Tool | The command | What it does, and when to use it |
-> |---|---|---|
-> | **pip, inside a virtual environment** | macOS, Linux, or WSL2: `cd ~/cs374`, `python3 -m venv .venv`, `source .venv/bin/activate`, then `python3 -m pip install pytest`.  PowerShell: `cd ~/cs374`, `python -m venv .venv`, `.\.venv\Scripts\Activate.ps1`, then `python -m pip install pytest` | A virtual environment is a private copy of Python's library folder for one project, kept in `.venv`, so that the library lands there rather than in the system Python.  Activating it (the prompt gains a `(.venv)` prefix) makes `python3` and `pip` mean that copy for the rest of the terminal session, so activate it again in every new terminal.  Installing without one works on macOS and Windows but is a habit to unlearn: it stops with `error: externally-managed-environment` on Ubuntu, Debian, and a fresh WSL2 Ubuntu, and it mixes every project's libraries together.  If PowerShell refuses to run the activation script, run `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser` once, then retry.  This is the documented fallback if uv will not install |
-> | **uv** | `cd ~/cs374`, `uv init`, `uv add pytest`, then `uv run pytest` | Creates the project's own environment in `~/cs374/.venv`, records `pytest` in `pyproject.toml`, and runs it there, where it can import your interpreter's modules.  This is the course way, and it is what the commands below do |
-> | **pipx** | `pipx install pytest` | Works, because pytest is a program, but installs it into a private environment that cannot see your project's code or libraries, so your test suite's imports fail.  Right for a standalone tool such as uv, wrong for a project's test runner |
+> **pip or uv?**  uv pins project dependencies in `pyproject.toml`; use it.
 
-Then, in your `~/cs374` directory, create a project and an environment, and add `pytest`, because you will write test suites all semester:
+In `~/cs374`, create a project, environment and `pytest`:
 
 ```bash
 cd ~/cs374
@@ -499,23 +412,17 @@ uv run python --version
 uv add pytest
 ```
 
-`uv init` writes a `pyproject.toml`, which is what `uv add` records the dependency in; without it, `uv add` stops with a message about a missing project.
-
-**What you should see.**  `uv run python --version` prints a Python version, and `uv add pytest` prints `Installed` lines that include `pytest`.  A bare `pytest` afterward would say `no tests ran`, which is correct, because there are no tests yet.
-
-> **Paste into your submission:** the output of all four commands.
-
-**If it goes wrong.**  What I am checking is that the tools are installed and on your PATH, so the output that fails this step is `uv: command not found` or `pytest: command not found`, not a complaint about a missing project.  `uv: command not found` right after the installer means the terminal predates it; open a new one, or run `source $HOME/.local/bin/env`.  On a Mac, if `brew install uv` complains that your macOS version is unsupported, run `brew update` and retry.  If you cannot install uv, fall back to `python3 -m venv .venv`, `source .venv/bin/activate`, and `python3 -m pip install pytest` (PowerShell: `python -m venv .venv`, `.\.venv\Scripts\Activate.ps1`, `python -m pip install pytest`), and note the fallback in your submission.
+`uv init` writes the `pyproject.toml`; paste `uv run python --version` and the `Installed` lines.
 
 ### Handy References for the Command Line
 
 Use these as needed; none of them is required reading.
 
-- [Shell Skills for Language Development]({{ site.baseurl }}/Tutorials/ShellForLanguageDev): Step 0 for the terminal basics this checkpoint uses, and Steps 1 through 6 for the test harness and Makefile you will want by the first programming assignment.
-- [tldr pages](https://tldr.sh/): example-first cheat sheets (`tldr grep`).
-- [explainshell](https://explainshell.com/): annotates any command line flag by flag.
-- [ShellCheck](https://www.shellcheck.net/): lints shell scripts (you will use it in the project's scripting-targets extension).
-- [regex101](https://regex101.com/): interactive regex tester, directly useful for the Regex and Lexer assignments.
+- [Shell Skills for Language Development]({{ site.baseurl }}/Tutorials/ShellForLanguageDev): terminal basics and the later harness/Makefile steps
+- [tldr pages](https://tldr.sh/): example-first cheat sheets
+- [explainshell](https://explainshell.com/): flag-by-flag annotation
+- [ShellCheck](https://www.shellcheck.net/): shell linting
+- [regex101](https://regex101.com/): regex tester
 
 ### Part 1.5 Checklist
 
@@ -528,21 +435,19 @@ Use these as needed; none of them is required reading.
 
 ## Part 2: Your Language Autobiography
 
-> **In this part:** Stage 8 of the map.  You will write about a page answering four prompts about your history with programming languages.  No tools needed, so this is a good one to write while something is downloading.
-
-The purpose of this section is to capture your relationship with programming languages at the start of the course, as a baseline you will revisit in your final report.  Write approximately one page (400-600 words), addressing all four prompts below.
+> **In this part:** Stage 8.  About a page (400-600 words) answering four prompts; a baseline you revisit in the final report.
 
 ### Prompt 1: Your language history
 
-List every programming language and formal notation you have used, and please count regex, SQL, spreadsheets, HTML, configuration languages, and shell scripts.  For each one, write a sentence on what it was good at from your perspective as a user.  Don't worry about precision here; I want your candid impressions more than textbook accuracy.
+List every language and formal notation you have used (count regex, SQL, spreadsheets, HTML, config languages and shell scripts), with one sentence each on what it was good at from a user's view.
 
-*Example opening:* "Python (four years): excellent for data exploration because the REPL makes it easy to try ideas without a compile step.  SQL (one semester): surprisingly good at expressing 'find all rows where' queries, but I found joins hard to visualize..."
+*Example opening:* "Python (four years): excellent for data exploration because the REPL makes it easy to try ideas without a compile step..."
 
 ### Prompt 2: A moment the language fought you
 
 Describe one specific moment when a language was harder to use than you expected, meaning something you wanted to express that the language made difficult, surprising, or impossible.  Please be concrete, and name the language, the construct you were trying to write, and what the language made you do instead.
 
-*What to aim for:* an answer that uses at least one of these words precisely: syntax, semantics, type, scope, evaluation order, binding.  You do not need to know all these words yet; use the ones you know and leave placeholders for the ones you don't.
+*Aim for* at least one of these used precisely: syntax, semantics, type, scope, evaluation order, binding.
 
 ### Prompt 3: A moment of elegance
 
@@ -550,9 +455,9 @@ Describe one feature of any language (or of a language feature you read about) t
 
 ### Prompt 4: An open question
 
-Pose one question about how programming languages work that you hope this course will answer.  The best questions are the ones you don't know the answer to, and not the ones you could look up in Wikipedia.
+Pose one question about how programming languages work that you hope this course answers: something you do not already know and could not look up on Wikipedia.
 
-*Examples of good questions:* "Why does Python have both `is` and `==`, and what is actually different between them at the implementation level?"  "How does a compiler know which variables a closure needs to capture?"  "Is there a way to guarantee that a recursion terminates without running it?"
+*Good questions:* "Why does Python have both `is` and `==`?"  "How does a compiler know which variables a closure captures?"  "Can termination be guaranteed without running a recursion?"
 
 ---
 
@@ -573,19 +478,15 @@ Work down this table before you post in the course channel.  The Stage column ma
 | 7 | PowerShell: `Activate.ps1 cannot be loaded because running scripts is disabled on this system` | The default execution policy blocks the activation script | `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser` once, then rerun the activate script |
 | 7 | `error: externally-managed-environment` from `pip install` | Ubuntu and Debian protect the system Python from pip, and you installed outside a virtual environment | Use `uv add`, which never touches the system Python; or `python3 -m venv ~/cs374/.venv` and `source ~/cs374/.venv/bin/activate` first |
 
-If Docker will not start or a tool is missing from the container, see Step 10 of the [Development Environment tutorial]({{ site.baseurl }}/Tutorials/DevEnvironment).  For help with shell commands, see [Shell Skills for Language Development]({{ site.baseurl }}/Tutorials/ShellForLanguageDev).
+If Docker will not start, see Step 10 of the [Development Environment tutorial]({{ site.baseurl }}/Tutorials/DevEnvironment); for shell help, [Shell Skills]({{ site.baseurl }}/Tutorials/ShellForLanguageDev).
 
 ---
 
 ## Self-Check Before You Submit
 
-Hold your submission against the rubric's `proficient` column:
+Hold the submission against the rubric's `proficient` column:
 
-- [ ] One file, PDF preferred, with each component **clearly labeled**.
-- [ ] Part 0 is under its own `Part 0` heading, with both language judgments and the paradigm translation.
-- [ ] The Part 1 transcript covers all three steps and shows the `python3 --version` line and the script's banner, copied verbatim.
-- [ ] Which route you took (A or B) is stated, and a Route A transcript shows the container prompt.
-- [ ] Part 1.5: the navigation and `grep` transcript, the `ssh -T git@github.com` greeting, a `git log --oneline` showing a pushed commit, and the uv (or documented fallback) output.
-- [ ] Any failure is quoted exactly, with a hypothesis and what you tried.
-- [ ] The autobiography answers all four prompts and is about a page.
-- [ ] Collaboration, AI-disclosure, and hours questions answered at the end.
+- [ ] One labeled file (PDF preferred); route stated.
+- [ ] Part 0 judgments and translation; Part 1 transcript with `python3 --version` and the banner.
+- [ ] Part 1.5: navigation/`grep`, `ssh -T`, pushed `git log --oneline`, uv output.
+- [ ] Failures quoted with hypothesis and attempt; all four prompts; collaboration, AI-disclosure and hours questions answered.
