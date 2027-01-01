@@ -14,15 +14,17 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # Grammars, Day 2: Writing Context-Free Grammars
 
-Today you write grammars.  Day 1 defined what a grammar is and placed programming languages in the Chomsky hierarchy.  In this session you will build grammars for real language constructs, decide which nonterminal owns each decision, and learn to spot left recursion.  Left recursion is the pattern that will break the parser you write in three weeks.
+> **This is a self-paced reading.**  Read it before the class on *Derivations, Parse Trees, Ambiguity, and Precedence*.  Work through it on your own; the questions are practice for you, not team or board work.
 
-> This is the second of two sessions on this topic.  If you have not done Day 1, start there: [Grammars](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-grammars.md).
+In this reading you write grammars.  Day 1 defined what a grammar is and placed programming languages in the Chomsky hierarchy.  Here you build grammars for real language constructs, decide which nonterminal owns each decision, and learn to spot left recursion, the pattern that will break the parser you write in three weeks.
+
+> This is the second of two readings on this topic.  If you have not read Day 1, start there: [Grammars](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-grammars.md).
 
 # Part II: Writing Context-Free Grammars (Day 2)
 
 ## Model 2: Grammar Construction Workshop
 
-Your team will write a context-free grammar (CFG) for each of four constructs, and each construct is a little more realistic than the one before.  For each one, produce three things: the grammar, one accepted example with its derivation, and one rejected string that comes close to being accepted.
+You will write a context-free grammar (CFG) for each of four constructs, and each construct is a little more realistic than the one before.  For each one, produce three things: the grammar, one accepted example with its derivation, and one rejected string that comes close to being accepted.
 
 A derivation is the sequence of rewriting steps that turns the start symbol into a string.  Each line below is one sentential form, which means one intermediate string of terminals and nonterminals.
 
@@ -145,10 +147,10 @@ check("Statement list (separator style)", STMTS,
 
 - A grammar is a dict.  Each key is a nonterminal, and its value is a list of alternatives.  Each alternative is a *list of symbols*.  The empty list `[]` stands for $\varepsilon$, which is how `PARENS` allows the empty string.
 - `derivable` always expands the leftmost nonterminal.  That is a choice, not a requirement.  CTQ 2.9 asks what changes if you pick a different one.
-- The `terminals <= limit` test prunes the search and keeps it finite.  `S -> SS` can grow a form without adding any terminals, so the extra guard `len(cand) <= limit + 4` stops the search from spinning on nonterminals alone.
+- The `terminals <= limit` test prunes the search; `S -> SS` can grow a form without adding terminals, so the extra guard stops the search from spinning on nonterminals alone.
 - `check` reports *which direction* your grammar is wrong.  Too narrow means it rejects something legal.  Too loose means it accepts something illegal.  Those are different bugs with different fixes.
 
-> **Watch out!**  This is a brute-force search, not a parser.  It answers "is this string derivable" by trying everything.  That takes exponential time and gives you no parse tree.  A real parser answers the same question in linear time *and* hands you the structure.  Building that parser is the work of the next three weeks.
+> **Watch out!**  This is a brute-force search, not a parser: exponential time and no parse tree.  A real parser answers the same question in linear time and hands you the structure.  Building it is the work of the next three weeks.
 
 Remember two things from this model.  The checker compares your grammar against your intent and names the direction of each mismatch.  It cannot replace a parser, because it produces no tree and does not scale.
 
@@ -358,6 +360,8 @@ else:
 Expected output: with the left-recursive `expression` filled in, the detector names it.  With the right-recursive version, it reports clean.  Keep whichever you choose.  It is the seed of a grammar for your own language.
 
 ---
+
+**End of the core reading.**  Part IV, the Check Your Understanding, the exercises and the further reading are optional practice.
 
 # Part IV: Synthesis and Practice
 
