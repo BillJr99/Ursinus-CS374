@@ -62,7 +62,7 @@ You can start here without completing an earlier assignment. Both calculators co
 
 You need Python 3.10 or newer.
 
-Make a folder named `cs374-parser`, and inside it a `python` folder. Copy the `python` folder from the [starter kit]({{ site.baseurl }}/files/starters/parser/) into it, keeping its filenames and layout. You can also copy the complete file blocks on this page. The smaller excerpts show where to edit the full files; do not save them as separate files. Run each check after finishing its TODOs.
+Make `cs374-parser/python` and copy the starter kit's `python` folder into it unchanged. The smaller excerpts on this page show where to edit the full files; do not save them separately. Run each check after its TODOs.
 
 ## Part 1: An LR(1) Calculator in Python
 
@@ -70,7 +70,7 @@ Make a folder named `cs374-parser`, and inside it a `python` folder. Copy the `p
 
 **You run:** the check after each step, from inside `python`. Leave the Part 3 TODOs inactive; you fill them in during Parser 2.
 
-The supplied [`lexer.py`]({{ site.baseurl }}/files/starters/parser/python/lexer.py) turns source text into a list of `Token` objects. `tokenize` tries `RULES` at the current position, skips spaces and tabs, classifies numbers and names, and uses the punctuation itself as the type of a punctuation token. `Token.type` is what the grammar sees; `Token.value` is the original text and `Token.col` is the one-based column. For `12 + 3`, the types are `num`, `+`, `num`, `$`, and the first token has value `'12'` at column 1. The lexer adds `$` for end of input; you don't type it. An unrecognized character raises `LexError`. The lexer needs no edits in either Python part.
+The supplied [`lexer.py`]({{ site.baseurl }}/files/starters/parser/python/lexer.py) returns `Token` objects: `type` is what the grammar sees, `value` the original text, `col` the one-based column. It appends a `$` token and raises `LexError` on an unknown character. It needs no edits.
 
 ```python
 """CS374 Parser assignment: the lexer for the calculator.
@@ -294,18 +294,18 @@ Items, closure, and lookaheads are worked on a smaller grammar in [LR(1) items, 
 
 An **LR(1) item** is a production, a dot showing how much of it the parser has seen, and a lookahead: the token that must come next once the production is complete.  `[E -> E . + n, $]` means "I have seen an `E`, I expect `+ n`, and after that I expect `$`."
 
-The closure rule says that if an item has the dot before a non-terminal `B`, as in `[A -> x . B y, a]`, the parser may be about to see a `B`, so it may also be at the start of any `B` production.  Add `[B -> . z, b]` for every `B -> z`, where `b` is any token that can come right after this `B`: the first terminal that a nonempty `y` can produce, or `a` if `y` is empty. Neither grammar in Part 1 has empty productions. More than one terminal may be possible if `y` begins with a non-terminal.
+Closure: if the dot is before a non-terminal `B` (`[A -> x . B y, a]`), add `[B -> . z, b]` for every `B -> z`, where `b` is any token that can follow this `B`: the first terminal a nonempty `y` can produce, or `a` if `y` is empty. No Part 1 grammar has empty productions.
 
 > **Do this.**
-> 1. Compute the closure of `[S' -> . E, $]`, one pass at a time.  You should finish with five items.
-> 2. Write one sentence saying why a second pass was needed.
-> 3. Trace the shift-reduce parse of `n + n $` with three columns: the stack, the remaining input, and the action.  It takes five moves before `accept`.
+> 1. Compute the closure of `[S' -> . E, $]` one pass at a time (five items).
+> 2. Say in one sentence why a second pass was needed.
+> 3. Trace `n + n $` with stack, input, and action columns (five moves).
 
 The starter kit has an [optional `notes.md` template]({{ site.baseurl }}/files/starters/parser/notes.md) for this same hand trace. You can use it or write the trace in your own `notes.md`.
 
 ### Step 1.2: Items
 
-In [`calculator.py`]({{ site.baseurl }}/files/starters/parser/python/calculator.py), an entry of `PRODUCTIONS` is a pair `(lhs, rhs)`, where `rhs` is a list of grammar symbols. An item `(p, dot, a)` uses `p` to index that list of productions. In `(1, 1, '+')`, production 1 is `E -> E + T`; the dot is before `rhs[1]`, the `+`. The final `+` in the tuple is a different piece of information: it is allowed *after* the entire production. For example, `(1, 1, '$')` has the same dot position but permits `$` after the production. Dot 3 is past the last symbol in production 1, so reading `rhs[3]` would fail.
+In [`calculator.py`]({{ site.baseurl }}/files/starters/parser/python/calculator.py), `PRODUCTIONS` maps an index to `(lhs, rhs)`. An item `(p, dot, a)` indexes a production; in `(1, 1, '+')`, production 1 is `E -> E + T`, the dot is before `rhs[1]`, and `+` is allowed after the whole production. `(1, 1, '$')` has the same dot but permits `$`; dot 3 is past the end of production 1.
 
 ```python
 def show_item(item):
@@ -315,7 +315,7 @@ def show_item(item):
     raise NotImplementedError("show_item")
 ```
 
-For **1.2**, unpack the tuple, get `lhs` and `rhs` from `PRODUCTIONS[p]`, and insert `.` at `dot` in a copy of `rhs`. A state will share the same grammar with other states, so don't change the original list. Join the symbols with spaces, then format `lhs`, the dotted list, and `a` as shown. In the second check, dot 1 belongs after the only symbol, `num`.
+For **1.2**, unpack `(p, dot, a)`, take `lhs` and `rhs` from `PRODUCTIONS[p]`, insert `.` at `dot` in a **copy** of `rhs`, join with spaces, and format `lhs`, the dotted list, and `a`.
 
 ```bash
 python3 -c "from calculator import show_item; print(show_item((1, 1, '+'))); print(show_item((8, 1, '*')))"
@@ -340,7 +340,7 @@ def first_sets():
     raise NotImplementedError("first_sets")
 ```
 
-For **1.3**, give each non-terminal its own empty set. For each `(lhs, rhs)`, inspect `rhs[0]`: add it to the set for `lhs` if it is a terminal, or add the current starters of that symbol if it is a non-terminal. The grammar has no empty right-hand sides or symbols that can vanish, so later symbols do not contribute. For example, `F -> ( E )` gives `F` the starter `(`, and `F -> num` gives it `num`. Those starters flow through `T -> F` and `E -> T`. The rule `T -> T * F` uses starters already in `FIRST(T)`; it does not put `*` there. Repeat the sweep until no set grows, then return the dictionary. A single sweep in production order visits `E -> T` before reaching the rules for `F`.
+For **1.3**, give each non-terminal an empty set, then sweep the productions adding `rhs[0]` (or its starters) until nothing grows. Nothing vanishes, so later symbols never contribute; `T -> T * F` adds nothing new.
 
 ```bash
 python3 -c "from calculator import first_sets; f = first_sets(); print(sorted(f['F']), sorted(f['E']))"
@@ -378,12 +378,12 @@ For **1.4.1**, take `beta`, the suffix *after* the expected non-terminal, the pa
 
 The last case illustrates the helper: the calculator's suffixes at prediction sites are either empty or start with a terminal. Treat `first` as read-only. Because nothing in this grammar can vanish, a nonempty suffix determines the answer without consulting `a`.
 
-For **1.4.2**, compute `first_sets()` once and copy `items` into a working set. Then repeat these steps:
+For **1.4.2**, compute `first_sets()` once and copy `items` into a working set. Repeat:
 
-1. For each `(p, dot, a)`, read the right-hand side from `PRODUCTIONS[p]`. Skip the item if `dot == len(rhs)` or if `rhs[dot]` is a terminal.
-2. Otherwise, `rhs[dot]` is the nonterminal to predict. Pass `rhs[dot + 1:]`, `a`, and `first` to `lookaheads`. Start the suffix **after** the nonterminal.
-3. For each production index `q` with that nonterminal on its left side, add `(q, 0, b)` to a separate pending set for every lookahead `b`. Use dot `0`: the parser has not recognized any part of the predicted production.
-4. Compare the pending set with the working set. If every full tuple is already present, return the working set as a `frozenset`. Otherwise add the new items and make another pass. Do not modify the set you are iterating over.
+1. Skip items whose dot is at the end or before a terminal; otherwise `rhs[dot]` is the predicted nonterminal.
+2. Call `lookaheads(rhs[dot + 1:], a, first)`.
+3. Add `(q, 0, b)` for every production `q` of that nonterminal and every lookahead `b`, into a pending set.
+4. Return a `frozenset` when nothing is new; otherwise add and repeat.
 
 #### Work through state 0
 
@@ -402,15 +402,15 @@ Start with `(0, 0, '$')`, or `[S' -> . E, $]`. This is the **calculator** gramma
 
 Each arrow in the figure adds a prediction **inside state 0**. None moves the dot in an existing item, changes the state, or consumes input. To read an arrow, ask: **When the predicted production finishes, what could come next?** That answer is the new item's lookahead. It is not necessarily the token under the dot now.
 
-- **Left path, `+`:** Start with `[E -> . E + T, $]`. The first `E` must finish before the `+`. If that first `E` uses `E -> T`, then finishing the `T` also finishes that inner `E`. That's why you add `[E -> . T, +]`: after that `T`, you expect `+`. The outer item still has `$` as its lookahead because its entire `E + T` must finish before end of input. In code terms, `beta` is `['+', 'T']`, so `FIRST(beta a)` is `{ '+' }`, even though `a` is `$`.
-- **Right path, `$`:** In `[S' -> . E, $]`, nothing follows `E` in the production. If `E` uses `E -> T`, the end-of-input lookahead passes through: `[E -> . T, $]`. On both paths, `T -> F` and `F -> num` keep the inherited lookahead when the suffix is empty. Keep `[F -> . num, +]` and `[F -> . num, $]`: same rule and dot, different endings.
+- **Left path, `+`:** In `[E -> . E + T, $]`, if the inner `E` uses `E -> T`, add `[E -> . T, +]` (`beta = ['+','T']`), while the outer item keeps `$`.
+- **Right path, `$`:** In `[S' -> . E, $]`, nothing follows `E`, so `[E -> . T, $]` inherits `$`, as do `T -> F` and `F -> num`.
 
-**Try `5` and `5 + 4`.** Both start by shifting the token `num` for `5`. That shift is a transition *out of* state 0. Now the dot in `F -> num .` is at the end, so look at the next token before deciding whether to reduce. Read the reductions below as rules that rebuild the recognized input, not as extra input tokens:
+**Try `5` and `5 + 4`.** Both shift `num` for `5` out of state 0. With `F -> num .` complete, the next token decides whether to reduce:
 
-- `5 $`: On `$`, reduce `F -> num`, then `T -> F`, then `E -> T`. The parser now has a whole `E` with `$` still unread. `[S' -> E ., $]` tells it to accept.
-- `5 + 4 $`: On `+`, make those same three reductions without consuming `+`. This time the state reached on `E` also has `[E -> E . + T, $]`. Shift `+`, then shift `num` for `4`. On `$`, reduce that `num` to `F`, then `F` to `T`, then reduce the whole `E + T` to `E`. Now accept with `$` still unread.
+- `5 $`: Reduce `F -> num`, `T -> F`, `E -> T`; `[S' -> E ., $]` accepts with `$` unread.
+- `5 + 4 $`: On `+`, make the same three reductions without consuming `+`. The state reached on `E` also has `[E -> E . + T, $]`, so shift `+`, shift `num`, then reduce to `F`, `T`, and `E + T`. Accept with `$` unread.
 
-The two inputs do not need different start states. State 0 predicts both ways for the first number to fit. The lookahead tells you when a completed item may reduce; the dot before `+` in the other item is what lets you shift it. This is a reading example for the calculator grammar, not another trace to turn in.
+State 0 predicts both ways for the first number. The lookahead decides when a completed item may reduce; the dot before `+` lets you shift it.
 
 ```bash
 python3 -c "from calculator import closure; print(len(closure({(0, 0, '\$')})))"
@@ -432,9 +432,9 @@ def goto(state, symbol):
     raise NotImplementedError("goto")
 ```
 
-For **1.5**, read the right side for each item using its production index. Check that `dot < len(rhs)` before comparing `rhs[dot]` with `symbol`. Keep only matches, increment their dot, and carry each lookahead unchanged. Pass the moved set to `closure`, including when the set is empty; an empty result means there is no edge. In state 0, moving on `num` advances `[F -> . num, $]` to `[F -> num ., $]`. Moving on `F` advances `[T -> . F, $]` to `[T -> F ., $]`. At run time a terminal edge can shift an input token, whereas an `F` edge follows a reduction. `tokenize` never returns an `F` token.
+For **1.5**, keep items whose `rhs[dot]` matches `symbol`, increment their dot, carry lookaheads unchanged, and pass the moved set to `closure` (an empty result means no edge). In state 0, `num` moves `[F -> . num, $]` to `[F -> num ., $]`, and `F` moves `[T -> . F, $]` to `[T -> F ., $]`. A terminal edge shifts a token; an `F` edge follows a reduction.
 
-Where does `)` come from? Move on `(` from state 0. One moved item is `(7, 1, '$')`, or `[F -> ( . E ), $]`. It expects `E` at `rhs[1]`; `rhs[2:]` is `[')']`. `lookaheads` takes `FIRST(')' followed by '$')`, which is only `)`. Closure predicts the `E` productions on `)`, and the empty suffixes in `E -> . T` and `T -> . F` pass it down to `F -> . num`. The recursive rules still generate `+`, `-`, `*`, and `/` inside the parentheses. Shifting `num` there gives the same completed rule as at the top level, but on `)` instead of `$`.
+For `)`: move on `(` from state 0. `(7, 1, '$')`, or `[F -> ( . E ), $]`, expects `E`; its suffix is `[')']`, so closure predicts the `E` productions on `)` and passes that lookahead down to `F -> . num`. The operators still work inside the parentheses; a completed `num` reduces on `)` instead of `$`.
 
 ```bash
 python3 -c "from calculator import *; i0 = closure({(0, 0, '\$')}); print(*sorted(show_item(i) for i in goto(i0, 'num'))); print(*sorted(show_item(i) for i in goto(goto(i0, '('), 'num'))); print(len(goto(i0, '+')))"
@@ -469,7 +469,7 @@ def build_states():
     raise NotImplementedError("build_states")
 ```
 
-For **1.6**, start with the closed start item at index 0. Put state 0 in a first-in, first-out worklist. For each state `i` you take from the front, call `goto(states[i], symbol)` for each symbol in `SYMBOLS` order. Skip empty results. Give each unseen result the next state number and put it at the back of the worklist. Record every nonempty edge, even if the destination already has a number. Return the states and transitions when the worklist is empty. If you get 30 states but the edge numbers differ, check the worklist and symbol order first.
+For **1.6**, seed a FIFO worklist with state 0. For each state taken from the front, try `goto` on every `SYMBOLS` entry in order, skip empty results, number each new state, enqueue it, and record every nonempty edge. Return when the worklist empties. Wrong edge numbers usually mean the worklist or symbol order drifted.
 
 ```bash
 python3 -c "from calculator import *; s, t = build_states(); print(len(s), t[(0, 'E')], t[(0, 'num')], t[(0, '(')])"
@@ -477,15 +477,13 @@ python3 -c "from calculator import *; s, t = build_states(); print(len(s), t[(0,
 
 > **You should see.** `30 1 4 5`
 
-Read the last three numbers as edges from state 0: `E` goes to 1, `num` to 4, and `(` to 5. The state dictionary uses the full `frozenset`, including lookaheads, so the two completed `num` states from Step 1.5 receive different numbers.
+Those are edges from state 0: `E` to 1, `num` to 4, `(` to 5. States are full `frozenset`s, so the two completed `num` states get different numbers.
 
 ![Selected LR transitions: 0 goes to 4 on num and to 5 on an opening parenthesis; 5 goes to 13 on num.]({{ site.baseurl }}/images/parser-lr-transitions.svg)
 
-Let's follow the `5` in two inputs: `5` and `(5)`. If the first token is `num`, follow `0 --num--> 4`. If the first token is `(`, follow `0 --(--> 5`; the `num` inside the parentheses then takes you along `5 --num--> 13`. These are three edges in the 30-state machine. To build any one of them, advance the dot in the items that match the edge's label, then take the closure of those advanced items.
+`5` takes `0 --num--> 4`; `(5)` takes `0 --(--> 5 --num--> 13`. Each edge advances the dot in matching items, then closes them.
 
-In both states 4 and 13, the dot in `[F -> num ., a]` says the number is complete. What can come after it? Outside parentheses, state 4 allows `$`, `+`, `-`, `*`, and `/` as lookaheads for reducing `F -> num`. Inside parentheses, state 13 allows `)` instead of `$`, along with the same four operators. That makes sense for `(5)`: after seeing `5`, the parser still needs the closing parenthesis.
-
-Think of `)` here as permission to **reduce** the number, not as an instruction to shift `)` from state 13. ACTION uses the lookahead to choose the reduction and leaves `)` unread. The parser can shift it later, once it has recognized the expression inside the parentheses.
+In states 4 and 13, `[F -> num ., a]` is complete. State 4 allows `$`, `+`, `-`, `*`, `/`; state 13 allows `)` instead of `$`, because after `(5` the closing parenthesis must still come. ACTION uses that lookahead to **reduce** and leaves `)` unread until the inner expression is recognized.
 
 ### Step 1.7: Build the tables
 
@@ -500,7 +498,7 @@ def build_tables(states, transitions):
     raise NotImplementedError("build_tables")
 ```
 
-For **1.7**, inspect `(p, dot, a)` in each state `i`. If the dot is before a terminal `t`, write `("s", j)` under `t`, looking up `j` in `transitions[(i, t)]`. A completed production other than 0 writes `("r", p)` under `a` only. A completed production 0 writes `("acc",)` under `$`. When the same action is proposed twice, keep one copy. When a different action is proposed for a filled cell, leave the first action in place and append `(i, token, old, new)` to `conflicts`. Put non-terminal edges from `transitions` into `goto_table`, and return `(action, goto_table, conflicts)`.
+For **1.7**, for each `(p, dot, a)` in state `i`: a dot before terminal `t` writes `("s", transitions[(i, t)])` under `t`; a completed production `p != 0` writes `("r", p)` under `a`; production 0 writes `("acc",)` under `$`. Keep the first action on conflict and log `(i, token, old, new)`. Non-terminal edges go in `goto_table`.
 
 | Selected entry | What it says | Where it came from |
 | --- | --- | --- |
@@ -566,11 +564,11 @@ def calculate(text):
     return run(tokenize(text), action, goto_table)
 ```
 
-1. **1.8.1:** Use production 1 as a model. In productions 2, 4, and 5, `v[0]` is the left operand, `v[1]` is the operator token's text, and `v[2]` is the right operand. Keep that order for subtraction and division. Production 6 passes through its only value; production 7 passes through the expression between the parentheses. Production 8 already converts token text to an integer. Leave the Part 3 markers alone for now.
-2. **1.8.2:** Initialize the state stack to `[0]`, the value stack to empty, and the input position to 0. Read `action` using the top state and `tokens[pos].type`. Use a lookup that can report a missing cell; raise the supplied `ParseError(found, col)` with that token's type and column when there is no action. The exception keeps those two fields and formats the message shown below.
-3. On a shift, push the destination state and the token's value; advance the input position. On a reduction, read the production, take the last `len(rhs)` values in left-to-right order, and remove that many entries from each stack. Read `goto_table` using the **exposed** state and `lhs`; push that destination and the output of `reduce_value`. Leave the input position alone. On accept, return the top value. The state stack has one more entry than the value stack: its bottom state 0 represents the position before any symbol.
+1. **1.8.1:** Model production 1: productions 2, 4, 5 compute `v[0] op v[2]`; 6 and 7 pass through; 8 converts text to an integer.
+2. **1.8.2:** Start with state stack `[0]`, an empty value stack, `pos = 0`. Read `action` by top state and `tokens[pos].type`; a missing cell raises `ParseError(found, col)`.
+3. Shift pushes the destination and token value, advancing `pos`. Reduce pops `len(rhs)` entries per stack, pushes `goto_table[exposed state, lhs]` and `reduce_value`'s output, and consumes nothing. Accept returns the top value.
 
-Follow `1 + 2 * 3` from the first shift. `ACTION[0, num]` pushes 4 and the text `'1'`, making `+` the next token. State 4's ACTION on `+` says to reduce by 8. Pop state 4 and `'1'`; production 8 makes the integer `1`. Use `GOTO[0, F] = 3` because 0 is now exposed. Push 3 and `1`. The next lookup still uses `+`. Two more reductions produce `T`, then `E`; only then does the driver shift `+`. At the end of the line, `T -> T * F` combines `2` and `3` before `E -> E + T` combines `1` and `6`. The driver never needs a precedence test of its own.
+Follow `1 + 2 * 3`: shift `1` into state 4, reduce by 8, `GOTO[0, F] = 3`, then reduce to `T` and `E` before shifting `+`. Later `T -> T * F` combines 2 and 3 before `E -> E + T` combines 1 and 6. The driver needs no precedence test of its own.
 
 ```bash
 python3 calculator.py "1 + 2 * 3"
