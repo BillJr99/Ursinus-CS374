@@ -86,9 +86,9 @@ This assignment is nine stages.  Each stage ends with one command whose output y
 
 ### Three things to know before you begin
 
-- **Do the stages in order.**  Stage 0 needs no computer; Stages 1-3 set up the environment; 4-7 use it; Stage 8 needs no tools.
-- **If a stage fails, document it and move on:** quote the error, hypothesis, attempted fix.  Check Troubleshooting before posting.
-- **You need** an installable laptop, a GitHub account, and disk; flag problems this week.
+- **Do the stages in order.**  Stage 0 comes first, and it needs no computer.  Stages 1 through 3 are the environment; Stages 4 through 7 use that environment; Stage 8 needs no tools and can be written while anything downloads.
+- **If a stage fails, document it and move on.**  A documented failure earns full credit for that stage: quote the error verbatim, state your hypothesis about the cause, and say what you tried to fix it.  Work down the Troubleshooting table at the end of this page before you post in the course channel.
+- **You need** a laptop you can install software on, a GitHub account, and a few gigabytes of free disk.  If any of those is a problem, say so this week rather than in week four.
 
 ---
 
@@ -133,17 +133,29 @@ Every step below happens at a terminal.  [Step 0 of Shell Skills]({{ site.baseur
 
 ### Step 1: Checking your Python version
 
-**Do this.**  Open a terminal and run the version command (PowerShell: `python --version`).
+**Do this.**  Open a terminal and run the version command.  On Windows in PowerShell the command is `python --version`, because a Windows Python installs itself as `python`.
 
 ```bash
 python3 --version
 ```
 
-**You should see** `Python 3.10.x` or later (`3.11.x` in the container); paste that line and the pip version if you installed below.  Older or missing Python: install per *Installing Python and pip* and rerun.
+**You should see.**  `Python 3.10.x` or later.  Inside the course container, `Python 3.11.x`.
+
+**If it goes wrong.**
+
+- `command not found` on Windows usually means you typed `python3` where PowerShell wants `python`.
+- A version earlier than 3.10 means an older Python is first on your PATH.  Install 3.11 or later as below and open a new terminal.
+- Right after an install, `command not found` again means the terminal predates the install.  Open a new one.
+
+**Paste into your submission.**  The version line, and the `python3 -m pip --version` line as well if you installed Python below.
 
 #### Installing Python and pip
 
-Only if Step 1 came up short.  Install **Python 3.11+** (3.10 is the floor for `match`/`case`).  Commands: `brew install python@3.12`, the [python.org](https://www.python.org/downloads/) installer (check **Add Python to PATH**), or `sudo apt install python3 python3-pip python3-venv`.  Rerun `python3 --version` and `python3 -m pip --version` in a new terminal (PowerShell: `python`); paste both.  Use `python3 -m pip`, not bare `pip`.  Install a system Python even though `uv` can fetch its own.
+Only do this if Step 1 came up short.  Install **Python 3.11 or later**; 3.10 is the hard floor, because the course uses `match`/`case`.  Run `brew install python@3.12` on macOS with Homebrew, use the [python.org](https://www.python.org/downloads/) installer elsewhere (check **Add Python to PATH** on Windows), or run `sudo apt install python3 python3-pip python3-venv` on Ubuntu or WSL2.  Then open a new terminal and rerun `python3 --version` and `python3 -m pip --version` (PowerShell: `python` and `python -m pip`).
+
+**You should see.**  `python3 --version` prints the version you just installed, and `python3 -m pip --version` prints a pip version followed by the path of the Python it belongs to.  Check that the path points at the Python you just installed.
+
+Always write `python3 -m pip` rather than a bare `pip`: a machine can hold several Pythons, and that form runs pip from inside the one you name, so the library lands where that Python looks for it.  Install a system Python first even though `uv` below can fetch a Python of its own, so that `python3` works in every terminal and every editor.
 
 ### Step 2: Saving and running the starter script
 
@@ -233,11 +245,28 @@ Run it from that directory:
 
 VS Code's Run button runs the same command; either transcript is fine.
 
-**You should see** five `[OK]` lines and `CS374 environment verified. OK`; paste the prompt, `python3 --version` and the output.
+**You should see.**  Five `[OK]` lines and the banner `CS374 environment verified. OK`.
+
+**If it goes wrong.**
+
+- `can't open file ... No such file or directory` means you are running from a different directory than the one you saved into.  `ls` (or `dir`) shows which directory you are in.
+- A `[FAIL]` on the Python version line means Step 1 needs another pass.
+- A `SyntaxError` at `match x:` means the Python that actually ran is older than 3.10, whatever `python3 --version` said in a different window.
+- Check marks printing as odd characters is a Windows console encoding problem.  Run with `PYTHONIOENCODING=utf-8`, or read the `OK` and `FAIL` words instead.
+
+**Paste into your submission.**  The full transcript: the prompt (including the container prompt on Route A), `python3 --version`, and the script's output.
 
 ### Step 3: Choosing your editor
 
-**Do this.**  Name your editor and confirm you can open/save Python, run it, and set a breakpoint.  VS Code + Python extension is recommended (with Dev Containers on Route A).  Do not pick an IDE that hides the command line; you need `python3`, `git` and `pip`.  Paste the name and one sentence per bullet.
+**Do this.**  State which editor or IDE you will use for the semester and confirm that you can:
+
+- Open, edit, and save a Python file.
+- Run a Python file from within the editor, or from its integrated terminal.
+- Set a breakpoint and inspect a variable in the debugger.
+
+VS Code with the Python extension is recommended.  On Route A, VS Code with the Dev Containers extension, opened inside the course container, satisfies all three.  Avoid an IDE that hides the command line entirely; you will need `python3`, `git`, and occasionally `pip` directly.
+
+**Paste into your submission.**  The editor's name and one sentence per bullet saying how you confirmed it.
 
 ### Wrapping up Part 1
 
@@ -247,24 +276,24 @@ VS Code's Run button runs the same command; either transcript is fine.
 
 ### Get Scheme for the Functional Programming Unit
 
-Use [Try Scheme](https://try.scheme.org/) in a browser, or install MIT Scheme/Guile as in the [Scheme assignment]({{ site.baseurl }}/Assignments/Scheme):
+Use [Try Scheme](https://try.scheme.org/) in a browser if you want to work without installing anything.  For a local interpreter, use MIT Scheme or Guile, the implementations used in the [Scheme assignment]({{ site.baseurl }}/Assignments/Scheme) and the course container:
 
-- **Container:** already installed (`guile` / `guile file.scm`)
-- **macOS:** `brew install mit-scheme` or `brew install guile` (guile safer on Apple Silicon)
-- **Windows WSL:** `sudo apt install mit-scheme`; Cygwin: `guile`
-- **Ubuntu:** `sudo apt install mit-scheme`
+- **Course container:** Scheme is already installed.  Run `guile` for a REPL, or `guile your_file.scm` to run a file.
+- **macOS:** with [Homebrew](https://brew.sh/) installed, run `brew install mit-scheme` or `brew install guile`.  Guile is the safer choice on Apple Silicon, where MIT Scheme is not always available.
+- **Windows:** in Ubuntu on WSL, run `sudo apt install mit-scheme`.  If you use Cygwin instead, install `guile` through its installer.
+- **Linux (Ubuntu):** run `sudo apt install mit-scheme`.
 
-The [Scheme Essentials tutorial]({{ site.baseurl }}/Tutorials/SchemeEssentials) walks through it.
+The [Scheme Essentials tutorial]({{ site.baseurl }}/Tutorials/SchemeEssentials) walks through using the interpreter.
 
 ---
 
 ## Part 1.5: Getting Comfortable with the Shell and Git
 
-> **In this part:** Stages 4 to 7: shell navigation/search, GitHub SSH auth, clone/commit/push, uv environment.
+> **In this part:** Stages 4 to 7 of the map.  You will move around a shell and search a file, connect to GitHub with an SSH key, clone or create a repository and push a commit to it, and make a reproducible Python environment with uv.
 
-Tools you will use across six assignments; [Development Environment]({{ site.baseurl }}/Tutorials/DevEnvironment) and [Shell Skills]({{ site.baseurl }}/Tutorials/ShellForLanguageDev) go deeper.  Capture each step's output.
+You will build one language across six assignments, each importing the previous stage's component unchanged, all from the terminal and all under version control.  This checkpoint confirms those underlying tools work before the pipeline depends on them.  The steps below are complete on their own; [Development Environment]({{ site.baseurl }}/Tutorials/DevEnvironment) and [Shell Skills]({{ site.baseurl }}/Tutorials/ShellForLanguageDev) go deeper.  Capture each step's output.
 
-> **Route A note.**  Git steps run inside the container against `cs374-work`; create the SSH key on your host; run uv on your host either way.
+> **Route A note.**  Do the git steps inside the course container, against the `cs374-work` repository you created in the [Development Environment tutorial]({{ site.baseurl }}/Tutorials/DevEnvironment).  Create the SSH key in Step 2 on your host, because that is where it belongs.  Run the `uv` step on your host on both routes; the container already pins the course packages.
 
 
 ### Step 1: Moving around and searching a file
@@ -306,7 +335,7 @@ Look for `id_ed25519`/`id_ed25519.pub`; if registered with GitHub, jump to 2d.
 
 #### 2b. Create a key
 
-Ed25519 is default (`ssh-keygen -t rsa -b 4096` only on old systems).  Accept `~/.ssh/id_ed25519`; a passphrase is optional, and load it into the agent (`ssh-add`).
+Ed25519 is the current default; use `ssh-keygen -t rsa -b 4096` instead only on a system too old to support it.  Accept the default path, `~/.ssh/id_ed25519`.  A passphrase is optional and worth setting; if you set one, load the key into the agent so you do not retype it on every push:
 
 ```bash
 ssh-keygen -t ed25519 -C "your_email@example.com"
@@ -316,7 +345,7 @@ Accept the default path (`~/.ssh/id_ed25519`).  A passphrase is optional and wor
 
 #### 2c. Register the public key with GitHub
 
-Print `cat ~/.ssh/id_ed25519.pub`, copy the line, and add it under **Settings -> SSH and GPG keys -> New SSH key** with a title naming the machine.  Paste only the `.pub` file: the private half never leaves your machine or a web form.
+Print it with `cat ~/.ssh/id_ed25519.pub` and copy the entire line.  On GitHub open **Settings -> SSH and GPG keys -> New SSH key**, give it a title that names the machine, and paste.  Paste the `.pub` file and nothing else: the file without `.pub` is your private key, and it never leaves your machine, never goes into a repository, and never gets pasted into a web form.
 
 #### 2d. Test it
 
@@ -324,7 +353,7 @@ Print `cat ~/.ssh/id_ed25519.pub`, copy the line, and add it under **Settings ->
 ssh -T git@github.com
 ```
 
-**You should see** the fingerprint prompt (answer `yes`), then `Hi YOURUSERNAME! You've successfully authenticated...` (success, not an error).  Paste it.  Use SSH remotes from here on.
+**You should see.**  The first connection asks you to confirm GitHub's host fingerprint, and answering `yes` is expected.  Success looks like `Hi YOURUSERNAME! You've successfully authenticated, but GitHub does not provide shell access.`  That is the success message, not an error: GitHub is telling you the key works and that SSH to GitHub is only ever used for git, never for a login shell.  Paste that output, and use the SSH remote form from here on.
 
 ```bash
 git remote set-url origin git@github.com:YOURUSERNAME/REPO.git
@@ -349,7 +378,7 @@ cd REPO
 git remote -v
 ```
 
-`git clone` makes a new folder, so `cd` in; `git remote -v` shows your SSH URL twice.  Starting local instead? Create the repo on GitHub (no README), then `git init` and attach the remote.
+`git clone` creates a new folder named after the repository, inside whatever directory you run it from, which is why you `cd` into it on the next line.  `git remote -v` should print your SSH URL twice, once for fetch and once for push; that is your evidence that the working copy is wired to GitHub.  A repository with no commits yet clones with a warning that it is empty, and that is fine, since the commit below fills it.  If you are starting from a folder on your machine instead, create the repository on GitHub first (**+ > New repository**, no README, so the histories do not conflict), then run `git init` locally and attach that remote.
 
 ```bash
 git init
@@ -368,7 +397,15 @@ git commit -m "first commit"
 git push -u origin main
 ```
 
-**You should see** `[main ...]` from `git commit` and `main -> main` from `git push`; paste `git log --oneline`.  Fixes: `git commit` without `-m` opens vim (`:q!`); rename branches with `git branch -M main`; an HTTPS clone asks for a password.
+**You should see.**  `git commit` prints a line beginning `[main` with your message, and `git push` ends with `main -> main` and does not prompt for a username or password.
+
+**If it goes wrong.**
+
+- `git commit` without `-m` drops you into an editor, and `:q!` leaves it if that editor turns out to be `vim`.
+- `git push` complains if your default branch is not named `main`, which `git branch -M main` fixes.
+- A `git clone` that asks for a password means you copied the HTTPS address rather than the SSH one, so `git remote set-url origin git@github.com:YOURUSERNAME/REPO.git` puts it right without re-cloning.
+
+**Paste into your submission.**  The output of `git log --oneline`, run after the push.
 
 ### Other ways to do Steps 2 and 3
 
@@ -412,7 +449,13 @@ uv run python --version
 uv add pytest
 ```
 
-`uv init` writes the `pyproject.toml`; paste `uv run python --version` and the `Installed` lines.
+`uv init` writes the `pyproject.toml`, which is what `uv add` records the dependency in; without it, `uv add` stops with a message about a missing project.
+
+**You should see.**  `uv run python --version` prints a Python version, and `uv add pytest` prints `Installed` lines that include `pytest`.
+
+**If it goes wrong.**  What is being checked here is that the tools are installed and on your PATH, so the output that fails this step is `uv: command not found`, not a complaint about a missing project.  `uv: command not found` right after the installer means the terminal predates it; open a new one, or run `source $HOME/.local/bin/env`.  On a Mac, if `brew install uv` says your macOS version is unsupported, run `brew update` and retry.  If you cannot install uv at all, fall back to `python3 -m venv .venv`, `source .venv/bin/activate`, and `python3 -m pip install pytest` (PowerShell: `python -m venv .venv`, `.\.venv\Scripts\Activate.ps1`, `python -m pip install pytest`), and note the fallback in your submission.
+
+**Paste into your submission.**  The output of all four commands.
 
 ### Handy References for the Command Line
 
