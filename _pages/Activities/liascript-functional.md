@@ -28,7 +28,7 @@ By the end of this activity, you will be able to:
 - Read Scheme's single syntactic form and explain why a language whose programs are already trees needs almost no parser
 - Write a macro: a function that takes a program as data, returns a different program, and hands it back to the evaluator
 
-This is the third and last of the sessions that open the term inside one paradigm.  In *Programming Paradigms, Evaluating Languages, and an Introduction to Functional Programming* you met the paradigms and typed your first s-expressions.  In *Functional Programming in Scheme, Part 2* you wrote real Scheme.  Today you bring the same ideas to Python (`lambda`, `map`, `filter`, `reduce`) and add the discipline of purity and immutability.  This toolkit matters twice.  It is a daily professional skill (data pipelines, modern Java, JavaScript, and Rust), and it is the bridge to the lambda calculus later in the term.  The deck ends where Scheme is strangest and most instructive: a program that is literally a list you can take apart and rewrite.
+This is the third and last of the sessions that open the term inside one paradigm.  You met the paradigms in *Programming Paradigms* and wrote real Scheme in *Functional Programming in Scheme, Part 2*.  Today you bring the same ideas to Python and add the discipline of purity and immutability.  The deck ends where Scheme is strangest: a program that is literally a list you can take apart and rewrite.
 
 Arc: purity and why it pays -> the big three combinators -> higher-order thinking -> currying and partial application -> recursion without loops -> code as data
 
@@ -47,7 +47,7 @@ Everything in this deck is Python except Part V, which returns to the Scheme you
 
 Work in your POGIL team with your rotated roles (Manager, Recorder, Presenter, Reflector).  Think each model and question through on your own first, then talk it over with your group.  The Recorder posts your answers to the Class Activity Questions discussion board.  The Presenter reports out wherever you disagreed or found another approach.
 
-> **How today runs.**  Parts I through IV are the core.  Part V (code as data) is the goal we want to reach together.  If the period runs short, read Part IV's recursive rewrites of `map`, `filter`, and `reduce` at home; Exercise 3 has you write them anyway.  Everything after *Check Your Understanding* is homework.  The Scheme extension at the end is for whoever wants more Scheme than the Scheme assignment asks for.
+> **How today runs.**  Parts I through III are the in-class core: purity, the big three combinators, and higher-order functions with currying.  Part IV (recursion without loops) and Part V (code as data) sit below the stop line as homework that feeds the Scheme assignment, along with the Check Your Understanding, the exercises and the two extensions.  Take Part IV's recursive rewrites of `map`, `filter`, and `reduce` at home; Exercise 3 has you write them anyway.  The Scheme extension at the end is for whoever wants more Scheme than the Scheme assignment asks for.
 
 ---
 
@@ -120,7 +120,7 @@ print(f"data after two calls to impure_double: {data}")   # [4, 8, 12], not [4, 
 
 ---
 
-A pure function behaves like a calculator: press `2 + 3` and you get `5` every time, no matter how many times you press it or what else is on your desk.  The comparison stops at memory, because a real calculator has a memory key and a pure function has none.  Model 1 gives you six functions.  Decide which ones behave like that calculator and which ones secretly remember, or change, the world around them.  Use the opening example above to guide your classification.
+A pure function behaves like a calculator: press `2 + 3` and you get `5` every time.  Model 1 gives you six functions.  Decide which behave like that calculator and which secretly remember, or change, the world around them.
 
 ## Model 1: The Purity Audit
 
@@ -154,7 +154,7 @@ print(f"f6() twice: {f6():.4f}, {f6():.4f}")   # random
 
 - The audit asks one question per function: given the same arguments, does it always return the same value, and does it change anything outside itself?  Both halves must hold for purity.
 - `f4` reads a global without writing one.  It is still impure, because "same input, same output" fails the moment somebody else changes that global.  Purity is a property of the function *and* everything it can observe.
-- The mutation surprise at the top is the practical stake.  `impure_double` looked like a transformation and was in fact an edit.  Calling it twice gives different answers from the same argument, which is exactly what referential transparency forbids.
+- The mutation surprise at the top is the practical stake: `impure_double` looked like a transformation and was in fact an edit.
 
 ### Try It Yourself
 
@@ -205,7 +205,7 @@ Expected output: `f_reads_global(10)` returns 10 and then 11, from identical arg
 
 # Part II: The Big Three Combinators
 
-The next two models cover the three combinators that replace nearly every explicit loop you have written.  A combinator is a function that takes a function and a list and builds a result from them.  Each of the three answers a question you already ask about data: "what does each element look like after a change?", "which elements do I want to keep?", and "what single summary value do these elements produce?"  You have been answering those questions with `for` loops.  Now you will answer them with one function call each.
+The next two models cover the three combinators that replace nearly every explicit loop you have written.  A combinator takes a function and a list and builds a result from them.  Each answers a question you already ask about data: what does each element look like after a change, which elements do I want to keep, and what single summary value do they produce?
 
 > **Watch out!**  Python's `map` and `filter` do not stop you from passing in an impure function, one that prints, changes a global, or reads a file.  The combinators themselves are pure, but they run whatever function you hand them.  Make sure the lambda or function you pass in has no side effects.  Otherwise you lose the guarantees that make functional style worth using.
 
@@ -295,21 +295,19 @@ print(f"generator sum: {sum(gen)}")
 
 > **CTQ 2.5** Generators are *lazy*: they produce elements one at a time on demand.  What advantage does this have for processing a file with 10 million lines?
 
-Here is the word for what a comprehension does.  A loop is *imperative*: it tells the machine *how* to build the answer, one `append` at a time, and the answer exists only after the last step runs.  A comprehension is *declarative*: it describes *what* collection you want and leaves the construction to the language.  That is not a metaphor.  It is borrowed notation, and mathematicians have written the same thing for a century:
+A loop is *imperative*: it tells the machine *how* to build the answer, one `append` at a time.  A comprehension is *declarative*: it describes *what* collection you want and leaves the construction to the language.  The notation is borrowed from mathematics:
 
 - set-builder: $\{\, f(x) \mid x \in S,\ p(x) \,\}$
 - Python: `[f(x) for x in S if p(x)]`
 - SQL: `SELECT f(x) FROM S WHERE p(x)`
 
-Three notations, one idea: name the source, name the filter, name the transformation, and say nothing about the order of operations.  You met this in *Programming Paradigms* as the fourth paradigm.  Here it is with a syntax attached.
-
-And here is the word for choosing it.  Python programmers call the comprehension the *Pythonic* version.  The term needs a careful definition because people so often use it to mean "shorter."  It does not mean that.  *Pythonic* means idiomatic for this language: the construction a fluent reader expects, the one the language was shaped to make easy.  A comprehension is Pythonic because Python grew comprehensions on purpose.  The same code translated word for word into C would be neither idiomatic nor readable.  Every language has its own version of this, and part of learning a language is learning which constructions its community reaches for first.
+Python programmers call the comprehension *Pythonic*, which means idiomatic for this language, not merely short: a deeply nested comprehension is short and nobody calls it Pythonic.  You met this idea in *Programming Paradigms* as the fourth paradigm.
 
 > **CTQ 2.6** "Pythonic" and "short" clearly are not the same thing, since a deeply nested comprehension is short and nobody calls it Pythonic.  Propose a test a reader could apply to decide whether a given comprehension has crossed the line, and try it on the generator expression above.
 
 ---
 
-Before you move on to higher-order functions, run one pipeline entirely by hand.  Once you can produce every intermediate list on paper, `map`, `filter`, and `reduce` stop being incantations and become bookkeeping you happen not to write yourself.
+Before you move on, run one pipeline entirely by hand.  Once you can produce every intermediate list on paper, `map`, `filter`, and `reduce` stop being incantations.
 
 ## Model 3: Tracing a Map-Filter-Reduce Pipeline by Hand
 
@@ -435,7 +433,7 @@ Expected output: each pair of lines identical.  TODO 2 is the interesting one: `
 
 # Part III: Higher-Order Functions
 
-You have already passed functions as arguments: every call to `map(lambda x: x*2, data)` hands a function to another function.  Part III adds the other direction: a function can also *return* a new function.  Think of a factory that builds machines instead of widgets.  `make_adder(5)` is that factory: call it once and you get back a custom addition function, ready to use anywhere.  The comparison stops there, because the returned function is not a physical thing.  It is a closure: a function bundled with the values it could see when it was created.
+You have already passed functions as arguments: every call to `map(lambda x: x*2, data)` hands a function to another function.  Part III adds the other direction: a function can also *return* a new function.  `make_adder(5)` is a factory: call it once and you get back a custom addition function.  The returned function is a closure: a function bundled with the values it could see when it was created.
 
 ## 3.  Functions That Make Functions
 
@@ -615,6 +613,8 @@ print(f"process({data}) = {process(data)}")   # sum of elements > 0 after subtra
 > **CTQ 4.5** Haskell functions are automatically curried: `f x y` is always `(f x) y`.  What advantage does automatic currying give you for composing functions?
 
 ---
+
+**In-class work stops here.**  Parts I through III are the in-class core.  Parts IV and V, the Check Your Understanding, the exercises and the extensions below are homework and going-deeper material; attempt the exercises before the related assignment.
 
 # Part IV: Recursion Without Loops
 
@@ -1130,8 +1130,6 @@ Python has `eval` too. Homoiconicity is still different because:
 [( )] Python's `eval` cannot see local variables
 
 ---
-
-**In-class work stops here.**  Everything below is homework and going-deeper material.  Attempt the exercises before the related assignment.
 
 ## Exercises (Homework: ~95 minutes total)
 
