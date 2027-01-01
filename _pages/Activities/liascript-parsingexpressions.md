@@ -14,7 +14,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # Parsing Expressions, Part 1: Left Factoring and Precedence
 
-Without a deliberate grammar, `2 + 3 * 4` parses as `(2 + 3) * 4 = 20` instead of `2 + (3 * 4) = 14`.  The fix is a layered grammar: one rule per precedence level.  A top-down parser cannot run such a grammar until its left recursion is gone, and this activity shows you how, one tier at a time.  Left factoring, the other rewrite in the title, waits for a later page.  You will meet two top-down answers to the same problem: recursive descent with one function per tier, and Pratt parsing with numeric binding powers.
+Without a deliberate grammar, `2 + 3 * 4` can parse as `(2 + 3) * 4 = 20` instead of the correct `2 + (3 * 4) = 14`.  The fix is a layered grammar: one rule per precedence level.  A top-down parser cannot run such a grammar until its left recursion is gone, and this activity shows you how, one tier at a time.  The title names two rewrites.  You met left factoring, which pulls out a shared prefix, in the Recursive Descent activity; left-recursion removal, which turns a rule that calls itself first into a loop, is the one you need today.  You will meet two top-down answers to the same problem: recursive descent with one function per tier, and Pratt parsing with numeric binding powers.
 
 Next session turns the parse upside down, with *Parsing, Part 2*: the same grammar driven bottom-up from a table.
 
