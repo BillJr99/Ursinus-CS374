@@ -86,13 +86,13 @@ tags:
 
 # What Your Team Builds
 
-Your team will design, build, document, and present a programming language of your own.  It must be a real language: it has a niche (the kind of problem it exists to solve), a grammar, documented semantics, and a working implementation.  You can start from a [small working language]({{ site.baseurl }}/files/starters/teamlanguage/README.md) that already has a lexer, a parser, an AST, and an evaluator, so the project needs nothing from any other assignment.  The Where you start section below lists other routes.  Your job is to grow it into a language of your own.  You work in a team of three, in sprints with rotating roles, and you finish by presenting the language at a public Demo Day.  You leave with a public repository under your own name, a language reference you wrote, and a project story you can tell in an interview.
+Your team designs, builds, documents, and presents a programming language of your own: a niche, a grammar, documented semantics, and a working implementation.  Start from the [small working language]({{ site.baseurl }}/files/starters/teamlanguage/README.md) (lexer, parser, AST, evaluator) or another route below, and grow it into a language of your own.  Teams of three work in sprints with rotating roles and finish at a public Demo Day.
 
 ---
 
 ## Milestone Timeline
 
-The project is worth **100 points**, earned at three graded milestones: the proposal (28 points), the first draft (10 points), and the Demo Day Presentations deliverable (62 points), which you submit on the last class day and present at Demo Day.  Your peer review and release work goes in with the final submission.  See the course schedule for the assigned and due dates; it is the source of truth for every date below.
+The project is worth **100 points**, earned at three graded milestones: the proposal (28 points), the first draft (10 points), and the Demo Day Presentations deliverable (62 points), which you submit on the last class day and present at Demo Day.  Your peer review and release work goes in with the final submission.  The course schedule is the source of truth for every date below.
 
 | Milestone (see the course schedule for dates) | What is due | Points |
 |---|---|---|
@@ -101,7 +101,7 @@ The project is worth **100 points**, earned at three graded milestones: the prop
 | **First Draft** | **A fresh clone of the team repository that runs the core of the language on one sample program, with the README and SEMANTICS.md started and a list of what is missing.** | **10** |
 | **Demo Day Presentations: submitted on the last class day, then presented at Demo Day (final exam period)** | **The final submission, due on the last class day, including your peer review cards and triage and the ShipIt Release Checklist, and the presentation at Demo Day** | **62** |
 
-Demo Day takes place in the course's final exam period, which the course schedule lists.  The final submission is due earlier, on the last class day.  There is no written final exam; Demo Day is the course's terminal event, and I accept no work after it.
+Demo Day runs in the final exam period; the final submission is due earlier, on the last class day.  There is no written final exam, and no work is accepted after Demo Day.
 
 ---
 
@@ -116,17 +116,15 @@ Your language must include all of the following:
 - Strings or another non-numeric type.
 - At least one **distinctive feature** that requires substantial design and implementation work: functions with closures, a desugared construct, pattern slices, or a domain-specific statement that serves your niche.
 
-It ships with a REPL, a file-runner, at least five sample programs (one that shows off the niche), a test suite, a language reference document, and `SEMANTICS.md`.  Direction B teams satisfy this scope through the equivalences in Choose Your Direction below.
+It ships with a REPL, a file-runner, at least five samples (one showing the niche), a test suite, a language reference, and `SEMANTICS.md`.  Direction B teams satisfy this scope through the equivalences in Choose Your Direction below.
 
 ---
 
 ## How Your Team Works
 
-Teams are three members each, formed in the design phase from your standing POGIL groups.  The project uses four rotating roles, defined in the team charter you hand in with the proposal.  Roles rotate at every sprint boundary so that every member holds every role.  Your report's contribution statements must show the rotation.
+Teams are three members each, formed from your standing POGIL groups.  Four roles rotate at every sprint boundary; the charter defines them.  If the team stalls, use the charter's late-work, silence, and tie lines, and talk to me early.
 
-If you get stuck as a team, use your charter's lines on late work, silence and ties, and talk to me early.
-
-**Where you start.**  Most teams should start from the [small working language]({{ site.baseurl }}/files/starters/teamlanguage/README.md).  You may instead choose Direction C, [Extend the Interpreter]({{ site.baseurl }}/Projects/TeamLanguageDirectionC), as your final project, or use the Make-a-Lisp option under Direction A.  You may use your own code or a teammate's instead, as long as the project README says which.  I grade the language you design and build on top, and I do not care where you started.  Spend your sprint time on the design and the distinctive feature.
+**Where you start.**  Most teams start from the [small working language]({{ site.baseurl }}/files/starters/teamlanguage/README.md); Direction C uses [the Interpreter]({{ site.baseurl }}/Projects/TeamLanguageDirectionC), and Direction A can use Make-a-Lisp.  Credit your starting code in the README.  I grade the language you build on top.
 
 ---
 
@@ -134,11 +132,11 @@ If you get stuck as a team, use your charter's lines on late work, silence and t
 
 For Sprint 1, you need:
 
-- A starting codebase: the [small working language]({{ site.baseurl }}/files/starters/teamlanguage/README.md), or the Make-a-Lisp scaffold for Direction A or the Interpreter for Direction C.
-- Python 3.10 or newer for the small working language.  That pipeline can use the standard library only, so there need be nothing to install for it.  If you choose another route, follow its setup instructions.
-- A shared git repository for the team.  It may stay private until release hardening; it must be public by Demo Day.
-- A working terminal.  If the shell is still new to you, read the [dev environment page]({{ site.baseurl }}/Tutorials/DevEnvironment) and the [shell primer for language development]({{ site.baseurl }}/Tutorials/ShellForLanguageDev) once before Sprint 1.
-- The [Project Language Guide]({{ site.baseurl }}/Tutorials/ProjectLanguageGuide), a complete worked path through this project, which the schedule lists as reading.
+- A starting codebase (small working language, Make-a-Lisp, or the Interpreter).
+- Python 3.10 or newer; the small working language needs only the standard library.
+- A shared git repository, private until release hardening and public by Demo Day.
+- A working terminal; if the shell is new, read the [dev environment]({{ site.baseurl }}/Tutorials/DevEnvironment) and [shell primer]({{ site.baseurl }}/Tutorials/ShellForLanguageDev) first.
+- The [Project Language Guide]({{ site.baseurl }}/Tutorials/ProjectLanguageGuide).
 
 When you start building in Sprint 1, confirm your Python version if you are using the small working language:
 
@@ -152,13 +150,13 @@ Python 3.11.2
 
 Any version 3.10 or newer is fine.  If the command is not found, follow the dev environment page before continuing.
 
-> **Time budget.**  The project runs about six weeks from the hand-out to Demo Day, and it is about 3 hours per person each week across those six weeks.  The project has no in-class studio sessions, so budget one team meeting of your own early in the design phase, well before the proposal is due.  Budget about 4 hours in Sprint 3 for the ShipIt checks (cold clone-to-run, packaging, README).
+> **Time budget.**  About six weeks, 3 hours per person per week.  There are no in-class studios: book one team meeting early in the design phase, and budget about 4 hours in Sprint 3 for the ShipIt checks.
 
 ---
 
 ## Choose Your Direction
 
-Every team declares one of three directions in its proposal.  All three are choices for the same final project, with the same milestones, proposal, Demo Day, rubric, and deliverables discipline.
+Every team declares one direction in its proposal.  Milestones, proposal, Demo Day, deliverables, and rubric are the same on all three.
 
 | Direction | What you build | Pick this if |
 |---|---|---|
@@ -172,45 +170,43 @@ The milestones, the proposal, Demo Day, the deliverables discipline, and the rub
 
 ## Extensions Menu
 
-The distinctive feature is required, and the [Extensions Menu]({{ site.baseurl }}/Tutorials/LanguageExtensions) is where teams go deeper.  It describes each extension your team can adopt: static type inference, transpilation, a bytecode compiler and stack VM, pattern matching, garbage collection, concurrency, macros, a foreign function interface, libraries and packaging, scripting targets, editor support, continuations, a lambda-calculus core, logic programming, and an upstream open-source contribution.
+The distinctive feature is required.  The [Extensions Menu]({{ site.baseurl }}/Tutorials/LanguageExtensions) lists ways to go deeper: type inference, transpilation, a bytecode VM, pattern matching, garbage collection, concurrency, macros, FFI, libraries, scripting targets, editor support, continuations, a lambda-calculus core, logic programming, and an upstream contribution.
 
 ---
 
 ## Milestone 1: Project Hand-Out (the design phase opens)
 
-The hand-out opens a design phase that runs outside class.  There is no class session for it, so the work happens in a team meeting you schedule yourselves.  Nothing is submitted at the hand-out; the point of this milestone is to leave it with a team, a meeting, and a shortlist.
+The hand-out opens a design phase that runs outside class.  There is no class session for it; the work happens in a team meeting you schedule.  Leave with a team, a meeting, and a shortlist.
 
 > **Do this.**
 > 1. Form a team of three from your standing POGIL groups.
 > 2. Put a team meeting on the calendar, early in the design phase.  Pick one external communication channel (Discord, text, or email) and use it from now on.
 > 3. At the meeting, discuss who would use your language and what they would use it for. Read Choose Your Direction above and decide which direction best fits your idea.
 
-> **Why this matters.**  The argument over which niche to serve is productive conflict.  Have it now, in person, while nothing is graded yet.
+> **Why this matters.**  Argue about the niche now, in person, while nothing is graded yet.
 
 ### The Niche and the Design Scorecard
 
-Your language needs a reason to exist beyond the assignment.  The strongest student languages pick a *niche* and let it drive every decision.  A niche is the specific group of users and the specific kind of program your language exists to serve: dice-game scripting, turtle-style drawing, survey logic, recipe scaling, music patterns, or grading rules.  The niche supplies your example programs, your Demo Day story, and the tiebreaker for every design argument ("which choice serves dice players?").
-
-The **design scorecard** rates your language on four criteria.  For each one, write what you prioritize and what you give up to get it:
+Pick a *niche* (the users and programs your language serves: dice-game scripting, turtle-style drawing, survey logic, recipe scaling, music patterns, or grading rules) and let it drive every decision; it supplies your samples, your Demo Day story, and the tiebreaker for design arguments.  The **design scorecard** rates the language on four criteria; for each, write what you prioritize and what you give up:
 
 - **Readability:** can a reader who did not write the code follow it quickly?
 - **Writability:** can an author produce correct code quickly?
-- **Reliability:** how well does the language keep a program from doing the wrong thing without anyone noticing?
-- **Implementation cost:** how much will it take to build?  This is your scarcest resource.
+- **Reliability:** does the language stop wrong behavior without anyone noticing?
+- **Implementation cost:** how much will it take to build?  Your scarcest resource.
 
-Save the full scorecard and the [Project Language Guide's]({{ site.baseurl }}/Tutorials/ProjectLanguageGuide) Grammar v0 builder for Sprint 1.
+Save the scorecard and the guide's Grammar v0 builder for Sprint 1.
 
 ---
 
 ## Milestone 2: The Proposal (28 points)
 
-Submit one short written plan per team in Canvas. Name your partners and tell me what you intend to build. **You do not need a prototype, code, a repository, a formal grammar, an AST inventory, a semantics document, or test results for the proposal.**
+Submit one short plan per team in Canvas. **No prototype, code, repository, grammar, AST inventory, semantics document, or test results are needed.**
 
-1. **Partners:** List all three teammates.
-2. **Idea:** Name the people or problem your language will serve. Choose Direction A, B, or C, say why it fits, and describe one distinctive feature in plain language. Name your intended starter if you know it.
-3. **Plan:** Say what you will build first, who will start each major task, and how you will check that the distinctive feature works. Describe the check; you do not need to run it yet.
+1. **Partners:** all three teammates.
+2. **Idea:** the people or problem served; Direction A, B, or C and why it fits; one distinctive feature in plain language; your starter if known.
+3. **Plan:** what you build first, who starts each major task, and how you will check the distinctive feature works.
 
-For example, a team building a recipe language might plan a `scale` feature that doubles the quantities in a recipe without changing their units. The proposal says who will start the parser, evaluator, and tests, and names an example the team will run later: scaling `2 cups` by two should give `4 cups`.
+Example: a recipe language plans a `scale` feature that doubles quantities without changing units; the proposal names who starts the parser, evaluator, and tests, and gives one example to run later (`2 cups` scaled by two is `4 cups`).
 
 See [Demo Day and Final Submission](#milestone-5-demo-day-and-final-submission-62-points) for what you build and turn in after the proposal.
 
@@ -236,30 +232,22 @@ Signed: ____________________  Date: ____________________
 
 ### The First Draft (10 points)
 
-The first draft is handed out with the proposal and due about two weeks before the final submission (see the course schedule).  It is a checkpoint, not a polished product.  I grade whether it is complete, not whether it is polished.
-
-Hand in the link to your team repository.  From a fresh clone it must:
-
-- run the core of the language on one sample program;
-- start the README and `SEMANTICS.md`;
-- list what is missing.
-
-You get written feedback from me.  The final report says in half a page what the team changed because of it.
+The first draft is due about two weeks before the final submission (see the schedule).  I grade completeness, not polish.  Hand in the repository link; from a fresh clone it must run the core on one sample program, start the README and `SEMANTICS.md`, and list what is missing.  You get written feedback; the final report says in half a page what changed because of it.
 
 ---
 
 ## Milestone 3: Sprint 1: Get It Running and Grow the Core
 
-Development starts here, after the proposal. Set up the shared repository and draft your design scorecard, EBNF grammar (mark changes from the starter), AST node inventory (fields and producing and consuming rules), and `SEMANTICS.md` (one section per rule, with a small example and its expected output). Scope the distinctive feature's syntax, behavior, and affected pipeline stages. For Direction B, draft the timed-event equations before you build the evaluator. Name the biggest risk and the smallest experiment that would help you check it. Use these drafts to build and revise the artifacts you will submit at the end.
+Set up the repository and draft the design scorecard, EBNF grammar (mark changes from the starter), AST node inventory, and `SEMANTICS.md` (one section per rule with an example and its output).  Scope the distinctive feature's syntax, behavior, and affected stages.  For Direction B, draft the timed-event equations first.  Name the biggest risk and the smallest experiment that checks it.
 
 ### Build and Test the Core
 
 > **Do this.**
-> 1. Copy the starter into your team's repository, and run its test before you change anything.  One layout that works is shown below.
-> 2. Add the required scope one feature at a time, in the order your build plan states.  For each feature, write a failing test, and then touch the lexer, the parser, the AST, and the evaluator in that order.
+> 1. Copy the starter into your repository and run its test before changing anything.  One layout that works is shown below.
+> 2. Add the required scope one feature at a time, in build-plan order.  For each, write a failing test, then touch lexer, parser, AST, evaluator.
 > 3. Keep the REPL and the file-runner working from the top of the repository, with the commands below.
-> 4. Write the first failing test for the distinctive feature.  A failing test is your specification; it tells the next sprint what to build.
-> 5. Re-read the charter as a team and ask "does it still describe this team?"  File one revision if not.
+> 4. Write the first failing test for the distinctive feature; it is your specification for the next sprint.
+> 5. Re-read the charter as a team; file one revision if it no longer describes the team.
 
 One repository layout that works:
 
@@ -284,7 +272,7 @@ python3 repl.py samples/hello.lang     # runs one program
 python3 -m pytest tests/               # runs the test suite
 ```
 
-> **You should see.**  The REPL prompt, then a value echoed back for an expression you type; the file-runner printing the sample program's output; and the test suite reporting how many tests passed, with the distinctive-feature test failing on purpose.
+> **You should see.** The REPL prompt and an echoed value; the file-runner's output; the test suite passing except the distinctive-feature test, failing on purpose.
 
 > **If it fails.**
 > - An import error after moving files usually means the starter's flat imports (`from lexer import ...`) no longer match the layout.  Fix the imports, or keep the starter's files together in one folder.
@@ -306,7 +294,7 @@ Sprints 2 and 3 happen outside class, in your team's own meetings.  Their work g
 
 ### Sprint 2: Peer Review
 
-Sprint 2 implements the grammar differences and the distinctive feature's skeleton (Direction B: the evaluator emitting timed events, by structural recursion, one case per semantic equation, each commented with the equation it implements).  Trading a review with another team is required, because it is how you find out what your README and your demo actually do for someone who did not build them.
+Sprint 2 implements the grammar differences and the distinctive feature's skeleton (Direction B: the evaluator emitting timed events, by structural recursion, one case per semantic equation, each commented with the equation it implements).  Trading a review with another team is required: it gives a stranger's view of your README and demo.
 
 > **Do this.**
 > 1. Implement every grammar difference you marked in grammar v0, and update `SEMANTICS.md` as you go so the documents stay current.
@@ -316,7 +304,7 @@ Sprint 2 implements the grammar differences and the distinctive feature's skelet
 > 5. Triage every card you received into one of three buckets: fix before Demo Day, disclose at Demo Day, or future work.  The Scribe records the triage in the decision log.
 > 6. Rotate roles for Sprint 3.
 
-> **Checkpoint.**  Your disclose bucket becomes, verbatim, the limitations section of your report and the candid minute of your presentation.  Do not clean it up later.
+> **Checkpoint.**  Your disclose bucket becomes, verbatim, the limitations section of your report and the candid minute of your presentation.
 
 ### Sprint 3: Release Hardening and the ShipIt Checklist
 
@@ -352,24 +340,26 @@ Sprint 3 completes the feature, hardens errors, and finishes the sample suite.  
 
 ## Milestone 5: Demo Day and Final Submission (62 points)
 
-All teams present during the final exam period.  The final submission is due before that, on the last class day.  There is no written final exam, and I accept no work after Demo Day.  Demo Day is external-facing: alumni, industry guests, and faculty from other departments may join the audience and Q&A, as available.  Your grade never depends on who attends.  Prepare with the [Demo Day Guide]({{ site.baseurl }}/Tutorials/DemoDayGuide).
+All teams present during the final exam period; the final submission is due before that, on the last class day.  No work is accepted after Demo Day.  Guests may attend; your grade never depends on who attends.  Prepare with the [Demo Day Guide]({{ site.baseurl }}/Tutorials/DemoDayGuide).
 
 ### The Presentation (9 minutes)
 
 Each team has a hard cap of **9 minutes**, plus a 1-minute transition to the next team.  Within your 9 minutes:
 
 1. **The pitch:** niche, scorecard, and one design decision defended (60 seconds each).
-2. **The live demonstration:** the REPL, a sample program that shows off the niche, and the distinctive feature explained and demonstrated by a teammate who did not implement it.  Direction B teams close with the short performance described above: a live edit-and-rerun over the event output.
-3. **The candid minute:** one known limitation, disclosed with its triage rationale.
-4. **The numbers:** the test results table and one bug story with its regression test.
+2. **The live demonstration:** the REPL, a niche sample, and the distinctive feature shown by the teammate who did not implement it.  Direction B closes with a live edit-and-rerun over the event output.
+3. **The candid minute:** one known limitation and its triage rationale.
+4. **The numbers:** the test table and one bug story with its regression test.
 
-Every teammate speaks.  You answer the audience's questions, from classmates and guests alike, live at the end of your demo.
+Every teammate speaks, and you answer audience questions live.
 
 > **Do this.**
 > 1. Assign each of the four segments to a speaker so that every teammate speaks, and make sure the distinctive feature's presenter is not its author.
 > 2. Time a full run-through.  Cut material rather than rushing it.
 > 3. Bring a machine with the demo rehearsed and the fallback ready.
 > 4. Prepare to answer the audience's questions live at the end of your demo.
+
+The rubric rewards a finished minimal language over an ambitious unfinished one.  The proficient feature list is the target, and extensions go beyond it.
 
 ### The Final Submission
 
@@ -378,7 +368,7 @@ Submit these four deliverables on the last class day, before you present:
 1. **The repository:** the implementation, REPL and file-runner, test suite, sample programs with expected outputs, all configuration in JSON, located exception handling throughout, and a readme tested by the teammate who did not write it.  Ensure reproducibility by fixing random seeds where applicable and listing software version information.  The repository is public and recruiter-legible: run the [ShipIt self-check]({{ site.baseurl }}/Tutorials/ShipIt) before Demo Day; it is scored within the Documentation and Reproducibility dimension.  (Direction B: the timed-event test fixtures and, if you used bison, the automaton report ride along here.)
 2. **The language reference** (approximately four pages): teach your language to a newcomer with examples for every construct, the full EBNF grammar with changes from the starter identified, the AST node inventory, the distinctive feature's guide, and a section per adopted extension.
 3. **`SEMANTICS.md`,** final and verified against the implementation by your semantics programs. Direction B: include one denotational equation per construct, at least one algebraic law, and the embedded-versus-external design rationale with at least two alternatives you rejected.
-4. **The report** (approximately four pages): the design story with the decision log's three most contested calls, the build experience (which features came easily, which did not, and why), the evaluation summary, limitations (your disclose bucket, verbatim), responses to the Strength, Question, and Risk cards from your peer review, what the team changed because of the first-draft feedback, and individual contribution statements covering the rotation.  (Direction B: include the performance postmortem, what performing revealed that the test suite could not, and, if you rendered audio, the translation-layer section.)
+4. **The report** (approximately four pages): the design story with the decision log's three most contested calls, the build experience (which features came easily, which did not, and why), the evaluation summary, limitations (your disclose bucket, verbatim), responses to the Strength, Question, and Risk cards from your peer review, what the team changed because of the first-draft feedback, and individual contribution statements covering the rotation.  (Direction B: include the performance postmortem, which is what performing revealed that the test suite could not, and, if you rendered audio, the translation-layer section.)
 
 **Deliverables checklist:**
 
@@ -389,8 +379,6 @@ Submit these four deliverables on the last class day, before you present:
 - [ ] The report (about four pages), including responses to your peer review cards and each member's contribution statement.
 - [ ] Each member's answers to the Reflection Prompts, inside their contribution statement.
 - [ ] Each member's drafted LinkedIn-style post from the ShipIt guide (submitting the draft is required; publishing it is optional).
-
-A note on what the rubric is looking for.  It rewards a finished minimal language over an ambitious unfinished one.  The required feature list at proficient IS the target; extensions distinguish work beyond proficient.
 
 ---
 
@@ -405,6 +393,5 @@ Answer individually in your contribution statement:
 
 ## Companion Guides
 
-- [The Music and Live-Coding Path]({{ site.baseurl }}/Tutorials/MusicLiveCodingPath): how Direction B fits the course.
-- [The ShipIt Checklist]({{ site.baseurl }}/Tutorials/ShipIt): repository hygiene, the README, packaging, and your portfolio entry.  Run its self-check before Demo Day.
-- [Demo Day: External Guests]({{ site.baseurl }}/Tutorials/DemoDayGuide): the format, the one-page brief, and how to talk to guests.
+- [Music and Live-Coding Path]({{ site.baseurl }}/Tutorials/MusicLiveCodingPath): Direction B.
+- [ShipIt Checklist]({{ site.baseurl }}/Tutorials/ShipIt) and [Demo Day Guide]({{ site.baseurl }}/Tutorials/DemoDayGuide).
