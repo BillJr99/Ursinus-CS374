@@ -103,11 +103,11 @@ Now read the table off the states: a dot before a terminal means *shift*; a comp
 | 8 | | s7 | r1 | r1 | | | |
 | 9 | | r3 | r3 | r3 | | | |
 
-Row 2 is where `*` binds tighter than `+`: on `*` it shifts, on `+` or `$` it reduces `E -> T`.  Nobody decided that at run time; it fell out of the item set.  In recursive descent the same fact lives in the shape of your function calls.  The [LR construction tutorial](https://www.billmongan.com/Ursinus-CS374/Tutorials/LRConstruction) carries the same construction through every state on a smaller grammar.
+Row 2 is where `*` binds tighter than `+`: on `*` it shifts, on `+` or `$` it reduces `E -> T`.  Nobody decided that at run time; it fell out of the item set.  In recursive descent the same fact lives in the shape of your function calls.
 
 ## From FOLLOW to Lookaheads
 
-The table above reduces on FOLLOW, which is **SLR**.  Canonical **LR(1)** puts a lookahead in every item: `[A -> w . B z, a]` means "inside `A -> w B z`, having seen `w`; once done, `a` comes next."  Closure adds `[B -> . r, b]` for every `b` in `FIRST(z a)`, or `a` itself when `z` is empty.  On `0 S' -> S`, `1 S -> X y x`, `2 X -> x X`, `3 X -> y`:
+The table above reduces on FOLLOW, which is **SLR**.  Canonical **LR(1)** adds a lookahead to every item; Part IV builds it in full.  On `0 S' -> S`, `1 S -> X y x`, `2 X -> x X`, `3 X -> y`:
 
 ```text
 [S' -> . S, $]
@@ -116,7 +116,7 @@ The table above reduces on FOLLOW, which is **SLR**.  Canonical **LR(1)** puts a
 [X  -> . y, y]
 ```
 
-This grammar keeps eight states; only the reduce cells change.  For this small grammar FOLLOW already gives the same cells as the lookaheads, so what we compare against below is **LR(0)** (reduce on every token), not SLR.  The lookaheads matter more in bigger grammars; Model 10 shows where.  Run both tables on `xyx`, which is not in the language:
+This grammar keeps eight states; only the reduce cells change.  For this small grammar FOLLOW already gives the same cells as the lookaheads, so what we compare against below is **LR(0)** (reduce on every token), not SLR.  Run both tables on `xyx`, which is not in the language:
 
 <!-- run: id=cs374-liascript-parsing2-1 viz=env -->
 ```python
@@ -307,9 +307,7 @@ for src in [["num","+","num","*","num"], ["num","*","num","+","num"]]:
 
 # Part II: Conflicts and Choices
 
-A table cell with two entries is a **conflict**: the grammar offered two equally valid moves at the same point.  Conflicts are diagnostics, not crashes.  A **shift-reduce** conflict means extend the phrase or close it (the dangling else); a **reduce-reduce** conflict means two completed productions match the same stack top.
-
-A generator reports a shift-reduce conflict on a grammar at `else`.  The most informative response is to recognize the dangling-else ambiguity and either restructure the grammar or accept the tool's default of shifting, documenting the choice.  Any cell with more than one entry means the grammar is outside the class the table was built for.  Diagnose why, never pick an entry at random.
+A table cell with two entries is a **conflict**: the grammar offered two equally valid moves at the same point.  Conflicts are diagnostics, not crashes.  A **shift-reduce** conflict means extend the phrase or close it (the dangling else); a **reduce-reduce** conflict means two completed productions match the same stack top.  Any cell with more than one entry means the grammar is outside the class the table was built for.  Diagnose why, never pick an entry at random.
 
 ## Two Small Grammars
 
