@@ -1458,7 +1458,7 @@ print("(list 1 2 3 4) as Python:", scheme_list_to_python(lst))
 
 Tail calls should run in constant stack, as the Scheme standard promises. Python grows a frame for every `scheme_eval` call even in tail position. A trampoline makes "what to do next" explicit: a tail call updates `x` and `env` and loops instead of recursing. The classic form returns a `Thunk`; `scheme_eval_tco` below inlines it in a `while True` loop.
 
-> **Watch out!** The TCO evaluator uses `continue` at *every* tail position, not only self-calls, so mutually recursive procedures also run in constant stack.  Missing a `continue` would restart at the bottom of the loop body instead of the top.
+> **Watch out!** The TCO evaluator uses `continue` at *every* tail position, not only self-calls, so mutually recursive procedures also run in constant stack.  Without the `continue`, Python falls through to the branches below with the new `x` but the old `head`, and evaluates the wrong thing.
 
 Python's recursion limit is about 1000 frames, so a naive evaluator overflows on deeply recursive Scheme even when the program is tail recursive.
 

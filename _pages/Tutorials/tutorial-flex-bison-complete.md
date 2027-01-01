@@ -1146,7 +1146,7 @@ typedef struct { Ast *cond; Ast *body; } WhileNode;
 
 ## 7.1 Shift-Reduce Conflicts
 
-"N shift/reduce conflicts" means the grammar is ambiguous in a way one token of lookahead cannot resolve.  Bison's default is to **shift** (usually right for operator precedence, left recursion and dangling else).  Add `--report=all` to write `.output` with every state and conflict.
+"N shift/reduce conflicts" means the grammar is ambiguous in a way one token of lookahead cannot resolve.  Bison's default is to **shift**.  That is right for the dangling else, but it ignores operator precedence, as the `2*3+4` experiment with `tiny.y` showed, so declare precedence with `%left` and `%right`.  Add `--report=all` to write `.output` with every state and conflict.
 
 ```bash
 bison -d --report=all calc.y
