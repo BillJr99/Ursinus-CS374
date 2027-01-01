@@ -14,7 +14,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # Lambda Calculus I: Practice and Going Further
 
-This deck goes with the in-class [Lambda Calculus I](liascript-lambdacalculus1.md) slides.  Work through it after class, at your own pace: the step tracer and the other runnable models, then the quiz questions, the exercises, and practical lambdas in Python and JavaScript.  Attempt the exercises before the Lambda Calculus lab.
+This deck goes with the in-class [Lambda Calculus I](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-lambdacalculus1.md) slides.  Work through it after class, at your own pace: the step tracer and the other runnable models, then the quiz questions, the exercises, and practical lambdas in Python and JavaScript.  Attempt the exercises before the Lambda Calculus lab.
 
 # Runnable Models
 
