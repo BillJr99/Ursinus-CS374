@@ -47,7 +47,7 @@ Everything in this deck is Python except Part V, which returns to the Scheme you
 
 Work in your POGIL team with your rotated roles (Manager, Recorder, Presenter, Reflector).  Think each model and question through on your own first, then talk it over with your group.  The Recorder posts your answers to the Class Activity Questions discussion board.  The Presenter reports out wherever you disagreed or found another approach.
 
-> **How today runs.**  Parts I through III are the in-class core: purity, the big three combinators, and higher-order functions with currying.  Part IV (recursion without loops) and Part V (code as data) sit below the stop line as homework that feeds the Scheme assignment, along with the Check Your Understanding, the exercises and the two extensions.  Take Part IV's recursive rewrites of `map`, `filter`, and `reduce` at home; Exercise 3 has you write them anyway.  The Scheme extension at the end is for whoever wants more Scheme than the Scheme assignment asks for.
+> **How today runs.**  This deck serves two meetings.  Meeting 1 covers Parts I through III: purity, the big three combinators, and higher-order functions with currying.  Meeting 2 covers Part IV (recursion without loops) and Part V (code as data), which feed the Scheme assignment.  The Check Your Understanding and the exercises are homework.  The Scheme extension at the end is for whoever wants more Scheme than the Scheme assignment asks for.
 
 ---
 
@@ -614,7 +614,7 @@ print(f"process({data}) = {process(data)}")   # sum of elements > 0 after subtra
 
 ---
 
-**In-class work stops here.**  Parts I through III are the in-class core.  Parts IV and V, the Check Your Understanding, the exercises and the extensions below are homework and going-deeper material; attempt the exercises before the related assignment.
+**End of Meeting 1.**  Parts I through III are the first meeting: purity, the combinators, and higher-order functions.  Meeting 2 begins here with Part IV, recursion without loops, and Part V, code as data.
 
 # Part IV: Recursion Without Loops
 
@@ -1130,6 +1130,8 @@ Python has `eval` too. Homoiconicity is still different because:
 [( )] Python's `eval` cannot see local variables
 
 ---
+
+**In-class work stops here.**  Everything below is homework and going-deeper material.  Attempt the exercises before the related assignment.
 
 ## Exercises (Homework: ~95 minutes total)
 
