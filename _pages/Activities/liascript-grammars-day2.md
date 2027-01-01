@@ -145,10 +145,10 @@ check("Statement list (separator style)", STMTS,
 
 - A grammar is a dict.  Each key is a nonterminal, and its value is a list of alternatives.  Each alternative is a *list of symbols*.  The empty list `[]` stands for $\varepsilon$, which is how `PARENS` allows the empty string.
 - `derivable` always expands the leftmost nonterminal.  That is a choice, not a requirement.  CTQ 2.9 asks what changes if you pick a different one.
-- The `terminals <= limit` test prunes the search and keeps it finite.  `S -> SS` can grow a form without adding any terminals, so the extra guard `len(cand) <= limit + 4` stops the search from spinning on nonterminals alone.
+- The `terminals <= limit` test prunes the search; `S -> SS` can grow a form without adding terminals, so the extra guard stops the search from spinning on nonterminals alone.
 - `check` reports *which direction* your grammar is wrong.  Too narrow means it rejects something legal.  Too loose means it accepts something illegal.  Those are different bugs with different fixes.
 
-> **Watch out!**  This is a brute-force search, not a parser.  It answers "is this string derivable" by trying everything.  That takes exponential time and gives you no parse tree.  A real parser answers the same question in linear time *and* hands you the structure.  Building that parser is the work of the next three weeks.
+> **Watch out!**  This is a brute-force search, not a parser: exponential time and no parse tree.  A real parser answers the same question in linear time and hands you the structure.  Building it is the work of the next three weeks.
 
 Remember two things from this model.  The checker compares your grammar against your intent and names the direction of each mismatch.  It cannot replace a parser, because it produces no tree and does not scale.
 
@@ -358,6 +358,8 @@ else:
 Expected output: with the left-recursive `expression` filled in, the detector names it.  With the right-recursive version, it reports clean.  Keep whichever you choose.  It is the seed of a grammar for your own language.
 
 ---
+
+**In-class work stops here.**  Part IV, the Check Your Understanding, the exercises and the further reading are homework.
 
 # Part IV: Synthesis and Practice
 
