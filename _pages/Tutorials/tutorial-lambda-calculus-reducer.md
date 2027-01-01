@@ -33,7 +33,7 @@ By the end of this tutorial, you will have:
 - Implemented both normal-order and applicative-order beta reduction strategies and observed on a concrete term where they differ
 - Built a step-tracer and REPL (read-eval-print loop) that interactively reduces lambda calculus terms, suitable for use in the Lambda Calculus assignment
 
-This tutorial builds a complete, correct lambda calculus reducer in Python, the same one you need for the Lambda Calculus assignment.  It goes slowly through every design decision and every subtle point, so that when you write your own from scratch you understand *why* each piece works, not just *what* it does.  The finished pieces are an AST of `Var`, `Lam`, and `App` nodes, `free_vars`, a capture-avoiding `substitute`, a normal-order reducer, an applicative-order reducer, a step tracer, and a REPL.
+This tutorial builds the lambda calculus reducer you need for the assignment: an AST of `Var`, `Lam`, and `App` nodes, `free_vars`, a capture-avoiding `substitute`, a normal-order and an applicative-order reducer, a step tracer, and a REPL.
 
 ---
 
@@ -356,18 +356,11 @@ def reduce_applicative(term, max_steps=1000, trace=False):
 
 ## 4.4 Evaluation Order Side by Side: `order_demo.py`
 
-Normal order and applicative order often reach the same answer by different paths.  On some terms, though, one order finds an answer and the other never stops.  The clearest example feeds $$\Omega$$ to a function that ignores its argument.
+Normal order and applicative order often reach the same answer by different paths.  On some terms one order finds an answer and the other never stops.  The clearest example feeds $$\Omega = (\lambda x.\ x\ x)\ (\lambda x.\ x\ x)$$, which reduces to itself forever, to a function that ignores its argument.  Normal order makes the call first and answers `y`; applicative order reduces the argument first and never stops.
 
-Start with $$\Omega = (\lambda x.\ x\ x)\ (\lambda x.\ x\ x)$$.  One beta step replaces each `x` in the body `x x` with $$(\lambda x.\ x\ x)$$, which gives back $$(\lambda x.\ x\ x)\ (\lambda x.\ x\ x)$$: the same term.  $$\Omega$$ reduces to itself forever, so it has no normal form.  Not every term has one.
+**Predict before you run it:** which order does Python use?  What would Python do with `(lambda x: 'y')(omega())` if `omega()` never returned?
 
-Now consider $$(\lambda x.\ y)\ \Omega$$.  The function $$\lambda x.\ y$$ throws its argument away, because its body `y` contains no `x`.  This term has two redexes: the outer call, and $$\Omega$$ itself inside the argument.
-
-- **Normal order** (leftmost, outermost first) makes the call before it touches the argument.  It substitutes $$\Omega$$ for `x`, discards it, and answers `y` in one step.
-- **Applicative order** (leftmost, innermost first) reduces the argument before the call.  It reduces $$\Omega$$ to $$\Omega$$, then again, and never reaches the call.
-
-**Predict before you run it:** which order does Python use when you call a function?  What would Python do with `(lambda x: 'y')(omega())` if `omega()` never returned?
-
-The program below, [`order_demo.py`]({{ site.baseurl }}/files/examples/lambda/order_demo.py), shows both orders on the same terms.  It is a self-contained version of the reducer from this Part, with terms as tuples instead of classes: `('var', n)`, `('lam', p, body)`, and `('app', f, a)`.  `normal_step` and `applicative_step` each find one redex and contract it, and `run` prints each step until the term reaches a normal form or a step limit.  Run it with `python3 order_demo.py`.
+[`order_demo.py`]({{ site.baseurl }}/files/examples/lambda/order_demo.py) shows both orders on the same terms, with terms as tuples.  Run it with `python3 order_demo.py`.
 
 ```python
 # order_demo.py: the same term reduced in normal order and in applicative order.
@@ -499,13 +492,7 @@ Capture trap, normal order: (λx.λy.x) y
   normal form after 1 step(s): λy'.y
 ```
 
-Read the output in pairs:
-
-- **`(λx.y) Omega`:** normal order answers `y` in one step.  Applicative order reduces the $$\Omega$$ argument first, so the term never changes, and it is still going when the step limit stops it.
-- **The Class Notes example:** both orders end at `w`, but their middle steps differ.  In the second step, normal order makes the outer call, while applicative order first reduces `(λz.z) y` inside the body of the function.
-- **The capture trap:** substituting `y` into `λy.x` would capture the free `y`, so `subst` renames the inner binder to `y'` first.  This is the same capture-avoiding substitution from Part 3.
-
-Can the order change the answer?  No.  By the **Church-Rosser theorem**, if a term has a normal form, that normal form is unique up to renaming bound variables, and normal order is guaranteed to find it.  The order changes only whether you reach an answer (termination), never what the answer is: under applicative order, $$(\lambda x.\ y)\ \Omega$$ did not give a different answer; it gave none.
+Normal order answers `(λx.y) Omega` in one step; applicative order never stops.  Both orders end at `w` on the Class Notes example, by different paths.  The capture trap renames the inner binder, as in Part 3.  The order changes only termination, never the answer: by the **Church-Rosser theorem** a normal form is unique up to renaming, and normal order finds it when one exists.
 
 ---
 
@@ -987,34 +974,7 @@ Look at the seventh line.  `(lambda x. lambda y. x) y` should return a function 
 
 # Advanced: Deriving the Y Combinator
 
-*"The Y combinator is probably the most ingenious and least intuitive result in the lambda calculus."*, Pierce, *TAPL*
-
-This optional advanced section stands apart from the reducer you built above.  It answers the question the reducer raises but cannot answer on its own: how does an *anonymous* function recurse?
-
-Imagine a self-playing record: the groove that plays the current note also contains the instruction to move to the next note.  The record does not need to consult an external playlist; the mechanism for advancing is baked into every moment of the playback.  The Y combinator works the same way: the code that produces the next recursive call is folded directly into each call site, with no external name, no registry, no environment entry needed.
-
-Every recursive function you have ever written calls itself by name: `factorial` calls `factorial`, `fib` calls `fib`.  This seems obvious and necessary.  But names are a feature of programming environments rather than a feature of computation itself.  The lambda calculus has no names; every definition is anonymous.  So how do you write a recursive function when you cannot name it?  How do you call a function you cannot refer to?
-
-The answer is the **Y combinator**: a fixed-point operator that gives every function a way to refer to itself without requiring a name.  This section builds to Y from scratch (through a carefully designed sequence of wrong answers that teach the right intuition) and then shows Y at work in modern Python, JavaScript, and Haskell.
-
-By the end of this section, you will be able to:
-
-- Explain why named self-reference is unavailable in the pure lambda calculus and why an anonymous recursive function requires a fixed-point operator
-- Derive the Y combinator step by step from the self-application trick, tracing how each intermediate form eliminates a deficiency of the previous one
-- Implement a working Y combinator in Python (using the Z combinator variant for strict evaluation) and use it to express factorial without `def` or assignment
-- Define what it means for Y to be a fixed-point operator (`Y f = f (Y f)`) and verify this property by hand reduction
-- Recognize the Y combinator pattern in real code (trampolined recursion, anonymous recursion idioms in JavaScript and Haskell)
-
-> **Before You Begin: Prerequisites**
->
-> This section assumes you are comfortable with:
->
-> - **Lambda calculus syntax and beta-reduction**: you can apply a lambda term to an argument step by step (Parts 1-4 of this tutorial)
-> - **Higher-order functions**: a function that takes another function as an argument and returns a function
-> - **Python lambdas**: `lambda n: n * 2` is a valid Python callable; you can nest lambdas and call them immediately
-> - **Named combinators (recommended but not required)**: familiarity with I, K, and the Church encodings from Part 5 helps
->
-> The key mental model you need: a function in the lambda calculus is *anonymous*.  It has no name.  The question this section answers is: how can something anonymous call itself?
+This optional section answers a question the reducer raises but cannot answer: how does an anonymous function recurse?  The **Y combinator** is a fixed-point operator that gives every function a way to refer to itself without a name.  It builds on Parts 1-5.
 
 ---
 
@@ -1037,9 +997,7 @@ print([factorial_named(n) for n in range(8)])
 
 ## Step 1: Pass a Copy of Yourself
 
-The big idea in this step is embarrassingly simple once you see it: if you cannot *name* yourself, you can *be given* yourself as an argument.  Instead of `factorial` calling `factorial`, you write a function that says "whoever you are, call yourself on the next input."  Then the caller is responsible for handing the function a copy of itself.  This feels circular (and it is!) but the circularity is explicit and controlled rather than hidden in a name lookup.
-
-If a function cannot refer to itself by name, the next best thing is to **receive itself as an argument**:
+If a function cannot refer to itself by name, it can **receive itself as an argument**:
 
 <!-- run: id=cs374-tutorial-lambda-calculus-reducer-10 viz=env -->
 ```python
@@ -1055,25 +1013,13 @@ print(factorial_v1(7))   # 5040
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-lambda-calculus-reducer-10) <!-- code-viz link -->
 
-This works!  But `step1(step1)` is repetitive, and the body has `self(self)(n-1)` instead of the clean `self(n-1)` we would prefer.  The next steps clean this up.
-
-> **Watch out! `self` is a function, not an integer**
->
-> In `step1`, the argument called `self` is not a number: it is a *function* (specifically, it will be `step1` itself).  The call `self(self)` returns a *function* (one that takes `n`), and then `(n - 1)` calls that function.  It is easy to confuse `self(self)(n-1)` with `self(n-1)`: the first passes `self` as argument to produce a callable, then calls that callable on `n-1`; the second would pass `n-1` directly to `self`, which expects a function.  Always trace the types.
-
-**Check your understanding.** Answer these for yourself before moving on:
-
-1.  In `step1 = lambda self: lambda n: ...`, what type does `self` have?  (Hint: what does `self(self)` produce?)
-2.  Why does the recursive call have `self(self)(n-1)` rather than `self(n-1)`?
-3.  If we wrote `self(n-1)` instead, what would happen when we try to call `step1(step1)(3)`?  Trace the first two calls.
+`self` is a function, not an integer: `self(self)` returns a function, which `(n - 1)` then calls.  The next steps hide the `self(self)` plumbing.
 
 ---
 
 ## Step 2: Cleaning Up the Body
 
-The self-application ugliness (`self(self)(n-1)`) is a leaky abstraction: the *caller's* machinery is bleeding into the function's *logic*.  The fix is a wrapper that absorbs the machinery, so the recursive call site looks like an ordinary call `rec(n-1)`.  Think of `rec` as a pre-packaged "call-me-again" token that the function receives and uses freely, without knowing or caring that underneath it is `self(self)`.
-
-The `self(self)(n-1)` pattern is ugly.  Let's hide it inside a helper `rec`:
+Hide the `self(self)(n-1)` plumbing inside a helper `rec`:
 
 <!-- run: id=cs374-tutorial-lambda-calculus-reducer-11 viz=env -->
 ```python
@@ -1097,9 +1043,7 @@ Now the body `lambda n: 1 if n == 0 else n * rec(n - 1)` looks like a normal rec
 
 ## Step 3: Separating the Logic from the Fixed-Point Machinery
 
-This is the key abstraction step.  Once the self-application plumbing is hidden in `rec`, the factorial logic becomes a perfectly ordinary function generator: "give me a `rec` that handles the recursive call, and I will give you a working factorial."  This generator works for *any* recursive function, not just factorial.  The machinery that turns a generator into a recursive function is independent of what the function computes.  That machinery (currently called `Y_machinery`) is the Y combinator.  You have now rebuilt it from scratch.
-
-Notice that `lambda rec: lambda n: 1 if n == 0 else n * rec(n - 1)` is just the factorial *logic*: a function that takes its recursive call-stub and returns the actual implementation.  Let's name this "the step" or "the generator":
+The factorial logic is a generator: it takes a recursive call-stub `rec` and returns the implementation.  The machinery that turns any generator into a recursive function is the Y combinator:
 
 <!-- run: id=cs374-tutorial-lambda-calculus-reducer-12 viz=env -->
 ```python
@@ -1126,8 +1070,6 @@ print([fib_v3(n) for n in range(10)])   # [0,1,1,2,3,5,8,13,21,34]
 
 ## The Y Combinator, Formally
 
-The formal definition of Y in the lambda calculus is exactly the `Y_machinery` you built above, written in lambda notation and compressed.  The self-playing record analogy pays off here: $$\lambda x.\ f\ (x\ x)$$ is the "groove": a function that, when applied to itself, hands $$f$$ a way to replay itself.  Applied to itself, it produces $$f\ (\text{the whole thing again})$$. The outer $$\lambda f$$ makes the machinery generic: it works for *any* generator $$f$$, not just factorial.  The one practical obstacle is evaluation order, which forces us to use the Z variant in Python.
-
 The **Y combinator** in the pure lambda calculus is:
 
 $$
@@ -1149,13 +1091,7 @@ $$
 = g\ (Y\ g)
 $$
 
-This is the **unfolding equation**: $$Y\ g = g\ (Y\ g)$$, so $$g$$ receives the whole recursive computation $$Y\ g$$ as its argument, ready to unfold again.  Exactly what a recursive call does.  (Strictly, the two sides are equal because both reduce to the same term $$g\ ((\lambda x.\ g\ (x\ x))\ (\lambda x.\ g\ (x\ x)))$$, as the last step shows.)
-
-**Why we need the Z variant for strict languages:** Pure Y in Python loops:
-
-> **Watch out!  Python evaluates arguments before calling functions**
->
-> In the pure Y combinator, the body contains `x(x)` as a sub-expression.  Python (like most languages) evaluates *both* arguments before making a function call.  So when it processes `(lambda x: f(x(x)))(lambda x: f(x(x)))`, it tries to evaluate the argument `lambda x: f(x(x))` applied to itself *immediately* (before any base case can fire), resulting in infinite recursion.  The fix is eta-expansion: wrap `x(x)` in `lambda v: x(x)(v)`, which delays evaluation until `v` is actually provided.  This single change converts the call-by-name Y into the call-by-value Z.
+This is the **unfolding equation**: $$Y\ g = g\ (Y\ g)$$, so $$g$$ receives the whole recursive computation $$Y\ g$$ as its argument.  Python evaluates arguments before calling, so pure Y loops; eta-expansion delays `x(x)` until it is called.
 
 <!-- run: id=cs374-tutorial-lambda-calculus-reducer-13 viz=env -->
 ```python
@@ -1172,40 +1108,13 @@ print([factorial_via_Z(n) for n in range(8)])
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-lambda-calculus-reducer-13) <!-- code-viz link -->
 
-The Z combinator differs from Y only in the `lambda v:` wrapper: instead of `x(x)` (evaluated immediately), it is `lambda v: x(x)(v)` (a function, evaluated only when called).  This one-token change converts Y from a normal-order term to an applicative-order term.  (You can watch the difference with the reducer you built in Part 4: normal order finds the base case; applicative order hits the step limit.)
-
-What is the key difference between the Y combinator and the Z combinator?
-
-- Z wraps the self-application in an extra lambda (eta-expansion), delaying evaluation to make it safe for applicative-order (strict) languages like Python.
-- Z works for non-recursive functions while Y only works for recursive ones.
-- Z is for multi-argument functions while Y is for single-argument functions.
-- They are the same combinator; Z is just an alternative name for Y used in some textbooks.
-
-<details><summary>Answer</summary>
-
-Z wraps the self-application in an extra lambda (eta-expansion), delaying evaluation to make it safe for applicative-order (strict) languages like Python.
-
-</details>
+The Z combinator differs from Y only in the `lambda v:` wrapper: instead of `x(x)` (evaluated immediately), it is `lambda v: x(x)(v)` (evaluated only when called).  This converts Y from a normal-order term to an applicative-order term.
 
 ---
 
-## Y in JavaScript and Haskell
+## Y in Haskell
 
-JavaScript (strict, but with arrow functions):
-
-```javascript
-// JavaScript Z combinator
-const Z = f => (x => f(v => x(x)(v)))(x => f(v => x(x)(v)));
-
-const factorial = Z(rec => n => n === 0 ? 1 : n * rec(n - 1));
-console.log(factorial(6));   // 720
-
-const fib = Z(rec => n => n <= 1 ? n : rec(n-1) + rec(n-2));
-console.log(Array.from({length: 10}, (_, i) => fib(i)));
-// [0,1,1,2,3,5,8,13,21,34]
-```
-
-Haskell (lazy, the original Y works directly):
+Haskell is lazy, so the original Y works directly:
 
 <!-- run: id=cs374-tutorial-lambda-calculus-reducer-7 viz=show -->
 ```haskell
@@ -1231,15 +1140,7 @@ factorial = fix (\rec n -> if n == 0 then 1 else n * rec (n - 1))
 
 ## Y as a Fixed-Point Operator
 
-A fixed point is a value that a function maps to itself: $$g(x) = x$$. For numeric functions, this is a concrete number (the fixed point of cosine is about 0.739).  For function-valued functions (generators that take a recursive call-stub and return a function) the "fixed point" is the fully recursive function itself.  This is the self-playing record in precise mathematical language: the record that, when played, produces itself as output.  The Y combinator finds that fixed point for any generator.
-
-A **fixed point** of a function $$g$$ is a value $$x$$ such that $$g(x) = x$$. The Y combinator computes a fixed point of $$g$$ in the following sense:
-
-$$
-Y\ g = g\ (Y\ g)
-$$
-
-The value $$Y\ g$$ is a program that *unfolds itself one step whenever called*, which is exactly what a recursive function does.  Recursion is **the fixed point of an unrolled computation**.
+A **fixed point** of a function $$g$$ is a value $$x$$ such that $$g(x) = x$$. The Y combinator computes a fixed point of $$g$$: $$Y\ g = g\ (Y\ g)$$.  The value $$Y\ g$$ unfolds itself one step whenever called, which is what a recursive function does.
 
 <!-- run: id=cs374-tutorial-lambda-calculus-reducer-14 viz=env -->
 ```python
@@ -1279,9 +1180,7 @@ print("Fixed point verified: Z(fact_gen)(n) == fact_gen(Z(fact_gen))(n) for all 
 
 ## Y Without Y: Other Fixed-Point Tricks
 
-Real-world code rarely spells out `Z = lambda f: (lambda x: ...)`.  Instead, programmers reach for idioms that produce the same effect: passing `self` as an argument, wrapping in a class, using a shared namespace.  These are all approximations of the fixed-point idea, using features (assignment, objects, closures) that the lambda calculus deliberately excludes.  Recognizing them as instances of the same underlying pattern is the payoff of having studied Y from scratch.
-
-Several practical patterns implement the same idea without writing Y explicitly:
+Real-world code reaches for idioms that produce the same effect: passing `self` as an argument, wrapping in a class, using a shared namespace.  They approximate the fixed-point idea with features the lambda calculus excludes.
 
 <!-- run: id=cs374-tutorial-lambda-calculus-reducer-15 viz=env -->
 ```python
@@ -1314,26 +1213,6 @@ print(namespace['even'](10), namespace['odd'](11))   # True True
 
 ---
 
-## Y Combinator Exercises
-
-1.  **Derive Z by hand.**  Starting from Y = $$\lambda f.\ (\lambda x.\ f\ (x\ x))\ (\lambda x.\ f\ (x\ x))$$, derive Z by adding the eta-expansion `lambda v:` in the right place.  Show why the unadapted Y diverges in Python by tracing the first three beta-reduction steps in applicative order.
-
-2.  **Non-numeric recursion.**  Use Z to implement `reverse_list` (takes a list, returns it reversed) without any `def` or named function.  Hint: `reverse_list_gen = lambda rec: lambda lst: [] if not lst else rec(lst[1:]) + [lst[0]]`.
-
-3.  **Mutual recursion.**  Use Z to implement mutually recursive `is_even` and `is_odd` (without using `%`).  Hint: pack both into a pair, pass the pair as the self-argument, and select the correct one.
-
-4.  **Fixed-point poetry.**  The Y combinator satisfies $$Y\ g = g\ (Y\ g)$$. In Python, `print` is a function.  Can you write an expression (one Python line, no semicolons) that prints itself?  This is the Quine problem: a program that outputs its own source code.  It is the programming equivalent of the fixed-point equation.  Research the connection and write a two-paragraph explanation.
-
-5.  **Y in the wild.**  Find one real-world use of the Y combinator (or the Z combinator, or `fix`) in production code or a popular library.  (Hint: search GitHub for `fix` in Haskell libraries, or `Y` in functional JavaScript utilities.)  Write up: what is the function, what does it compute, and why was the author motivated to write it with an explicit fixed-point combinator rather than a named recursive function?
-
----
-
-## Reflection
-
-The Y combinator makes a striking philosophical point: self-reference (the ability of a process to call itself) is not a primitive.  It is derivable from two things: functions and application.  Write a paragraph responding to this: what does it mean for computation that all recursion, everywhere, is ultimately "just" this fixed-point trick?  Does it change how you think about what a programming language "really" needs to provide, versus what it provides for convenience?
-
----
-
 ## Further Reading on the Y Combinator
 
 - Michaelson, Greg.  *An Introduction to Functional Programming Through Lambda Calculus* (Dover, 2011).  Chapter 7 builds Y from scratch, more slowly than we do here.
@@ -1346,32 +1225,9 @@ The Y combinator makes a striking philosophical point: self-reference (the abili
 
 # Advanced: Combinatory Logic and the SKI Calculus
 
-**The Team Language Project's optional [lambda-calculus core extension]({{ site.baseurl }}/Tutorials/LanguageExtensions#a-lambda-calculus-core-church-encodings-and-combinators) builds on this material**; if your team is considering its combinatory variant, this section is your foundation.
+**The Team Language Project's optional [lambda-calculus core extension]({{ site.baseurl }}/Tutorials/LanguageExtensions#a-lambda-calculus-core-church-encodings-and-combinators) builds on this material**.
 
-Think of combinators as **LEGO bricks for computation**.  Each brick does exactly one simple, self-contained thing: snap the identity brick onto the constant brick, snap that onto the compose brick, and from a handful of primitive pieces you can build any computation that any computer can perform.  No names, no variables, no environment.  Just bricks clicking together.
-
-By the end of this section, you will be able to:
-
-- Reduce combinatory logic expressions (I, K, S, B, C, W, M) to normal form using the combinator reduction rules, circling the active redex at each step
-- Translate lambda expressions into combinator form using bracket abstraction, eliminating all variable bindings
-- Implement the standard combinator birds in Python and verify their reduction behavior by execution
-- Explain why S and K together are computationally complete (Schönfinkel's theorem) and connect this to the Church-Turing thesis
-- Derive familiar higher-order functions (function composition, `flip`, `const`, identity) directly from combinator definitions
-
-> **Before You Begin: Prerequisites**
->
-> This section assumes you are comfortable with:
->
-> - **Lambda calculus syntax**: you can read $$\lambda x.\ e$$ and know that it means "a function that takes $$x$$ and returns $$e$$"
-> - **Beta-reduction**: you can apply a lambda term to an argument by substituting the argument for the bound variable
-> - **Currying**: you understand that `lambda a: lambda b: a` is a two-argument function written as two nested one-argument functions
-> - **Python lambdas**: `lambda x: x + 1` is valid Python and returns a callable
->
-> If any of these feel shaky, review Parts 1-5 of this tutorial before continuing.  Combinators are built directly on top of that material; every reduction rule here is just beta-reduction with no bound variables.
-
-*"To every combination there corresponds a unique bird."*, Raymond Smullyan, *To Mock a Mockingbird* (1985)
-
-In this tutorial we built computation from three syntactic forms: variables, abstraction, and application.  Here we take the abstraction away.  **Combinatory logic** is the lambda calculus with no bound variables: no $$\lambda x$$, no substitution, no alpha-conversion, no capture to fear.  Only application and a small fixed collection of **combinators**: functions with no free variables whose behavior is defined entirely by how they transform their arguments.  In 1924, Moses Schönfinkel proved that just two combinators, **S** and **K**, suffice to express any computable function.  The birds are named in Raymond Smullyan's puzzle book, and Gabriel Lebec's 2016 London talk "*A Flock of Functions*" demonstrates the entire menagerie live in JavaScript.  By the end of this section you will reduce terms in the combinator calculus by hand, implement all the birds in Python, derive familiar operations (function composition, `flip`, `const`, `id`) directly from the birds, and understand why SKI completeness is the combinatory-logic version of the Church-Turing thesis.
+**Combinatory logic** is the lambda calculus with no bound variables: only application and a small fixed collection of **combinators**.  In 1924, Moses Schönfinkel proved that just two combinators, **S** and **K**, suffice to express any computable function.  The birds are named in Raymond Smullyan's *To Mock a Mockingbird* (1985), and Gabriel Lebec's 2016 talk "*A Flock of Functions*" demonstrates them in JavaScript.
 
 ---
 
@@ -1391,14 +1247,7 @@ print("Ready to meet the flock.")
 
 ### 1.  Notation and Reduction Rules
 
-Before you read the rules, orient yourself: in the lambda calculus you had *variables*, *abstractions* ($$\lambda x.\ e$$), and *application*.  Combinatory logic throws out variables and abstractions entirely.  What remains?  Application only, and a small fixed menu of named functions (the "birds") whose behavior is completely captured by simple rewrite rules.  Each rule says: "when this bird receives enough arguments, rewrite the whole expression."  There is no substitution, no renaming, no environment to thread around.  Reduction is pure term rewriting, like rearranging LEGO bricks according to a picture.
-
-**Combinatory terms** are built from:
-
-- **Constants**: the combinators themselves (I, K, S, B, C, W, M, ...)
-- **Application**: writing two terms next to each other, left-associative
-
-That is the entire syntax.  There are no variables and no abstractions.  A **reduction rule** for each combinator states how it consumes arguments from the right:
+Combinatory terms are constants (I, K, S, B, C, W, M, ...) applied left-associatively.  There are no variables and no abstractions.  Each combinator rewrites when it has all its arguments:
 
 $$
 \mathbf{I}\ a \;\Rightarrow\; a
@@ -1410,13 +1259,9 @@ $$
 \mathbf{S}\ a\ b\ c \;\Rightarrow\; a\ c\ (b\ c)
 $$
 
-Application associates left, so $$\mathbf{S}\ a\ b\ c$$ means $$(((\mathbf{S}\ a)\ b)\ c)$$. A **redex** in combinatory logic is any subterm of the form $$\mathbf{I}\ a$$, $$\mathbf{K}\ a\ b$$, or $$\mathbf{S}\ a\ b\ c$$ (and analogously for other combinators).  Reduction is confluent (if two different reduction orders both reach a normal form, they reach the same one), just as in the lambda calculus.  This is a theorem about combinatory logic in its own right, proved the same way; it is not inherited automatically from the lambda calculus.
+A **redex** is any subterm of the form $$\mathbf{I}\ a$$, $$\mathbf{K}\ a\ b$$, or $$\mathbf{S}\ a\ b\ c$$.  A combinator only fires when it is fully saturated: $$\mathbf{K}\ a$$ and $$\mathbf{S}\ a\ b$$ are stuck.
 
-> **Watch out!  Argument counting**
->
-> A combinator only fires when it has received *all* of its required arguments. $$\mathbf{K}\ a$$ is a partially applied function: it is waiting for its second argument and does *not* yet reduce. $$\mathbf{S}\ a\ b$$ is similarly stuck.  Writing $$\mathbf{S}\ a\ b\ c$$ is what triggers the rule.  If you try to reduce a term and nothing fires, check whether every combinator in the term is fully saturated.
-
-**The translation from lambda calculus to combinators** (bracket abstraction) works by structural recursion:
+**Bracket abstraction** translates a lambda term into combinators:
 
 $$
 [x]\ x = \mathbf{I}
@@ -1428,31 +1273,11 @@ $$
 [x]\ (e_1\ e_2) = \mathbf{S}\ ([x]\ e_1)\ ([x]\ e_2) \quad (x \in \mathrm{FV}(e_1 e_2))
 $$
 
-Every lambda term becomes a combinator expression, free of variables, yet computationally identical.  The gain is conceptual: reduction is pure term rewriting, no environment, no substitution machinery.
-
----
-
-#### Try It: Reduce by Hand
-
-Reduce each expression to normal form, one rule application per line, circling the redex at each step.
-
-1. $$\mathbf{I}\ (\mathbf{K}\ a\ b)$$
-2. $$\mathbf{K}\ (\mathbf{I}\ a)\ b$$
-3. $$\mathbf{S}\ \mathbf{K}\ \mathbf{K}\ a$$: what well-known combinator does this behave like?
-
-Hint for (3): what does $$\mathbf{K}\ a\ (\_)$$ do to any second argument?
-
 ---
 
 ### 2.  The Identity Bird, I (Idiot)
 
-This is the simplest possible LEGO brick: snap it onto anything and that thing comes straight out the other side unchanged.  It seems useless in isolation, but it becomes essential as a "do nothing" placeholder when you need a function in a slot that does not actually transform its argument.  It also shows up in the derivation of every other combinator from S and K.
-
-$$
-\mathbf{I}\ a = a
-$$
-
-The Idiot bird passes its argument through unchanged.  In lambda calculus it is $$\lambda a.\ a$$. In Haskell it is `id`.  In mathematics it is the identity function on every set.  Note that $$\mathbf{I}$$ is not primitive given S and K: $$\mathbf{S}\ \mathbf{K}\ \mathbf{K}\ a \Rightarrow \mathbf{K}\ a\ (\mathbf{K}\ a) \Rightarrow a$$, so $$\mathbf{I} = \mathbf{S}\ \mathbf{K}\ \mathbf{K}$$.
+$$\mathbf{I}\ a = a$$.  It is $$\lambda a.\ a$$, Haskell's `id`.  It is not primitive: $$\mathbf{I} = \mathbf{S}\ \mathbf{K}\ \mathbf{K}$$.
 
 <!-- run: id=cs374-tutorial-lambda-calculus-reducer-17 viz=env -->
 ```python
@@ -1468,13 +1293,7 @@ print(I(I)(42))       # 42  -- identity of identity is still identity
 
 ### 3.  The Kestrel, K (Constant)
 
-The Kestrel is the "ignore and keep" brick.  You hand it a value, and no matter what else you stack on top, it will always return that original value.  This turns out to encode the Boolean *true* in Church encodings, because `if true then x else y` means "take two branches, return the first."  Connect to the LEGO analogy: K is a brick with a trap door; everything that enters the second slot falls straight through and disappears.
-
-$$
-\mathbf{K}\ a\ b = a
-$$
-
-The Kestrel takes two arguments and returns the first, discarding the second.  In lambda calculus it is $$\lambda a.\ \lambda b.\ a$$, the encoding of **true** in Church booleans!  In Haskell it is `const`.  In Python:
+$$\mathbf{K}\ a\ b = a$$.  It is $$\lambda a.\ \lambda b.\ a$$, the Church **true**, Haskell's `const`.  In Python:
 
 <!-- run: id=cs374-tutorial-lambda-calculus-reducer-18 viz=env -->
 ```python
@@ -1496,13 +1315,11 @@ print(KI("ignored")("returned"))  # returned -- K(I) behaves as false / second-s
 
 ### 4.  The Bluebird, B (Compose)
 
-The Bluebird is the pipeline brick.  Snap two bricks together end-to-end: the output of the second feeds into the input of the first.  This is Haskell's `.` operator, and it is how real functional programs are built: not by writing big monolithic functions, but by composing small single-purpose ones.  Notice that the argument order matters: $$\mathbf{B}\ f\ g$$ means "do $$g$$ first, then $$f$$," which is the standard mathematical right-to-left composition.
-
 $$
 \mathbf{B}\ f\ g\ x = f\ (g\ x)
 $$
 
-The Bluebird composes two functions: apply $$g$$ first, then $$f$$. In lambda calculus it is $$\lambda f.\ \lambda g.\ \lambda x.\ f\ (g\ x)$$. In Haskell it is `(.)`.  It is one of the most-used birds in practice because function composition is the primary way to build programs in functional style.
+Apply $$g$$ first, then $$f$$.  It is $$\lambda f.\ \lambda g.\ \lambda x.\ f\ (g\ x)$$, Haskell's `(.)`.
 
 <!-- run: id=cs374-tutorial-lambda-calculus-reducer-19 viz=env -->
 ```python
@@ -1529,13 +1346,7 @@ print(B_from_SK(add_one)(double)(5))  # 11 -- same as B(add_one)(double)(5)
 
 ### 5.  The Cardinal, C (Flip)
 
-The Cardinal is the "swap the inputs" brick.  When you have a two-argument function and the arguments are arriving in the wrong order (perhaps you want to partially apply the *second* argument first), the Cardinal flips them for you.  Haskell calls this `flip`, and it appears constantly when adapting library functions for use in pipelines and point-free style.
-
-$$
-\mathbf{C}\ f\ a\ b = f\ b\ a
-$$
-
-The Cardinal flips the argument order of a two-argument function.  In lambda calculus it is $$\lambda f.\ \lambda a.\ \lambda b.\ f\ b\ a$$. In Haskell it is `flip`.
+$$\mathbf{C}\ f\ a\ b = f\ b\ a$$.  It flips a two-argument function's inputs.  It is $$\lambda f.\ \lambda a.\ \lambda b.\ f\ b\ a$$, Haskell's `flip`.
 
 <!-- run: id=cs374-tutorial-lambda-calculus-reducer-20 viz=env -->
 ```python
@@ -1558,13 +1369,7 @@ print(C_from_SK(subtract)(10)(3))   # -7
 
 ### 6.  The Starling, S (the Power Bird)
 
-The Starling is the "fork and merge" brick, the one that makes the calculus powerful enough to compute anything.  Given $$x$$, it routes $$x$$ down two separate paths simultaneously: one path feeds $$x$$ into $$f$$, producing a function; the other path feeds $$x$$ into $$g$$, producing an argument; then the results are merged by application.  This is the combinator encoding of *sharing*: the same input reaches two different parts of a computation.  Without some way to share (S, or another duplicating bird such as W), every term could use each input at most once; that fragment of the calculus always terminates, so it cannot express general recursion.
-
-$$
-\mathbf{S}\ f\ g\ x = f\ x\ (g\ x)
-$$
-
-The Starling is the heart of the calculus.  It passes $$x$$ to both $$f$$ and $$g$$, then applies the result of $$f(x)$$ to the result of $$g(x)$$. This is the combinator version of *sharing an argument*: both branches see $$x$$, so duplication is built in.  **S and K together are Turing complete**: any computable function can be expressed using only these two birds.
+$$\mathbf{S}\ f\ g\ x = f\ x\ (g\ x)$$.  It passes $$x$$ to both $$f$$ and $$g$$, then applies the results.  This sharing is what makes the calculus Turing complete: **S and K together express any computable function**.
 
 <!-- run: id=cs374-tutorial-lambda-calculus-reducer-21 viz=env -->
 ```python
@@ -1588,13 +1393,7 @@ print(succ(10))  # 11
 
 ### 7.  The Mockingbird, M (Self-Application)
 
-The Mockingbird is the "danger" brick; handle with care.  It takes whatever you hand it and makes it eat itself.  Applied to a safe function, this produces interesting behavior (self-duplication, mirroring).  Applied to itself, it produces $$\Omega$$: the combinator equivalent of an infinite loop.  The Mockingbird is the combinatory seed from which fixed-point combinators and recursion grow; it demonstrates that non-termination is an intrinsic feature of any sufficiently expressive system.
-
-$$
-\mathbf{M}\ a = a\ a
-$$
-
-The Mockingbird applies its argument to itself.  In lambda calculus it is $$\lambda a.\ a\ a$$. It is the self-application operator, and $$\mathbf{M}\ \mathbf{M}$$ is the combinatory equivalent of $$\Omega$$; it reduces forever.  But applied carefully, the Mockingbird is the basis for fixed-point combinators and recursion in the combinator calculus.
+$$\mathbf{M}\ a = a\ a$$.  It is $$\lambda a.\ a\ a$$.  $$\mathbf{M}\ \mathbf{M}$$ is the combinatory equivalent of $$\Omega$$ and reduces forever; applied carefully, it is the basis for fixed-point combinators.
 
 <!-- run: id=cs374-tutorial-lambda-calculus-reducer-22 viz=env -->
 ```python
@@ -1624,13 +1423,7 @@ print("M is the self-application bird")
 
 ### 8.  The Warbler, W (Duplicate)
 
-The Warbler is the "copy and double-feed" brick.  It takes a two-argument function and collapses its two inputs into one: whatever you hand it, it hands to $$f$$ twice.  This is subtly different from the Mockingbird: M makes $$x$$ eat *itself*, while W feeds $$x$$ to an *external* two-argument function $$f$$. The Warbler is how you derive "diagonal" operations (squaring, equality-with-self, duplication) without ever naming the argument twice.
-
-$$
-\mathbf{W}\ f\ x = f\ x\ x
-$$
-
-The Warbler duplicates its second argument, passing it twice to $$f$$. This is different from $$\mathbf{M}$$: $$\mathbf{W}$$ feeds $$x$$ to a two-argument function $$f$$, not to $$x$$ itself.
+$$\mathbf{W}\ f\ x = f\ x\ x$$.  It feeds $$x$$ twice to an external two-argument function $$f$$, unlike $$\mathbf{M}$$, which feeds $$x$$ to itself.
 
 <!-- run: id=cs374-tutorial-lambda-calculus-reducer-23 viz=env -->
 ```python
@@ -1656,17 +1449,7 @@ print(W(eq)(5))    # True -- a number always equals itself
 
 ### 9.  Everything from S, K, I
 
-You have now met seven birds.  You do not need seven.  You need *two*.  S and K alone (two LEGO bricks) can simulate every other bird, every lambda term, every computable function.  This is Schönfinkel's 1924 theorem, the combinatory-logic counterpart of the Church-Turing thesis.  The bracket abstraction algorithm in Section 1 is the constructive proof: it tells you mechanically how to turn any lambda term into an SKI expression.  Let's derive B, C, and W from SKI to see that concretely.
-
-**Deriving B (Compose) from SKI:**
-
-We want $$\mathbf{B}\ f\ g\ x = f\ (g\ x)$$. Use $$[x]\ (f\ (g\ x))$$:
-
-$$
-[x]\ (f\ (g\ x)) = \mathbf{S}\ ([x]\ f)\ ([x]\ (g\ x)) = \mathbf{S}\ (\mathbf{K}\ f)\ (\mathbf{S}\ (\mathbf{K}\ g)\ \mathbf{I})
-$$
-
-So $$\mathbf{B} = \mathbf{S}\ (\mathbf{K}\ \mathbf{S})\ \mathbf{K}$$ (with one more step of abstraction).  Verify:
+S and K alone simulate every other bird and every lambda term (Schönfinkel, 1924); bracket abstraction is the constructive proof.  For example, $$\mathbf{B} = \mathbf{S}\ (\mathbf{K}\ \mathbf{S})\ \mathbf{K}$$:
 
 $$
 \mathbf{S}\ (\mathbf{K}\ \mathbf{S})\ \mathbf{K}\ f\ g\ x \Rightarrow \mathbf{K}\ \mathbf{S}\ f\ (\mathbf{K}\ f)\ g\ x \Rightarrow \mathbf{S}\ (\mathbf{K}\ f)\ g\ x \Rightarrow \mathbf{K}\ f\ x\ (g\ x) \Rightarrow f\ (g\ x)
@@ -1689,38 +1472,15 @@ print(B_from_SK(str)(double)(5))       # "10": str(double(5))
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-lambda-calculus-reducer-24) <!-- code-viz link -->
 
-> **Watch out!  SKI expressions grow quickly**
->
-> The naive bracket abstraction algorithm can produce expressions that are exponentially larger than the original lambda term: a two-variable lambda can become dozens of S, K, and I tokens.  This is why real compilers (e.g., Turner 1979) use optimized combinators like B and C to keep the output manageable.  When you do bracket abstraction by hand in the exercises, count your tokens; if the result seems enormous, double-check your steps.
-
----
-
-Which reduction sequence correctly shows that $$\mathbf{K}\ \mathbf{I}\ a\ b \Rightarrow b$$ (i.e., that $$\mathbf{K}\ \mathbf{I}$$ is **false** / the second-argument selector)?
-
-- $$\mathbf{K}\ \mathbf{I}\ a \Rightarrow \mathbf{I}$$, then $$\mathbf{I}\ b \Rightarrow b$$. Each step fires one combinator rule.
-- $$\mathbf{K}\ \mathbf{I}\ a\ b \Rightarrow \mathbf{K}\ b$$, then $$\mathbf{K}\ b \Rightarrow b$$.
-- $$\mathbf{K}\ \mathbf{I}\ a\ b \Rightarrow \mathbf{I}\ \mathbf{I}\ b \Rightarrow b$$. K fires on I and b simultaneously.
-- The reduction diverges because $$\mathbf{K}\ \mathbf{I}$$ contains no redex.
-
-<details><summary>Answer</summary>
-
-$$\mathbf{K}\ \mathbf{I}\ a \Rightarrow \mathbf{I}$$, then $$\mathbf{I}\ b \Rightarrow b$$. Each step fires one combinator rule.
-
-</details>
-
----
-
 ### 10.  The Y Combinator in SK
 
-This section pulls together everything: if S and K are computationally complete, and if recursion is a computable operation, then S and K can express recursion, without any `def`, without any name, without any environment.  The Y combinator written in pure SK is startling precisely because it looks like nothing else you have seen: a wall of S, K, and I with no variables anywhere.  Yet it satisfies $$Y\ g = g\ (Y\ g)$$ for any $$g$$. The derivation in the Y combinator section above explains *why* this works; here the goal is to see that it is expressible at all.
-
-Recall from the previous section that the Y combinator satisfies $$Y\ g = g\ (Y\ g)$$. In strict (applicative-order) languages we use the Z combinator instead.  In pure SK combinatory logic:
+In pure SK, the Y combinator is:
 
 $$
 \mathbf{Y} = \mathbf{S}\ (\mathbf{K}\ (\mathbf{S}\ \mathbf{I}\ \mathbf{I}))\ (\mathbf{S}\ (\mathbf{S}\ (\mathbf{K}\ \mathbf{S})\ \mathbf{K})\ (\mathbf{K}\ (\mathbf{S}\ \mathbf{I}\ \mathbf{I})))
 $$
 
-This derivation of Y from S and K (without any variables, without any lambda, without any notion of binding) is the combinatory logic proof that recursion is not a primitive: it is computable from application alone.
+This is the proof that recursion is not a primitive: it is computable from application alone.
 
 <!-- run: id=cs374-tutorial-lambda-calculus-reducer-25 viz=env -->
 ```python
@@ -1744,9 +1504,9 @@ print([fib(n) for n in range(10)])   # [0,1,1,2,3,5,8,13,21,34]
 
 ## Part III: The Flock in Practice
 
-### 11.  Gabriel Lebec's Birds in JavaScript, and in Python
+### 11.  The Flock in Python
 
-The birds stop being an abstract curiosity the moment you recognize them in code you already write.  Every time you pass `lambda x: x` as a "no change" transform, as in `sorted(lst, key=lambda x: x)`, you are using I. Every time you write `key=lambda _: 0` you are using K. Every time you write `lambda a, b: f(b, a)` to swap a function's arguments you are using C. Gabriel Lebec's 2016 talk "*A Flock of Functions*" makes this explicit for JavaScript: every standard higher-order function there is a bird in disguise.  **The birds are the names for patterns you already reach for every day**; you just call them `const`, `id`, `flip`, `compose`, and `curry`.  Here is the full correspondence, in Python:
+The birds are the names for patterns you already reach for: `id`, `const`, `flip`, `compose`.  Here is the correspondence in Python:
 
 <!-- run: id=cs374-tutorial-lambda-calculus-reducer-26 viz=env -->
 ```python
@@ -1795,9 +1555,7 @@ print(to_int(succ(twice)))  # 3
 
 ### 12.  Point-Free Style: Programming Without Variables
 
-Point-free programming is what happens when you take the combinator philosophy all the way to the surface of your code.  Instead of writing `lambda x: f(g(x))` (which names $$x$$ even though $$x$$ appears in only one place) you write `B(f)(g)`, which says "compose f and g" without ever mentioning what they are applied to.  This is not just an aesthetic preference: in Haskell it is the dominant style, because it emphasizes what transformations are being composed rather than what data they act on.  The LEGO metaphor completes here: point-free code is a blueprint describing how bricks connect, not a sequence of operations on a specific piece.
-
-**Point-free** (or "tacit") programming uses only combinators and function composition: no named variables, no lambdas.  It is where combinatory logic ends up when you write it as ordinary code, and it is the standard style in Haskell.  Here is the connection:
+**Point-free** (or "tacit") programming uses only combinators and function composition: no named variables, no lambdas.  `B(f)(g)` says "compose f and g" without naming what they apply to.  It is the standard style in Haskell.  Here is the connection:
 
 <!-- run: id=cs374-tutorial-lambda-calculus-reducer-27 viz=env -->
 ```python
@@ -1827,37 +1585,6 @@ print(process("  Hello World  "))   # hello_world
 
 ---
 
-#### Try It: Bird Identification
-
-For each Python expression below, identify which bird (I, K, S, B, C, W, M, KI) it instantiates, and write the combinator reduction rule that proves the claim.
-
-1. `lambda x: x`
-2. `lambda x: lambda y: x`
-3. `lambda f: lambda g: lambda x: f(g(x))`
-4. `lambda f: lambda x: f(x)(x)`
-5. `lambda x: lambda y: lambda z: x(z)(y(z))`
-6. `lambda f: lambda a: lambda b: f(b)(a)`
-7. `lambda a: lambda b: lambda f: f(a)(b)`: which bird pairs data?
-
----
-
-### 13.  Exercises
-
-1.  **Reduction transcripts.**  Reduce to normal form, one combinator rule per line, circling the redex:
-   - (a) $$\mathbf{B}\ f\ (\mathbf{B}\ g\ h)\ x$$: show this equals $$\mathbf{B}\ (\mathbf{B}\ f\ g)\ h\ x$$ (associativity of composition)
-   - (b) $$\mathbf{C}\ \mathbf{K}\ a\ b$$: what does this return, and what lambda term is it equivalent to?
-   - (c) $$\mathbf{W}\ \mathbf{K}\ a$$: one step is enough; what does it return?
-
-2.  **Bracket abstraction.**  Use the three-rule bracket abstraction algorithm to convert $$\lambda x.\ \lambda y.\ y\ x$$ to an SKI expression.  Verify by reducing your expression on two concrete arguments.
-
-3.  **Flock identification.**  A colleague writes `f = lambda x: lambda _: x`.  Which bird is this?  Write the bird's one-line reduction rule, its lambda term, its Haskell name, and the two-word English description that explains what it does to its arguments.
-
-4.  **Pairs from birds.**  Using only I, K, KI, V (Vireo), implement `swap` (exchange the components of a pair) as a bird expression, with no lambda.  Verify on `pair(1)(2)`.
-
-5.  **SKI Turing completeness (research).**  The combinator $$\mathbf{S}\ \mathbf{K}$$ applied to itself loops: $$\mathbf{S}\ \mathbf{K}\ (\mathbf{S}\ \mathbf{K}) \Rightarrow \mathbf{K}\ (\mathbf{S}\ \mathbf{K})\ (\mathbf{K}\ (\mathbf{S}\ \mathbf{K})) \Rightarrow \mathbf{S}\ \mathbf{K}$$. Write a one-paragraph explanation of why the existence of a non-terminating term (like $$\Omega$$ in the lambda calculus) is *necessary* for a system to be Turing complete.
-
----
-
 ### 14.  Further Reading on Combinatory Logic
 
 - Smullyan, Raymond.  *To Mock a Mockingbird* (Knopf, 1985).  The source of the bird names; a puzzle book that teaches combinatory logic through delightful ornithological fiction.
@@ -1873,95 +1600,6 @@ For each Python expression below, identify which bird (I, K, S, B, C, W, M, KI) 
 
 ### 15.  Running the Flock: JavaScript and Python Examples
 
-Section 11 showed the birds in Python.  The files below run the whole story in both languages, so that you can check every reduction in this tutorial against a program: the birds (I, K, KI, M, B, C, T, V, S), composition, Church booleans, Church numerals, pairs, and factorial through the Z combinator.  Run them with `python3 lambda.py` and `node lambda.js`: [`lambda.py`]({{ site.baseurl }}/files/examples/lambda/lambda.py), [`lambda.js`]({{ site.baseurl }}/files/examples/lambda/lambda.js).  For everyday lambdas (comprehensions, `map`, `filter`, `reduce`, `sorted` with a key, and the JavaScript array methods) see [`pythonic.py`]({{ site.baseurl }}/files/examples/lambda/pythonic.py) and [`arrays.js`]({{ site.baseurl }}/files/examples/lambda/arrays.js).
-
-The first lines of the JavaScript program are the birds as arrow functions, and the first lines of its output are the check that `S K K` acts as `I` and that `B = S (K S) K`:
-
-```javascript
-// lambda.js: the lambda calculus in JavaScript.  Run: node lambda.js
-// Every function takes exactly one argument (curried), as in the calculus.
-const log = (...a) => console.log(...a.map(x => (Array.isArray(x) ? "[" + x.join(", ") + "]" : x)));  // print arrays like Python lists
-
-log("=== Birds (combinators) ===");
-const I  = x => x;                          // Idiot:       I x = x
-const K  = x => y => x;                     // Kestrel:     K x y = x
-const KI = x => y => y;                     // Kite:        KI x y = y
-const M  = f => f(f);                       // Mockingbird: M f = f f
-const B  = f => g => x => f(g(x));          // Bluebird:    B f g x = f (g x)  (composition)
-const C  = f => a => b => f(b)(a);          // Cardinal:    C f a b = f b a   (flip)
-const T  = x => f => f(x);                  // Thrush:      T x f = f x
-const V  = a => b => f => f(a)(b);          // Vireo:       V a b f = f a b   (pair)
-const S  = f => g => x => f(x)(g(x));       // Starling:    S f g x = f x (g x)
-
-const inc = n => n + 1;
-const dbl = n => n * 2;
-const sub = a => b => a - b;
-
-log("I 7            =", I(7));
-log("K 1 2          =", K(1)(2));
-log("KI 1 2         =", KI(1)(2));
-```
-
-Expected output of the full program:
-
-```text
-=== Birds (combinators) ===
-I 7            = 7
-K 1 2          = 1
-KI 1 2         = 2
-M (f => 'f applied to itself') = f applied to itself
-B inc dbl 5    = 11   (inc (dbl 5))
-B dbl inc 5    = 12   (dbl (inc 5)), order matters
-C sub 1 10     = 9   (sub 10 1)
-T 5 inc        = 6
-V 1 2 K        = 1   (first of the pair)
-V 1 2 KI       = 2   (second of the pair)
-S K K 9        = 9   (S K K behaves as I)
-C K 1 2        = 2   (C K behaves as KI)
-B = S (K S) K  : true
-
-=== Composition ===
-compose(inc, dbl, inc)(5) = 13   (inc (dbl (inc 5)))
-twice(dbl)(3)             = 12
-M(twice)(dbl)(1)          = 16   (four doublings of 1)
-
-=== Church booleans ===
-NOT TRUE  = false
-NOT FALSE = true
-true  AND true  = true    true  OR true  = true
-true  AND false = false   true  OR false = true
-false AND true  = false   false OR true  = true
-false AND false = false   false OR false = false
-IF TRUE  'yes' 'no'  = yes
-IF FALSE 'yes' 'no'  = no
-lazy IF, the dead branch never runs: safe
-
-=== Church numerals ===
-ZERO..THREE      = [0, 1, 2, 3]
-ADD TWO THREE    = 5
-EXP TWO THREE    = 8   (2 to the 3)
-ISZERO ZERO      = true
-ISZERO THREE     = false
-fromInt(5)       = 5
-THREE as a string of f's: fff
-
-=== Pairs (the Vireo) and PRED ===
-FST (PAIR 'left' 'right') = left
-SND (PAIR 'left' 'right') = right
-PRED THREE       = 2
-PRED ZERO        = 0   (floors at zero)
-SUB (fromInt 5) THREE = 2
-
-=== Fixed points: Y loops in an eager language, Z works ===
-Y(factGen) -> RangeError: x(x) is evaluated before f is ever called
-factorial via Z, 0..6 = [1, 1, 2, 6, 24, 120, 720]
-factorial via Z, 10   = 3628800
-fib via Z, 0..10      = [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55]
-
-=== Counting with numerals ===
-count up to 5   = [0, 1, 2, 3, 4, 5]
-count down from 5 = [5, 4, 3, 2, 1, 0]
-count down with Z, no loop = [4, 3, 2, 1, 0]
-```
+The files below run the whole story in both languages: [`lambda.py`]({{ site.baseurl }}/files/examples/lambda/lambda.py), [`lambda.js`]({{ site.baseurl }}/files/examples/lambda/lambda.js), [`pythonic.py`]({{ site.baseurl }}/files/examples/lambda/pythonic.py), [`arrays.js`]({{ site.baseurl }}/files/examples/lambda/arrays.js).  Run them with `python3 lambda.py` and `node lambda.js`.
 
 Two traps to watch for.  First, `IF` built from Church booleans runs both branches in an eager language unless each branch is wrapped in a function.  Second, plain `Y` overflows the stack in JavaScript and Python (`x(x)` runs before `f` is ever called); `Z`, which wraps the self-application in `v => x(x)(v)`, does not.
