@@ -14,17 +14,17 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # Regular Expressions
 
-A regular expression (regex) is a short pattern that describes a whole set of strings at once.  Every programming language uses regular expressions to say what a *token* looks like before the parser ever sees the source text.  One pattern can describe an infinite set, such as every valid identifier, so a language designer gets a compact and mathematically grounded way to state the lexical rules.  A regex is like a cookie cutter: one shape stamps out any number of matching strings from the dough of possible input.  The analogy stops there, because a regex also rejects strings that do not fit, and a cookie cutter never says no.
+A regular expression (regex) is a short pattern that describes a whole set of strings at once.  Every language uses regular expressions to say what a *token* looks like before the parser sees the source.  A regex is like a cookie cutter: one shape stamps out any number of matching strings, and it also rejects strings that do not fit.
 
 ## Learning Goals
 
 By the end of *today*, you will be able to:
 
-- Define the three basic regular expression operators (concatenation, alternation, Kleene star) and write regular expressions for given string sets using only those operators
-- Trace a regular expression against a target string to predict whether it matches, citing the precedence rules where they apply
-- Show that each convenience in practical regex syntax (`+`, `?`, `[a-z]`, `{n,m}`) is shorthand, by rewriting a pattern in the three primitives and checking that both versions describe the same language
-- Write the regular expression for a programming language token type (identifier, integer literal, floating-point literal) that a lexer specification could use
-- Extract data with capture groups and rewrite text with `re.sub`, using group references (`\1`, `\g<name>`) and replacement functions to change one part of a match while keeping the rest
+- Define the three regular expression operators (concatenation, alternation, Kleene star) and write patterns for given string sets using only those operators
+- Trace a pattern against a target string to predict whether it matches, citing the precedence rules where they apply
+- Show that each convenience (`+`, `?`, `[a-z]`, `{n,m}`) is shorthand, by rewriting a pattern in the three primitives and checking that both describe the same language
+- Write the pattern for a token type (identifier, integer literal, floating-point literal) that a lexer specification could use
+- Extract data with capture groups and rewrite text with `re.sub`, using group references (`\1`, `\g<name>`) and replacement functions
 - Turn a match into a record with named groups and `groupdict()`, and use `lastgroup` to tell which named alternative matched
 - Search a source tree with `grep`, choosing the right flags and avoiding the BRE-versus-ERE trap
 
@@ -34,7 +34,7 @@ Regular languages are the bottom rung of the Chomsky hierarchy, which the *Gramm
 
 > **Before You Begin**, make sure you are comfortable with the following:
 >
-> - Lexers and tokens: a lexer reads source text and groups characters into *tokens* (an integer literal, an identifier, a keyword).  Its job is pattern matching.  Each token type has a pattern that the text must fit.
+> - Lexers and tokens: a lexer groups source text into *tokens* (an integer literal, an identifier, a keyword) by pattern matching.
 > - Finite automata, in outline: you do not need to draw one yet.  You should know that a finite automaton is a machine with a fixed set of states and no unbounded memory.  Regular expressions and finite automata describe exactly the same class of languages, and that connection is the bridge to the next module.
 > - Python `re` basics: you should know how to `import re` and call `re.search`.  If not, skim the [Python `re` HOWTO](https://docs.python.org/3/howto/regex.html) for five minutes.
 
@@ -70,27 +70,27 @@ A plain-English glossary.  Come back to it whenever one of these terms starts to
 
 ## 1.  Theory: The Entire Toolkit
 
-Every regular expression you will ever write is built from three ideas.  You can glue strings together, you can pick one of several alternatives, and you can repeat something zero or more times.  These three ideas form the complete toolkit.  Convince yourself of that before the formalism.
+Every regular expression is built from three ideas: glue strings together, pick one of several alternatives, and repeat something zero or more times.  These three form the complete toolkit.
 
-A regular expression denotes a set of strings, called its language.  Given expressions $r$ and $s$ that denote languages $L(r)$ and $L(s)$, the three operators are:
+A regular expression denotes a set of strings, its language.  Given expressions $r$ and $s$ denoting languages $L(r)$ and $L(s)$, the operators are:
 
 $$
 \underbrace{r\,s}_{\text{concatenation}} \quad \underbrace{r \mid s}_{\text{alternation (union)}} \quad \underbrace{r^*}_{\text{Kleene star: zero or more}}
 $$
 
-Concatenation $r\,s$ means "a string from $r$, then a string from $s$."  Alternation $r \mid s$ means "a string from $r$ or a string from $s$."  The Kleene star $r^*$ means "zero or more strings from $r$, one after another."  Add single characters and the empty string $\varepsilon$, and you have all of it.  Everything else in practical regex is shorthand:
+Concatenation $r\,s$ is "a string from $r$, then one from $s"; alternation $r \mid s$ is "one from $r$ or $s"; the Kleene star $r^*$ is "zero or more from $r$."  Add characters and $\varepsilon$ and you have all of it.  Everything else is shorthand:
 
 $$r^+ = r\,r^* \qquad r? = (r \mid \varepsilon) \qquad [abc] = (a \mid b \mid c)$$
 
-These three operators generate exactly the regular languages.  That is the same class as the Type 3 grammars of the last module and, next module, the finite automata.  Three notations, one idea.
+These three generate exactly the regular languages, the same class as the Type 3 grammars and the finite automata.
 
-Precedence decides how a pattern groups when you leave out parentheses.  Star binds tightest, then concatenation, then alternation.  So `ab*c` is `a`, then zero or more `b`, then `c`.  It is *not* zero or more `ab` followed by `c`.  If you want that, write `(ab)*c`.  You met this design move in *Derivations, Parse Trees, Ambiguity, and Precedence*: a convention disambiguates the notation, and parentheses override the convention.
+Precedence decides how a pattern groups: star binds tightest, then concatenation, then alternation.  So `ab*c` is `a`, zero or more `b`, then `c`, not zero or more `ab` then `c` (write `(ab)*c`).  You met this in *Derivations, Parse Trees, Ambiguity, and Precedence*: a convention disambiguates, and parentheses override it.
 
-> **Watch out.**  The `*` in a regular expression is the Kleene star: zero or more repetitions of the element before it.  It is *not* the glob wildcard from the shell, where `*.py` means "any filename ending in `.py`."  In regex, "any characters" is `.*`, and a bare `*` with nothing before it is a syntax error.
+> **Watch out.**  The `*` in a regex is the Kleene star: zero or more of the element before it.  It is *not* the shell glob `*.py`; in regex "any characters" is `.*`, and a bare `*` is a syntax error.
 
 ## Examples: Parse the Pattern Before You Run It
 
-Read each pattern the way the engine does: left to right, applying precedence.  Fill in the third column with your team *before* you look at any output.
+Read each pattern left to right, applying precedence.  Fill in the third column with your team *before* you look at any output.
 
 | Pattern | How precedence groups it | What set does it denote? |
 |---------|--------------------------|--------------------------|
@@ -129,7 +129,7 @@ for pattern, tests in patterns:
 
 ### Reading the Code
 
-- `re.fullmatch` requires the pattern to consume the entire string.  That is the right choice for a *theory* demonstration.  A regular expression denotes a set of strings, and `fullmatch` asks exactly "is this string in that set?"  `re.search`, which Day 2 uses, asks a different question: "does the set have a member somewhere inside this string?"
+- `re.fullmatch` requires the pattern to consume the entire string, which is the set-membership question: "is this string in the set?"  `re.search`, which Day 2 uses, asks "does the set have a member somewhere inside this string?"
 
 <!-- run: id=cs374-liascript-regex-2 viz=env -->
 ```python
@@ -141,9 +141,9 @@ print("search:   ", re.search(r"[0-9]+\.[0-9]+", line).group())
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-regex-2) <!-- code-viz link -->
 
-`fullmatch` asks whether the whole line is a float, and `search` asks whether a float appears somewhere inside it.
+`fullmatch` asks whether the whole line is a float; `search` asks whether one appears inside it.
 
-- `r"[0-9]+\.[0-9]+"` uses a raw string, so `\.` reaches the regex engine as an escaped dot instead of being interpreted by Python first.  Drop the `r` and Python warns you.  Get in the habit now.
+- `r"[0-9]+\.[0-9]+"` uses a raw string, so `\.` reaches the engine as an escaped dot.  Drop the `r` and Python warns you.
 - `.` matches *any* character, so an unescaped `[0-9]+.[0-9]+` would also match `3x14`.  The escape is not decoration.
 
 ### Critical Thinking Questions
@@ -191,7 +191,7 @@ for pattern, desc, yes, no in tasks:
 
 Expected output once all three are written: every line reads `ok`.  The third task is the interesting one.  Think about what "a pair of characters" looks like as a single starred group.
 
-To remember from Part I: three operators (concatenation, alternation, star) build every regular expression, and star binds tightest while alternation binds loosest.  When precedence would group a pattern the wrong way, parentheses fix it.
+To remember from Part I: three operators build every regular expression; star binds tightest, alternation loosest; parentheses override precedence.
 
 ---
 
@@ -210,9 +210,9 @@ Practical regex syntax is large, and almost none of it adds power.  Each conveni
 | `r{2}` | `r r` | exactly two |
 | `r{1,3}` | `(r | rr | rrr)` | between one and three |
 
-This matters for two reasons.  First, the class of languages you can describe never grows, no matter how much syntax a regex dialect adds.  It stays regular.  Second, when a pattern misbehaves, expanding the sugar in your head is often the fastest way to see why.
+This matters twice: the class of languages never grows, and expanding the sugar in your head is the fastest way to see why a pattern misbehaves.
 
-There is one exception, and you should know it now so it does not surprise you later.  A backreference means "the same text again."  The pattern `(a+)b\1` matches some a's, a b, then the same a's again, which is the language $a^n b a^n$, and no regular expression built from the three primitives can describe it.  That leaves the regular languages behind.  Most modern "regex" engines are therefore not, strictly, regular expression engines.  Day 2 returns to this when it looks at what the engine actually does.
+There is one exception: a backreference means "the same text again."  `(a+)b\1` matches $a^n b a^n$, which no expression from the three primitives can describe.  Most modern "regex" engines are therefore not, strictly, regular.  Day 2 returns to this.
 
 <!-- run: id=cs374-liascript-regex-4 viz=env -->
 ```python
@@ -226,7 +226,7 @@ for s in ["aba", "aabaa", "aaabaaa", "aabaaa", "abaa"]:
 
 ## Examples: Building an Identifier Pattern by Hand
 
-Most languages define an identifier as a letter or underscore, followed by any number of letters, digits, or underscores.  Build the pattern in stages, on paper, before you run anything.
+Most languages define an identifier as a letter or underscore, then any number of letters, digits, or underscores.  Build it in stages, on paper, first.
 
 | Stage | Pattern | Reasoning |
 |-------|---------|-----------|
@@ -236,16 +236,11 @@ Most languages define an identifier as a letter or underscore, followed by any n
 | 4. Any number of later characters | `[a-zA-Z0-9_]*` | Kleene star |
 | 5. Concatenate | `[a-zA-Z_][a-zA-Z0-9_]*` | the finished pattern |
 
-Now do the same for two more token types before you look at the code:
-
-- an integer literal: one or more digits
-- a float literal: digits, a dot, digits
-
-Write each one twice: once in the three primitives only, and once with sugar.  You are about to check that the two versions describe the same language.
+Now do the same for two more token types before you look at the code: an integer literal (one or more digits) and a float literal (digits, a dot, digits).  Write each twice, in primitives and in sugar; you are about to check that the two describe the same language.
 
 ## Model 2: Sugar and Primitives Describe the Same Set
 
-This model writes each token pattern both ways and tests them against the same inputs.  If the sugar is really sugar, the two columns must agree on every row.
+This model writes each token pattern both ways and tests them on the same inputs.  If the sugar is really sugar, the columns agree on every row.
 
 <!-- run: id=cs374-liascript-regex-5 viz=env -->
 ```python
@@ -300,12 +295,12 @@ print("same language. Sugar adds readability, never power.")
 
 ### Reading the Code
 
-- The `integer` row is the honest one.  `[0-9]+` and the fully spelled-out ten-way alternation agree on *every* input, because the primitive version has the full digit menu.
-- The `identifier` and `float` rows shrink the alphabet on purpose so the lines stay readable.  Every input shown stays inside those abbreviated menus, so the two columns agree.  An input with a character outside a menu, such as `d` or `5`, would make them disagree, and the cause would be the smaller alphabet, never a structural difference.
-- `-?[0-9]+` versus `(-|)...` shows `?` expanding to an alternation with the empty string.  `(-|)` is legal: the right branch of the alternation is $\varepsilon$.
+- The `integer` row is the honest one: `[0-9]+` and the ten-way alternation agree on every input, because the primitive has the full digit menu.
+- The `identifier` and `float` rows shrink the alphabet so the lines stay readable.  An input outside those menus would make the columns disagree, from the smaller alphabet, not a structural difference.
+- `-?[0-9]+` versus `(-|)...` shows `?` expanding to an alternation with the empty string; `(-|)` is legal.
 - Nothing here needs `re.search`.  `fullmatch` asks the set-membership question, and that question is what "these two patterns denote the same language" means.
 
-> **Watch out.**  `[0-9]+` and `\d+` are *almost* the same thing.  In Python, `\d` matches Unicode decimal digits, which include characters like the Devanagari digit `४`.  For a lexer, that is usually not what you want, and `[0-9]` says exactly what you mean.  Be deliberate.
+> **Watch out.**  `[0-9]+` and `\d+` are *almost* the same: `\d` matches Unicode decimal digits, including `४`.  For a lexer, `[0-9]` says exactly what you mean.
 
 <!-- run: id=cs374-liascript-regex-6 viz=env -->
 ```python
@@ -315,39 +310,6 @@ for s in ["42", "\u096a\u0968"]:          # the second string is Devanagari four
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-regex-6) <!-- code-viz link -->
-
-### Practical Examples: Is This URL Local?
-
-Let's read a pattern from working code.  This function decides whether a configured base URL points at the local machine.  A local Ollama server, for example, needs no API key, so the program can skip that check:
-
-```python
-import re
-
-def is_local_url(base_url: str) -> bool:
-    """True for a localhost/127.0.0.1 base URL (e.g. a local Ollama, which needs no API key)."""
-    return bool(re.match(r"^(https?://)?(localhost|127\.0\.0\.1)(:\d+)?(/|$)", base_url.strip()))
-
-for u in ["http://localhost:11434", "localhost", "127.0.0.1:8080/v1",
-          "https://api.openai.com", "http://localhost.evil.com"]:
-    print(f"{u!r:30} {is_local_url(u)}")
-```
-@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-
-Each piece of the pattern is one of the tools from this part:
-
-| Piece | Reads as |
-|-------|----------|
-| `^` | anchor: the match starts at the beginning of the string |
-| `(https?://)?` | an optional scheme.  `https?` is `http` or `https`, then `://`.  The outer `?` makes the whole group optional, so a bare `localhost` still passes |
-| `(localhost\|127\.0\.0\.1)` | alternation: the host is one of these two spellings.  The dots are escaped because an unescaped `.` matches any character |
-| `(:\d+)?` | an optional port: a colon and one or more digits |
-| `(/\|$)` | the host must be followed by a path (`/`) or the end of the string |
-
-The last piece is the one that keeps the check honest.  Without it, `http://localhost.evil.com` would match, because `re.match` stops after `localhost` and ignores the rest.  Requiring `/` or the end of the string right after the optional port forces the host to end where the pattern says it ends.  The `.strip()` removes stray whitespace first, so a pasted URL with a trailing newline still works.
-
-**Predict:** `re.match` already anchors at the start of the string, so is the leading `^` needed?  What would change if the pattern ended after `(:\d+)?`?
-
-`re.match` anchors the start only.  The `^` is redundant, but it states the intent.  The end is not anchored, which is why the `$` inside the last group matters.  `re.fullmatch` would anchor both ends, but it cannot express "followed by a path of any length," so the explicit `(/|$)` is the right tool here.
 
 ### Critical Thinking Questions
 
@@ -414,7 +376,7 @@ for s in ["if", "iffy", "while", "x"]:
 
 ## Excluding Characters and Substrings
 
-Sometimes the easiest way to describe a token is to say what it cannot contain.  A comment runs to the end of the line, so its body is "anything except a newline."  A string body is "anything except the closing quote."  Regex has two tools for this, and which one you need depends on whether you are excluding single characters or a whole substring.
+Sometimes the easiest way to describe a token is to say what it cannot contain: a comment body is "anything except a newline," a string body "anything except the closing quote."  Regex has two tools, for a single character or a whole substring.
 
 **Excluding characters: the negated class `[^...]`.**  A `^` right after the opening bracket flips the menu, so `[^abc]` matches any *one* character that is not `a`, `b`, or `c`.  `[^\n]*` is "any run of characters with no newline in it," which is how a comment rule like `#[^\n]*` stops at the end of the line.  The `^` means "not" only in that first position.  Anywhere else inside a class it is an ordinary character, and outside a class it is the start-of-string anchor.
 
@@ -425,9 +387,9 @@ Sometimes the easiest way to describe a token is to say what it cannot contain. 
 | `[^"\\]` | neither a double quote nor a backslash (inside the class, `\\` is one escaped backslash) |
 | `[a^b]` | `a`, `^`, or `b`, because the `^` is not first |
 
-A negated class is still exactly one character, and it matches a newline unless you put `\n` in the menu.  It is also still sugar: over a finite alphabet, `[^abc]` is the alternation of every other character.
+A negated class is still one character, and it matches a newline unless `\n` is in the menu.  It is still sugar: `[^abc]` is the alternation of every other character.
 
-**Excluding a substring: the negative lookahead `(?!...)`.**  A class works one character at a time, so `[^*/]` does not mean "not the pair `*/`."  It means "not a `*` and not a `/`," which also rejects a lone `*` or a lone `/`.  To exclude a sequence, use a negative lookahead.  `(?!...)` checks that the text ahead does *not* match, and it consumes nothing.  You have already seen one in the keyword rule `if(?!\w)`.  Put a lookahead in front of a `.` and repeat the pair, and you get "any run of characters that never starts the forbidden substring":
+**Excluding a substring: the negative lookahead `(?!...)`.**  A class works one character at a time, so `[^*/]` rejects a lone `*` or `/` too.  To exclude a sequence, use `(?!...)`, which checks that the text ahead does *not* match and consumes nothing.  You have seen one in `if(?!\w)`.  Put a lookahead in front of a `.` and repeat the pair for "any run that never starts the forbidden substring":
 
 | Pattern | Reads as |
 |---------|----------|
@@ -435,7 +397,7 @@ A negated class is still exactly one character, and it matches a newline unless 
 | `/\*(?:(?!\*/).)*\*/` | a C block comment: `/*`, then anything without `*/` in it, then `*/` |
 | `(?!.*TODO).*` | with `fullmatch`, a whole line that does not contain `TODO` anywhere |
 
-At each position, the lookahead asks "does `*/` start here?"  Only when the answer is no does the `.` take one character.  Predict each line of output before you run this:
+At each position, the lookahead asks "does `*/` start here?" and the `.` takes a character only when the answer is no.  Predict each line before you run this:
 
 <!-- run: id=cs374-liascript-regex-9 viz=env -->
 ```python
@@ -459,17 +421,17 @@ for line in ["x = 1", "# TODO: fix", "y = 2  # todo later"]:
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-regex-9) <!-- code-viz link -->
 
-The class version rejects `/* a * b */` and `/* x / y */`, which are perfectly good comments, because each one contains a lone `*` or `/`.  The lookahead version accepts both.  Both reject `/* one */ two */`, because its body contains `*/`.  A `.` does not match a newline, so a comment that spans lines needs the `re.DOTALL` flag.
+The class version rejects `/* a * b */` and `/* x / y */`, which are good comments, because each contains a lone `*` or `/`; the lookahead accepts both.  Both reject `/* one */ two */`.  A `.` does not match a newline, so a multi-line comment needs `re.DOTALL`.
 
-Is "does not contain `*/`" still a regular language?  Yes.  Regular languages are closed under complement, and the finite automata module shows why: flip which states of the automaton accept.  You *can* write it in the three primitives, as `([^*]|\*+[^*/])*\**`, but nobody wants to read that, and the lookahead says the same thing plainly.
+"Does not contain `*/`" is still regular: regular languages are closed under complement.  You *can* write it in the primitives, as `([^*]|\*+[^*/])*\**`, but nobody wants to read that.
 
-To remember from Part II: `+`, `?`, character classes, and `{n,m}` are shorthand for the three primitives, so they add readability and no power.  A negated class `[^...]` excludes single characters, and a negative lookahead `(?!...)` excludes a whole substring.  Backreferences are the one common feature that does add power, and they take you outside the regular languages.
+To remember from Part II: `+`, `?`, classes, and `{n,m}` are shorthand and add no power.  A negated class excludes single characters; a negative lookahead excludes a substring.  Backreferences add power and leave the regular languages.
 
 ---
 
 # Part III: Capture Groups and Replacement
 
-So far every pattern has answered a yes-or-no question: is this string in the set?  Parentheses do a second job that the theory never needed.  Besides grouping for precedence, a pair of parentheses *captures* the text it matched, so your code can read that text back out, or paste it back into a rewritten string.  The first use is extraction, which is what a lexer does when it pulls the digits out of an integer token.  The second is transformation, which is what every "find and replace with a pattern" tool does.
+So far every pattern has answered a yes-or-no question: is this string in the set?  Parentheses also *capture* the text they matched, so your code can read it back or paste it into a rewritten string.  Extraction is what a lexer does; transformation is what every "find and replace with a pattern" tool does.
 
 ## 3.  Theory: Numbering, Naming, and Pasting Back
 
@@ -528,40 +490,10 @@ print("findall, 2 groups:", re.findall(r"(R)(\d)", line))
 
 ### Reading the Code
 
-- `re.search` returns a *match object*, or `None` if nothing matched.  Real code checks for `None` before calling `.group()`; this demo knows the line matches.
-- `group(n)` is one capture, `groups()` is all of them as a tuple, and `span(n)` is where group `n` sits in the original string, so `line[m.start(3):m.end(3)]` recovers the same text.  A lexer uses exactly this to report the column of a bad token.
+- `re.search` returns a *match object*, or `None`; real code checks for `None` before `.group()`.
+- `group(n)` is one capture, `groups()` all of them, and `span(n)` where group `n` sits, so `line[m.start(3):m.end(3)]` recovers the same text.  A lexer uses this to report a bad token's column.
 - `groupdict()` turns named groups into a dictionary, which is the step from "a line of text" to "a structured record."
-- `findall` changes shape with the number of groups: whole matches with none, just the group with one, tuples with two or more.  That shape change surprises everyone once, so let it surprise you here.
-
-### Practical Examples: Pulling a Level Out of a Course Name
-
-A capture group pulls one piece out of a match.  This function reads a course level from names like `CS173-NAME`, `CS-173-NAME`, and `MATH210-NAME`:
-
-<!-- run: id=cs374-liascript-regex-11 viz=env -->
-```python
-import re
-from typing import Optional
-
-def parse_course_level(level_str: Optional[str]) -> Optional[int]:
-    """Return 100/200/300/400... from 'CS173-NAME', 'CS-173-NAME', 'MATH210-NAME', etc., else None."""
-    if not level_str:
-        return None
-    m = re.match(r"^\s*[A-Za-z]+-?(\d)\d{2}", str(level_str))
-    return int(m.group(1)) * 100 if m else None
-
-for s in ["CS173-NAME", "CS-173-NAME", "MATH210-NAME", "CS374", "Intro", "", None]:
-    print(f"{s!r:16} {parse_course_level(s)}")
-```
-@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-regex-11) <!-- code-viz link -->
-
-- `^\s*` skips any leading whitespace.
-- `[A-Za-z]+` matches the department letters (`CS`, `MATH`), and `-?` allows an optional hyphen after them.
-- `(\d)` is the only capture group, so it is group 1: the first digit of the course number.  `\d{2}` matches the other two digits but sits outside the parentheses, so the match uses them and keeps nothing.  That is what we want.  In `173`, only the `1` carries the level.
-- `m.group(1)` returns the captured digit as the string `"1"`, and `int("1") * 100` turns it into `100`.  For `MATH210`, group 1 is `"2"`, which gives `200`.
-- `re.match` returns `None` when the pattern fails, as it does for `Intro`, so the function tests `if m` before calling `.group()`.  The early `if not level_str` handles `None` and the empty string before the regex runs.
-
-**Predict:** what would change if the pattern captured all three digits with `(\d{3})`?  Capturing `173` would force the function to compute `173 // 100 * 100`.  Capturing only the leading digit gives the answer directly, so the group belongs around exactly the text the code needs.
+- `findall` changes shape with the number of groups: whole matches with none, the group with one, tuples with two or more.  Let it surprise you here.
 
 ## Model 4: Rewriting with Group References
 
@@ -606,11 +538,11 @@ print("  ", re.sub(r"\b(let|var)\s+(\w+)", lambda m: f"{m.group(1)} {m.group(2).
 
 ### Reading the Code
 
-- **(a) and (b), reordering.**  The replacement `r"\2 \1"` contains no literal text from the names at all.  It is built entirely from what the groups captured, in a new order.  The named version gives the same output and cannot be broken by miscounting parentheses.
-- **(c), replacing within a match.**  `(password=)\S+` captures the part to keep and matches, but does not capture, the part to replace.  The replacement `r"\1****"` writes the kept part back and puts `****` where the secret was.  The times line does the same thing: the hour is captured and kept, and the minutes are matched and replaced with a literal `00`.  This is the general recipe for "change one piece of every match": capture the context, leave the target uncaptured (or ignore its group), and write the new text literally.
-- **(d), a digit after a reference.**  `r"\g<1>00"` means "group 1, then `00`."  `r"\100"` does not: Python's `re` reads `\100` as an octal character escape (the `@` sign), so every time collapses to `@` with no error.  Whenever a digit follows a reference, use the `\g<n>` form.
+- **(a) and (b), reordering.**  `r"\2 \1"` contains no literal text; it is built from what the groups captured, in a new order.  The named version cannot be broken by miscounting parentheses.
+- **(c), replacing within a match.**  `(password=)\S+` captures the part to keep and leaves the part to replace uncaptured.  `r"\1****"` writes the kept part back and puts `****` where the secret was.  The recipe for "change one piece of every match": capture the context, leave the target uncaptured, write the new text literally.
+- **(d), a digit after a reference.**  `r"\g<1>00"` means "group 1, then `00"; `r"\100"` reads `\100` as an octal escape (the `@` sign) and silently collapses.  Use `\g<n>` whenever a digit follows a reference.
 - **(e), the raw-string trap.**  Without the `r`, Python turns `"\2 \1"` into two control characters before `re` sees the string.  Every replacement with a backslash should be a raw string.
-- **(f), a function as the replacement.**  When the new text must be *computed*, such as arithmetic on the hour or a change of case, pass a function.  `re.sub` calls it once per match with the match object and inserts whatever string it returns.  `to_12h` transforms only the hour group and passes the minutes group through unchanged.  The `let`/`var` line uppercases only the variable name in a declaration and leaves the keyword alone, which is the shape of a tiny source-to-source rewriter.
+- **(f), a function as the replacement.**  When the new text must be computed, pass a function: `re.sub` calls it once per match and inserts its return value.  `to_12h` transforms only the hour group; the `let`/`var` line uppercases only the variable name, the shape of a tiny source-to-source rewriter.
 
 ### Critical Thinking Questions
 
@@ -654,11 +586,11 @@ for desc, rule, given, want in TASKS:
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-regex-13) <!-- code-viz link -->
 
-Expected output once all three are written: every line reads `ok`.  The card number is the instructive one, because only the last four digits need a group; the first twelve are matched and thrown away.
+Expected output once all three are written: every line reads `ok`.  The card number is the instructive one: only the last four digits need a group.
 
 ## Model 5: Named Groups, From a Line to a Record
 
-Models 3 and 4 used named groups once each.  This model gives them a whole page, because a name is what turns a match into data your program can use.  `group(3)` makes the reader count parentheses, but `group("level")` says what it holds.  A name also survives an edit: if you add a group near the front of the pattern, every number after it shifts, but the names stay put.
+Models 3 and 4 used named groups once each.  A name is what turns a match into data your program can use: `group(3)` makes the reader count parentheses, but `group("level")` says what it holds, and it survives adding a group in front.
 
 | Write | To | Example |
 |-------|----|---------|
@@ -721,12 +653,12 @@ for m in TOKEN.finditer("total = x1 + 42"):
 
 ### Reading the Code
 
-- **(a), a line becomes a record.**  `groupdict()` returns a dictionary whose keys are the group names, so one `match` call turns a line of text into a record with named fields.  `m["level"]` is a short form of `m.group("level")`.
-- **(b), optional groups.**  The port sits inside `(?:...)?`, so it may be absent.  A group that took no part in the match reads as `None`, and `groupdict(default="80")` fills in your own value instead.  Check for `None` before you call `int(...)` on an optional group.
+- **(a), a line becomes a record.**  `groupdict()` returns a dictionary keyed by group name, so one `match` turns a line into a record.  `m["level"]` is short for `m.group("level")`.
+- **(b), optional groups.**  The port sits inside `(?:...)?`.  A group that took no part reads as `None`, and `groupdict(default="80")` fills your own value.  Check for `None` before `int(...)`.
 - **(c), many records.**  `finditer` yields one match object per line, so a list comprehension over `groupdict()` builds a list of records.  The Regular Expressions assignment's log parser has exactly this shape.
-- **(d), a named backreference.**  `(?P=q)` matches the same *text* that the group named `q` matched, not the same pattern.  The closing quote must therefore equal the opening one, so `"mixed'` fails.  This is the `\1` of Part II with a name, and it is still the feature that takes a pattern beyond the regular languages.
+- **(d), a named backreference.**  `(?P=q)` matches the same *text* the group `q` matched, not the same pattern, so `"mixed'` fails.  It is the `\1` of Part II with a name, and it takes a pattern beyond the regular languages.
 - **(e), names in a replacement function.**  The function reads `m['first']` and `m['last']` by name, so reordering the groups in the pattern cannot break it.
-- **(f), named alternatives.**  Only one alternative of `|` can match at each position, so `lastgroup` names the one that did.  This is how a lexer learns a token's *type* from one pattern: give every token class its own named group and join them with `|`.  The Tokens and Scanning activity builds a full lexer on this idea, and the Lexer assignment links back here for it.  If a token pattern needs parentheses of its own, write them as `(?:...)`, so that only the token names capture.
+- **(f), named alternatives.**  Only one alternative of `|` matches at each position, so `lastgroup` names the one that did.  This is how a lexer learns a token's type from one pattern: give every token class a named group and join them with `|`.  Write any inner parentheses as `(?:...)` so only the token names capture.
 
 ### Critical Thinking Questions
 
@@ -770,12 +702,76 @@ for desc, pattern, given, want in TASKS:
 
 Expected output once all three are written: every line reads `ok`.  The version number needs an optional group, so `patch` must come back as `None` when it is absent.  The tag pair needs `(?P=tag)` in the closing tag.  A pattern that matches `<b>bold</i>` has not used it.
 
-To remember from Part III: parentheses capture, groups are numbered by their opening parenthesis, and `re.sub` replaces the whole match.  To change part of a match, capture what you keep, write it back with `\1` or `\g<name>`, and write the new text literally; when the new text must be computed, pass a function.  Name a group with `(?P<name>...)` whenever its meaning matters, read every named group at once with `groupdict()`, and use `lastgroup` to learn which named alternative matched.
+To remember from Part III: parentheses capture, groups are numbered by their opening parenthesis, and `re.sub` replaces the whole match.  To change part of a match, capture what you keep and write it back with `\1` or `\g<name>`; when the new text must be computed, pass a function.  Name a group with `(?P<name>...)`, read them with `groupdict()`, and use `lastgroup` for the named alternative.
 
 ---
 
-# Part IV: Regex at the Command Line
+**In-class work stops here.**  Part IV, the Check Your Understanding, the exercises and the further reading are homework.  Two self-paced examples follow for whoever wants more.
 
+### Self-Paced Example: Is This URL Local?
+
+Let's read a pattern from working code.  This function decides whether a configured base URL points at the local machine.  A local Ollama server, for example, needs no API key, so the program can skip that check:
+
+```python
+import re
+
+def is_local_url(base_url: str) -> bool:
+    """True for a localhost/127.0.0.1 base URL (e.g. a local Ollama, which needs no API key)."""
+    return bool(re.match(r"^(https?://)?(localhost|127\.0\.0\.1)(:\d+)?(/|$)", base_url.strip()))
+
+for u in ["http://localhost:11434", "localhost", "127.0.0.1:8080/v1",
+          "https://api.openai.com", "http://localhost.evil.com"]:
+    print(f"{u!r:30} {is_local_url(u)}")
+```
+@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
+
+Each piece of the pattern is one of the tools from this part:
+
+| Piece | Reads as |
+|-------|----------|
+| `^` | anchor: the match starts at the beginning of the string |
+| `(https?://)?` | an optional scheme.  `https?` is `http` or `https`, then `://`.  The outer `?` makes the whole group optional, so a bare `localhost` still passes |
+| `(localhost\|127\.0\.0\.1)` | alternation: the host is one of these two spellings.  The dots are escaped because an unescaped `.` matches any character |
+| `(:\d+)?` | an optional port: a colon and one or more digits |
+| `(/\|$)` | the host must be followed by a path (`/`) or the end of the string |
+
+The last piece is the one that keeps the check honest.  Without it, `http://localhost.evil.com` would match, because `re.match` stops after `localhost` and ignores the rest.  Requiring `/` or the end of the string right after the optional port forces the host to end where the pattern says it ends.  The `.strip()` removes stray whitespace first, so a pasted URL with a trailing newline still works.
+
+**Predict:** `re.match` already anchors at the start of the string, so is the leading `^` needed?  What would change if the pattern ended after `(:\d+)?`?
+
+`re.match` anchors the start only.  The `^` is redundant, but it states the intent.  The end is not anchored, which is why the `$` inside the last group matters.  `re.fullmatch` would anchor both ends, but it cannot express "followed by a path of any length," so the explicit `(/|$)` is the right tool here.
+
+### Self-Paced Example: Pulling a Level Out of a Course Name
+
+A capture group pulls one piece out of a match.  This function reads a course level from names like `CS173-NAME`, `CS-173-NAME`, and `MATH210-NAME`:
+
+<!-- run: id=cs374-liascript-regex-11 viz=env -->
+```python
+import re
+from typing import Optional
+
+def parse_course_level(level_str: Optional[str]) -> Optional[int]:
+    """Return 100/200/300/400... from 'CS173-NAME', 'CS-173-NAME', 'MATH210-NAME', etc., else None."""
+    if not level_str:
+        return None
+    m = re.match(r"^\s*[A-Za-z]+-?(\d)\d{2}", str(level_str))
+    return int(m.group(1)) * 100 if m else None
+
+for s in ["CS173-NAME", "CS-173-NAME", "MATH210-NAME", "CS374", "Intro", "", None]:
+    print(f"{s!r:16} {parse_course_level(s)}")
+```
+@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-regex-11) <!-- code-viz link -->
+
+- `^\s*` skips any leading whitespace.
+- `[A-Za-z]+` matches the department letters (`CS`, `MATH`), and `-?` allows an optional hyphen after them.
+- `(\d)` is the only capture group, so it is group 1: the first digit of the course number.  `\d{2}` matches the other two digits but sits outside the parentheses, so the match uses them and keeps nothing.  That is what we want.  In `173`, only the `1` carries the level.
+- `m.group(1)` returns the captured digit as the string `"1"`, and `int("1") * 100` turns it into `100`.  For `MATH210`, group 1 is `"2"`, which gives `200`.
+- `re.match` returns `None` when the pattern fails, as it does for `Intro`, so the function tests `if m` before calling `.group()`.  The early `if not level_str` handles `None` and the empty string before the regex runs.
+
+**Predict:** what would change if the pattern captured all three digits with `(\d{3})`?  Capturing `173` forces `173 // 100 * 100`; capturing only the leading digit gives the answer directly, so the group belongs around exactly the text the code needs.
+
+# Part IV: Regex at the Command Line
 You will use regular expressions in two places this semester.  Inside Python, you write your lexer with them.  At the shell, you search your own source tree with them.  The Overview assignment asks you to submit a `grep` transcript, and you will reach for `grep` constantly once your interpreter is a few thousand lines long and "where do I construct a `BinOp` node?" becomes a search question instead of a scrolling question.
 
 `grep` prints every line of its input that contains a match.  Everything else it does is flags.
