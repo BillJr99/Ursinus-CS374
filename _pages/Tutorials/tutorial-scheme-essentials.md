@@ -80,7 +80,7 @@ Most of October builds the machinery that recovers the tree from flat infix text
 ```scheme
 (+ 1 2)                      ; 3        -- a call, evaluated
 '(+ 1 2)                     ; (+ 1 2)  -- a three-element list, as data
-(1 2 3)                      ; ERROR: application: not a procedure
+(1 2 3)                      ; ERROR: The object 1 is not applicable (mit-scheme)
 '(1 2 3)                     ; (1 2 3)
 ```
 

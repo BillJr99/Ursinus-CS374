@@ -631,6 +631,7 @@ In pure functional style there are no loops, only recursion.  Every loop corresp
 <!-- run: id=cs374-liascript-functional-11 viz=env -->
 ```python
 import sys
+DEFAULT_RECURSION_LIMIT = sys.getrecursionlimit()
 sys.setrecursionlimit(10000)
 
 # Implement map recursively (no loops!)
@@ -1353,7 +1354,7 @@ def count_frames_tail(n, depth=0):
 print("fact_naive(10)  =", fact_naive(10))
 print("fact_tail(10)   =", fact_tail(10))
 print()
-print("Python default recursion limit:", sys.getrecursionlimit())
+print("Python default recursion limit:", DEFAULT_RECURSION_LIMIT)
 print()
 
 # Show that both reach the same depth - Python cannot collapse either
