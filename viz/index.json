@@ -1,7 +1,7 @@
 {
  "course": "cs374",
  "site": "https://billjr99.github.io/Ursinus-CS374",
- "built": "2027-01-01 13:10",
+ "built": "2027-01-01 13:20",
  "examples": [
   {
    "id": "cs374-liascript-ast-1",
@@ -4482,7 +4482,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-compiling-linking.md",
-   "line": 518,
+   "line": 521,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/CompilingAndLinking",
    "error": null,
    "steps": 5,
@@ -4496,7 +4496,7 @@
    "viz": "c",
    "lang": "c",
    "page": "_pages/Tutorials/tutorial-compiling-linking.md",
-   "line": 553,
+   "line": 556,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/CompilingAndLinking",
    "error": null,
    "steps": 7,
@@ -4669,7 +4669,7 @@
    "line": 857,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/CoroutinesAndGenerators",
    "error": null,
-   "steps": 800,
+   "steps": 697,
    "modes": [
     "run",
     "explain"
