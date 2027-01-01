@@ -16,7 +16,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 In the previous session you met the functional paradigm and typed your first few Scheme expressions.  Today we stay in Scheme long enough for it to stop feeling strange.
 
-Scheme is to programming languages what Latin is to the Romance languages: it exposes the pure, undiluted core that every other language is built from, stripped of the ornamental syntax that usually hides the machinery beneath.  Studying it in a PL course is not about collecting another language.  It is about seeing, perhaps for the first time, that a language can be so minimal that its programs and its data are literally the same thing.  Once you have felt that, you will read every other language differently, including the one your team is going to design.
+Scheme exposes the core that every other language is built from, stripped of the syntax that usually hides the machinery.  A language can be so minimal that its programs and its data are literally the same thing.  Once you have felt that, you will read every other language differently, including the one your team will design.
 
 ## Learning Goals
 
@@ -30,6 +30,8 @@ By the end of this activity, you will be able to:
 - Build and search an association list with `assq`, and say why `assq` and `assoc` sometimes disagree
 - Explain what a closure captures, and compare a closure with an object
 - Build an object out of a closure by dispatching on a message, and capture a table rather than a number to memoize a function
+
+> Parts I through Part III, Model 5 are done in class.  Models 5.5 through 9, which carry the last four goals, are below the stop line.
 
 > **Before You Begin:** This activity assumes you can:
 >
@@ -56,7 +58,7 @@ Today's path runs **get a REPL open $\rightarrow$ one syntax rule $\rightarrow$ 
 
 Work in your POGIL team with your rotated roles (**Manager**, **Recorder**, **Presenter**, **Reflector**).  Today is hands-on, so the Manager drives the REPL and everyone predicts before running.  Please think each model through on your own first, then talk it over with your group.  The Recorder posts your answers to the Class Activity Questions discussion board, and the Presenter reports out wherever you disagreed or found another approach.
 
-> **How today runs.**  Parts I through III are the core.  Part III's closure model is the one to protect if we run short, because "compare closures and objects" is the question that pays off again when your team designs its language.  The Scheme assignment asks you to write everything you read today, so treat these models as worked examples for homework you already have.
+> **How today runs.**  Parts I through Part III Model 5 are the in-class core: the REPL, the one syntax rule, recursion, and functions as values through `map`, `apply`, and `oplist`.  Models 5.5 through 9 and the Check Your Understanding are below the stop line as homework for the Scheme assignment.  Read the closure models there with care: "compare closures and objects" is the question that pays off when your team designs its language.
 
 ---
 
@@ -517,6 +519,8 @@ There are two functions here.  The outer one is named `plusminus` and takes `a` 
    > *Hint: try the empty list.  `(apply + '())` is `0`, because `+` accepts zero arguments and has an identity.  `(oplist + '())` evaluates `(cdr '())` and errors, because the base case tests `(null? (cdr L))` and never asks whether `L` itself is empty.  That is the same one-`cdr`-too-far bug question 12 raised for `czr`, and the assignment asks you to fix it there.*
 
 ---
+
+**In-class work stops here.**  Parts I through Part III, through Model 5, are the in-class core.  Models 5.5 through 9, the Check Your Understanding, the exercises and the further reading below are the homework path.
 
 ## Model 5.5: `let`, Association Lists, and `assq` vs. `assoc`
 
@@ -1066,8 +1070,6 @@ A cache that lives inside `memoize`'s `let` rather than at top level buys you:
 [( )] Thread safety, since each closure gets its own lock
 
 ---
-
-**In-class work stops here.**  Everything below is the homework path.
 
 ## 5.  Exercises
 
