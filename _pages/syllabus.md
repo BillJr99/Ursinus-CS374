@@ -106,7 +106,6 @@ university:
   spring: []
   fallholidays:
   - date: "2026/09/07"
-  - date: "2026/10/08"
   - date: "2026/10/12"
   - date: "2026/10/13"
   - date: "2026/11/25"
@@ -408,7 +407,7 @@ schedule:
     rlink: "Tutorials/PythonForLanguageWork#generators-and-yield"
 - week: "6"
   date: "0"
-  title: "Abstract Syntax Trees, Day 1"
+  title: "Abstract Syntax Trees, Day 1: The Tree Itself"
   link: "Activities/liascript-ast.md"
   liapage: true
   deliverables:
@@ -418,9 +417,16 @@ schedule:
     rubricpath: "_pages/Assignments/asmt-draft.md"
   readings:
   - rtitle: "Allison, Ch. 6 §6.2: Expression Trees, Operator Precedence, and Associativity"
+- week: "6"
+  date: "1"
+  title: "Abstract Syntax Trees, Day 2: Building Trees in the Parser and unparse"
+  link: "Activities/liascript-ast.md"
+  liapage: true
 - week: "7"
   date: "1"
-  title: "Abstract Syntax Trees, Day 2"
+  title: "Recursive Descent Parsing, Day 1: One Nonterminal, One Function"
+  link: "Activities/liascript-recursivedescent.md"
+  liapage: true
   deliverables:
   - dtitle: "Programming Assignment: Regular Expressions Due"
     dlink: "Assignments/Regex"
@@ -449,7 +455,7 @@ schedule:
   - rtitle: "Allison, Ch. 6 §6.1-6.2: Context-Free Grammars, Derivation Trees, and Expression Trees"
 - week: "8"
   date: "0"
-  title: "Recursive Descent Parsing, Day 1"
+  title: "Recursive Descent Parsing, Day 2: Left Recursion and Lookahead"
   link: "Activities/liascript-recursivedescent.md"
   liapage: true
   readings:
@@ -457,7 +463,9 @@ schedule:
     rlink: "Tutorials/ParserCombinators"
 - week: "8"
   date: "1"
-  title: "Recursive Descent Parsing, Day 2"
+  title: "Parsing Expressions, Day 1: The Ladder, Descent-Ready"
+  link: "Activities/liascript-parsingexpressions.md"
+  liapage: true
   deliverables:
   - dtitle: "Lab: NFA Simulator and Thompson's Construction Due"
     dlink: "Assignments/AutomataNFA"
@@ -484,7 +492,7 @@ schedule:
     rlink: "Tutorials/PublishingYourLanguage"
 - week: "9"
   date: "0"
-  title: "Parsing Expressions, Part 1: Left Factoring and Precedence"
+  title: "Parsing Expressions, Day 2: Stress and Extend"
   link: "Activities/liascript-parsingexpressions.md"
   liapage: true
   readings:

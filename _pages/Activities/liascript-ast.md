@@ -26,7 +26,7 @@ By the end of this activity, you will be able to:
 - Build an AST by hand for a given arithmetic or assignment expression, annotating each node with its type and children
 - Apply tree transformations (constant folding, dead-code elimination) and explain how each transformation preserves program semantics
 
-In *Tokens and Scanning: Building a Lexer* you turned characters into tokens.  This session builds the structure those tokens feed: the AST, the central data structure of every language implementation and of your whole project.  The recursive-descent parser you build in the *Recursive Descent Parsing* activity constructs exactly these nodes.  Here you build, walk, and transform them by hand first.  Today's path runs from parse trees and ASTs, to node classes, to building trees in the parser, to walking trees (printing today, evaluating soon), to transforming trees (optimizing).
+In *Tokens and Scanning: Building a Lexer* you turned characters into tokens.  This session builds the structure those tokens feed: the AST, the central data structure of every language implementation and of your whole project.  The recursive-descent parser you build in the *Recursive Descent Parsing* activity constructs exactly these nodes.  Here you build, walk, and transform them by hand first.  Day 1 runs from parse trees and ASTs to node classes and the walks that print, evaluate and measure a tree.  Day 2 builds trees in the parser and unparses them.
 
 > **Before You Begin:** This activity assumes you can:
 > - Use Python dataclasses (`@dataclass`, typed fields, `field(...)`)
