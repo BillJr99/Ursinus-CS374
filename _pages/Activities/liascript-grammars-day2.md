@@ -14,15 +14,17 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # Grammars, Day 2: Writing Context-Free Grammars
 
-Today you write grammars.  Day 1 defined what a grammar is and placed programming languages in the Chomsky hierarchy.  In this session you will build grammars for real language constructs, decide which nonterminal owns each decision, and learn to spot left recursion.  Left recursion is the pattern that will break the parser you write in three weeks.
+> **This is a self-paced reading.**  On the current syllabus it is the Week 3 Date 1 reading, companion to the in-class *Derivations, Parse Trees, Ambiguity, and Precedence* activity.  Work through it on your own; the questions are practice for you, not team or board work.
 
-> This is the second of two sessions on this topic.  If you have not done Day 1, start there: [Grammars](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-grammars.md).
+In this reading you write grammars.  Day 1 defined what a grammar is and placed programming languages in the Chomsky hierarchy.  Here you build grammars for real language constructs, decide which nonterminal owns each decision, and learn to spot left recursion, the pattern that will break the parser you write in three weeks.
+
+> This is the second of two readings on this topic.  If you have not read Day 1, start there: [Grammars](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-grammars.md).
 
 # Part II: Writing Context-Free Grammars (Day 2)
 
 ## Model 2: Grammar Construction Workshop
 
-Your team will write a context-free grammar (CFG) for each of four constructs, and each construct is a little more realistic than the one before.  For each one, produce three things: the grammar, one accepted example with its derivation, and one rejected string that comes close to being accepted.
+You will write a context-free grammar (CFG) for each of four constructs, and each construct is a little more realistic than the one before.  For each one, produce three things: the grammar, one accepted example with its derivation, and one rejected string that comes close to being accepted.
 
 A derivation is the sequence of rewriting steps that turns the start symbol into a string.  Each line below is one sentential form, which means one intermediate string of terminals and nonterminals.
 
@@ -359,7 +361,7 @@ Expected output: with the left-recursive `expression` filled in, the detector na
 
 ---
 
-**In-class work stops here.**  Part IV, the Check Your Understanding, the exercises and the further reading are homework.
+**End of the core reading.**  Part IV, the Check Your Understanding, the exercises and the further reading are optional practice.
 
 # Part IV: Synthesis and Practice
 
