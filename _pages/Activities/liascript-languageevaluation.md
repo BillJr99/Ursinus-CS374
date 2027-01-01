@@ -168,7 +168,7 @@ A catalog lists each course's direct prerequisites as facts, such as `prereq(cs1
 [( )] `is_prereq(X, Y) :- prereq(X, Y).` and `is_prereq(X, Y) :- is_prereq(Z, Y), prereq(X, Z).`
 ****************************************
 
-The first answer has the same shape as `is_ancestor`: a base case, then one step and the rest of the chain.  The second has no base case, so nothing finishes.  The third follows chains of at most two steps.  The fourth's recursive call comes first and makes no progress, so a false query recurses until Prolog runs out of stack.
+The first answer has the same shape as `is_ancestor`: a base case, then one step and the rest of the chain.  The second has no base case, so no query can be proved and every answer is false.  The third follows chains of at most two steps.  The fourth's recursive call comes first and makes no progress, so a false query recurses until Prolog runs out of stack.
 
 ****************************************
 
@@ -373,7 +373,7 @@ Tony Hoare called null his "billion-dollar mistake" because:
 
 ## 2.  There Is No Free Criterion
 
-Part I gave you four lenses; Part II shows why you cannot maximize all four at once.  Every design decision moves one criterion up and another down; there is no free lunch.  Resist calling a choice "wrong": ask which criterion the designer prioritized and whether it matches the language's target use.
+Part II gave you four lenses; this part shows why you cannot maximize all four at once.  Every design decision moves one criterion up and another down; there is no free lunch.  Resist calling a choice "wrong": ask which criterion the designer prioritized and whether it matches the language's target use.
 
 > **Watch out!**  It is tempting to conclude "Python is better than C because it has higher reliability."  That claim ignores context.  For a hard-real-time embedded system where memory layout matters, C's lower abstraction is a feature, not a bug.  Criteria scores are always relative to the problem domain, not absolute.
 
