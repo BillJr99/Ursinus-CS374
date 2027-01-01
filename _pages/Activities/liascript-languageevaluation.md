@@ -14,9 +14,9 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # Programming Paradigms, Evaluating Languages, and an Introduction to Functional Programming
 
-Evaluating a programming language is a lot like evaluating a tool in a workshop: a hammer and a screwdriver are both "correct" tools, but which one you reach for depends entirely on what you are building.  No language is universally best; every language embodies a set of deliberate tradeoffs that make it excellent for some tasks and awkward for others.
+Evaluating a language is like evaluating a tool: a hammer and a screwdriver are both correct, and which you reach for depends on what you are building.  No language is universally best; each embodies tradeoffs that make it excellent for some tasks and awkward for others.
 
-Today has three parts, and they build on each other.  First we name the **paradigms**, the handful of fundamentally different stories languages tell about what a program *is*.  Then we develop a systematic, criteria-driven way to judge the tradeoffs those stories make, so you can choose languages wisely and design your own with open eyes.  Finally we open the door to the paradigm we are going to spend the next two sessions inside: **functional programming**, in the language where it is most nearly the only option.
+Today has three parts.  First we name the **paradigms**, the fundamentally different stories languages tell about what a program *is*.  Then we build a criteria-driven way to judge the tradeoffs those stories make.  Finally we open the door to **functional programming**, the paradigm we spend the next two sessions inside.
 
 ## Learning Goals
 
@@ -37,7 +37,7 @@ By the end of this activity, you will be able to:
 >
 > If any of these feel shaky, review them first.
 
-"Which language is best?" is a bad question; "best *for what*, judged *by what criteria*" is an engineering question.  Today we adopt the classical evaluation framework (readability, writability, reliability, and cost) and the design tradeoffs that connect them, because every choice your team makes in its own language will trade one criterion against another.  We move today from **the paradigms $\rightarrow$ the criteria $\rightarrow$ the design features that drive them $\rightarrow$ tradeoffs in real languages $\rightarrow$ a first look at the functional paradigm in Scheme**.
+"Which language is best?" is a bad question; "best *for what*, judged *by what criteria*" is an engineering question.  Today we adopt the classical framework (readability, writability, reliability, and cost) and the tradeoffs that connect them, because every design choice trades one criterion against another.
 
 ---
 
@@ -45,7 +45,7 @@ By the end of this activity, you will be able to:
 
 Work in your POGIL team with your rotated roles (**Manager**, **Recorder**, **Presenter**, **Reflector**).  Please think each model and question through on your own first, then talk it over with your group.  The Recorder posts your answers to the Class Activity Questions discussion board, and the Presenter reports out wherever you disagreed or found another approach.  After class, please respond to the reflective prompt on your own in your notebook.
 
-> **How today runs.**  Part I covers paradigms, Parts II and III cover the criteria and the tradeoffs, and Part V is your first Scheme.  Part V comes last, and it is the one I will not cut, because the next two sessions depend on you having typed something.  If we run short, **Model 1's Try It Yourself block and all of Model 2 are read-at-home**: do them on your own time, because the criteria in Part II carry the point without them, and **Part 0 of the Overview assignment** walks the same ground.
+> **How today runs.**  Part I covers paradigms, Part II the criteria, Part III the tradeoffs, and Part IV your first Scheme.  Part V and after are homework.  If we run short, **Model 1's Try It Yourself block and all of Model 2 are read-at-home**: Part II carries the point, and **Part 0 of the Overview assignment** walks the same ground.
 
 ---
 
@@ -115,11 +115,11 @@ print("  a pipeline of functions, or nothing at all.")
 
 ### Reading the Code
 
-- Versions 1 and 2 both maintain a running total that changes over time.  If two threads ran either one, you would have to think about it.  Versions 3 and 4 never update anything, which is the property we will chase for the next two sessions.
-- Version 3 is deliberately written the ugly way, with explicit `lambda`s, so you can see the three separate jobs: select, transform, combine.  Those three jobs have names (`filter`, `map`, `reduce`), and by the end of the functional sessions you will reach for them without thinking.
-- Version 4 is the shortest and hides the most.  Hiding machinery is what "declarative" means, and it is a tradeoff, not a free win: ask anyone who has tried to make a slow SQL query fast.
-- Say what version 4 *is*, precisely, because the notation is older than the language.  It names a source, a filter, and a transformation, and says nothing about the order of the work.  Mathematicians write $\{\, x^2 \mid x \in data,\ x \text{ even} \,\}$; SQL writes `SELECT x*x FROM data WHERE x % 2 = 0`; Python writes the comprehension you are looking at.  Three notations, one idea.  What the machinery gets in exchange for your silence about ordering is freedom: SQL's optimizer may reorder the filter, use an index, or split the work across cores, none of which you asked for or can prevent.
-- Version 1 is the opposite bargain: it specifies the order exactly, and the answer does not exist until the last step runs.  That is what **imperative** means.
+- Versions 1 and 2 maintain a running total that changes over time; versions 3 and 4 never update anything, the property we chase for the next two sessions.
+- Version 3 is written with explicit `lambda`s so you can see the three jobs: select, transform, combine.  Their names are `filter`, `map`, `reduce`.
+- Version 4 is shortest and hides the most.  Hiding machinery is what "declarative" means, a tradeoff: ask anyone who has made a slow SQL query fast.
+- Say what version 4 *is*, precisely.  It names a source, a filter, and a transformation, and says nothing about order.  Mathematicians write $\{\, x^2 \mid x \in data,\ x \text{ even} \,\}$; SQL writes `SELECT x*x FROM data WHERE x % 2 = 0`; Python writes the comprehension.  The machinery gains freedom in exchange: SQL's optimizer may reorder the filter, use an index, or split the work across cores.
+- Version 1 specifies the order exactly; the answer does not exist until the last step.  That is **imperative**.
 
 ### Critical Thinking Questions
 
@@ -145,7 +145,7 @@ parent(X, Y) :- father(X, Y).
 parent(X, Y) :- mother(X, Y).
 ```
 
-Read `:-` as "if."  Two clauses for `parent` mean "or," and a capitalized name is a variable.  Run it in [SWISH](https://swish.swi-prolog.org/), which needs no installation, and ask `?- parent(Who, ann).`  It answers `Who = bob`, and you never said how to find him.
+Read `:-` as "if"; two clauses for `parent` mean "or," and a capitalized name is a variable.  Run it in [SWISH](https://swish.swi-prolog.org/) and ask `?- parent(Who, ann).`  It answers `Who = bob`, and you never said how to find him.
 
 ## Following a Chain: `is_ancestor`
 
@@ -168,13 +168,13 @@ A catalog lists each course's direct prerequisites as facts, such as `prereq(cs1
 [( )] `is_prereq(X, Y) :- prereq(X, Y).` and `is_prereq(X, Y) :- is_prereq(Z, Y), prereq(X, Z).`
 ****************************************
 
-The first answer has the same shape as `is_ancestor`: a base case, and then one step followed by the rest of the chain.  The second has no base case, so no query can ever finish proving, and everything is false.  The third follows chains of at most two steps, so it misses longer ones.  The fourth finds the true answers, but its recursive call comes first and makes no progress, so a false query such as `is_prereq(cs374, cs173)` recurses until Prolog runs out of stack.
+The first answer has the same shape as `is_ancestor`: a base case, then one step and the rest of the chain.  The second has no base case, so nothing finishes.  The third follows chains of at most two steps.  The fourth's recursive call comes first and makes no progress, so a false query recurses until Prolog runs out of stack.
 
 ****************************************
 
 ## More Than One Answer: Backtracking
 
-A function takes inputs and returns one output.  A relation can hold in several ways, and Prolog finds each way one at a time.  Add a few facts:
+A function returns one output.  A relation can hold in several ways, and Prolog finds each one at a time.  Add a few facts:
 
 ```prolog
 likes(tom, pizza).
@@ -182,7 +182,7 @@ likes(tom, salad).
 likes(ann, pizza).
 ```
 
-`?- likes(tom, What).` answers `What = pizza`, then `What = salad` when you press `;`.  `?- likes(Who, pizza).` answers `Who = tom`, then `Who = ann`.  The same three facts answer both questions, and you never wrote a loop or an index.  Prolog tries the facts from top to bottom, which is why `pizza` comes first.  That is the paradigm's signature: state what is true, and let the engine search every way to prove the query.
+`?- likes(tom, What).` answers `What = pizza`, then `What = salad` when you press `;`.  `?- likes(Who, pizza).` answers `Who = tom`, then `Who = ann`.  The same three facts answer both questions, and you never wrote a loop.  Prolog tries the facts top to bottom, which is why `pizza` comes first: state what is true and let the engine search every proof.
 
 **Predict:** add `likes(ann, salad).` and write down `?- likes(Who, salad).` before you run it.  Then ask `?- likes(tom, pizza).` and notice that this query has no variable to fill in, so the answer is only true or false.
 
@@ -192,25 +192,25 @@ likes(ann, pizza).
 
 ## 1.  Four Lenses
 
-Before the definitions, ask why we need multiple lenses at all.  When you argue that "Python is better than Java," you are almost certainly weighting one criterion heavily and ignoring others.  The four lenses below give you a shared vocabulary so that design debates become precise: instead of "I like Python better," you can say "Python trades static-typing reliability for writability speed, which is the right call for this domain."
+When you argue "Python is better than Java," you are weighting one criterion and ignoring others.  These four lenses give you a shared vocabulary: "Python trades static-typing reliability for writability speed, the right call for this domain."
 
 **Readability** is the ease with which programs can be read and understood, and it dominates total cost because code is read far more often than written.  It is driven by *simplicity* (few constructs, few ways to do one thing), *orthogonality* (a small set of features combinable without special cases), and *syntax design* (meaningful keywords, consistent forms).
 
 **Writability** is the ease of creating programs: *expressivity* (powerful, concise operations like list comprehensions), *abstraction support* (functions, classes, modules), and fit between the language and the problem domain.
 
-**Reliability** is the likelihood that programs behave as intended: *type checking* (catching misuse early), *exception handling*, *aliasing restrictions* (fewer ways for two names to surprise you by referring to one cell), and, foundationally, readability and writability themselves, since code that is hard to read hides its bugs.
+**Reliability** is the likelihood that programs behave as intended: *type checking*, *exception handling*, *aliasing restrictions*, and, foundationally, readability and writability themselves, since code that is hard to read hides its bugs.
 
-**Cost** totals the lifecycle: training, writing, compiling, executing, maintaining, and the price of unreliability.  A language fast to write but cryptic to read shifts cost from author to maintainer; a language with heavyweight checking shifts cost from runtime failures to compile-time friction.
+**Cost** totals the lifecycle: training, writing, compiling, executing, maintaining, and the price of unreliability.  A language fast to write but cryptic to read shifts cost from author to maintainer.
 
 ---
 
 ## Model 2: Orthogonality, Combining Features Without Surprises
 
-Imagine a language where every operator works on every type in a consistent, predictable way: no surprise exceptions, no "well, `+` works on strings but `*` only works on strings with integers, not with other strings."  That ideal is called orthogonality.  In practice, every real language falls short of it somewhere, and the gaps are exactly where programmers make mental-model mistakes.  This model makes those gaps visible by running operator experiments directly.
+Imagine a language where every operator works on every type consistently: no surprise exceptions, no "`+` works on strings but `*` only works on strings with integers."  That ideal is orthogonality.  Every real language falls short somewhere, and the gaps are where programmers make mental-model mistakes.  This model makes them visible by running operator experiments.
 
 > **Watch out!**  Students often conflate orthogonality with "the feature exists."  The question is not whether Python supports string repetition (`"ha" * 3`) but whether the same rule applies uniformly everywhere.  When you find a case where it does not, that is a special case the programmer must memorize, a direct hit on readability.
 
-**Orthogonality** means that a small set of primitives can be combined uniformly: adding a new feature does not require dozens of special cases for where it *cannot* be used.  C is famously non-orthogonal: you can have a pointer to a struct, a pointer to a function, an array of structs, but you cannot pass an array by value, return an array from a function, or use `==` to compare two structs.  Python is more orthogonal (everything is an object, `+` works on many types) but still has asymmetries.
+**Orthogonality** means a small set of primitives combine uniformly: adding a feature requires no special cases for where it *cannot* be used.  C is famously non-orthogonal: you can have a pointer to a struct, a pointer to a function, an array of structs, but you cannot pass an array by value, return one, or compare two structs with `==`.  Python is more orthogonal but still has asymmetries.
 
 The cell below catalogs several "does it combine?" experiments so your team can observe orthogonality failures directly.
 
@@ -277,8 +277,8 @@ except TypeError as e:
 
 - Orthogonality is the property that features combine without special cases.  Each probe pairs one operator with several operand types and asks whether the rule generalizes; where it does not, you have found a wart.
 - `+` on strings and on lists both mean "concatenate", which is orthogonal.  `*` means "repeat" for a string and an integer and has no meaning for two lists, which is not.  That inconsistency is the finding.
-- `==` never raises, whatever you compare.  Convenient, and also why a typo comparing two different types fails silently rather than loudly: a reliability cost paid for a writability gain.
-- Sets use `|` for union while lists use `+` for concatenation, so two collection types spell the same idea differently.  Every such difference is one more thing a reader has to hold in their head.
+- `==` never raises, whatever you compare, so a typo across types fails silently: a reliability cost paid for a writability gain.
+- Sets use `|` for union while lists use `+`, so two collection types spell the same idea differently.
 
 ### Try It Yourself
 
@@ -373,7 +373,7 @@ Tony Hoare called null his "billion-dollar mistake" because:
 
 ## 2.  There Is No Free Criterion
 
-Part I gave you four lenses; Part II shows why you cannot maximize all four at once.  Every language design decision moves at least one criterion up and at least one criterion down; there is no free lunch.  As you read through the examples below, resist the instinct to call one choice "wrong."  Instead, ask: "Which criterion did the designer prioritize, and does that match the language's target use case?"
+Part I gave you four lenses; Part II shows why you cannot maximize all four at once.  Every design decision moves one criterion up and another down; there is no free lunch.  Resist calling a choice "wrong": ask which criterion the designer prioritized and whether it matches the language's target use.
 
 > **Watch out!**  It is tempting to conclude "Python is better than C because it has higher reliability."  That claim ignores context.  For a hard-real-time embedded system where memory layout matters, C's lower abstraction is a feature, not a bug.  Criteria scores are always relative to the problem domain, not absolute.
 
@@ -381,9 +381,9 @@ Reliability versus cost of execution.  Java checks every array index at runtime;
 
 **Writability versus readability.**  APL and Perl achieve astonishing concision; their critics call them write-only.  Python's design explicitly privileges the reader ("readability counts"), accepting more keystrokes.
 
-**Flexibility versus reliability.**  Dynamic typing (Python) lets any variable hold anything, which speeds exploration and defers type errors to runtime, possibly in production.  Static typing (Java, Rust) front-loads the friction.  Modern designs hedge: type *inference* (the compiler deduces types you did not write) and *gradual typing* (Python's optional annotations) try to buy reliability without the ceremony.
+**Flexibility versus reliability.**  Dynamic typing (Python) lets any variable hold anything, speeding exploration and deferring type errors, possibly to production.  Static typing (Java, Rust) front-loads the friction.  Type *inference* and *gradual typing* (Python's optional annotations) try to buy reliability without the ceremony.
 
-> **Runnable version (at home).**  *Part III* below demonstrates four of these tradeoffs in executable Python (coercion, comprehensions, checked division, and duck typing), with its own questions.
+> **Runnable version (at home).**  Part V demonstrates four of these tradeoffs in executable Python, with its own questions.
 
 A team adds implicit type coercion to their language so that `"3" + 4` yields `7`, reasoning that it improves writability.  The most likely cost, in this framework, is to:
 
@@ -396,7 +396,7 @@ A team adds implicit type coercion to their language so that `"3" + 4` yields `7
 
 ## Model 3: The Billion-Dollar Hindsight
 
-One of the most studied reliability failures in language design history is the null reference: the idea that a variable of any type can silently hold "nothing," and that nothing will only explode when you try to use it, potentially deep inside code far from where the bad value was introduced.  This model walks through three different language-design responses to that problem, letting you directly compare the reliability-versus-writability tradeoffs each one makes.
+The null reference is one of the most studied reliability failures in language design: a variable of any type can silently hold "nothing," which explodes only when you use it, far from where it was introduced.  This model walks through three design responses and the reliability-versus-writability tradeoff each makes.
 
 Tony Hoare called the null reference his "billion-dollar mistake" in a 2009 keynote.  His argument: the null reference can be assigned to any pointer-typed variable and dereferenced into a crash, yet no type system of the era flagged the dereference as potentially unsafe.  The result: null dereferences became one of the most common runtime errors in Java, C, and C++. Languages have responded differently.
 
@@ -508,9 +508,9 @@ print("  Design 3 (no null):       max ceremony, compiler-guaranteed safety")
 
 ## 3.  Scheme, Where the Paradigm Is Not Optional
 
-Version 3 of Model 1 was functional programming wearing a Python costume: you can write in that style, but nothing makes you, and the language will happily let you reach for a loop and an accumulator instead.  To feel a paradigm properly you have to spend time somewhere it is the *only* option.  For the next two sessions that place is **Scheme**.
+Version 3 was functional programming in a Python costume: nothing makes you use it.  To feel a paradigm properly you spend time where it is the *only* option.  For the next two sessions that place is **Scheme**.
 
-Scheme is to programming languages what Latin is to the Romance languages: it exposes the undiluted core the others are built from, stripped of the ornamental syntax that usually hides the machinery.  It has essentially **one syntactic rule**: everything is a parenthesized list with the operator first.
+Scheme is to programming languages what Latin is to the Romance languages: the undiluted core, stripped of ornamental syntax.  It has essentially **one syntactic rule**: everything is a parenthesized list with the operator first.
 
 | Python | Scheme |
 |---|---|
@@ -520,11 +520,11 @@ Scheme is to programming languages what Latin is to the Romance languages: it ex
 | `[1, 2, 3]` | `'(1 2 3)` |
 | `def f(x): return x + 1` | `(define (f x) (+ x 1))` |
 
-There is no precedence table, because prefix notation does not need one: the nesting *is* the structure.  Hold onto that.  In a few weeks this course spends three sessions building a parser whose entire job is to recover, from flat infix text like `2 + 3 * 4`, the tree a Scheme programmer simply writes.
+There is no precedence table: the nesting *is* the structure.  In a few weeks you build a parser whose job is to recover, from infix text like `2 + 3 * 4`, the tree a Scheme programmer simply writes.
 
 ## Model 4: Your First Scheme
 
-Get a REPL in front of you before you read the code.  [try.scheme.org](https://try.scheme.org) needs no install and works in a browser tab; the course's own [Scheme warmup exercise](https://www.billmongan.com/Ursinus-CS374/Modules/Scheme/Warmup/Exercise) runs Scheme in the page and checks your answer.  If you would rather install it locally, the *Functional Programming in Scheme* activity opens with four routes, and the Scheme assignment walks all of them.
+Get a REPL in front of you first.  [try.scheme.org](https://try.scheme.org) needs no install; the course's own [Scheme warmup exercise](https://www.billmongan.com/Ursinus-CS374/Modules/Scheme/Warmup/Exercise) runs Scheme in the page and checks your answer.  The *Functional Programming in Scheme* activity opens with four local routes.
 
 <!-- run: id=cs374-liascript-languageevaluation-5 viz=env -->
 ```scheme
@@ -542,7 +542,7 @@ Get a REPL in front of you before you read the code.  [try.scheme.org](https://t
 
 ### Reading the Code
 
-- `car` gives you the first element of a list and `cdr` gives you everything after it.  The names are historical accidents from 1950s IBM register names and they are not going to start making sense, so read them as "the first one" and "the rest."  Those two operations, plus recursion, are the entire engine of list processing in this language.
+- `car` gives the first element and `cdr` everything after it.  Read them as "the first one" and "the rest"; those two operations plus recursion drive list processing here.
 - `(define x (+ 3 2))` binds the name `x` to the value 5.  Note the word: **binds**, not assigns.  You do not come back later and update `x`.  That single discipline is what makes the functional paradigm's promises (testability, safe parallelism) possible.
 - `(define add +)` is not a typo.  `+` is a *value*, the addition function, and `define` gives it a second name.  Nothing in Scheme distinguishes a name holding a number from a name holding a function.
 
@@ -559,6 +559,8 @@ Get a REPL in front of you before you read the code.  [try.scheme.org](https://t
 Before the next session: get a REPL open, type the three blocks above, and then write `(define double (lambda (n) (* n 2)))` and call it.  Bring the one expression that would not evaluate.  Debugging in the REPL is the exercise, and next session assumes you have already met the parentheses.
 
 ---
+
+**In-class work stops here.**  Part V, the Exercises, the Reflection and the Further Reading are homework.
 
 # Part V: Synthesis and Practice
 
