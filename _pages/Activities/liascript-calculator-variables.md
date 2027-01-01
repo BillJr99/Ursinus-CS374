@@ -26,7 +26,7 @@ By the end of this activity, you will be able to:
 - Read the same two operations as grammar rules and actions in Bison
 - Explain why one dictionary cannot give a program two variables with the same name
 
-> **Before You Begin:** This activity assumes you can read a recursive descent parser, and that you have seen a Bison rule with an action, from *Parsing, Part 2*.
+> **Before You Begin:** This activity assumes you can read a recursive descent parser (the *Recursive Descent Parsing* activity), and that you have seen a Bison rule with an action, from *Parsing, Part 2*.
 
 ---
 

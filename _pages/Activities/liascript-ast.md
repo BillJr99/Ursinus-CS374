@@ -1844,7 +1844,7 @@ PASS test_random_expression_round_trip
 
 > **CTQ B40** A fixed seed makes this test repeat exactly.  What does that cost you compared with a fresh seed on every run, and which tool in the Property-Based Testing tutorial deals with that cost and also makes a failing tree small?
 
-**The build is complete.**  You typed `ast_nodes.py`, `parser.py`, and `test_parser.py`.  The Parser assignment still asks for things this build does not give you: the Part 0 sketches, the grammar and the theory answers in your readme, your lookahead and dangling-else notes, the call trace in Step 2d, your ten error messages in Step 3d, the Hypothesis test and your shrunk counterexample in Step 3e, the `fun_stmt`, `call`, and type-annotation productions from Part 1, and all of Part 4.
+**The build is complete.**  You typed `ast_nodes.py`, `parser.py`, and `test_parser.py`.  The Parser assignment still asks for things this build does not give you: the Part 1 steps 1.1 to 1.8 on the Parser 1 page, which build the LR(1) tables by hand, Parts 2 and 3 on the Parser 2 page, and the `calculator.py` and `notes.md` deliverables with your hand trace.
 
 ---
 

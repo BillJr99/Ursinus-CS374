@@ -476,10 +476,10 @@ Here is where each rule shows up in the [Lexer assignment]({{ site.baseurl }}/As
 - **Skipped text.**  The space branch in `words` moves `pos` without yielding anything, and that is how `tokenize` skips WHITESPACE and COMMENT.  The caller never sees them, but the position still moves past them.
 - **EOF after the loop.**  A `yield` does not have to sit inside a loop.  `tokenize` yields one more token, EOF, after its `while` loop ends, and then the function returns.  So EOF is always the last value the generator hands out.
 - **The return type.**  `-> Iterator[Token]` in the signature says that calling `tokenize` gives you an iterator of `Token`s, not a list and not a single token.  It needs `from typing import Iterator`, which the Step 1c code already includes.  The annotation is for you and your tools: Python does not check it when the code runs.
-- **One token, for a test.**  `next(tokenize(text))` makes a fresh generator and takes only its first token, without scanning the rest.  The string tests in Step 2c use this.
+- **One token, for a test.**  `next(tokenize(text))` makes a fresh generator and takes only its first token, without scanning the rest.  The string tests in the Lexer assignment's Part 2 use this.
 - **`Lexer.__init__` in Step 2a.**  `tokenize(source)` scans nothing yet.  You are storing the paused generator for later.
 - **`_fill` in Step 2a.**  Asking the generator for a token is rule 2: it runs the scan just far enough to produce one more token.
-- **`advance` and EOF in Step 2a.**  `EOF` is the last thing `tokenize` yields.  One more `next` is rule 3, which is why the assignment keeps `EOF` in the buffer rather than asking again.
+- **`advance` and EOF in the Lexer assignment's Part 2.**  `EOF` is the last thing `tokenize` yields.  One more `next` is rule 3, which is why the assignment keeps `EOF` in the buffer rather than asking again.
 
 A generator also runs only once.  After `StopIteration`, it stays used up, so scanning the same source again takes a new call to `tokenize`.
 

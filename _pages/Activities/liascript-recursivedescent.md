@@ -1182,7 +1182,7 @@ In your notebook: recursive descent works because the code's shape *is* the gram
 
 ## Build Stage 2: From Models to `parser.py`
 
-This part continues the build that started in Part VI of [Abstract Syntax Trees](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-ast.md).  Finish Build Steps 1 to 9 there first, because `parser.py` imports your `ast_nodes.py`.  When you finish Build Step 22 here, go on to Part V of [Parsing Expressions](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-parsingexpressions.md).
+This part continues the build that started in Part VI of [Abstract Syntax Trees](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-ast.md).  Finish Build Steps 1 to 9 there first, because `parser.py` imports your `ast_nodes.py`.  When you finish Build Step 22 here, go on to Part III of [Parsing Expressions](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-parsingexpressions.md) (Build Stage 3).
 
 As in Stage 1, each step is one slide, you type the fragment, `____R1____` is a blank answered in the **Answer Key** at the end of this page, and you run each check from inside `cs374-parser/`.
 
@@ -1789,7 +1789,7 @@ PASS test_error_position_on_later_line
 
 > **CTQ B22** `let y = ;` reports the semicolon, on line 2, column 9.  No line of `parse_let_stmt` mentions an expression error.  Follow the calls from `parse_let_stmt` down, and name the line that raised it.
 
-**Stage 2 is done.**  Your parser reads every statement form, as long as every expression is one number or one name.  Stage 3 replaces the stand-in: go on to Part V of [Parsing Expressions](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-parsingexpressions.md), Build Step 23.
+**Stage 2 is done.**  Your parser reads every statement form, as long as every expression is one number or one name.  Stage 3 replaces the stand-in: go on to Part III of [Parsing Expressions](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-parsingexpressions.md), Build Step 23.
 
 ---
 

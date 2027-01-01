@@ -235,7 +235,7 @@ Verify with a three-line derivation sketch in a `text` block: start at your addi
 
 ## Deliverables
 
-Submit `grammar.md` containing all parts, with your name (and your partner's, if you worked in a pair) at the top.  Keep it: when the Parser assignment arrives, its Part 1 asks you to include this grammar and refine it if the coding surfaces issues.
+Submit `grammar.md` containing all parts, with your name (and your partner's, if you worked in a pair) at the top.  Keep it: when the Parser assignment arrives, its Part 1 supplies its own arithmetic grammar instead of this one.
 
 | File or artifact | What it shows | Rubric row |
 |------------------|---------------|------------|

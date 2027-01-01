@@ -22,7 +22,7 @@ tags:
   - languages
   - pipeline
 ---
-This is the **hand-rolled Python** direction, the core path through the [Lexer assignment]({{ site.baseurl }}/Assignments/Lexer). It covers Part 1, Part 2, and Part 3 as written there. The shared contract, the file list, the checkpoints, the theory questions, the deliverables table, and the rubric are on the main page; this page carries the steps you write code against.
+This is the **hand-rolled Python** direction, the core path through the [Lexer assignment]({{ site.baseurl }}/Assignments/Lexer). It covers Part 1, Part 2, and Part 3 as written on this page. The shared contract, the file list, the checkpoints, the theory questions, the deliverables table, and the rubric are on the main page; this page carries the steps you write code against.
 
 You need Python 3.10 or newer with only the standard library, your class tokenizer and its tested Regex patterns, and a terminal and an editor (see the [dev environment]({{ site.baseurl }}/Tutorials/DevEnvironment) and [shell primer]({{ site.baseurl }}/Tutorials/ShellForLanguageDev) pages if either is new to you). Make one folder (`mkdir cs374-lexer`, then `cd cs374-lexer`) and run every command from inside it.
 
