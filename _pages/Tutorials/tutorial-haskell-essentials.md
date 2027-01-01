@@ -307,6 +307,9 @@ Haskell's data types are **algebraic**, built from sums (OR) and products (AND):
 
 <!-- run: id=cs374-tutorial-haskell-essentials-11 viz=show -->
 ```haskell
+-- The Prelude already exports a Maybe, so hide it to keep this local one unambiguous.
+import Prelude hiding (Maybe(..))
+
 -- A sum type: a Shape is EITHER a Circle OR a Rectangle
 data Shape = Circle Double
            | Rectangle Double Double
@@ -402,7 +405,7 @@ This is all lambda calculus! `every 4 (fast 2)` is $$\lambda p.\ \texttt{every}\
 -- A function that alternates between two patterns every n cycles:
 alternate :: Int -> a -> a -> [a]
 alternate n a b = concat (replicate n [a, b])
--- alternate 2 "bd" "sn" = ["bd","bd","sn","sn","bd","bd","sn","sn"]
+-- alternate 2 "bd" "sn" = ["bd","sn","bd","sn"]
 
 -- A function that interleavse two lists:
 interleave :: [a] -> [a] -> [a]
@@ -417,15 +420,10 @@ everyNth n f xs = zipWith apply [0..] xs
   where apply i x = if i `mod` n == 0 then f x else x
 
 -- Generate a Euclidean rhythm as a list of Booleans
--- euclidean k n: k beats distributed as evenly as possible over n steps
+-- euclidean k n: k beats spread over n steps, Bjorklund's Euclidean rhythm (a rotation)
 euclidean :: Int -> Int -> [Bool]
-euclidean k n = go k (n - k) (replicate k [True]) (replicate (n-k) [False])
-  where
-    go 0 _  acc _       = concat acc
-    go _ _  acc []      = concat acc
-    go k' r' acc extras
-        | k' <= r'  = go (min k' (length extras)) (r' - k') (zipWith (++) acc extras) (drop k' extras)
-        | otherwise = go (r' `mod` k') (k' - r') acc extras
+euclidean k n = [floor (fromIntegral ((i + 1) * k) / fromIntegral n)
+              /= floor (fromIntegral (i * k) / fromIntegral n) | i <- [0 .. n - 1]]
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-haskell-essentials-13) <!-- code-viz link -->
 

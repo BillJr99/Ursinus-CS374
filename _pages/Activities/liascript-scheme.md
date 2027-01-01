@@ -33,7 +33,7 @@ By the end of this activity, you will be able to:
 
 > **Before You Begin:** This activity assumes you can:
 >
-> - Write and call a function in Python, including one that calls itself recursively
+> - Write and call a function in Python; Model 1 below teaches recursion in Scheme, so it is fine if recursion is new
 > - Explain what a call stack is and what happens to it during nested calls
 > - Say what it means for a function to take another function as an argument
 >
@@ -101,7 +101,7 @@ You cannot learn this by reading it.  Get a prompt in front of you before the fi
 
 Every code block below is real Scheme.  Type it, run it, then change something and run it again.  The comments after `;` show what each expression evaluates to.
 
-> **Watch out!**  Forgetting the quote before a list literal is the single most common beginner error in this language.  Writing `(1 2 3)` tells Scheme "call the function named `1` with arguments `2` and `3`."  Since `1` is not a function, you get an error like `application: not a procedure`.  Write `'(1 2 3)` when you mean a list of data.  Trigger this error on purpose once today, and read the message out loud; you will save yourself an hour later.
+> **Watch out!**  Forgetting the quote before a list literal is the single most common beginner error in this language.  Writing `(1 2 3)` tells Scheme "call the function named `1` with arguments `2` and `3`."  Since `1` is not a function, mit-scheme reports `The object 1 is not applicable`.  Write `'(1 2 3)` when you mean a list of data.  Trigger this error on purpose once today, and read the message out loud; you will save yourself an hour later.
 
 ---
 
@@ -507,6 +507,7 @@ There are two functions here.  The outer one is named `plusminus` and takes `a` 
 - `apply` does the opposite of `map`: it takes one function and one list, and spreads the list out as the function's arguments.  `(apply + '(1 2 3))` is `(+ 1 2 3)`.
 - The third member of the family is `filter`, which keeps the elements a predicate accepts and returns a list, like `map` and unlike `apply`: `(filter odd? '(1 2 3 4 5))` gives `(1 3 5)`.  Guile and the browser REPLs have it; it is not part of the R5RS core the way `map` and `apply` are, so a bare Scheme may want `(use-modules (srfi srfi-1))` first.  The assignment does not let you reach for a built-in fold in place of `oplist` either, which is the point of the next block.
 - `oplist` is `sumlist` with the `+` pulled out into a parameter.  That one change turns a function that sums into a function that does whatever you hand it.  Compare it against `(apply * ...)` on the last line: the built-in and your version agree.
+- The Python `scheme.py` route prints its `okay` return value after each `display`, so the first line reads `48okay` there; mit-scheme prints `48`.
 
 ### Critical Thinking Questions
 
