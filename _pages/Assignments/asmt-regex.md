@@ -14,17 +14,6 @@ info:
     - To use Python's re API deliberately, knowing what search, match, findall, sub, and finditer each return, and to explain backtracking as a search over decision points
     - To write and test a library of regular expressions for real-world data patterns against positive and negative cases
     - To apply regular expressions to realistic log-parsing and data-extraction tasks
-  first_draft:
-    description: "The first draft is a complete attempt at Parts 1 through 3, submitted on the first draft due date in the syllabus. It is graded all or nothing: a complete attempt earns 10 points, an incomplete or late draft earns zero. I return written feedback on it, and the final is graded partly on how you used that feedback."
-    rubric:
-      - description: "A complete attempt at Parts 1, 2, and 3"
-        one: "Less than half the parts are attempted"
-        two: "Most parts are attempted, some incomplete"
-        three: "Every part is attempted with working code and real output"
-      - description: "Submitted on time"
-        one: "Late"
-        two: "On time with a documented reason"
-        three: "On time"
   rubric:
     - weight: 23.75
       description: "The re API and Backtracking (Goal 1)"
@@ -71,7 +60,7 @@ In this assignment you learn Python's regex library by running it, then build a 
 
 Work the parts in order: each part uses what the one before it built.  Every code block here runs as it stands.  Write every pattern as a raw string (`r"..."`).
 
-**Three hand-ins.** The first draft (10 points, all or nothing) is a complete attempt at Parts 1 through 3, due on the draft date in the syllabus. The final code is 65 points and carries a row for using the draft feedback. The [written problems]({{ site.baseurl }}/Assignments/RegexProblems) are 25 points. 100 in all.
+**Three hand-ins.** The [first draft]({{ site.baseurl }}/Assignments/Draft) (10 points, all or nothing) is a complete attempt at Parts 1 through 3, due on the draft date in the syllabus. The final code is 65 points and carries a row for using the draft feedback. The [written problems]({{ site.baseurl }}/Assignments/RegexProblems) are 25 points. 100 in all.
 
 > **Time budget.** About 5 to 6 hours, plus 90 minutes for the written problems: Part 1 about 1.5, Part 2 about 2 to 2.5, Part 3 about 1.5, and the write-up about 0.5.
 
@@ -431,7 +420,11 @@ PASS IPV4_ADDRESS (4 positive, 3 negative)
 PASS MARKDOWN_LINK (3 positive, 3 negative)
 ```
 
-> **If it fails.** `Should NOT match but DID`: narrow the class or quantifier that let the string through.  `SHOULD match but did NOT`: escape the literal or add the missing `?`.  `re.error`: the message names the unbalanced bracket.  Stuck: try [pythex](https://pythex.org/) or [regex101](https://regex101.com/) (Flavor: Python).
+> **If it fails.**
+> - `Should NOT match but DID`: the pattern is too permissive; narrow the class, quantifier, or optional piece that let the string through.
+> - `SHOULD match but did NOT`: escape the literal (`.`, `(`, `[`) or add the missing `?`.
+> - `re.error` before any `PASS` or `FAIL` line: the message reports the unbalanced bracket's position.
+> - Still stuck on *why*?  Paste the pattern and failing string into [pythex](https://pythex.org/) or [regex101](https://regex101.com/) (Flavor: Python).
 
 > **Watch out.**
 > - P6 lists only two positive cases; add your own wherever the count falls short.
@@ -504,7 +497,14 @@ The registration deadline was 2026-09-01.
 A second contact: [EMAIL], deadline 2026-12-15.
 ```
 
-> **If it fails.** Nothing replaced: strip `^`/`$` from Part 2.  Wrong date order: group references must run month, day, year left to right.  `\x01` in output: the replacement needs its `r` prefix.  `re.error: invalid group reference`: the replacement names a group the pattern lacks.  `13/01/2026` rewritten: the month range or `\b` boundaries are missing.  Phone survives: escape its parentheses.
+> **If it fails.**
+> - Nothing is replaced: strip the `^` and `$` carried over from Part 2.
+> - Wrong date order: the group references do not run month, day, year left to right.
+> - `\x01` in the output: the replacement string is missing its `r` prefix.
+> - Partial changes or `--` slots: wrap the alternation in parentheses so `|` does not split the whole pattern.
+> - `re.error: invalid group reference`: the replacement names a group the pattern does not have (`(?:...)` does not count).
+> - `13/01/2026` or `109/01/20265` gets rewritten: the month range or `\b` boundaries are missing (see the contract above).
+> - Phone number survives: escape its parentheses so `(` matches a literal `(`.
 
 ### Step 3.3: Log Parser
 
@@ -557,7 +557,10 @@ Max WARN percentage: 91%
 ERROR lines written to errors.txt
 ```
 
-> **If it fails.** `FileNotFoundError`: the log is not in `cs374-regex/`.  Zero counts: the pattern matches nothing; with `^`/`$` over the whole file, add `re.MULTILINE`.  `KeyError: 'date'`: a named group is misspelled or a plain group stands where `(?P<date>...)` is required.
+> **If it fails.**
+> - `FileNotFoundError: server.log`: the log is not in `cs374-regex/`, or you ran the command from a different folder.
+> - Every count is zero: the pattern matches nothing.  If you anchored it with `^` and `$` and run `finditer` over the whole file, add the `re.MULTILINE` flag so the anchors match at each line, not only at the ends of the file.
+> - `KeyError: 'date'`: a named group is misspelled, or the pattern uses a plain group `(...)` where a named group `(?P<date>...)` is required.
 
 > **Watch out.** The rubric asks for more than the five items above: malformed lines must be reported with their line number, the configuration must live in `config.json`, and `errors.txt` must be generated by the program.  `enumerate(lines, start=1)` keeps a line number next to each line.
 
@@ -569,7 +572,7 @@ The final code is 65 points, the first draft is 10 points, and the [written prob
 
 ## First Draft
 
-The first draft is a complete attempt at Parts 1 through 3: the `re` verbs and traces, the harness with all ten patterns and their cases, and both the transformer and the log parser. Submit the same files you will submit at the final, in their draft state.  It is graded all or nothing: complete earns 10, incomplete or late earns zero.  Name the feedback that changed your work in the final writeup.
+The first draft is a complete attempt at Parts 1 through 3: the `re` verbs and traces, the harness with all ten patterns and their cases, and both the transformer and the log parser. Submit the same files you will submit at the final, in their draft state.  Its rules and rubric are on the shared [first draft page]({{ site.baseurl }}/Assignments/Draft): complete earns 10, incomplete or late earns zero.  Name the feedback that changed your work in the final writeup.
 
 ## Deliverables
 
