@@ -25,24 +25,7 @@ tags:
 
 [Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain&tour=walkthrough#cs374-tutorial-build-an-interpreter-1) <!-- code-viz walkthrough link -->
 
-By the end of this tutorial, you will have:
-
-- Built a hand-written lexer that converts Mini source code into a typed token stream with line and column positions
-- Built a recursive-descent parser that converts the token stream into a typed AST with one class per node type
-- Implemented a tree-walking evaluator with a lexical environment chain that correctly handles nested `let` bindings
-- Implemented first-class functions and closures so that inner functions capture and carry their enclosing environments
-- Implemented recursive definitions (`letrec`), error reporting, and a working REPL and file-runner
-
-This tutorial walks you through every line of a complete interpreter for a small programming language called **Mini**.  Mini supports integers, booleans, arithmetic, comparisons, let-bindings, conditionals, first-class functions, and recursive definitions.  By the end you will have a working REPL and a file-runner, and you will understand how each piece connects to the theory covered in class.
-
-**What you will build, in order:**
-1.  A hand-written lexer (tokenizer)
-2.  A recursive descent parser that produces an AST
-3.  A tree-walking evaluator with proper lexical scoping
-4.  First-class functions and closures
-5.  Recursive definitions (`letrec`)
-6.  Error reporting with line/column information
-7.  A REPL and file-runner
+This tutorial writes every line of a complete interpreter for **Mini**, a small language with integers, booleans, arithmetic, comparisons, let-bindings, conditionals, first-class functions and recursive definitions. The stages below build it in order and end with a working REPL and file runner.
 
 **The language design:**
 
@@ -742,7 +725,7 @@ match xs with
 | h :: t -> h + sum t
 ```
 
-**Tail-call optimization:** The `eval_App` call above will blow Python's stack on deeply recursive functions.  Trampolining converts tail calls to iteration; research "trampoline in Python" for a clean implementation.
+**Tail-call optimization:** `eval_App` blows Python's stack on deep recursion.  Trampolining turns tail calls into iteration; search "trampoline in Python".
 
 **Print / IO:** Add a `print` built-in function to the global environment.
 
@@ -768,55 +751,41 @@ match xs with
 
 1.  **Add `and` and `or`** as short-circuit operators.  Add them to the lexer, parser (between `parse_expr` and `parse_cmp`, so that comparisons bind tighter than `and`, and `and` binds tighter than `or`), and evaluator.
 
-2.  **Add `let x = e` without `in`** for a top-level definition form.  The evaluator should update the global environment.
+2.  **Add string literals** `"hello"`: scan quoted strings in the lexer and handle them in `==` and `+`.
 
-3.  **Add string literals** `"hello"`.  Update the lexer to scan quoted strings and the evaluator to handle them in `==` and `+` (string concatenation).
+3.  **Add a built-in `print`** by adding a `Builtin` value class and pre-populating the global environment.
 
-4.  **Add a built-in `print`** function by adding a `Builtin` value class and pre-populating the global environment with `print = Builtin(lambda x: (print(x), x)[1])`.
-
-5.  **Implement a pretty-printer** that converts an AST back to Mini source code.  This is an `Unparser` visitor, the inverse of the parser.  Use it to verify your parser: `parse(unparse(parse(src)))` should equal `parse(src)` for well-formed programs.
+4.  **Implement a pretty-printer** that converts an AST back to Mini source code, then check `parse(unparse(parse(src)))` equals `parse(src)`.
 
 ---
 
 ## Further Reading
 
-- Nystrom, Robert.  *Crafting Interpreters* (free online).  The Lox interpreter follows this exact arc; Chapters 4-11 correspond to the stages above.
-- Krishnamurthi, Shriram.  *Programming Languages: Application and Interpretation* (PLAI) (free online).  Chapters 1-8 cover the same interpreter with formal semantics.
-- Abelson and Sussman.  *Structure and Interpretation of Computer Programs* (SICP) (free online).  Chapter 4 builds a metacircular evaluator in Scheme, an interpreter written in the language it interprets.
+- Nystrom, Robert.  *Crafting Interpreters* (free online).  The Lox interpreter follows this arc; Chapters 4-11 match the stages above.
+- Krishnamurthi, Shriram.  *Programming Languages: Application and Interpretation* (PLAI) (free online).  Chapters 1-8 give the same interpreter a formal semantics.
+- Abelson and Sussman.  *Structure and Interpretation of Computer Programs* (SICP) (free online).  Chapter 4 builds a metacircular evaluator in Scheme.
 
 ---
 
 # Advanced: A Metacircular Scheme Evaluator, Scheme in Python
 
-This advanced section goes deeper into the same lexer -> parser -> environment -> evaluator architecture you built for Mini above, and it backs the Team Language Project's mal (Make-a-Lisp) scaffold option and its [Contribute Upstream extension]({{ site.baseurl }}/Tutorials/LanguageExtensions#contribute-upstream-an-open-source-contribution) for teams heading that way.
+This section uses the same lexer -> parser -> environment -> evaluator architecture as Mini, and backs the Team Language Project's mal (Make-a-Lisp) scaffold and its [Contribute Upstream extension]({{ site.baseurl }}/Tutorials/LanguageExtensions#contribute-upstream-an-open-source-contribution).
 
-An interpreter written in the very language it interprets sounds like a paradox, but it is actually one of the most clarifying ideas in computer science: it shows that the language is expressive enough to describe its own evaluation rules, and it makes those rules precise enough to run.  Think of it like a dictionary that defines every word using other words in the same dictionary: the circularity is the point here, because nothing outside the language is needed to explain it.  Building this evaluator in Python forces every semantic choice to become explicit code, revealing the machinery that the Mini interpreter you just built already contains.
+An interpreter written in the language it interprets shows that the language can describe its own evaluation rules, and makes those rules precise enough to run. Building it in Python turns every semantic choice into explicit code.
 
 ## Learning Goals
 
 By the end of this section, you will be able to:
 
-- Parse Scheme s-expressions into Python data structures and traverse them to implement `eval` and `apply`
-- Implement lexical scoping using a linked chain of environment frames that correctly handles closures
-- Build a trampoline-based tail-call optimizer that runs deeply recursive Scheme programs without stack overflow
-- Explain the relationship between the metacircular evaluator and this tutorial's Mini-language interpreter, identifying where the two designs converge and diverge
+- Parse Scheme s-expressions and implement `eval` and `apply`
+- Implement lexical scoping with a linked chain of frames and closures
+- Build a trampoline-based tail-call optimizer that runs deep recursion without overflow
 
-> **Before You Begin:** This section assumes you can:
-> - Write and trace through a recursive Python function that processes nested lists
-> - Explain what a Python dictionary is and how you would use one to map variable names to values
-> - Describe what a closure is: a function paired with the environment in which it was created
->
-> If any of these feel shaky, review them first.
+> **Before You Begin:** You should be able to trace a recursive Python function over nested lists, use a dict as a name-to-value map, and say what a closure is.  Review any of those first.
 
 > **"To understand the evaluator is to understand computation."** - SICP
 
-A **metacircular evaluator** is an interpreter for a language written in (or very close to) that language itself.  In SICP Chapter 4, Abelson and Sussman build a Scheme interpreter *in Scheme*, revealing that the evaluation rules almost write themselves, because the host language and the implemented language share the same underlying ideas.  Here, we build a Scheme interpreter in Python.  Python is close enough that the translation is direct; different enough that we must make every semantic choice explicit.
-
-You have just built a Mini-language interpreter in this tutorial.  That experience carries over completely.  The arc of this section: **Scheme code as data (s-expressions)** -> **the environment model** -> **the evaluator dispatch loop** -> **the global environment** -> **tail-call optimization via trampoline**.
-
-By the end you will have a working evaluator that can run recursive Scheme programs of arbitrary depth.
-
-**A working norm worth keeping:** predict every code cell's output *before* running it.  If the result surprises you, explain why before moving to the next question.
+A **metacircular evaluator** is an interpreter for a language written in, or very close to, that language.  SICP Chapter 4 builds Scheme in Scheme; here we build Scheme in Python, close enough that the translation is direct and different enough that every semantic choice must be explicit.  The arc: **s-expressions as code** -> **the environment model** -> **the evaluator dispatch loop** -> **the global environment** -> **tail-call optimization via trampoline**.  Predict each cell's output before you run it; if it surprises you, explain why before moving on.
 
 ---
 
@@ -824,15 +793,15 @@ By the end you will have a working evaluator that can run recursive Scheme progr
 
 ### Model 1: S-Expressions
 
-In most languages, source code is text and data is something else entirely.  Scheme collapses this distinction: a program is a list, and lists are data.  This means a Scheme program can construct and run another Scheme program using the same `car`, `cdr`, and `cons` operations it uses on ordinary lists.  Before you can build the evaluator, you need to be comfortable reading nested Python lists as Scheme programs; the translation table in this model is your Rosetta Stone.
+In Scheme a program is a list, and lists are data, so a program can build and run another program with the same `car`, `cdr` and `cons`. Read nested Python lists as Scheme programs; the table below is the translation.
 
-> **Watch out!**  In our representation, Scheme symbols (like variable names `x`, `y`, operator names `+`) and Scheme strings (like `"hello"`) are both Python `str` values.  The evaluator distinguishes them by context: a string that starts with `"` is a literal; anything else is a symbol to look up.  This is a shortcut that would not work in a production system, but it simplifies the parser significantly.
+> **Watch out!** Symbols (`x`, `y`, `+`) and strings (`"hello"`) are both Python `str`. A string that starts with `"` is a literal; anything else is a symbol to look up. This shortcut simplifies the parser.
 
-Scheme's defining design choice: **program text and data share the same representation.**  Every Scheme expression is an *s-expression* (symbolic expression): either an **atom** (number, boolean, string, or symbol) or a **pair** `(head . tail)`, where tail is usually another pair, recursively, giving a list.  The surface syntax `(op arg1 arg2 ...)` is just a printed list.  That is what makes Scheme's macros, `eval`, and `quote` work.
+Every expression is an **s-expression**: an **atom** (number, boolean, string or symbol) or a **pair** `(head . tail)`, usually nested into a list. The surface syntax `(op arg1 arg2 ...)` is a printed list. That shared representation is what makes Scheme's macros, `eval` and `quote` work.
 
 #### Mapping Scheme to Python
 
-For our interpreter we represent s-expressions as nested Python lists of atoms.  The correspondence:
+For our interpreter, s-expressions are nested Python lists of atoms:
 
 | Scheme source | Python representation |
 |---------------|-----------------------|
@@ -843,11 +812,9 @@ For our interpreter we represent s-expressions as nested Python lists of atoms. 
 | `(let ((x 5)) (+ x 1))` | `['let', [['x', 5]], ['+', 'x', 1]]` |
 | `'foo` | `['quote', 'foo']` |
 
-Atoms map to: Python `int`/`float`, `bool`, `str` (for Scheme strings), or Python `str` (for Scheme symbols; we distinguish symbol from string by context).
-
 #### The Parser
 
-The parser has two stages: a **tokenizer** that splits the input string into a flat list of token strings, then a **recursive descent** step that folds those tokens into nested Python lists.
+The parser has two stages: a **tokenizer** that splits input into token strings, then a **recursive descent** step that folds them into nested Python lists.
 
 <!-- run: id=cs374-tutorial-build-an-interpreter-9 viz=env -->
 ```python
@@ -923,11 +890,11 @@ for src in examples:
 
 #### Questions to Consider, Model 1
 
-**Question 1.**  What Python type represents a Scheme pair/list in our encoding?  What Python type represents a Scheme symbol?  How does the evaluator distinguish a symbol `"x"` (which should be looked up) from a Scheme string `"hello"` (which is a literal value)?
+**Question 1.**  What Python type represents a Scheme pair/list?  What type represents a symbol?  How does the evaluator tell a symbol `"x"` to look up from a string literal `"hello"`?
 
-**Question 2.**  What does `parse_sexp("(+ (* 2 3) 4)")` return?  Trace through `parse_tokens` step by step, listing the state of `tokens` at each recursive call.
+**Question 2.**  What does `parse_sexp("(+ (* 2 3) 4)")` return?  Trace `parse_tokens` step by step, listing the state of `tokens` at each call.
 
-**Question 3.**  Numbers and booleans are stored as Python `int`, `float`, and `bool` rather than as strings.  What advantage does this give the evaluator?  What would break if `(+ 1 2)` were stored as `['+', '1', '2']`?
+**Question 3.**  What advantage do Python `int`, `float` and `bool` values give the evaluator?  What would break if `(+ 1 2)` were stored as `['+', '1', '2']`?
 
 ---
 
@@ -935,9 +902,9 @@ for src in examples:
 
 ### Model 2: The Environment as a Linked Chain of Frames
 
-Scoping rules determine which variable binding wins when the same name exists in multiple contexts.  Lexical scoping (the rule Scheme and Python both use) answers "which binding?" by looking at where the code was written, not where it was called.  The linked chain of frames implements this: each frame holds the bindings introduced at one scope level, and the `outer` pointer to the enclosing scope forms the lookup chain.  This structure is the heart of closures.
+Lexical scoping answers "which binding?" by where the code was written, not where it was called. The linked chain of frames implements this: each frame holds one scope level's bindings and an `outer` pointer to the enclosing scope. This structure is the heart of closures.
 
-An **environment** in our interpreter is a dictionary that may have a pointer to an **outer** (enclosing) environment.  Variable lookup walks the chain until the name is found or the outermost frame is exhausted.
+An **environment** is a dictionary with an optional **outer** pointer. Lookup walks the chain until the name is found or the outermost frame is exhausted.
 
 <!-- run: id=cs374-tutorial-build-an-interpreter-10 viz=env -->
 ```python
@@ -991,17 +958,17 @@ Global frame:  { y: 10, f: <Procedure> }
 Call frame:    { x: 3  }
 ```
 
-When the body `(+ x y)` is evaluated in the call frame, `x` resolves immediately; `y` requires walking up one link to the global frame.
+When the body runs in the call frame, `x` resolves immediately and `y` walks one link to the global frame.
 
 ---
 
 #### Questions to Consider, Model 2
 
-**Question 4.**  What happens when `find` reaches the outermost environment (where `outer is None`) and the variable still has not been found?  Write the exact exception that would be raised for `(+ x undefined-var)`.
+**Question 4.**  What happens when `find` reaches the outermost environment (`outer is None`) without finding the variable?  Write the exception raised for `(+ x undefined-var)`.
 
-**Question 5.**  Lexical (static) scope vs. dynamic scope differs entirely in *which frame becomes the `outer`* of a new call frame.  In lexical scope, which environment is passed as `outer` when a closure is called?  In dynamic scope, which environment would be passed instead?
+**Question 5.**  Lexical and dynamic scope differ only in *which frame becomes the `outer`* of a new call frame.  Which environment is passed in lexical scope?  Which would dynamic scope pass?
 
-**Question 6.**  Trace the full environment chain for the following interaction:
+**Question 6.**  Trace the full environment chain for this interaction:
 
 <!-- run: id=cs374-tutorial-build-an-interpreter-11 viz=env -->
 ```scheme
@@ -1011,7 +978,7 @@ When the body `(+ x y)` is evaluated in the call frame, `x` resolves immediately
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-build-an-interpreter-11) <!-- code-viz link -->
 
-Draw the frames that exist when `(+ x y)` is being evaluated.  Label every `outer` pointer.  Then answer: if `y` were rebound to `20` *after* `f` was defined, would `(f 5)` return 15 or 25?  Why?
+Draw the frames while `(+ x y)` runs and label every `outer` pointer.  If `y` were rebound to `20` after `f` was defined, would `(f 5)` return 15 or 25?  Why?
 
 ---
 
@@ -1019,11 +986,9 @@ Draw the frames that exist when `(+ x y)` is being evaluated.  Label every `oute
 
 ### Model 3: `scheme_eval`, Dispatch on Form
 
-The entire evaluator fits in one function because every Scheme expression falls into one of three categories: a self-evaluating atom (numbers, booleans), a symbol to look up, or a list.  Lists are further divided into special forms (keywords like `if`, `define`, `lambda` that have their own evaluation rules) and procedure calls.  This dispatch-on-shape pattern is the same pattern you used in the Mini evaluator above; seeing it made explicit here should feel familiar.
+The evaluator is one function because every expression is an atom (number, boolean), a symbol to look up, or a list.  A list beginning with a keyword (`if`, `define`, `lambda`) is a **special form** with its own rule; any other list is a **procedure call**.  This dispatch on shape is the same pattern as the Mini evaluator.
 
-> **Watch out!**  In Scheme, only `#f` (the boolean false) is falsy.  Everything else (including `0`, the empty list, and the empty string) is truthy.  The line `branch = x[2] if test is not False else ...` implements this rule.  Students frequently miss this and write `if not test`, which would treat `0` as false and produce wrong results for numeric conditions.
-
-The evaluator is a single function that **dispatches** on the type and shape of the expression.  Atoms evaluate to themselves or to their binding.  Lists beginning with a keyword are **special forms** handled directly.  Any other list is a **procedure call**.
+> **Watch out!** In Scheme only `#f` is falsy; `0`, the empty list and the empty string are truthy. The line `branch = x[2] if test is not False else ...` implements this. Writing `if not test` treats `0` as false and gives wrong numeric results.
 
 <!-- run: id=cs374-tutorial-build-an-interpreter-12 viz=env -->
 ```python
@@ -1258,9 +1223,9 @@ for src in tests:
 
 #### Questions to Consider, Model 3
 
-**Question 7.**  Why does `define` store into `env` directly with `env[x[1]] = ...` while `set!` uses `env.find(x[1])[x[1]] = ...`?  What would happen if `set!` used `env[x[1]] = ...` instead?  Give a concrete example where the behavior would differ.
+**Question 7.**  Why does `define` assign into `env` while `set!` uses `env.find(x[1])[x[1]] = ...`?  What breaks if `set!` assigns into the current frame instead?  Give one example.
 
-**Question 8.**  Show the complete desugaring of `(let ((x 5) (y 3)) (+ x y))` into a lambda application.  Write out both the s-expression that `scheme_eval` actually evaluates and the equivalent Python call tree that results.
+**Question 8.**  Desugar `(let ((x 5) (y 3)) (+ x y))` into a lambda application.  Show the s-expression `scheme_eval` evaluates and the resulting Python call tree.
 
 **Question 9.**  Consider:
 
@@ -1275,7 +1240,7 @@ for src in tests:
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-build-an-interpreter-13) <!-- code-viz link -->
 
-Does this work in our evaluator?  Trace through why `fact` is visible inside its own body even though it is being defined *right now*.  (Hint: look at how `define` stores the procedure into `env` *before* the body is ever called.)
+Does this work?  Trace why `fact` is visible inside its own body while it is being defined.  (`define` stores the procedure before the body ever runs.)
 
 ---
 
@@ -1283,9 +1248,7 @@ Does this work in our evaluator?  Trace through why `fact` is visible inside its
 
 ### Model 4: `make_global_env`, The Built-In World
 
-Every language has a layer of operations that the interpreter cannot define in terms of itself: the bedrock primitives.  In Scheme these are things like `+`, `cons`, `car`, and `display`.  In our interpreter they are Python lambdas sitting in the global environment frame.  Everything else the user writes builds on top of this layer, which is why getting the primitive set right matters: it is the entire foundation.
-
-The global environment pre-loads all the primitive operations.  In real Scheme these are implemented in a low-level language for speed; in our interpreter they are just Python lambdas.
+Every language needs primitives the interpreter cannot define in terms of itself: `+`, `cons`, `car`, `display`. In our evaluator they are Python lambdas in the global frame, and everything the user writes builds on them. In real Scheme they live in a low-level language for speed.
 
 <!-- run: id=cs374-tutorial-build-an-interpreter-14 viz=env -->
 ```python
@@ -1485,7 +1448,7 @@ print("(list 1 2 3 4) as Python:", scheme_list_to_python(lst))
 
 #### Questions to Consider, Model 4
 
-**Question 10.**  Our `cons` returns a Python 2-tuple `(head, tail)`, not a Python list.  This means `(list 1 2 3)` produces `(1, (2, (3, None)))`.  Name two operations from Model 3 that would break if we used Python lists instead of tuples for pairs.  Why would the `null?` check fail?
+**Question 10.**  Our `cons` returns a 2-tuple, so `(list 1 2 3)` is `(1, (2, (3, None)))`.  Name two Model 3 operations that would break if pairs were Python lists.  Why would `null?` fail?
 
 ---
 
@@ -1493,11 +1456,11 @@ print("(list 1 2 3 4) as Python:", scheme_list_to_python(lst))
 
 ### Model 5: The Stack Overflow Problem and the Trampoline
 
-A properly tail-recursive Scheme program should run in constant stack space; that is the Scheme specification's guarantee.  But our Python evaluator grows a Python stack frame for every recursive `scheme_eval` call, even when the Scheme call is in tail position.  A trampoline fixes this without changing Python's runtime: instead of recursing, a tail call hands back a "do this next" description, and a loop keeps running those descriptions until a real value appears.  It converts recursion into iteration by making "what to do next" explicit.  The classic form returns a `Thunk` object to an outer `trampoline` loop; the `scheme_eval_tco` below uses the inlined form, where "what to do next" is just new values for `x` and `env`, and the `while True` loop inside the evaluator is the trampoline.
+Tail calls should run in constant stack, as the Scheme standard promises. Python grows a frame for every `scheme_eval` call even in tail position. A trampoline makes "what to do next" explicit: a tail call updates `x` and `env` and loops instead of recursing. The classic form returns a `Thunk`; `scheme_eval_tco` below inlines it in a `while True` loop.
 
-> **Watch out!**  The TCO evaluator uses a `while True` loop with `continue` for *every* tail position, not only for a procedure calling itself.  A tail call to any user-defined procedure, the same one or a different one, updates `x` and `env` and hits `continue`, which is what the `Procedure call` branch does.  That is why mutually recursive procedures also run in constant Python stack.  Missing the `continue` after updating `env` and `x` would send execution to the bottom of the loop body instead of restarting from the top.
+> **Watch out!** The TCO evaluator uses `continue` at *every* tail position, not only self-calls, so mutually recursive procedures also run in constant stack.  Missing a `continue` would restart at the bottom of the loop body instead of the top.
 
-Python has a default recursion limit of about 1000 frames.  A naive Scheme-in-Python evaluator will hit this limit when evaluating deeply recursive Scheme programs, even if the Scheme program is *tail recursive* and should need no stack at all.
+Python's recursion limit is about 1000 frames, so a naive evaluator overflows on deeply recursive Scheme even when the program is tail recursive.
 
 Consider:
 
@@ -1692,43 +1655,17 @@ print("sum 0..1000 =>", run(prog2 + "(sum-iter 1000 0)"))
 
 #### Questions to Consider, Model 5
 
-**Question 11.**  In the expression `(if test then-branch else-branch)`, which sub-expressions are in **tail position** and which are not?  Justify your answer by explaining what computation (if any) must happen *after* that sub-expression returns.
+**Question 11.**  In `(if test then-branch else-branch)`, which sub-expressions are in **tail position**?  Say what computation must happen after each.
 
-**Question 12.**  Python does not automatically optimize tail calls, even when the programmer writes a tail-recursive function.  Name two language design decisions in Python that make automatic tail-call optimization difficult or undesirable (consider stack traces, debugging, and Python's object model).
+**Question 12.**  Name two Python design decisions that make automatic tail-call optimization difficult or undesirable.
 
 ---
 
 ## Part VI: Multiple Choice Comprehension Check
 
-Answer these to check your understanding before moving on.
+Check your understanding before moving on.
 
-**Question 1.**  What does evaluating `(lambda (x) x)` return in our interpreter?
-
-- The number `0`
-- A `Procedure` object (a closure)
-- The symbol `x`
-- A `SchemeError` because `x` is unbound
-
-<details><summary>Answer</summary>
-
-A `Procedure` object (a closure)
-
-</details>
-
-**Question 2.**  The expression `(let ((x 5)) (+ x 1))` desugars to which of the following?
-
-- `(define x 5) (+ x 1)`
-- `((lambda (x) (+ x 1)) 5)`
-- `(set! x 5) (+ x 1)`
-- `(begin (define x 5) (+ x 1))`
-
-<details><summary>Answer</summary>
-
-`((lambda (x) (+ x 1)) 5)`
-
-</details>
-
-**Question 3.**  In `(define (square n) (* n n))`, the list `(square n)` as the first argument to `define` is:
+**Question 1.**  In `(define (square n) (* n n))`, the list `(square n)` as the first argument to `define` is:
 
 - A syntax error in standard Scheme
 - A pair of a function name and its return type
@@ -1741,7 +1678,7 @@ Syntactic sugar that expands to `(define square (lambda (n) (* n n)))`
 
 </details>
 
-**Question 4.**  Which component of the evaluator is directly responsible for implementing **lexical scope**?
+**Question 2.**  Which component of the evaluator is directly responsible for implementing **lexical scope**?
 
 - The tokenizer, which preserves symbol names
 - The `scheme_eval` dispatch loop
@@ -1758,7 +1695,7 @@ The `Env` chain: each `Procedure` captures and stores its *defining* environment
 
 ## Part VII: Exercises
 
-Work through these exercises at your own pace.  Each builds directly on the evaluator code from Parts I-V.
+Work through these at your own pace. Each builds directly on the evaluator code from Parts I-V.
 
 ---
 
@@ -1775,7 +1712,7 @@ Scheme's `cond` is a multi-way conditional:
 
 It evaluates each test in order; the first truthy test causes its associated expression to be evaluated and returned.  The `else` clause (if present) is always truthy.
 
-**Task:** Add a `cond` branch to `scheme_eval` (or `scheme_eval_tco`).  The clause list is `x[1:]`; each clause is a two-element list `[test, expr]`.  The special symbol `'else'` should be treated as always true.
+**Task:** Add a `cond` branch to `scheme_eval`.  The clause list is `x[1:]`; each clause is `[test, expr]`; `'else'` is always true.
 
 <!-- run: id=cs374-tutorial-build-an-interpreter-6 viz=show -->
 ```python
@@ -1794,31 +1731,11 @@ It evaluates each test in order; the first truthy test causes its associated exp
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-build-an-interpreter-6) <!-- code-viz link -->
 
-Write the complete working implementation and verify it handles the test case above, plus a case where the first clause matches and the others are never evaluated.
+Write the complete implementation and check the test above plus a case where the first clause matches and the rest are not evaluated.
 
 ---
 
-### Exercise 2: Add Scheme `do` Loops
-
-Scheme's `do` loop is a structured iteration form:
-
-```scheme
-(do ((i 0 (+ i 1))     ; var init step
-     (sum 0 (+ sum i)))
-    ((= i 5) sum)       ; termination test, result
-  (display i))          ; body (side effect only; run each iteration)
-```
-
-Each binding is `(var init step)`.  On each iteration: evaluate all `step` expressions (using the *current* bindings, not the updated ones), then rebind.  When `test` is true, evaluate `result` and return it.
-
-**Task:** Implement `do` as a special form in `scheme_eval`.  You will need to:
-1.  Extract bindings, the termination clause, and the body.
-2.  Create an initial environment with `var = init` for each binding.
-3.  Loop: check the test; if true, evaluate and return the result expression.  Otherwise evaluate the body, compute all new step values simultaneously, rebind, repeat.
-
----
-
-### Exercise 3: Tail-Recursive `map` in Pure Scheme
+### Exercise 2: Tail-Recursive `map` in Pure Scheme
 
 The built-in `map` uses Python recursion.  Write a **pure Scheme** `map` that is tail-recursive using an accumulator, then reverses the result.
 
@@ -1839,11 +1756,11 @@ The built-in `map` uses Python recursion.  Write a **pure Scheme** `map` that is
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-build-an-interpreter-19) <!-- code-viz link -->
 
-Verify that your implementation produces the correct result by running it in the TCO evaluator.  Then explain: is your `my-map` call to `my-map` in the recursive case actually in tail position?  Draw the call to convince yourself.
+Run it in the TCO evaluator. Is the recursive call to `my-map` in tail position? Draw the call to convince yourself.
 
 ---
 
-### Exercise 4: The Y Combinator
+### Exercise 3: The Y Combinator
 
 Without `define`, a lambda cannot refer to itself by name.  The **Y combinator** makes anonymous recursion possible.  In our evaluator (which uses applicative-order evaluation, meaning arguments are evaluated before the procedure is applied), the Z combinator (the strict variant) works:
 
@@ -1867,9 +1784,9 @@ Without `define`, a lambda cannot refer to itself by name.  The **Y combinator**
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-build-an-interpreter-20) <!-- code-viz link -->
 
 **Task:**
-1.  Run the Z combinator in your evaluator.  Verify `(fact 6) = 720`.
-2.  Explain in one paragraph why the *eager Y combinator* `(lambda (f) ((lambda (x) (f (x x))) (lambda (x) (f (x x)))))` diverges under applicative-order evaluation but the Z combinator above does not.
-3.  *Challenge:* Define `fib` using `Z` without `define`.  Test `(fib 10)`.
+1.  Run the Z combinator and check `(fact 6) = 720`.
+2.  Explain why the eager Y combinator diverges under applicative-order evaluation but Z does not.
+3.  *Challenge:* Define `fib` with Z and test `(fib 10)`.
 
 ---
 
@@ -1877,33 +1794,33 @@ Without `define`, a lambda cannot refer to itself by name.  The **Y combinator**
 
 Answer these questions in your course notebook after completing this section.
 
-**Reflection 1.**  The word "metacircular" implies the evaluator is defined in terms of itself.  Our evaluator is written in Python, not Scheme; so in what sense is it still "metacircular"?  What would it take to port our evaluator from Python into the Scheme subset our evaluator understands, and what would that accomplish?
+**Reflection 1.**  Our evaluator is written in Python, not Scheme.  In what sense is it still "metacircular"?  What would porting it into the Scheme subset it understands require, and what would that show?
 
-**Reflection 2.**  The course's project assignments ask you to build and extend a language interpreter.  Identify **three specific features** from this evaluator (the `Env` chain, `Procedure` as a closure, or TCO via trampoline) that map directly to something you will need in your own interpreter.  For each, write one sentence explaining the connection.
+**Reflection 2.**  Name three features from this evaluator (the `Env` chain, `Procedure` as a closure, TCO via trampoline) that your own project interpreter needs.  One sentence each.
 
-**Reflection 3.**  Our evaluator has no type system: `(+ 1 "hello")` raises a Python `TypeError` that leaks through the abstraction boundary.  Describe at minimum **two changes** you would make to add a static type system to this evaluator.  Consider: where would type annotations appear in the s-expression representation?  Where in `scheme_eval` would you insert a type-checking pass?  What new data structure would represent a type error vs. a value?
+**Reflection 3.**  Our evaluator has no type system, so `(+ 1 "hello")` leaks a Python `TypeError`.  Describe two changes that would add static types: where annotations live, where the check runs, and what represents a type error.
 
 ---
 
 ## Further Reading on Metacircular Evaluation
 
-- **Runnable example archive**: [SchemeInterpreter.zip](https://www.billmongan.com/Ursinus-CS374/files/replit/SchemeInterpreter.zip): a complete reference implementation of this section's evaluator.  Work through the section first, then read it to check your own design against it.
+- **Runnable example archive**: [SchemeInterpreter.zip](https://www.billmongan.com/Ursinus-CS374/files/replit/SchemeInterpreter.zip): a complete reference implementation.  Work through the section first, then compare your design.
 
 - **SICP Chapter 4**: Abelson & Sussman, *Structure and Interpretation of Computer Programs*, 2nd ed.  The original metacircular evaluator.  MIT Press open access: [https://sarabander.github.io/sicp/](https://sarabander.github.io/sicp/)
 
-- **"The Art of the Interpreter"**: Guy Steele & Gerald Sussman (1978).  The foundational paper on meta-circular evaluation, environments, and the relationship between interpreters and compilers.  [MIT AI Memo 452.](https://dspace.mit.edu/handle/1721.1/6094)
+- **"The Art of the Interpreter"**: Guy Steele & Gerald Sussman (1978).  The foundational paper on meta-circular evaluation, environments, and interpreters versus compilers.  [MIT AI Memo 452.](https://dspace.mit.edu/handle/1721.1/6094)
 
-- **Norvig's `lis.py`**: Peter Norvig's "How to Write a (Lisp) Interpreter in Python."  Norvig's version is compact and elegant; ours extends it with TCO and a fuller special-form set.  Search for "Norvig lis.py" to find his blog post.
+- **Norvig's `lis.py`**: Peter Norvig's "How to Write a (Lisp) Interpreter in Python."  A compact version; ours adds TCO and more special forms.
 
-- **R7RS Scheme specification**: The current small Scheme standard.  Section 4 (Expressions) maps directly to our `scheme_eval` dispatch table.  Available at [https://small.r7rs.org/](https://small.r7rs.org/).
+- **R7RS Scheme specification**: Section 4 (Expressions) maps directly to our `scheme_eval` dispatch table.  [https://small.r7rs.org/](https://small.r7rs.org/).
 
-- **"Proper Tail Recursion and Space Efficiency"**: Will Clinger (PLDI 1998).  A careful treatment of what tail-call optimization guarantees and how to implement it correctly.
+- **"Proper Tail Recursion and Space Efficiency"**: Will Clinger (PLDI 1998).  What tail-call optimization guarantees and how to implement it correctly.
 
 # From the Closures Activity: Closures in Your Interpreter
 
-Twenty lines that give your interpreter first-class functions, plus why closures are what make recursion work.  It extends Parts III and IV of the *Scope Chains and Closures* activity.
+Twenty lines that add first-class functions, and why closures make recursion work.  Extends Parts III and IV of *Scope Chains and Closures*.
 
-Building an interpreter that supports closures requires translating the abstract idea ("a function carries its birth environment") into concrete data structures.  Think of it like building a passport system: when a function is created, you stamp its passport with the environment it was born in; when it is called later, you open a new room that is connected back to that stamped environment, not to wherever the function happens to be called from.  This section shows exactly how `Environment`, `Closure`, and `eval_call` work together to implement that passport stamp.
+Closures turn "a function carries its birth environment" into data: a `Closure` captures the current environment at definition time, and a call builds its new frame on that captured environment, not the caller's. `Environment`, `Closure` and `eval_call` below implement it.
 
 ## 2.  Twenty Lines to First-Class Functions
 
@@ -2022,17 +1939,17 @@ print(f"make_adder captured env has 'make_adder': {'make_adder' in ma.env._vars}
 
 **CTQs**
 
-> **CTQ 3.1** Find the single line `local = Environment(parent=fn.env)` that decides static-versus-dynamic scope.  Write the one-token change that would make your language dynamically scoped.  (Hint: what if you used `env` instead of `fn.env`?)
+> **CTQ 3.1** Which one line decides static versus dynamic scope?  Write the one-token change that would make it dynamic.
 
-> **CTQ 3.2** Arguments are evaluated in `env` (the caller's environment) but bound in `local` (parented on the *definer's* environment).  Construct a program where these two environments differ and where confusing them would change the output.
+> **CTQ 3.2** Arguments evaluate in `env` but bind in `local`.  Build a program where confusing the two changes the output.
 
-> **CTQ 3.3** `ReturnSignal` rides an exception out of nested blocks to the call boundary.  What would happen if `eval_call` caught *all* exceptions rather than only `ReturnSignal`?
+> **CTQ 3.3** What breaks if `eval_call` catches *all* exceptions rather than only `ReturnSignal`?
 
 ---
 
 ## Model 3: Closures Enable Recursion
 
-For a function to call itself recursively, it must be able to look up its own name at the moment it runs.  This is not automatic; it requires the function's name to be bound in the environment *before* the function body executes.  Think of it like a business that must be registered with the government before it can issue contracts referencing itself.  This model shows the precise ordering: bind the name first, then use the closure, so that recursive lookup through the captured environment succeeds.
+For recursion, the function's name must be bound before its body runs. Bind first, then use the closure, so lookup through the captured environment finds itself.
 
 <!-- run: id=cs374-tutorial-build-an-interpreter-22 viz=env -->
 ```python
@@ -2076,15 +1993,15 @@ print(f"fact(10) = {global_env.lookup('fact')(10)}")
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-build-an-interpreter-22) <!-- code-viz link -->
 
-> **CTQ 4.1** `execute_fundef` defines the name in the *current* environment before any calls.  When `fact_body` runs and looks up `'fact'`, it finds the closure in `global_env`.  Trace the environment chain: call frame -> captured `global_env` -> finds `fact`.  What would break if we didn't define the name until after creating the closure?
+> **CTQ 4.1** `execute_fundef` binds the name before any call, so `fact_body` finds `fact` in the captured global frame.  What breaks if the name is defined only after the closure is created?
 
-> **CTQ 4.2** `make_adder` creates a new closure for each call. `fact` is a single closure that calls itself.  Draw the environment chain for `fact(3)` calling `fact(2)` calling `fact(1)` calling `fact(0)`.  How deep does the chain grow?
+> **CTQ 4.2** `make_adder` makes a new closure per call; `fact` is one closure calling itself.  Draw the chain for `fact(3)` down to `fact(0)`.  How deep does it grow?
 
 ---
 
 ## Model 4: The Counter Factory, Drawn as Environment Boxes
 
-Every closure question becomes answerable the moment you draw the boxes.  Here we take the classic **counter factory** (the "hello world" of stateful closures) and draw every environment box and arrow it creates, then verify the picture by peeking at Python's actual closure cells.
+Every closure question becomes answerable when you draw the boxes.  The counter factory is the classic stateful closure; draw its boxes, then verify with Python's closure cells.
 
 **Worked example.**  Trace this program by hand before running anything:
 
@@ -2106,11 +2023,9 @@ c1(); c1(); c2()
 
 Step by step:
 
-1.  **Call #1 to `make_counter`** creates environment box **E1** (parent: global) holding `count = 0`.
-2.  The `def increment` inside that call creates **closure A** = ⟨code of `increment`, E1⟩, which is returned and bound to `c1`. `make_counter` has returned, but E1 survives: closure A still points to it (lifetime follows reachability).
-3.  **Call #2** repeats the story with a *fresh* box **E2** and **closure B**, bound to `c2`.
-4.  **`c1()`** creates a call frame whose parent is **E1** (the captured environment, not the caller's!). `nonlocal count` makes `count += 1` an *assignment into E1*: E1's count becomes 1.  The second `c1()` makes it 2.
-5.  **`c2()`** assigns into **E2**: its count becomes 1.  E1 is untouched.
+1.  Each `make_counter()` call creates a fresh box (**E1**, then **E2**) with `count = 0`, and the returned closure points at that box. The box survives the call because the closure reaches it.
+2.  **`c1()`** builds a call frame parented on **E1**, not on the caller. `nonlocal count` assigns into E1, so two calls leave it at 2.
+3.  **`c2()`** assigns into **E2**. E1 is untouched.
 
 The final picture:
 
@@ -2168,10 +2083,8 @@ print("same box?", c1.__closure__[0] is c2.__closure__[0])       # False - E1 is
 
 After `c1 = make_counter()`, `c2 = make_counter()`, then `c1(); c1(); c2()`, the returned values are 1, 2, 1 because:
 
-- Each call to `c1` creates a fresh environment with `count = 0`
 - Each *call to `make_counter`* created its own environment box, so `c1` and `c2` increment different `count` bindings
 - Python copies the value of `count` into each closure at definition time
-- `c2` reset the shared counter
 
 <details><summary>Answer</summary>
 
@@ -2181,13 +2094,13 @@ Each *call to `make_counter`* created its own environment box, so `c1` and `c2` 
 
 **Critical Thinking Questions (CTQs)**
 
-> **CTQ 5.1** The diagram shows two separate boxes, E1 and E2, each holding its own `count`.  What single fact about *when* environment boxes are created explains why `c1` and `c2` never interfere?
+> **CTQ 5.1** What single fact about *when* environment boxes are created explains why `c1` and `c2` never interfere?
 
-> **CTQ 5.2** `make_counter` returned long ago, yet the table shows E1's `count` still changing.  Using the phrase "lifetime follows reachability," name exactly what is keeping E1 alive, and predict what would have to happen for Python to reclaim it.
+> **CTQ 5.2** What is keeping E1 alive after `make_counter` returns?  What would have to happen for Python to reclaim it?
 
-> **CTQ 5.3** `nonlocal count` makes `count += 1` an **assign** into E1 rather than a **define** of a new local.  Connect this to the environments module: without `nonlocal`, which operation would `count += 1` attempt, and why does it fail here?  (Delete the `nonlocal` line in the cell and read the error.)
+> **CTQ 5.3** `nonlocal count` makes `count += 1` an assign into E1 rather than a define.  Without it, what operation runs and why does it fail?  Delete the line and read the error.
 
-> **CTQ 5.4** Suppose `make_counter` also defined a second inner function, `reset`, that sets `count` back to 0, and returned *both* closures (`return increment, reset`).  Redraw the boxes for that version.  How many E-boxes does one call create, and which arrows in your drawing explain why the pair shares state?
+> **CTQ 5.4** If `make_counter` also returned a `reset` closure sharing `count`, how many boxes would one call create, and which arrows show the shared state?
 
 ---
 
