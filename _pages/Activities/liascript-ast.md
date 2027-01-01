@@ -487,6 +487,8 @@ To remember: an analysis is a tree walk that returns a value instead of printing
 
 ---
 
+**End of Day 1.**  Part I is the first meeting: what an AST keeps, node classes, and the walks that print, evaluate and measure a tree.  Day 2 begins here with Part II, building trees in the parser, and Part IV, the `unparse` round-trip.
+
 # Part II: Building Trees in the Parser
 
 ## 2.  The One-Line Upgrade
