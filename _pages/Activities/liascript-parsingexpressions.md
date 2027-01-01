@@ -16,7 +16,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 Without a deliberate grammar, `2 + 3 * 4` can parse as `(2 + 3) * 4 = 20` instead of the correct `2 + (3 * 4) = 14`.  The fix is a layered grammar: one rule per precedence level.  A top-down parser cannot run such a grammar until its left recursion is gone, and this activity shows you how, one tier at a time.  The title names two rewrites.  You met left factoring, which pulls out a shared prefix, in the Recursive Descent activity; left-recursion removal, which turns a rule that calls itself first into a loop, is the one you need today.  You will meet two top-down answers to the same problem: recursive descent with one function per tier, and Pratt parsing with numeric binding powers.
 
-Next session turns the parse upside down, with *Parsing, Part 2*: the same grammar driven bottom-up from a table.
+The next session stresses and extends the ladder in Part II.  *Parsing, Part 2* later turns the parse upside down, driven bottom-up from a table.
 
 ## Learning Goals
 
@@ -44,13 +44,13 @@ Work in your POGIL team with your rotated roles (**Manager**, **Recorder**, **Pr
 
 ---
 
-## How Today Runs
+## How These Two Meetings Run
 
-| Segment | What your team does |
-|---------|---------------------|
-| Roles and the problem | Rotate roles; the Manager writes `2 + 3 * 4` on the board with its two possible trees, and the team agrees on which one is correct and why |
-| Part I: The Ladder, Descent-Ready | Run Model 0, answer CTQs 0.1-0.3, then walk `7 - 2 - 1` through the loop by hand in Model 1 and locate associativity in one line of code |
-| Part II: Stress and Extend | Answer the associativity check, trace binding powers by hand, run Model 2, and answer CTQs 2.1-2.2 |
+| Day | Segment | What your team does |
+|-----|---------|---------------------|
+| Day 1 | Roles and the problem | Rotate roles; the Manager writes `2 + 3 * 4` on the board with its two possible trees, and the team agrees on which one is correct and why |
+| Day 1 | Part I: The Ladder, Descent-Ready | Run Model 0, answer CTQs 0.1-0.3, then walk `7 - 2 - 1` through the loop by hand in Model 1 and locate associativity in one line of code |
+| Day 2 | Part II: Stress and Extend | Answer the associativity check, trace binding powers by hand, run Model 2, and answer CTQs 2.1-2.2 |
 
 ---
 

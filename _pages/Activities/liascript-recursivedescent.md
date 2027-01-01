@@ -24,7 +24,7 @@ By the end of this activity, you will be able to:
 - Construct a working recursive descent parser for a statement-level grammar including assignments, conditionals, and while loops
 - Produce informative error messages by detecting and reporting unexpected tokens at each parsing decision point
 
-Recursive descent is a way to write a parser by hand: **one function per nonterminal**, where each function's body follows its production's right-hand side.  The parser is where the grammar becomes a program, and this technique makes the translation nearly mechanical.  Today you learn the mapping, meet the one grammar shape that breaks it (left recursion), and parse real statements.  The route is the grammar-to-code mapping $\rightarrow$ a working statement parser $\rightarrow$ left recursion and lookahead $\rightarrow$ error messages worth reading.  In the *Abstract Syntax Trees* activity you designed the trees a parser should build.  Today you build the machine that produces them.
+Recursive descent is a way to write a parser by hand: **one function per nonterminal**, where each function's body follows its production's right-hand side.  The parser is where the grammar becomes a program, and this technique makes the translation nearly mechanical.  Day 1 teaches the mapping and a hand translation.  Day 2 meets the one grammar shape that breaks it (left recursion) and parses real statements.  The route is the grammar-to-code mapping $\rightarrow$ a working statement parser $\rightarrow$ left recursion and lookahead $\rightarrow$ error messages worth reading.  In the *Abstract Syntax Trees* activity you designed the trees a parser should build.  Today you build the machine that produces them.
 
 > **This activity runs across more than one session.**  Pick up at the first part your team has not finished, and bring your notes from the earlier days.  Part II starts at *Left Recursion Kills Descent*, and Part III holds the runnable models for home.
 
@@ -1793,7 +1793,7 @@ PASS test_error_position_on_later_line
 
 ---
 
-**Up next:** the *Parsing Expressions, Part 1*, and *Parsing, Part 2* activity turns this same machinery loose on the full operator-precedence ladder, then drives the same grammar bottom-up from an LR table; together, the statement parser from today and the expression parser you build there make a complete hand-written parser.
+**Up next:** *Parsing Expressions* turns this same machinery loose on the full operator-precedence ladder over two meetings, then *Parsing, Part 2* drives the same grammar bottom-up from an LR table; together, the statement parser from this activity and the expression parser you build there make a complete hand-written parser.
 
 # Answer Key
 
