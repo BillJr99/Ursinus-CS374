@@ -178,7 +178,10 @@ Under `## Part 2`, write each program with its token sequence below it.  Program
 
 Draw the parse tree in a second `text` block: every internal node is a nonterminal from the derivation, every leaf a token, reading left to right as the sequence.  Program 2 exercises `while_stmt`, `block`, `assign_stmt`, and `comparison`, and its tree is wider; check it in the Markdown preview.
 
-> **If it fails.**  Three usual problems: a skipped ladder level (every level between `expr` and the leaf must appear); a tree that does not match the derivation node for node; or a wrong terminal count, usually a dropped `SEMICOLON` or brace.
+> **If it fails.**  The three usual problems:
+> - The derivation skipped a ladder level.  Every level between `expr` and the leaf must appear, even when it has no operator at this input.
+> - The tree has a node the derivation never produced, or is missing one it did.  They must match exactly.
+> - The final line has the wrong number of terminals, which almost always means a `SEMICOLON` or a brace was dropped.
 
 ---
 
