@@ -1,7 +1,7 @@
 {
  "course": "cs374",
  "site": "https://billjr99.github.io/Ursinus-CS374",
- "built": "2027-01-01 08:27",
+ "built": "2027-01-01 09:48",
  "examples": [
   {
    "id": "cs374-liascript-ast-1",
@@ -399,7 +399,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-bindingscope.md",
-   "line": 84,
+   "line": 78,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-bindingscope.md",
    "error": null,
    "steps": 12,
@@ -413,7 +413,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-bindingscope.md",
-   "line": 120,
+   "line": 113,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-bindingscope.md",
    "error": null,
    "steps": 25,
@@ -427,7 +427,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-bindingscope.md",
-   "line": 217,
+   "line": 199,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-bindingscope.md",
    "error": null,
    "steps": 20,
@@ -441,7 +441,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-bindingscope.md",
-   "line": 258,
+   "line": 239,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-bindingscope.md",
    "error": null,
    "steps": 23,
@@ -455,13 +455,12 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-bindingscope.md",
-   "line": 297,
+   "line": 277,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-bindingscope.md",
    "error": null,
    "steps": 148,
    "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
@@ -469,7 +468,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-bindingscope.md",
-   "line": 422,
+   "line": 397,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-bindingscope.md",
    "error": null,
    "steps": 18,
@@ -483,7 +482,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-bindingscope.md",
-   "line": 449,
+   "line": 424,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-bindingscope.md",
    "error": null,
    "steps": 90,
@@ -497,7 +496,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-bindingscope.md",
-   "line": 486,
+   "line": 458,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-bindingscope.md",
    "error": null,
    "steps": 56,
@@ -511,7 +510,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-bindingscope.md",
-   "line": 615,
+   "line": 585,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-bindingscope.md",
    "error": null,
    "steps": 23,
@@ -525,7 +524,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-bindingscope.md",
-   "line": 653,
+   "line": 623,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-bindingscope.md",
    "error": null,
    "steps": 31,
@@ -3095,8 +3094,7 @@
    "error": null,
    "steps": 16,
    "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
@@ -3109,8 +3107,7 @@
    "error": null,
    "steps": 53,
    "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
@@ -4687,10 +4684,6 @@
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/AdvancedCpp",
    "error": null,
    "steps": 13,
-   "tours": [
-    "",
-    "walkthrough"
-   ],
    "modes": [
     "run",
     "explain"
@@ -5155,8 +5148,7 @@
    "error": null,
    "steps": 68,
    "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
@@ -5169,8 +5161,7 @@
    "error": null,
    "steps": 55,
    "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
@@ -5183,8 +5174,7 @@
    "error": null,
    "steps": 87,
    "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
@@ -5197,8 +5187,7 @@
    "error": null,
    "steps": 189,
    "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
@@ -5211,8 +5200,7 @@
    "error": null,
    "steps": 85,
    "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
@@ -5225,8 +5213,7 @@
    "error": null,
    "steps": 129,
    "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
@@ -5239,8 +5226,7 @@
    "error": null,
    "steps": 91,
    "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
@@ -6384,7 +6370,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-lambda-calculus-reducer.md",
-   "line": 711,
+   "line": 698,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/LambdaCalculusReducer",
    "error": null,
    "steps": 52,
@@ -6424,7 +6410,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-lambda-calculus-reducer.md",
-   "line": 1024,
+   "line": 984,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/LambdaCalculusReducer",
    "error": null,
    "steps": 83,
@@ -6438,7 +6424,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-lambda-calculus-reducer.md",
-   "line": 1045,
+   "line": 1003,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/LambdaCalculusReducer",
    "error": null,
    "steps": 59,
@@ -6452,7 +6438,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-lambda-calculus-reducer.md",
-   "line": 1079,
+   "line": 1025,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/LambdaCalculusReducer",
    "error": null,
    "steps": 72,
@@ -6466,7 +6452,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-lambda-calculus-reducer.md",
-   "line": 1105,
+   "line": 1049,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/LambdaCalculusReducer",
    "error": null,
    "steps": 800,
@@ -6480,10 +6466,38 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-lambda-calculus-reducer.md",
-   "line": 1161,
+   "line": 1097,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/LambdaCalculusReducer",
    "error": null,
    "steps": 258,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-tutorial-lambda-calculus-reducer-14",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Tutorials/tutorial-lambda-calculus-reducer.md",
+   "line": 1146,
+   "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/LambdaCalculusReducer",
+   "error": null,
+   "steps": 737,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-tutorial-lambda-calculus-reducer-15",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Tutorials/tutorial-lambda-calculus-reducer.md",
+   "line": 1186,
+   "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/LambdaCalculusReducer",
+   "error": null,
+   "steps": 89,
    "modes": [
     "run",
     "explain"
@@ -6503,39 +6517,11 @@
    ]
   },
   {
-   "id": "cs374-tutorial-lambda-calculus-reducer-14",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Tutorials/tutorial-lambda-calculus-reducer.md",
-   "line": 1245,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/LambdaCalculusReducer",
-   "error": null,
-   "steps": 737,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-tutorial-lambda-calculus-reducer-15",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Tutorials/tutorial-lambda-calculus-reducer.md",
-   "line": 1287,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/LambdaCalculusReducer",
-   "error": null,
-   "steps": 89,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
    "id": "cs374-tutorial-lambda-calculus-reducer-16",
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-lambda-calculus-reducer.md",
-   "line": 1381,
+   "line": 1237,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/LambdaCalculusReducer",
    "error": null,
    "steps": 2,
@@ -6549,7 +6535,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-lambda-calculus-reducer.md",
-   "line": 1458,
+   "line": 1283,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/LambdaCalculusReducer",
    "error": null,
    "steps": 13,
@@ -6563,7 +6549,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-lambda-calculus-reducer.md",
-   "line": 1480,
+   "line": 1299,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/LambdaCalculusReducer",
    "error": null,
    "steps": 23,
@@ -6577,7 +6563,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-lambda-calculus-reducer.md",
-   "line": 1508,
+   "line": 1325,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/LambdaCalculusReducer",
    "error": null,
    "steps": 56,
@@ -6591,7 +6577,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-lambda-calculus-reducer.md",
-   "line": 1541,
+   "line": 1352,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/LambdaCalculusReducer",
    "error": null,
    "steps": 56,
@@ -6605,7 +6591,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-lambda-calculus-reducer.md",
-   "line": 1570,
+   "line": 1375,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/LambdaCalculusReducer",
    "error": null,
    "steps": 43,
@@ -6619,7 +6605,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-lambda-calculus-reducer.md",
-   "line": 1600,
+   "line": 1399,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/LambdaCalculusReducer",
    "error": null,
    "steps": 20,
@@ -6633,7 +6619,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-lambda-calculus-reducer.md",
-   "line": 1636,
+   "line": 1429,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/LambdaCalculusReducer",
    "error": null,
    "steps": 42,
@@ -6647,7 +6633,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-lambda-calculus-reducer.md",
-   "line": 1676,
+   "line": 1459,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/LambdaCalculusReducer",
    "error": null,
    "steps": 53,
@@ -6661,7 +6647,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-lambda-calculus-reducer.md",
-   "line": 1726,
+   "line": 1486,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/LambdaCalculusReducer",
    "error": null,
    "steps": 800,
@@ -6675,7 +6661,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-lambda-calculus-reducer.md",
-   "line": 1752,
+   "line": 1512,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/LambdaCalculusReducer",
    "error": null,
    "steps": 91,
@@ -6689,7 +6675,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-lambda-calculus-reducer.md",
-   "line": 1803,
+   "line": 1561,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/LambdaCalculusReducer",
    "error": null,
    "steps": 59,
@@ -6781,7 +6767,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-lr-construction.md",
-   "line": 539,
+   "line": 459,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/LRConstruction",
    "error": null,
    "steps": 800,
@@ -6799,64 +6785,12 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-lr-construction.md",
-   "line": 816,
+   "line": 614,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/LRConstruction",
    "error": null,
    "steps": 128,
    "modes": [
     "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-tutorial-lr-construction-7",
-   "viz": "show",
-   "lang": "c",
-   "page": "_pages/Tutorials/tutorial-lr-construction.md",
-   "line": 1018,
-   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/LRConstruction",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-tutorial-lr-construction-8",
-   "viz": "show",
-   "lang": "c",
-   "page": "_pages/Tutorials/tutorial-lr-construction.md",
-   "line": 1073,
-   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/LRConstruction",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-tutorial-lr-construction-9",
-   "viz": "show",
-   "lang": "c",
-   "page": "_pages/Tutorials/tutorial-lr-construction.md",
-   "line": 1111,
-   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/LRConstruction",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-tutorial-lr-construction-10",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tutorial-lr-construction.md",
-   "line": 1186,
-   "page_url": "https://www.billmongan.com/Ursinus-CS374/Tutorials/LRConstruction",
-   "error": null,
-   "steps": 0,
-   "modes": [
     "explain"
    ]
   },
@@ -7130,10 +7064,6 @@
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/ProjectLanguageGuide",
    "error": null,
    "steps": 0,
-   "tours": [
-    "",
-    "walkthrough"
-   ],
    "modes": [
     "run",
     "explain"
@@ -7435,7 +7365,7 @@
    "viz": "plain",
    "lang": "mini",
    "page": "_pages/Tutorials/tutorial-project-language-guide.md",
-   "line": 1727,
+   "line": 1654,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/ProjectLanguageGuide",
    "error": null,
    "steps": 0,
@@ -7475,10 +7405,24 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-project-language-guide.md",
-   "line": 2082,
+   "line": 1991,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/ProjectLanguageGuide",
    "error": null,
    "steps": 163,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-tutorial-project-language-guide-18",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Tutorials/tutorial-project-language-guide.md",
+   "line": 2143,
+   "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/ProjectLanguageGuide",
+   "error": null,
+   "steps": 26,
    "modes": [
     "run",
     "explain"
@@ -7494,8 +7438,7 @@
    "error": null,
    "steps": 800,
    "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
@@ -7508,8 +7451,7 @@
    "error": null,
    "steps": 219,
    "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
@@ -7522,8 +7464,7 @@
    "error": null,
    "steps": 380,
    "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
@@ -7536,8 +7477,7 @@
    "error": null,
    "steps": 227,
    "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
@@ -7550,22 +7490,7 @@
    "error": null,
    "steps": 59,
    "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-tutorial-project-language-guide-18",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Tutorials/tutorial-project-language-guide.md",
-   "line": 2633,
-   "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/ProjectLanguageGuide",
-   "error": null,
-   "steps": 26,
-   "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
@@ -7578,8 +7503,7 @@
    "error": null,
    "steps": 183,
    "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
@@ -7592,8 +7516,7 @@
    "error": null,
    "steps": 175,
    "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
@@ -7606,8 +7529,7 @@
    "error": null,
    "steps": 184,
    "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
@@ -7620,8 +7542,7 @@
    "error": null,
    "steps": 64,
    "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
@@ -7634,8 +7555,7 @@
    "error": null,
    "steps": 111,
    "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
@@ -7648,8 +7568,7 @@
    "error": null,
    "steps": 292,
    "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
