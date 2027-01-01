@@ -143,7 +143,7 @@ Two things in that derivation are worth a second look.
 
 First, the lines that cheat.  `[<symbol> => +]`, `[<number> => 1]`, `[<symbol> => *]`, `[<number> => 2]`, and `[<number> => 3]` are not productions of this grammar, because no production defines `<symbol>` or `<number>`.  Five of the steps stand on a rule that does not exist, and writing that rule is your job in this part.
 
-Second, the `<exprs>` that rides along at the right-hand end for most of the derivation.  That is the outer list, still waiting for its closing parenthesis while the inner list is built.  Nothing may touch it until everything to its left is finished, and it is not discharged until the second-to-last line.  Hold on to that image: Part 2 asks what kind of memory a machine needs to keep an unbounded number of such obligations straight, and names it.
+Second, the `<exprs>` that rides along at the right-hand end for most of the derivation.  That is the outer list, still waiting for its closing parenthesis while the inner list is built.  Nothing may touch it until everything to its left is finished, and it is not discharged until the last line.  Hold on to that image: Part 2 asks what kind of memory a machine needs to keep an unbounded number of such obligations straight, and names it.
 
 Notice also what never happens anywhere in the derivation: no step has to *decide* what binds to what.  The parentheses already said it, and Step 1.4 comes back to why that matters.
 

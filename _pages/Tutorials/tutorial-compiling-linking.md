@@ -392,11 +392,14 @@ When you run `./hello`, the OS executes a **loader** (`execve` syscall on Linux)
 0x00402000          +
 ```
 
+The default `gcc` build is PIE, so the kernel picks a fresh base address for the executable on every run; the maps below are one measured run and the addresses move between runs.
+
 ```bash
 # See a running process's memory map:
 cat /proc/$(pgrep hello)/maps
-# 00400000-00401000 r-xp  /path/to/hello  (code)
-# 00601000-00602000 rw-p  /path/to/hello  (data)
+# 5a1a88f44000-5a1a88f45000 r--p  /path/to/hello  (ELF header, PIE base)
+# 5a1a88f45000-5a1a88f46000 r-xp  /path/to/hello  (code)
+# 5a1a88f48000-5a1a88f49000 rw-p  /path/to/hello  (data)
 # 7f...-7f...      r-xp  /lib/libc.so.6  (libc)
 # 7ffe...-7fff...  rw-p  [stack]
 ```
