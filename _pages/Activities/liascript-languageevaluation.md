@@ -160,7 +160,7 @@ is_ancestor(X, Y) :- parent(X, Z), is_ancestor(Z, Y).  % take one step, then fol
 
 ### Check: Implement `is_prereq`
 
-A catalog lists each course's direct prerequisites as facts, such as `prereq(cs173, cs174).` and `prereq(cs174, cs274).`  You want `is_prereq(X, Y)` to be true when `X` must come before `Y`, directly or through a chain of courses.  Which definition is correct?
+A catalog lists each course's direct prerequisites as facts, such as `prereq(cs173, cs174).` and `prereq(cs174, cs274).`  You want `is_prereq(X, Y)` to be true when `X` must come before `Y`, directly or through a chain of courses.  Which definition finds every such pair and also finishes when the answer is false?
 
 [(X)] `is_prereq(X, Y) :- prereq(X, Y).` and `is_prereq(X, Y) :- prereq(X, Z), is_prereq(Z, Y).`
 [( )] `is_prereq(X, Y) :- prereq(X, Z), is_prereq(Z, Y).` alone
