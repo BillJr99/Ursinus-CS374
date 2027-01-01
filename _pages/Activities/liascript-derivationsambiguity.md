@@ -14,7 +14,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # Derivations, Parse Trees, Ambiguity, and Precedence
 
-A grammar can accept the right strings and still give one program two meanings.  The English sentence "I saw the man with the telescope" shows the problem.  Did you use the telescope to see him, or did he carry the telescope?  Both readings follow the rules of English, so the sentence is ambiguous.  A grammar for a programming language can have the same problem.  A single expression like `2 + 3 * 4` can fit the grammar in two different ways, producing two different parse trees (two different pictures of how the grammar built the string) with two different values.  Unlike the telescope sentence, ambiguity in a grammar is silent and dangerous.  Your parser picks one reading and quietly gives you the wrong answer.
+A grammar can accept the right strings and still give one program two meanings.  The English sentence "I saw the man with the telescope" is ambiguous: both readings follow the rules of English.  A single expression like `2 + 3 * 4` can fit a grammar in two ways, producing two parse trees with two different values.  Unlike the sentence, ambiguity in a grammar is silent: your parser picks one reading and quietly gives the wrong answer.
 
 ## Learning Goals
 
@@ -26,7 +26,7 @@ By the end of this activity, you will be able to:
 - Write an unambiguous expression grammar that enforces a given precedence and associativity for several operator levels, and verify it by deriving a target expression
 - Analyze an existing grammar to decide whether it captures left or right associativity correctly, and change it to reverse the associativity when needed
 
-A grammar of the kind you wrote in *Grammars and the Chomsky Hierarchy* can accept the right strings and still mean the wrong things.  If `2 + 3 * 4` has *two* parse trees, the language has two meanings for one program.  Two ideas fix this.  Precedence says which operator groups first when two different operators meet (`*` before `+`).  Associativity says which way a chain of the same operator groups (`5 - 2 - 1` as `(5 - 2) - 1`).  Today you build the standard cure slowly and deliberately: a layered expression grammar in which precedence and associativity live in the grammar's shape.  This build-up is the single most important preparation for your parser assignment.  The path is derivations and trees $\rightarrow$ ambiguity diagnosed $\rightarrow$ the layered grammar, built step by step $\rightarrow$ associativity.
+If `2 + 3 * 4` has *two* parse trees, the language has two meanings for one program.  Two ideas fix this.  Precedence says which operator groups first when different operators meet (`*` before `+`).  Associativity says which way a chain of the same operator groups (`5 - 2 - 1` as `(5 - 2) - 1`).  Today you build a layered expression grammar in which both live in the grammar's shape, the most important preparation for your parser assignment.
 
 ---
 
@@ -525,6 +525,8 @@ The string `if A then if B then other else other` has two trees: the `else` can 
 18.  Your team's language must resolve this.  List the three standard remedies (grammar rewriting, a disambiguating rule in the parser, or required braces/end markers), pick one for your project, and record your rationale.
 
 ---
+
+**In-class work stops here.**  The Check Your Understanding, the Exercises, the Practice, the Reflection and the Further Reading are homework.
 
 # Part III: Synthesis and Practice
 
