@@ -14,7 +14,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # Grammars, Day 2: Writing Context-Free Grammars
 
-> **This is a self-paced reading.**  On the current syllabus it is the Week 3 Date 1 reading, companion to the in-class *Derivations, Parse Trees, Ambiguity, and Precedence* activity.  Work through it on your own; the questions are practice for you, not team or board work.
+> **This is a self-paced reading.**  Read it before the class on *Derivations, Parse Trees, Ambiguity, and Precedence*.  Work through it on your own; the questions are practice for you, not team or board work.
 
 In this reading you write grammars.  Day 1 defined what a grammar is and placed programming languages in the Chomsky hierarchy.  Here you build grammars for real language constructs, decide which nonterminal owns each decision, and learn to spot left recursion, the pattern that will break the parser you write in three weeks.
 

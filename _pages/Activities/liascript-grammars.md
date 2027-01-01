@@ -14,7 +14,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # Grammars and the Chomsky Hierarchy
 
-> **This is a self-paced reading**, the Week 3 Date 0 companion to the in-class *Syntax and BNF/EBNF* activity.  Work through it on your own; the questions are practice, not team or board work.
+> **This is a self-paced reading.**  Read it before the class on *Syntax and BNF/EBNF*.  Work through it on your own; the questions are practice, not team or board work.
 
 ## Learning Goals
 
