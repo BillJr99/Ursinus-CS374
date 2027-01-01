@@ -52,13 +52,13 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 By the end of this tutorial, you will have:
 
-- Written a `pytest` test suite that tests your interpreter end-to-end: arithmetic, variables, functions, closures, recursion, and error cases
-- Applied test-driven development (TDD): written a failing test for a new language feature, then implemented that feature until the test passes
-- Set up a GitHub Actions workflow that runs your full test suite automatically on every push
-- Used `coverage.py` to generate an HTML coverage report and identified untested paths in your evaluator
-- Structured your interpreter as independent, testable functions so that each stage (lexer, parser, evaluator) can be tested in isolation
+- A `pytest` suite that tests the interpreter end-to-end: arithmetic, variables, functions, closures, recursion and error cases
+- Test-driven development: a failing test for a new feature, then the implementation until it passes
+- A GitHub Actions workflow that runs the full suite on every push
+- `coverage.py` HTML reports that reveal untested evaluator paths
+- An interpreter structured as independent, testable lexer, parser and evaluator functions
 
-Interpreters are unusually hard to debug manually.  When you run a program and get the wrong answer, the bug could live in the lexer, the parser, the AST representation, the environment lookup, the evaluator dispatch, or the closure construction.  A good test suite isolates each stage and catches regressions the moment you introduce them.  Continuous integration (CI) then ensures those tests run on every push, not just when you remember to.  Continuous delivery (CD) builds on the same pipeline by keeping every commit that passes CI ready to release; this tutorial focuses on the CI half, which is the foundation for both.
+Interpreters are hard to debug by hand; the bug could live in any stage.  A good test suite isolates each stage and catches regressions; CI then runs those tests on every push.  This tutorial covers CI.
 
 **What you need:**
 
@@ -79,32 +79,31 @@ Consider the typical debugging loop without automated tests:
 Edit interpreter -> run one example program -> see wrong output -> guess what changed -> repeat
 ```
 
-This breaks down as soon as you have more than a handful of language features.  Adding closures should not break arithmetic.  Adding a `while` loop should not break `let` bindings.  Without a test suite you will not discover these regressions until a demo.
+This breaks with more than a handful of features: adding closures should not break arithmetic, and a `while` loop should not break `let`.  Without tests, those regressions surface at a demo.
 
-An interpreter is a collection of pure-ish functions. `tokenize` maps a string to a list of tokens. `parse` maps tokens to an AST. `evaluate` maps an AST and an environment to a value.  Functions with clear inputs and outputs are the easiest things in the world to test.
+An interpreter is pure-ish functions (`tokenize`, `parse`, `evaluate`) with clear inputs and outputs, which makes it easy to test.
 
 ---
 
 ## 1.2 The TDD Mindset for Language Features
 
-Test-driven development inverts the usual order of work:
+TDD inverts the usual order:
 
-1.  **Red**: write a test that exercises a feature that does not exist yet.  Run it.  Watch it fail.
-2.  **Green**: write the minimum code to make the test pass.
-3.  **Refactor**: clean up, then confirm the test still passes.
+1.  **Red**: write a test for a feature that does not exist yet; watch it fail.
+2.  **Green**: write the minimum code to make it pass.
+3.  **Refactor**: clean up, then confirm it still passes.
 
-For language work, the "feature" is almost always a new construct: a loop, a list literal, a pattern match, a type annotation.  Writing the test first forces you to decide exactly what the feature should do before you write a single line of evaluator code.  This is the same discipline as writing an operational semantics rule before implementing it.
+For language work the "feature" is a new construct (a loop, a list literal, pattern matching).  The test first fixes exactly what it should do, like an operational semantics rule before the implementation.
 
 ---
 
 ## 1.3 What Continuous Integration Buys You
 
-GitHub Actions runs your test suite every time you push a commit.  The benefits for a language project:
+GitHub Actions runs your suite on every push:
 
-- You never merge a branch that breaks the existing test cases.
-- Your collaborators (or your future self) can see at a glance whether the interpreter is healthy.
-- You can require a green CI badge before merging pull requests for new features.
-- Coverage enforcement (via `--cov-fail-under`) fails the build when overall coverage drops below a threshold, so large untested areas cannot pile up unnoticed.
+- No merged branch breaks existing test cases.
+- Health is visible at a glance, and a green check can gate merges.
+- `--cov-fail-under` fails the build when coverage drops, so large untested areas cannot pile up.
 
 ---
 
@@ -137,7 +136,7 @@ If each function is pure (no global state, no mutation of shared objects) then e
 
 ## 2.2 The Global-State Trap
 
-The single most common reason test suites fail intermittently is shared mutable state.  Consider this evaluator that keeps a global symbol table:
+The most common cause of intermittent failures is shared mutable state.
 
 <!-- run: id=cs374-tutorial-ci-tdd-for-interpreters-7 viz=show -->
 ```python
@@ -150,9 +149,9 @@ def evaluate(ast):
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-7) <!-- code-viz link -->
 
-If test A binds `x = 5` and test B asks for `x`, test B may pass even though it should raise a `NameError`.  Worse, the failure depends on test execution order.
+If test A binds `x = 5` and test B reads `x`, B may pass when it should raise `NameError`, and the result depends on execution order.
 
-The fix is always the same: create a fresh `Environment()` for each test.
+The fix is always the same: create a fresh `Environment()` per test.  When `run(source)` builds one every call, isolation is automatic.
 
 <!-- run: id=cs374-tutorial-ci-tdd-for-interpreters-8 viz=show -->
 ```python
@@ -182,9 +181,7 @@ When `run(source)` creates a fresh `Environment()` on every call, every test is 
 
 ## 2.3 Return Values vs. Printed Output
 
-A second common problem: if your interpreter prints results via `print()` instead of returning them, testing requires capturing `sys.stdout`.  This is doable, but it adds boilerplate to every test.
-
-The better design is to make `evaluate` return a Python value.  Keep printing in a thin wrapper used only by the REPL and file-runner, such as the `repl()` loop below:
+A second common problem: if your interpreter prints via `print()` instead of returning a value, tests must capture `sys.stdout`.  The better design is to make `evaluate` return a Python value and keep printing in a thin wrapper used only by the REPL and file-runner.  Then every test is `assert run("1 + 1") == 2`.
 
 <!-- run: id=cs374-tutorial-ci-tdd-for-interpreters-9 viz=show -->
 ```python
@@ -556,19 +553,17 @@ tests/test_mylang.py::TestFunctions::test_closure_in_let       PASSED
 
 ## 4.1 The Red-Green-Refactor Cycle in Practice
 
-We will walk through adding a `while` loop to the Mini interpreter using strict TDD. The syntax will be:
+We add a `while` loop to the Mini interpreter using strict TDD.  The loop evaluates `body` repeatedly while `condition` is `true`; because Mini is expression-oriented, it returns `0` when the condition becomes false.
 
 ```
 while <condition> do <body> done
 ```
 
-The loop evaluates `body` repeatedly as long as `condition` is `true`.  Because Mini is expression-oriented and a `while` loop's value is not meaningful, we will say it returns `0` when the condition becomes false.
-
 ---
 
 ## 4.2 Step 1: Write the Failing Test (Red)
 
-Add this test to `tests/test_mylang.py` before touching any interpreter code:
+Add this test to `tests/test_mylang.py` before any interpreter code:
 
 <!-- run: id=cs374-tutorial-ci-tdd-for-interpreters-13 viz=show -->
 ```python
@@ -629,7 +624,7 @@ KEYWORDS = {
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-14) <!-- code-viz link -->
 
-In `ast_nodes.py` (or wherever your AST nodes live), add:
+In `ast_nodes.py` (or your AST module), add:
 
 <!-- run: id=cs374-tutorial-ci-tdd-for-interpreters-15 viz=show -->
 ```python
@@ -641,13 +636,13 @@ class WhileExpr:
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-15) <!-- code-viz link -->
 
-Run pytest again: the `ParseError` about `while` being an unexpected token is gone, but now you get a different error because the parser still does not produce a `WhileExpr`.
+Run pytest again: the `ParseError` for `while` is gone; the parser still produces no `WhileExpr`, so a new error appears.
 
 ---
 
 ## 4.4 Step 3: Parse the `while` Expression
 
-In `parser.py`, add a branch in your top-level expression parser:
+In `parser.py`, add a top-level expression branch:
 
 <!-- run: id=cs374-tutorial-ci-tdd-for-interpreters-16 viz=show -->
 ```python
@@ -716,19 +711,18 @@ PASSED tests/test_mylang.py::TestWhileLoop::test_while_body_never_runs
 PASSED tests/test_mylang.py::TestWhileLoop::test_while_returns_zero
 ```
 
-All three tests are **Green**.  Now run the full suite to confirm no regressions:
+All three tests are **Green**.  Run the full suite to confirm no regressions; the feature ships.
 
 ```bash
 pytest tests/ -v
 ```
 
-Every pre-existing test still passes.  The `while` feature is shipped.
 
 ---
 
 ## 4.6 Step 5: Refactor
 
-Now that the tests are green, you can safely clean up.  For example, if `eval_WhileExpr` duplicates a type-checking pattern used in `eval_IfExpr`, extract a helper:
+Now the tests are green, so cleanup is safe.  If `eval_WhileExpr` duplicates the type check in `eval_IfExpr`, extract a helper.  Re-run pytest after: refactor structure, not behavior, and let tests catch a slip.
 
 <!-- run: id=cs374-tutorial-ci-tdd-for-interpreters-18 viz=show -->
 ```python
@@ -797,12 +791,9 @@ jobs:
 
 ## 5.2 What Each Section Does
 
-**`on`**: triggers for this workflow:
+**`on`**: `push` to `main` or any `claude/` branch runs immediately; `pull_request` targeting `main` runs on every PR update.
 
-- `push` to `main` or any branch starting with `claude/` runs the suite immediately.
-- `pull_request` targeting `main` runs the suite on every PR update.
-
-**`jobs`**: a workflow has one or more jobs.  Each job runs on a fresh virtual machine.  Our single `test` job runs on the latest Ubuntu image (`ubuntu-latest`).
+**`jobs`**: one `test` job on a fresh `ubuntu-latest` VM.
 
 **`steps`**: sequential commands inside the job:
 
@@ -814,7 +805,7 @@ jobs:
 | `pytest tests/ -v --tb=short` | Runs all tests; `--tb=short` prints concise tracebacks |
 | `pytest ... --cov-fail-under=70` | Fails the job if coverage drops below 70% |
 
-**`--cov-fail-under=70`** - if your test suite covers fewer than 70% of your interpreter's lines, the CI job fails and GitHub marks the commit with a red X. This keeps overall coverage from sliding as you add features.  Because the threshold applies to the total, a small feature with zero tests can still pass, so read the `term-missing` report to see which lines no test reaches.  You can raise the threshold over time as your suite grows.
+**`--cov-fail-under=70`** - below 70% coverage the job fails and GitHub marks the commit red, so overall coverage cannot slide.  The threshold applies to the total, so also read the `term-missing` report for untested lines, and raise it over time.
 
 ---
 
@@ -826,13 +817,13 @@ After your first CI run completes, add a badge to your repository's `README.md`:
 ![Tests](https://github.com/YOUR_USERNAME/YOUR_REPO/actions/workflows/test.yml/badge.svg)
 ```
 
-Replace `YOUR_USERNAME` and `YOUR_REPO` with your actual GitHub username and repository name.  The badge turns green when the suite passes and red when it fails.
+Replace `YOUR_USERNAME` and `YOUR_REPO`; the badge is green on pass, red on fail.
 
 ---
 
 ## 5.4 Dependencies File (Optional but Recommended)
 
-If your interpreter has additional dependencies beyond the standard library (e.g., `ply` for lexing), add a `requirements.txt`:
+If your interpreter needs more than the standard library (e.g., `ply`), add `requirements.txt` and install it in the workflow so CI matches your local environment.
 
 ```
 pytest>=8.0
@@ -847,7 +838,6 @@ Then change the install step in `test.yml`:
         run: pip install -r requirements.txt
 ```
 
-This ensures CI and your local environment stay in sync.
 
 ---
 
@@ -888,13 +878,13 @@ xdg-open htmlcov/index.html   # Linux
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-20) <!-- code-viz link -->
 
-The HTML report color-codes every line: green means covered, red means not covered.  This makes it easy to spot entire branches of the evaluator that no test exercises.
+The HTML report color-codes covered (green) and uncovered (red) lines, so untested branches stand out.
 
 ---
 
 ## 6.3 Common Blind Spots
 
-After running coverage on a typical Mini interpreter, these areas tend to show up red:
+On a typical Mini interpreter these areas tend to show up red:
 
 **Error recovery paths**
 
@@ -914,7 +904,7 @@ Fix: add a test like `test_type_error_on_adding_bool` in `TestErrors`.
 
 **The `else` branch of every conditional in the evaluator**
 
-If you only test happy-path programs, every `else raise RuntimeError` stays red.  Add one test per error type.
+Happy-path-only tests leave every `else raise RuntimeError` red.  Add one test per error type.
 
 **The EOF / empty-input case in the lexer**
 
@@ -931,13 +921,13 @@ Fix: `test_empty_source` in `TestLexer` above.
 
 **Recursion base cases**
 
-It is easy to write a factorial test for `n=5` and forget `n=0`.  Add both.
+Test `factorial(0)` as well as `factorial(5)`.
 
 ---
 
 ## 6.4 Excluding Generated or Boilerplate Code
 
-If you have files that should not count toward coverage (e.g., the REPL, a file-runner, or generated parser tables), add a `.coveragerc` file:
+If files should not count toward coverage (REPL, file-runner, generated parser tables), add `.coveragerc`:
 
 <!-- run: id=cs374-tutorial-ci-tdd-for-interpreters-23 viz=show -->
 ```ini
@@ -950,7 +940,7 @@ omit =
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-23) <!-- code-viz link -->
 
-Then coverage reports will only grade the core interpreter modules.
+Coverage then grades only the core modules.
 
 ---
 
@@ -958,7 +948,7 @@ Then coverage reports will only grade the core interpreter modules.
 
 ## 7.1 Global State Breaks Test Isolation
 
-Already discussed in Part 2, but worth repeating because it is the most common cause of mysterious, order-dependent test failures:
+Already covered in Part 2, but worth repeating: it is the most common cause of mysterious, order-dependent test failures.
 
 <!-- run: id=cs374-tutorial-ci-tdd-for-interpreters-24 viz=show -->
 ```python
@@ -976,13 +966,13 @@ def run(source):
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-24) <!-- code-viz link -->
 
-If you find tests passing in isolation but failing when the full suite runs, global state is almost always the cause.  If you use the `pytest-randomly` plugin, which shuffles test order on every run, run `pytest -p no:randomly` to restore a fixed order while you isolate the problem.
+Tests that pass alone but fail together almost always mean global state.  If `pytest-randomly` shuffles your order, run `pytest -p no:randomly` while isolating the problem.
 
 ---
 
 ## 7.2 Testing Output Instead of Return Values
 
-If your evaluator calls `print()` and returns `None`, you must capture stdout in every test:
+If your evaluator calls `print()` and returns `None`, every test must capture stdout:
 
 <!-- run: id=cs374-tutorial-ci-tdd-for-interpreters-25 viz=show -->
 ```python
@@ -997,9 +987,7 @@ def test_print_statement(capsys):
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-25) <!-- code-viz link -->
 
-This is manageable for a few tests but becomes tedious at scale.  The better fix is to have `evaluate` return the value and let the REPL handle printing.  Tests then look like `assert run("42") == 42`.
-
-If you have already committed to a print-based design, pytest's built-in `capsys` fixture (shown above) is the cleanest approach.
+Tedious at scale.  Better: `evaluate` returns the value and the REPL prints, so tests read `assert run("42") == 42`.  If you are committed to printing, pytest's `capsys` fixture is the clean route.
 
 ---
 
@@ -1025,7 +1013,7 @@ assert run("0.1 + 0.2") == pytest.approx(0.3)
 
 ## 7.4 Dict Ordering in Environment Display
 
-If your interpreter has a `debug` or `print-env` feature that displays the current environment, do not compare the raw string.  Dictionaries preserve insertion order in Python 3.7+, but tests should not rely on that if the order is semantically arbitrary:
+If your interpreter has a `debug` or `print-env` display, do not compare the raw string.  Insertion order is preserved in Python 3.7+, but semantically arbitrary order should not be asserted:
 
 <!-- run: id=cs374-tutorial-ci-tdd-for-interpreters-27 viz=show -->
 ```python
@@ -1053,7 +1041,7 @@ def test_list_literal():
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-ci-tdd-for-interpreters-28) <!-- code-viz link -->
 
-`strict=True` means the test suite fails if the test unexpectedly passes: a reminder that you should remove the `xfail` marker once the feature ships.
+`strict=True` fails if the test unexpectedly passes, reminding you to remove the marker once the feature ships.
 
 ---
 
@@ -1061,39 +1049,37 @@ def test_list_literal():
 
 ### Exercise 1: Bootstrap Your Test Suite (30 min)
 
-Take your current interpreter (or the Mini interpreter from the Build-an-Interpreter tutorial).  Create `tests/__init__.py` and `tests/test_mylang.py`.  Copy the `TestArithmetic` and `TestVariables` classes from Section 3.2, adjusting imports and language syntax to match your project.  Run `pytest tests/ -v`.  Aim for all tests green before proceeding.
+Take your interpreter (or Mini from Build an Interpreter).  Create `tests/__init__.py` and `tests/test_mylang.py`, copy `TestArithmetic` and `TestVariables` from Section 3.2, adjust imports and syntax, and get all tests green.
 
 ### Exercise 2: TDD: Add String Literals (45 min)
 
 Using strict TDD:
 
-1.  Write a failing test: `assert run('"hello"') == "hello"` and `assert run('"a" + "b"') == "ab"`.
-2.  Run pytest: confirm Red.
-3.  Add string tokens to the lexer, a `StringLit` AST node to the parser, and `eval_StringLit` to the evaluator.
-4.  Run pytest: confirm Green.
-5.  Run the full suite to confirm no regressions.
+1.  Red: `assert run('"hello"') == "hello"` and `assert run('"a" + "b"') == "ab"`.
+2.  Add string tokens, a `StringLit` node and `eval_StringLit`; confirm Green.
+3.  Run the full suite for regressions.
 
 ### Exercise 3: Set Up GitHub Actions (20 min)
 
-Create `.github/workflows/test.yml` using the template from Section 5.1.  Push it to your repository.  Open the GitHub Actions tab and watch the first run.  If the run fails, read the log and fix the issue.
+Create `.github/workflows/test.yml` from Section 5.1, push, and watch the first run; if it fails, read the log and fix it.
 
 ### Exercise 4: Coverage Hunt (30 min)
 
-Run `pytest tests/ --cov=. --cov-report=html`.  Open `htmlcov/index.html`.  Find the three largest blocks of red (uncovered) lines in your evaluator.  Write a test for each one.  Re-run coverage and confirm the lines turn green.
+Run `pytest tests/ --cov=. --cov-report=html`, open `htmlcov/index.html`, find the three largest uncovered blocks, write a test for each, then re-run and confirm green.
 
 ### Exercise 5: Parametrize a Test Class (15 min)
 
-Pick the `TestArithmetic` class or the `TestBooleans` class.  Replace the individual test methods with a single `@pytest.mark.parametrize` test.  Confirm the parametrized version reports the same results as the original.
+Pick `TestArithmetic` or `TestBooleans`, replace its methods with one `@pytest.mark.parametrize` test, and confirm the same results.
 
 ---
 
 ## Further Reading
 
-- Krekel, Holger, et al. *pytest: helps you write better programs*. pytest.org, 2024. https://docs.pytest.org/
-- GitHub.  *GitHub Actions Documentation*. docs.github.com, 2024. https://docs.github.com/en/actions
-- Batchelder, Ned.  *coverage.py: Code Coverage for Python*. coverage.readthedocs.io, 2024. https://coverage.readthedocs.io/
-- Beck, Kent.  *Test Driven Development: By Example*.  Addison-Wesley, 2002.  The original TDD book; the Red-Green-Refactor cycle comes from Chapter 1.
-- Fowler, Martin.  *Refactoring: Improving the Design of Existing Code*, 2nd ed.  Addison-Wesley, 2018.  Chapter 4 covers test strategy for larger systems.
+- Krekel, Holger, et al. *pytest: helps you write better programs*. https://docs.pytest.org/
+- GitHub. *GitHub Actions Documentation*. https://docs.github.com/en/actions
+- Batchelder, Ned. *coverage.py*. https://coverage.readthedocs.io/
+- Beck, Kent. *Test Driven Development: By Example* (Addison-Wesley, 2002): the source of Red-Green-Refactor.
+- Fowler, Martin. *Refactoring*, 2nd ed. (Addison-Wesley, 2018), Chapter 4 on test strategy.
 
 # Velocity and Red-Green Discipline
 
@@ -1101,7 +1087,7 @@ Two tools for your team's sprints: measuring what "done" means across sprints, a
 
 ## Model 1: Sprint Velocity; Measuring What "Done" Looks Like
 
-A sprint velocity is a *measurement*, and not a feeling.  The Evaluator tracks two counts, **stories completed** (AST nodes with passing tests) and **tests passing**, and the dashboard below turns each into a ratio: velocity is nodes completed divided by nodes planned, printed as a percentage.  A flat trend three sprints before Demo Day is a crisis nobody has named yet, and the number is how you name it.  The cell below simulates a three-sprint project and prints the velocity trend, so you can read a healthy trajectory against a warning one before your own numbers are in the dashboard.
+A sprint velocity is a *measurement*, not a feeling.  The Evaluator tracks **stories completed** (AST nodes with passing tests) and **tests passing**; the dashboard turns each into a percentage.  A flat trend three sprints before Demo Day is a crisis nobody has named, and the number is how you name it.  The cell simulates three sprints so you can read a healthy trajectory against a warning one.
 
 <!-- run: id=cs374-tutorial-ci-tdd-for-interpreters-1 viz=env -->
 ```python
@@ -1184,19 +1170,19 @@ print("  Rule: test_pct < 80% triggers a test-debt sprint before new features.")
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-ci-tdd-for-interpreters-1) <!-- code-viz link -->
 
-> **Watch out!**  The projection formula assumes your last sprint's velocity holds constant.  Real project velocity rarely stays constant; it often drops in the final sprint because of integration work and debugging.  If you are already at 80% velocity, the projection is optimistic.  Treat the projected number of sprints as a floor rather than a ceiling.
+> **Watch out!** The projection assumes last sprint's velocity holds constant.  Real velocity often drops in the final sprint during integration and debugging, so at 80% the projection is optimistic: treat it as a floor, not a ceiling.
 
 ### Critical Thinking Questions
 
-1.  The dashboard reports "known failures."  Why is it *better* to list them than to omit them?  Connect to the peer review's requirement that every host show at least one failure.
-2.  If the projection says "2.3 more sprints" and only 1 sprint remains, what are the two legitimate responses?  (Hint: one improves execution; the other improves scope.)  Which is harder, and why?
-3.  "Mostly working" is not a status.  Rewrite each of these non-statuses as a measurable status using the dashboard's vocabulary: "the parser is almost done," "tests are passing," "the niche feature is nearly complete."
+1.  Why list known failures instead of omitting them?  Connect this to the peer review rule that every host shows at least one failure.
+2.  The projection says "2.3 more sprints" and only 1 remains.  What are the two legitimate responses, and which is harder?
+3.  Rewrite each non-status measurably: "the parser is almost done," "tests are passing," "the niche feature is nearly complete."
 
 ---
 
 ## Model 2: The Red-Green Discipline - Writing Tests Before Code
 
-The Evaluator's job is to write **failing tests** before the Builder writes the code they test.  A failing test is a specification: it states precisely what the code must do before the code exists, which makes the set of failing tests your literal sprint backlog.  The cell below runs a test suite against a deliberately incomplete interpreter, showing which tests fail (red), which pass (green), and what the gap between them is.
+The Evaluator writes **failing tests** before the Builder writes the code they test.  A failing test is a specification, so the set of failing tests is the literal sprint backlog.  The cell runs a suite against a deliberately incomplete interpreter to show red, green and the gap between them.
 
 <!-- run: id=cs374-tutorial-ci-tdd-for-interpreters-2 viz=env -->
 ```python
@@ -1284,9 +1270,9 @@ print("  Key: failing tests ARE the sprint backlog. Each FAIL is the next task."
 ### Critical Thinking Questions
 
 {:start="4"}
-4.  The test for `FunDecl` has `expected_output = None`: no known output yet, just a known requirement.  What does this represent in the red-green discipline, and why is it still worth writing the test?
-5.  If the Evaluator writes 5 new failing tests at the start of the sprint, and the Builder closes 3 of them, what is the sprint's velocity?  Is a sprint with 2 remaining failing tests "done"?
-6.  The test suite acts as executable documentation of the language's semantics.  Which is more authoritative: a test that passes, or the corresponding entry in `SEMANTICS.md`?  What should you do when they disagree?
+4.  The `FunDecl` test has `expected_output = None`: a known requirement with no output yet.  What does that represent, and why write the test now?
+5.  The Evaluator writes 5 failing tests and the Builder closes 3: what is velocity, and is a sprint with 2 failing tests "done"?
+6.  When a passing test and `SEMANTICS.md` disagree, which wins, and what do you do?
 {: start="4"}
 
 ---
@@ -1297,9 +1283,9 @@ print("  Key: failing tests ARE the sprint backlog. Each FAIL is the next task."
 
 ## Model 3: Feedback Triage, Turning Peer Review Cards into Backlog
 
-Raw peer review feedback is like unprocessed ore: valuable, but unusable until refined.  Triage converts each card into a decision: this gets fixed before Demo Day, this gets disclosed honestly, or this goes on the future-work list.  The middle bucket is the discipline.  Admitting a known limitation in public is mature engineering, and nobody in the room will read it as weakness.
+Raw peer review feedback is valuable but unusable until refined.  Triage converts each card into a decision: fix before Demo Day, disclose honestly, or put on the future-work list.  The middle bucket is the discipline.
 
-> **Watch out!**  "Disclose" does not mean "hide."  It means you have a rehearsed, candid one-sentence description of the limitation ready for Demo Day.  A question-and-answer session where a known bug surfaces without preparation is much worse than a proactive "our interpreter does not yet handle nested function calls, and here is why that is hard."
+> **Watch out!** "Disclose" is not "hide": have a rehearsed one-sentence description of the limitation ready for Demo Day.  An unprepared bug surfacing live costs far more than a candid limitation.
 
 The Scribe collects all peer review cards and triages them live.  The cell below simulates that triage: it takes each card, classifies it into a bucket, and produces a backlog sorted by priority that you can assign on the spot.
 
@@ -1384,9 +1370,9 @@ print("  Scribe: fill in the blanks above and commit BACKLOG.md before end of da
 
 ### Reading the Code
 
-- The triage rules are the whole method.  Every risk and every question becomes a backlog item, and each lands in exactly one of FIX, DISCLOSE, or FUTURE.  Nothing may stay unclassified, because unclassified feedback is feedback that quietly evaporates.
-- DISCLOSE is the bucket that makes this mature rather than defensive.  A named, well-worded limitation costs a sentence at Demo Day.  An unnamed one costs your credibility when someone finds it live.
-- Strengths are counted but generate no backlog items.  They are there so the walk is worth attending, and so you know which parts of the design not to disturb.
+- Every risk or question becomes exactly one item (FIX, DISCLOSE or FUTURE); unclassified feedback evaporates.
+- DISCLOSE is the mature bucket: a named limitation costs a sentence, an unnamed one costs credibility.
+- Strengths generate no items but show what design not to disturb.
 
 ### Try It Yourself
 
@@ -1444,7 +1430,7 @@ if buckets["UNCLASSIFIED"]:
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-ci-tdd-for-interpreters-4) <!-- code-viz link -->
 
-Expected output: three FIX items, one DISCLOSE, one FUTURE, and an empty UNCLASSIFIED bucket.  If your own run leaves anything unclassified, that is the session's real work.
+Expected: three FIX, one DISCLOSE, one FUTURE and no UNCLASSIFIED.  Anything left unclassified is the session's real work.
 
 ---
 
@@ -1452,13 +1438,13 @@ Expected output: three FIX items, one DISCLOSE, one FUTURE, and an empty UNCLASS
 
 Before Demo Day, the Evaluator verifies and signs each line:
 
-1.  The REPL and the file-runner both work from a fresh clone following the readme, in under three minutes.
-2.  All sample programs (five minimum, including one that shows off the niche) run with committed expected outputs.
-3.  The test suite passes and its results table is current in the repository.
-4. `SEMANTICS.md` and the grammar document match what the implementation actually does today.
-5.  One failure case is rehearsed and its disclosure worded.
-6.  Every teammate can run the demo and explain the distinctive feature solo.
-7.  Reproducibility: Python version listed, any dependencies pinned, setup tested by the teammate who did not write it.
+1.  REPL and file-runner work from a fresh clone in under three minutes.
+2.  Five samples, one for the niche, run with committed expected outputs.
+3.  Tests pass; results table current.
+4.  `SEMANTICS.md` and the grammar match the implementation.
+5.  One failure case rehearsed and its disclosure worded.
+6.  Every teammate can run the demo solo.
+7.  Python version listed, dependencies pinned, setup tested by someone who did not write it.
 
 The script below turns that checklist into code.  Each check must return True to pass.
 

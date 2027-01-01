@@ -31,7 +31,7 @@ tags:
 
 # Typing Disciplines: Strong vs. Weak, Static vs. Dynamic, and Gradual Typing
 
-This is the core companion for the **Type Systems** unit.  It pins down two axes that people constantly confuse, places real languages on them, and then looks at **gradual typing**, the discipline behind mypy and TypeScript that lets a single program be part-checked and part-unchecked.  It connects directly to the two type stories in your own pipeline: the **dynamic** typing your Interpreter enforces at runtime, and the **static** Hindley-Milner checker offered as a direction of that assignment.
+This is the core companion for the **Type Systems** unit.  It separates two axes people confuse (when types are checked, and how strictly), places real languages on them, then covers **gradual typing** (mypy, TypeScript).  It connects to both type stories in your pipeline: the interpreter's dynamic typing and the static Hindley-Milner direction.
 
 ---
 
@@ -42,11 +42,11 @@ This is the core companion for the **Type Systems** unit.  It pins down two axes
 People say "strongly typed" to mean many things.  Untangle it into two *independent* questions:
 
 - **Static vs. dynamic: *when* are types checked?**
-  - **Static:** before the program runs, by a type checker (C, Java, Haskell, Rust, TypeScript).
+  - **Static:** before the program runs (C, Java, Haskell, Rust, TypeScript).
   - **Dynamic:** as the program runs, when an operation is attempted (Python, Ruby, JavaScript, your CS374 interpreter).
-- **Strong vs. weak: *how strictly* are type rules enforced (how much implicit coercion / reinterpretation of bits is allowed)?**
-  - **Strong:** the language refuses nonsensical operations rather than silently coercing (Python raises on `"a" + 1`; Haskell won't compile it).
-  - **Weak:** the language silently coerces or reinterprets values (C lets you cast a pointer to an int; JavaScript makes `"a" + 1` the string `"a1"` and `[] + {}` a string).
+- **Strong vs. weak: *how strictly* are type rules enforced?**
+  - **Strong:** refuse nonsensical operations rather than silently coercing (Python raises on `"a" + 1`).
+  - **Weak:** silently coerce or reinterpret values (C casts a pointer to an int; JavaScript makes `"a" + 1` the string `"a1"`).
 
 These axes are independent; a language picks a point on *each*.
 
@@ -65,10 +65,10 @@ Worked contrasts to try:
   - **Python** (strong/dynamic): `TypeError` at runtime.
   - **Haskell** (strong/static): compile error.
   - **JavaScript** (weak/dynamic): `"a1"`, silent coercion.
-  - **C** (weak/static): `'a' + 1` is `98`, because a `char` is just a small int.
-- Your **CS374 interpreter** deliberately sits in the *strong/dynamic* box: `SEMANTICS.md` says adding a string to a number raises a `LangTypeError` at evaluation time.  That is a design choice, and stating it precisely is part of interpreter work in the Team Language Project.
+  - **C** (weak/static): `'a' + 1` is `98`, because a `char` is a small int.
+- Your **CS374 interpreter** deliberately sits in the *strong/dynamic* box: `SEMANTICS.md` says adding a string to a number raises a `LangTypeError` at evaluation time.  Stating that precisely is part of the Team Language Project.
 
-> **Common misconception:** "static" does not imply "strong," and "dynamic" does not imply "weak."  C is static but weak; Python is dynamic but strong.  Keep the axes separate.
+> **Common misconception:** "static" does not imply "strong", and "dynamic" does not imply "weak."  C is static but weak; Python is dynamic but strong.  Keep the axes separate.
 
 ---
 
@@ -76,18 +76,16 @@ Worked contrasts to try:
 
 You have built (or will build) *both* type stories:
 
-- The **tree-walking interpreter** enforces types **dynamically and strongly**: `"a" + 1` gets as far as evaluation and then raises a positioned `LangTypeError`.  The rule lives in `SEMANTICS.md`.
-- **Hindley-Milner type checking**, which a team may add to its language, moves the *same* language to **static** checking: it rejects `"a" + 1` *before evaluation ever begins*, the way Haskell and OCaml do, and documents each rule in `TYPES.md`.  Notice this approach is also *stricter* than the dynamic version in places (it requires `if`/`while` conditions to be `Bool`, not merely truthy).
-
-Adding the checker moves your language one column left in the quadrant.
+- The **tree-walking interpreter** enforces types **dynamically and strongly**: `"a" + 1` reaches evaluation and raises a positioned `LangTypeError`, per `SEMANTICS.md`.
+- **Hindley-Milner checking** moves the *same* language to **static**: it rejects `"a" + 1` before evaluation and requires `if`/`while` conditions to be `Bool`, so it is stricter in places.  Adding it moves your language one column left.
 
 ---
 
 ## Section 4: Gradual typing, mypy and TypeScript
 
-What if you want *both*: dynamic flexibility during prototyping and static guarantees where it matters?  **Gradual typing** (Siek and Taha, 2006) lets you annotate *some* parts of a program with static types and leave others dynamic.  In a sound gradual type system, runtime checks are inserted at the boundary between the two (Section 9 returns to this; popular tools such as mypy and TypeScript skip those checks).
+What if you want *both*: dynamic flexibility while prototyping and static guarantees where they matter?  **Gradual typing** (Siek and Taha, 2006) annotates some parts statically and leaves others dynamic.  A sound system inserts runtime checks at the boundary; popular tools such as mypy and TypeScript skip them.
 
-- **mypy** adds gradual static typing to Python.  By default, unannotated functions are treated as the dynamic type `Any` and pass silently; annotated code is checked (`mypy --strict` instead reports every unannotated function).
+- **mypy** adds gradual static typing to Python.  Unannotated functions are the dynamic type `Any` and pass silently; annotated code is checked (`--strict` reports every unannotated function).
 - **TypeScript** does the same for JavaScript.
 
 Try the same buggy snippet under both (this is the in-class compare):
@@ -118,7 +116,7 @@ x.foo();                  // tsc: no error - 'any' silences the check
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain#cs374-tutorial-typing-disciplines-9) <!-- code-viz link -->
 
-**mypy and TypeScript are *unsound* by design.** `Any` (mypy) and `any` (TypeScript) are escape hatches that turn checking *off*, so a type-checked program can still fail at runtime.  That is a deliberate trade: these systems give up the airtight guarantee a fully static language like Haskell gives you in exchange for adoptability and flexibility.  Contrast this with your Hindley-Milner (HM) checker, which has no `Any` escape hatch and so is sound for the fragment it covers.
+**mypy and TypeScript are *unsound* by design.** `Any` (mypy) and `any` (TypeScript) turn checking off, so a checked program can still fail at runtime.  They trade the airtight guarantee of Haskell for adoptability.  Your Hindley-Milner checker has no `Any` escape hatch, so it is sound for the fragment it covers.
 
 ---
 
@@ -133,9 +131,9 @@ x.foo();                  // tsc: no error - 'any' silences the check
 
 ## Section 6: Structural vs. Nominal Typing
 
-> **Intuition:** Imagine hiring for a job.  A nominal hiring process checks your official job title on your resume: if it doesn't say "Senior Engineer," you don't qualify, even if you can do everything the role requires.  A structural hiring process checks your skills: if you can write code, debug systems, and design architecture, you qualify, regardless of what your title says.  Nominal typing is the first process; structural typing is the second.  Python's duck typing takes this to the extreme: it doesn't even check at hire time, it just tries the work and fails if you can't do it.
+> **Intuition:** nominal hiring checks your official job title; structural hiring checks your skills.  Nominal typing decides compatibility by name, structural typing by shape, and Python's duck typing simply tries the work at runtime.
 
-The axes in Sections 1-2 concern *when* and *how strictly* types are checked.  A separate design question is how the type system decides whether one type is *compatible* with another.  Given two classes that have the same methods but no shared parent, should a function that accepts one also accept the other?  Two philosophies govern the answer:
+The axes above concern *when* and *how strictly* types are checked.  A separate question is how the system decides one type is *compatible* with another: given two classes with the same methods and no shared parent, should a function accepting one accept the other?  Two philosophies answer this.
 
 **Nominal typing**: compatibility is determined by *name* (and explicit declaration).
 
@@ -182,7 +180,7 @@ render(42)         # AttributeError at runtime - "int has no attribute 'draw'"
 
 ### Protocols: structural typing made explicit
 
-Python 3.8 added `Protocol` (PEP 544) so that structural compatibility can be checked *statically* by tools like mypy, and, with `@runtime_checkable`, tested with `isinstance` at runtime.  In the example below, none of the shape classes inherits from `Drawable` or from any shared base class; they satisfy the protocol purely by having the right methods.
+Python 3.8 added `Protocol` (PEP 544) so structural compatibility can be checked *statically* by tools such as mypy, or tested with `isinstance` using `@runtime_checkable`.  The classes below share no base class; they satisfy the protocol purely by having the right methods.
 
 <!-- run: id=cs374-tutorial-typing-disciplines-2 viz=env -->
 ```python
@@ -257,23 +255,23 @@ print(f"Square MRO: {[c.__name__ for c in Square.__mro__]}")
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-typing-disciplines-2) <!-- code-viz link -->
 
-> **Watch out!**  Python's `Protocol` and duck typing look similar but operate at different times.  Duck typing is a *runtime* check: Python tries to call the method and raises `AttributeError` if it's missing.  A `Protocol` with `@runtime_checkable` allows `isinstance` checks at runtime, but its main purpose is to let *static* tools like `mypy` verify structural compatibility before you run the program at all.
+> **Watch out!** Duck typing is a runtime check; a `Protocol` with `@runtime_checkable` allows `isinstance`, but its main purpose is letting *static* tools like mypy verify structure before you run.
 
 Questions to consider:
 
-1.  In nominal typing, what must a class do to be considered a subtype of an interface?  In structural typing, what determines subtyping?
-2.  Duck typing defers type checking to runtime.  What is the trade-off compared to structural typing checked at compile time?
-3.  Go uses structural typing for interfaces: a type satisfies an interface by having the right methods, no `implements` needed.  What advantage does this give to library designers?  What risk does it introduce?
-4.  Do `Circle` and `Square` inherit from `Drawable`?  Check the MRO (method resolution order) output.  Yet `isinstance(circle, Drawable)` returns `True`.  Explain why.
-5.  In Java, to achieve the same effect you would write `class Circle implements Drawable`.  What does that declaration cost you (coupling, compile-time checking, file organization)?  What does Python's structural approach cost you in return?
-6. `NotDrawable` has `draw` but not `area`.  How does `isinstance(NotDrawable(), Drawable)` respond, and why?  What does this tell you about the granularity of Protocol checking?
-7.  The `...` (Ellipsis) in `def draw(self) -> str: ...` is a body placeholder.  How is this different from `pass`?  When would you use each?
+1.  In nominal typing, what makes a class a subtype of an interface?  In structural typing?
+2.  What does duck typing's runtime trade-off cost compared with compile-time structural checks?
+3.  Go interfaces are structural: what advantage for library designers, and what risk?
+4.  `Circle` and `Square` do not inherit `Drawable`, yet `isinstance(circle, Drawable)` is `True`.  Why?
+5.  In Java you would write `class Circle implements Drawable`.  What does that declaration cost, and what does Python's approach cost in return?
+6.  `NotDrawable` has `draw` but not `area`.  What does `isinstance` report, and what does that show about Protocol granularity?
+7.  `...` and `pass` both stand for a body.  What is the difference, and when use each?
 
 ---
 
 ## Section 7: Type Erasure
 
-> **Intuition:** Type erasure is Java's answer to a backward-compatibility problem: generics arrived in Java 5, and erased generic code still runs on the existing JVM and interoperates with older, non-generic libraries (it also avoids generating a separate class for `List<String>` and `List<Integer>`).  So the Java compiler checks all the generic types at compile time for correctness, then *throws away* the type parameters and produces a single `List` class at the bytecode level.  The safety was verified already; no need to repeat it at runtime.  C++ takes the opposite approach (monomorphization): it keeps the type information and generates a separate specialized function for each instantiation, trading binary size for the ability to optimize each version independently.
+> **Intuition:** Java generics arrived in Java 5; erasing the type parameters keeps old JVMs and non-generic libraries working.  The compiler checks the types, then throws them away to a single `List` class.  C++ takes the opposite approach (monomorphization), generating a specialized copy for each instantiation.
 
 When generic types are compiled, the type parameter often disappears.  This is **type erasure**.
 
@@ -332,18 +330,18 @@ print(xs)
 
 ### C++ `std::function` as type erasure
 
-`std::function<void(int)>` stores *any callable* with the right signature: a regular function, a lambda, a functor.  The concrete type is erased; only the interface survives.  This is the **type erasure design pattern** (distinct from Java's compiler mechanism).
+`std::function<void(int)>` stores *any callable* with the right signature; the concrete type is erased and only the interface survives.  This is the **type erasure design pattern**.
 
 Questions to consider:
 
-1.  In Java, why can't you write `new T()` or `T[] arr = new T[10]` inside a generic method?  (Hint: what has been erased?)
-2.  C++ monomorphization means a template instantiated with 10 different types generates 10 copies of the function.  What is the trade-off vs Java's erasure approach?
-3.  Python's `list` at runtime has no knowledge of its type annotation.  What practical problem does this cause if you rely on type hints for correctness?
-4.  The `std::function` type erasure pattern in C++ has a runtime cost (heap allocation, indirect call).  Under what circumstances is that cost worth paying?
+1.  In Java, why can't you write `new T()` or `new T[10]` inside a generic method?
+2.  C++ monomorphization makes 10 instantiations produce 10 copies.  What is the trade-off versus Java's erasure?
+3.  Python's `list` forgets its annotation at runtime.  What practical problem does that cause if you rely on hints?
+4.  The C++ `std::function` pattern costs heap allocation and an indirect call.  When is that cost worth paying?
 
 ### Try it: exercises
 
-These exercises span this section and Section 6; run them in any Python 3.10+ environment.
+These exercises span this section and Section 6; run them in Python 3.10+.
 
 **Exercise 1.**  In Python, write a function that deliberately breaks the type hint contract and confirm that Python does NOT raise a runtime error:
 
@@ -403,18 +401,18 @@ print(items)
 
 ## Section 8: Algebraic Data Types: Product and Sum Types
 
-This section is the background for the Team Language Project's **"Pattern Matching over Algebraic Data Types"** extension; the sum-and-product vocabulary below is exactly what that extension asks you to design pattern matching over.
+This section is background for the Team Language Project's **"Pattern Matching over Algebraic Data Types"** extension.
 
-Many real-world values naturally come in distinct shapes: a payment is either a credit card charge *or* a bank transfer *or* a cash payment, never all three at once.  **Algebraic data types** let us encode that "one of these shapes" constraint directly in the type, so the type checker can tell us when we have forgotten to handle a case.  The word "algebraic" comes from the analogy: combining types with "and" (product) or "or" (sum) mirrors how algebraic expressions combine numbers with multiplication and addition.
+Many values come in distinct shapes: a payment is a card charge *or* a bank transfer *or* cash, never all three.  **Algebraic data types** encode that "one of these shapes" constraint in the type, so the checker can flag a forgotten case.
 
-> **Watch out!  Sum types encode exclusivity in the type system.**  A `Union[Circle, Rectangle, Triangle]` does not mean a value can be all three simultaneously; it means it is *exactly one* of them at any given moment.  This exclusivity is what makes exhaustive pattern matching possible: if you handle all three cases and the type system guarantees no fourth case exists, the checker can confirm your function is complete.  Languages like Rust (`enum`), Haskell (algebraic data types), and Kotlin (`sealed class`) can enforce this at compile time; Python's `Union` relies on the programmer (and a static checker) to maintain the discipline.
+> **Watch out! Sum types encode exclusivity.** `Union[Circle, Rectangle, Triangle]` means *exactly one* at any moment, which is what makes exhaustive matching possible: handle all three and the checker can confirm completeness.  Rust (`enum`), Haskell and Kotlin (`sealed class`) enforce this at compile time; Python's `Union` relies on the programmer and a static checker.
 
-**Algebraic data types** (ADTs) come in two flavors:
+ADTs come in two flavors:
 
-- A **product type** requires *all* its fields simultaneously; it is the Cartesian product of its component types. `Circle(radius=5.0)` must have a `radius`; there is no partial `Circle`.
-- A **sum type** (also called a **variant** or **union**) holds *exactly one* of several alternatives. `Shape` is a `Circle` **or** a `Rectangle` **or** a `Triangle`, never two at once.
+- A **product type** requires *all* fields at once: `Circle(radius=5.0)` cannot be partial.
+- A **sum type** (variant, union) holds *exactly one* alternative: `Shape` is a `Circle` **or** `Rectangle` **or** `Triangle`, never two.
 
-Python's `dataclass` gives product types; `Union` gives sum types.  The combination is powerful enough to model most domain entities precisely.
+Python's `dataclass` gives product types and `Union` gives sum types.
 
 <!-- run: id=cs374-tutorial-typing-disciplines-6 viz=env -->
 ```python
@@ -479,23 +477,23 @@ for s in shapes:
 
 Questions to consider:
 
-1.  Explain why `Circle` is a **product type**: what does "product" mean here, and what constraint does it place on construction?
-2.  Explain why `Shape` is a **sum type**: what does "sum" mean here?  How many values can a single `Shape` variable contain simultaneously?
-3.  What happens if you add a new variant (say `@dataclass class Pentagon: sides: float`) to `Shape` but forget to add a branch to `area()`?  Trace what Python does.  How would a **sealed sum type** in a language like Rust, Haskell, or Kotlin prevent this mistake at compile time?
-4.  The `else: raise ValueError` branch in `area` is defensive programming against a case the type system claims cannot happen.  Should it be there?  What does its presence say about the gap between Python's runtime and its static type annotations?
-5.  Dataclasses generate `__eq__` and `__repr__` automatically.  What other "free" operations could a language derive from a product type's structure?  (Hint: think serialization, copying, hashing.)
+1.  Why is `Circle` a **product type**, and what constraint does that put on construction?
+2.  Why is `Shape` a **sum type**?  How many variants can one `Shape` hold?
+3.  Add a `Pentagon` variant but forget the `area()` branch: what does Python do, and how would a sealed sum type stop it at compile time?
+4.  Should `area` keep its `else: raise ValueError`?  What does it say about the gap between Python's runtime and its annotations?
+5.  Dataclasses generate `__eq__` and `__repr__`.  What other operations could a language derive from a product type?
 
 ---
 
 ## Section 9: Gradual Typing in Depth: Consistency and Blame
 
-Section 4 introduced gradual typing as it appears in mypy and TypeScript.  This section goes one level deeper into the theory those tools are built on: the **consistency relation** that replaces type equality, and the **blame calculus** that decides which boundary gets the error when a mixed program fails at runtime.
+Section 4 introduced gradual typing as it appears in mypy and TypeScript.  This section goes one level deeper: the **consistency relation** that replaces type equality, and the **blame calculus** that assigns a runtime failure to the boundary that broke its promise.
 
 ### A mini type checker built on the consistency relation
 
-Ordinary type equality is strict: `Int` equals `Int` and nothing else.  The consistency relation relaxes this by introducing a wildcard type `Any` that is compatible with everything, like a universal adapter that fits any socket.  The catch is that this wildcard breaks transitivity, and that gap between what the static checker accepts and what can succeed at runtime is exactly where runtime failures live.
+Ordinary type equality is strict.  **Consistency** (written `~`) relaxes it with `Any`, which is compatible with everything; the catch is that this breaks transitivity, and that gap is where runtime failures live.
 
-At the heart of gradual typing is a relation called **consistency** (written `~`).  It differs from ordinary type equality.  Two types are consistent if they could be the same type at runtime: `Int ~ Int` (trivially), `Any ~ Int` (a dynamic value might be an `Int`), `Int ~ Any` (an `Int` is compatible with an unknown type).  But `Int ~ Str` is **false**: no runtime value is both an integer and a string.
+`Int ~ Int`, `Any ~ Int` and `Int ~ Any` hold; `Int ~ Str` is **false**: no runtime value is both an integer and a string.
 
 Formally:
 
@@ -590,24 +588,20 @@ except TypeError as e:
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-typing-disciplines-7) <!-- code-viz link -->
 
-> **Watch out!**  Consistency is **not** the same as subtyping. `Any` is consistent with `Int`, but `Any` is not a subtype of `Int`.  Subtyping is a containment relationship; consistency is a compatibility relationship.  Conflating them leads to incorrect reasoning about what the type checker actually accepts.
+> **Watch out!** Consistency is **not** subtyping: `Any` is consistent with `Int` but not a subtype of it.  Subtyping is containment; consistency is compatibility.
 
 Questions to consider:
 
-1. `DYN = "Any"` represents an unannotated binding.  What does `consistent(DYN, INT)` return, and why?  Trace through the `consistent` function body to verify your answer.
-2.  In gradual typing, `(Any + Int) -> Int`.  This means the checker accepts adding an unannotated value to an `Int` and returns `Int`.  Is this **sound**?  (Hint: what if the `Any` value turns out to be a `Str` at runtime?  Will the addition succeed?)
-3.  The consistency relation is **not transitive**: `consistent(INT, DYN)` is true and `consistent(DYN, STR)` is true, but `consistent(INT, STR)` is false.  Draw a small diagram showing these three types and the consistency arrows between them.  Why does allowing `DYN` to be consistent with everything create this non-transitivity?
-4.  What does the type checker **guarantee** when a program type-checks with **no** `DYN` types at all (i.e., every variable in `env` has a concrete type and no `Var` lookup returns `DYN`)?  How does this guarantee weaken when some variables are unannotated?
+1.  What does `consistent(DYN, INT)` return, and why?
+2.  `(Any + Int) -> Int` accepts adding an unannotated value and returns `Int`.  Is that **sound** if the `Any` value is a `Str` at runtime?
+3.  Draw the consistency arrows among `INT`, `DYN` and `STR`.  Why does `DYN` being consistent with everything break transitivity?
+4.  What does the checker guarantee when no `DYN` remains, and how do unannotated variables weaken it?
 
 ### The blame calculus: who gets the error?
 
-When two parties sign a contract, a violation needs to be traced back to whoever broke it, not to some innocent bystander in the middle.  The blame calculus does exactly this for type boundaries: it tags each boundary with a label so that when a runtime cast fails, the error message names the site that made the broken promise rather than the function body that happened to discover the problem.
+When a gradually typed program fails at runtime, the system must say **which boundary** was violated.  The **blame calculus** (Wadler and Findler, 2009) labels each boundary so a failed runtime cast names the site that made the broken promise, not the function body that happened to discover it.
 
-When a gradually-typed program fails at runtime (because a `DYN` value turned out to be the wrong type at a typed boundary), the system needs to say **which boundary** was violated.  This is the **blame calculus** (Wadler and Findler, 2009).  Without blame, a runtime failure deep inside a library could be misleadingly attributed to the library itself, when the real problem is that the caller passed an untyped value that violated the library's contract.
-
-When typed code calls untyped code, or untyped code calls typed code, a **cast** is inserted at the boundary.  If the cast fails, blame is assigned to the boundary label, the name of the site that promised a value of the wrong type.
-
-Note that TypeScript and mypy **erase** types at runtime (Section 7): TypeScript compiles to plain JavaScript, and mypy-annotated Python runs without any runtime checks.  This means that in practice those systems do not enforce blame semantics at runtime.  The blame calculus is more of a theoretical model for understanding responsibility than a feature you get for free in everyday toolchains.
+Typed and untyped code exchange values through a **cast** inserted at their boundary.  If the cast fails, blame goes to that boundary's label.  TypeScript and mypy **erase** types (Section 7), so they do not enforce blame at runtime; the calculus is a model for assigning responsibility.
 
 <!-- run: id=cs374-tutorial-typing-disciplines-8 viz=env -->
 ```python
@@ -662,16 +656,16 @@ except RuntimeError as e:
 
 Questions to consider:
 
-1.  Without blame tracking, what would the error message look like if `f_typed` simply called `int(x)` and raised `ValueError` on a string?  Why is knowing the **call site** more useful than knowing the **function body line** where the failure occurred?
-2.  TypeScript compiles to JavaScript and erases all types. mypy-annotated Python runs without any runtime checks.  Given this, what happens when a TypeScript function typed `(n: number) => number` is called from JavaScript with a string?  Does blame semantics apply?
-3.  If `f` is a typed function called from **untyped** code, should blame go to the **caller** or the **callee** when a type mismatch occurs?  Justify your answer using the principle that blame should be assigned to the party that made a promise it did not keep.
-4.  The `Proxy` above only tracks a single `blame_label`.  In a real system, typed values can pass through many boundaries (typed -> untyped -> typed -> untyped).  How might you extend `Proxy` to track a **chain** of blame labels rather than just one?
+1.  Without blame tracking, `f_typed` calling `int(x)` would raise `ValueError` inside the function.  Why is the **call site** more useful than the body line?
+2.  A TypeScript `(n: number) => number` called from JavaScript with a string: what happens, and does blame apply after erasure?
+3.  Typed `f` called from untyped code: should blame go to caller or callee?  Use "blame the party that broke its promise."
+4.  The `Proxy` tracks one `blame_label`.  How would you track a **chain** across several boundaries?
 
 ### Try it: exercises
 
-**Exercise 1: Extend the mini checker with `Let`.**  Add a `Let` node to the `infer` function above. `Let(name, ty, val, body)` optionally annotates `name` with type `ty` (which may be `None`, meaning `DYN`).  The checker should: (a) infer the type of `val`; (b) check that the inferred type is consistent with `ty` if `ty` is not `None`; (c) add `name` to the environment with the annotated type (or `DYN` if unannotated); (d) infer and return the type of `body`.  Write two test cases: one that passes (annotated correctly) and one that fails (annotation mismatch).
+**Exercise 1: Extend the mini checker with `Let`.**  Add `Let(name, ty, val, body)` to `infer`: infer `val`; check it against `ty` when `ty` is not `None`; bind `name` to `ty` (or `DYN`); infer `body`.  Write one passing and one failing case.
 
-**Exercise 2: Non-transitivity and blame chains.**  The consistency relation is not transitive: `consistent(INT, DYN)` and `consistent(DYN, STR)` are both true, but `consistent(INT, STR)` is false.  Construct a three-module scenario (a typed module A, an untyped module B, and a typed module C) where a value flows from A through B to C. Describe precisely: (a) what check is inserted at the A->B boundary; (b) what check is inserted at the B->C boundary; (c) why non-transitivity means the B->C check can fail even when the A->B check succeeded.
+**Exercise 2: Non-transitivity and blame chains.**  Build a typed module A, an untyped B, a typed C, and a value flowing A -> B -> C.  Describe the check at each boundary and why non-transitivity lets B -> C fail after A -> B passed.
 
 ---
 
