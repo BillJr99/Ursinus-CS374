@@ -53,11 +53,11 @@ tags:
   - paradigms
 ---
 
-This is the first half of the Functional Programming with Scheme assignment: **Scheme 1: List Recursion**, covering Parts 0-2.  The second half, [Scheme 2]({{ site.baseurl }}/Assignments/SchemeEvaluator), covers Part 3, the tools primer and Part 4.
+This is the first half of the Functional Programming with Scheme assignment: **Scheme 1: List Recursion**.  It covers Parts 0, 1, and 2.  The second half, [Scheme 2: Functions as Values and an Evaluator]({{ site.baseurl }}/Assignments/SchemeEvaluator), covers Part 3, the short tools primer, and Part 4.
 
-Work it in order.  Part 0 is a warmup in a language you know; Part 1 gets Scheme running and walks four examples; Part 2 builds directly on them.
+You have seen most of these ideas at the board and in the activity decks.  Now you write the code yourself and run it in a real Scheme interpreter.  Work it in order: Part 0 is a short warmup in a language you already know, and you should do it before you start Part 1.  Part 1 gets Scheme running and walks four examples with you.  Part 2 is built directly on those examples.
 
-> **Time budget.** About 4 to 5 hours: Part 0 about 0.5, Part 1 about 1 to 1.5 (the install can eat time), Part 2 about 2, the write-up about 0.5.
+> **Time budget.** About 4 to 5 hours: Part 0 about 0.5, Part 1 about 1 to 1.5 (the install is the step that can eat time), Part 2 about 2, and the write-up about 0.5.
 
 - **Build:** `part0.md`, `setup.md`, and `recursion.scm`.
 - **Hand in:** a ZIP with those three files and their captured output (see Deliverables).
@@ -92,17 +92,22 @@ If your loop refuses to translate cleanly, that is the best possible outcome her
 
 You need a Scheme prompt. Any of these gives you one, and the first three need no new install at all:
 
-- **The course dev container**: if you built it in the Overview assignment, Scheme is already installed: `guile` for a REPL, `guile your_file.scm` for a file.  Report which one you use and its version.
-- **[try.scheme.org](https://try.scheme.org)**: a browser REPL, nothing to install.  Paste each `define` and run it before pasting the call that uses it, or you get an unbound-variable error caused by order, not by Scheme.
-- **The course runner**: the [Scheme warmup exercise]({{ site.baseurl }}/Modules/Scheme/Warmup/Exercise) runs Scheme in the page and checks your answer.
-- **Python Scheme**: `git clone https://github.com/BillJr99/scheme-interpreter.git`, then `python scheme.py <file>`.
-- **Local install**: Cygwin `guile`; Ubuntu `sudo apt install mit-scheme`; Mac `brew install mit-scheme` or `brew install guile` (guile is safer on Apple Silicon).
+- **The course dev container**: if you built the [course container]({{ site.baseurl }}/Tutorials/DevEnvironment) in the Overview assignment, Scheme is already installed.  Run `guile` for a REPL, or `guile your_file.scm` to run a file; `mit-scheme` is in there too, on the CPU architectures Debian builds it for.  Report which one you use, and its version, in the write-up.
+- **[try.scheme.org](https://try.scheme.org)**: a full Scheme REPL in a browser tab, and nothing to set up.  There is no file to load here; the page evaluates whatever you paste into it, in the order you paste it.  So paste a function's `define` and run it first, and only then paste the call that uses it.  Pasting `(square 5)` before `(define square ...)` gives you an unbound-variable error that looks like a problem with Scheme and is really a problem with the order.
+- **The course's own runner**: the [Scheme warmup exercise]({{ site.baseurl }}/Modules/Scheme/Warmup/Exercise) runs Scheme directly in the page and checks your answer.  Do that one first; it takes two minutes and confirms your browser is not the problem.
+- **A Python Scheme, no package manager needed**: `git clone https://github.com/BillJr99/scheme-interpreter.git`, which gives you a `scheme.py` you run as `python scheme.py <your scheme file>`.
+- **A real local install**, which is what you should end up with:
+  - Cygwin (Windows): install `guile` from the Cygwin installer.
+  - Ubuntu (Linux): `sudo apt install mit-scheme`.
+  - Mac: `brew install mit-scheme`, or `brew install guile`, provided you have [Homebrew](https://brew.sh/) installed.  Either one is a fine Scheme for this assignment; guile is the safer bet on Apple Silicon, where MIT/GNU Scheme is not always available.
 
-Whichever route, be able to run a file, not only type at a prompt; every exercise wants a file you can hand in.
+Whichever route you pick, get to the point where you can run a file rather than only type at a prompt.  Every exercise below wants a file you can hand in.
 
 ### Making your program print something
 
-A REPL echoes every value; running a *file* does not, so a file of correct definitions prints nothing.  That silence is the most common "my Scheme is broken" report, and the fix is one procedure: `display` prints a value, `newline` ends the line.  Some interpreters buffer output until a newline, so always follow `display` with `(newline)`, and check that first when output is missing.
+A REPL echoes the value of every expression you type, so at a prompt `(square 5)` shows you `25` on its own.  Running a *file* is different: nothing is echoed, and a file full of correct definitions prints absolutely nothing.  That silence is the most common "my Scheme is broken" report, and the fix is one procedure.  `display` prints a value, and `newline` ends the line.
+
+Always follow a `display` with a `(newline)`.  It separates your output, and some interpreters buffer what you print and only flush a line once it is terminated, so a `display` with no `newline` after it can leave your last result sitting in the buffer, unprinted, even though the program ran correctly.  If output is missing and you are sure the code is right, a missing `(newline)` is the first thing to check.
 
 ```scheme
 (define square
@@ -117,7 +122,7 @@ A REPL echoes every value; running a *file* does not, so a file of correct defin
 
 Every exercise wants a file, so wrap results in `display`/`newline`; it makes the same file behave the same everywhere.
 
-> **Watch out!** Forgetting the quote is the classic beginner error: `(1 2 3)` tries to call the function `1`.  Write `'(1 2 3)` for data.  Trigger it once on purpose and read the message; the write-up asks about it.
+> **Watch out!** Forgetting the quote before a list literal is the most common beginner error in this language.  `(1 2 3)` tells Scheme to call the function named `1` with arguments `2` and `3`, and since `1` is not a function you get `application: not a procedure` or a similar message.  Write `'(1 2 3)` when you mean data.  Trigger this error on purpose once and read the message; the write-up asks you about it.
 
 ### The four guided examples
 
@@ -295,5 +300,5 @@ Submit a ZIP containing `part0.md` (both loop versions, their output, and your r
 
 ## Reflection Prompts
 
-- Which was harder: installing Scheme or getting your first recursion to terminate, and where does the real cost of a new language sit?
-- Name one thing easier here than in Python, and one thing harder.
+- Which was harder: getting Scheme installed, or getting your first recursion to terminate?  What does your answer suggest about where the real cost of a new language sits?
+- Name one thing that was easier here than it would have been in Python, and one thing that was harder.
