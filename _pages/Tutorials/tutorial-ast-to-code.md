@@ -198,7 +198,7 @@ print(f"Squares: {squares}")
 
 > **Watch out!**  `If` evaluates its condition and then **only the chosen branch**, while `BinOp` evaluates both operands first.  Keep that asymmetry in mind.
 
-This evaluator models the substitution model: a `LetExpr` extends the environment rather than substituting.  `If` evaluates one branch, which is lazy conditional evaluation.
+This evaluator gives the same results as the substitution model, but a `LetExpr` extends the environment instead of replacing each name in the body by its value.  `If` evaluates one branch, which is lazy conditional evaluation.
 
 <!-- run: id=cs374-tutorial-ast-to-code-4 viz=env -->
 ```python
