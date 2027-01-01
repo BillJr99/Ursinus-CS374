@@ -206,7 +206,7 @@ Submit one short plan per team in Canvas. **No prototype, code, repository, gram
 2. **Idea:** the people or problem served; Direction A, B, or C and why it fits; one distinctive feature in plain language; your starter if known.
 3. **Plan:** what you build first, who starts each major task, and how you will check the distinctive feature works.
 
-Example: a recipe language plans a `scale` feature that doubles quantities without changing units; the proposal names who starts the parser, evaluator, and tests, and gives one example to run later.
+Example: a recipe language plans a `scale` feature that doubles quantities without changing units; the proposal names who starts the parser, evaluator, and tests, and gives one example to run later (`2 cups` scaled by two is `4 cups`).
 
 See [Demo Day and Final Submission](#milestone-5-demo-day-and-final-submission-62-points) for what you build and turn in after the proposal.
 
@@ -359,6 +359,8 @@ Every teammate speaks, and you answer audience questions live.
 > 3. Bring a machine with the demo rehearsed and the fallback ready.
 > 4. Prepare to answer the audience's questions live at the end of your demo.
 
+The rubric rewards a finished minimal language over an ambitious unfinished one.  The proficient feature list is the target, and extensions go beyond it.
+
 ### The Final Submission
 
 Submit these four deliverables on the last class day, before you present:
@@ -366,7 +368,7 @@ Submit these four deliverables on the last class day, before you present:
 1. **The repository:** the implementation, REPL and file-runner, test suite, sample programs with expected outputs, all configuration in JSON, located exception handling throughout, and a readme tested by the teammate who did not write it.  Ensure reproducibility by fixing random seeds where applicable and listing software version information.  The repository is public and recruiter-legible: run the [ShipIt self-check]({{ site.baseurl }}/Tutorials/ShipIt) before Demo Day; it is scored within the Documentation and Reproducibility dimension.  (Direction B: the timed-event test fixtures and, if you used bison, the automaton report ride along here.)
 2. **The language reference** (approximately four pages): teach your language to a newcomer with examples for every construct, the full EBNF grammar with changes from the starter identified, the AST node inventory, the distinctive feature's guide, and a section per adopted extension.
 3. **`SEMANTICS.md`,** final and verified against the implementation by your semantics programs. Direction B: include one denotational equation per construct, at least one algebraic law, and the embedded-versus-external design rationale with at least two alternatives you rejected.
-4. **The report** (approximately four pages): the design story with the decision log's three most contested calls, the build experience (which features came easily, which did not, and why), the evaluation summary, limitations (your disclose bucket, verbatim), responses to the Strength, Question, and Risk cards from your peer review, what the team changed because of the first-draft feedback, and individual contribution statements covering the rotation.  (Direction B: include the performance postmortem and the translation layer if audio was rendered.)
+4. **The report** (approximately four pages): the design story with the decision log's three most contested calls, the build experience (which features came easily, which did not, and why), the evaluation summary, limitations (your disclose bucket, verbatim), responses to the Strength, Question, and Risk cards from your peer review, what the team changed because of the first-draft feedback, and individual contribution statements covering the rotation.  (Direction B: include the performance postmortem, which is what performing revealed that the test suite could not, and, if you rendered audio, the translation-layer section.)
 
 **Deliverables checklist:**
 
