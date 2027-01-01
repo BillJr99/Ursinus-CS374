@@ -56,7 +56,7 @@ Today's path runs **get a REPL open $\rightarrow$ one syntax rule $\rightarrow$ 
 
 Work in your POGIL team with your rotated roles (**Manager**, **Recorder**, **Presenter**, **Reflector**).  Today is hands-on, so the Manager drives the REPL and everyone predicts before running.  Please think each model through on your own first, then talk it over with your group.  The Recorder posts your answers to the Class Activity Questions discussion board, and the Presenter reports out wherever you disagreed or found another approach.
 
-> **How today runs.**  This deck serves two meetings.  Meeting 1 covers Parts I and II and Part III through Model 5: the REPL, the one syntax rule, recursion, and functions as values through `map`, `apply`, and `oplist`.  Meeting 2 covers Models 5.5 through 9: `let` and association lists, convolution, closures, message passing, and memoization.  The Check Your Understanding and the exercises are homework.  Read the closure models with care: "compare closures and objects" is the question that pays off when your team designs its language.
+> **How today runs.**  This deck serves two meetings.  Meeting 1 covers Parts I and II and Part III through Model 5: the REPL, the one syntax rule, recursion, and functions as values through `map`, `apply`, and `oplist`.  Meeting 2 covers Models 5.5 through 9: `let` and association lists, convolution, closures, message passing, and memoization, and it ends with Check Your Understanding.  The exercises are homework.  Read the closure models with care: "compare closures and objects" is the question that pays off when your team designs its language.
 
 ---
 
@@ -518,7 +518,7 @@ There are two functions here.  The outer one is named `plusminus` and takes `a` 
 
 ---
 
-**End of Meeting 1.**  Parts I and II and Part III through Model 5 are the first meeting: the REPL, the one syntax rule, recursion, and functions as values through `map`, `apply`, and `oplist`.  Meeting 2 begins here with Model 5.5, `let` and association lists, and runs through the closure models.
+**End of Meeting 1.**  Meeting 2 begins here with Model 5.5.
 
 ## Model 5.5: `let`, Association Lists, and `assq` vs. `assoc`
 
