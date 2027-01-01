@@ -28,7 +28,7 @@ By the end of this activity, you will be able to:
 
 By the end of the course, you will have built a working programming language: a language you designed, with syntax you chose, with semantics you defined, that runs real programs.  Today, on the first day, we preview every major idea you will need to get there.  Five demonstrations, one per movement of the course, each one runnable right here in the page.  Today introduces questions you will learn to answer later in the course, so you will not understand everything yet.  These are the questions this course answers.
 
-The course's arc runs in five movements.  First: what languages *are* and how to judge them (*Programming Paradigms*, *Evaluating Languages*).  Then the front end: grammars, regular expressions, automata, lexing, abstract syntax trees, and parsing, the machinery that turns source text into structured data.  Then giving programs meaning: a calculator that grows into Scheme, binding and scope, scope chains, type systems, and control flow.  Then the functional lens: functional programming, Scheme, and the lambda calculus, the mathematical theory of computation published by Alonzo Church in 1936, before computers existed, showing that all of computation can be built from a single idea (functions) and three rules (variables, abstraction, application).  And finally, your language: the design workshop, the build sprints, and Demo Day, where you present a real interpreter for a language you designed yourself.  The theory and the engineering describe the same thing at different levels of abstraction: the grammar rules of the syntax unit become the parser functions of the parsing unit, which feed the evaluator of the interpretation unit, which your type checker, your extensions, and finally your team's own language build upon.
+The course's arc runs in five movements.  First: what languages *are* and how to judge them.  Then the front end: grammars, regular expressions, automata, lexing, abstract syntax trees, and parsing, which turn source text into structured data.  Then giving programs meaning: a calculator that grows into Scheme, binding and scope, scope chains, type systems, and control flow.  Then the functional lens: functional programming, Scheme, and the lambda calculus, which builds all of computation from functions and three rules.  Finally, your language: the design workshop, the build sprints, and Demo Day.  The theory and the engineering are the same ideas at different levels of abstraction: grammar rules become parser functions, which feed the evaluator your type checker and your team's language build on.
 
 > **Before You Begin:** This activity assumes you can:
 > - Write and call basic Python functions, including functions that take other functions as arguments (higher-order functions)
@@ -584,6 +584,8 @@ print("="*50)
 - Stage 2's AST is written out by hand rather than parsed, because the parser is four weeks away.  It is the one piece of this pipeline you are being shown rather than shown *working*.
 - `run2` is the same recursive walk as Model 4, trimmed.  Notice that it never consults the source text, the tokens, or the grammar; by the time it runs, all of that has already done its job.
 - Nothing here is more than about forty lines per stage.  The pipeline is straightforward but long, and this term takes you through its stages.
+
+**In-class work stops here.**  The Try It Yourself, the Exercises, the Reflection and the Further Reading are homework.
 
 ### Try It Yourself (take home)
 
