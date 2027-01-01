@@ -192,7 +192,11 @@ else:
 
 > **You should see.** `accept`, then `reject`; the empty string prints `accept`, because the loop never runs.
 
-> **If it fails.** `FileNotFoundError`: wrong folder.  `JSONDecodeError`: missing comma or quote.  `IndexError`: no input string.  `KeyError: '2'`: unknown symbol (Step 1.3 adds checks).
+> **If it fails.**
+> - `FileNotFoundError`: wrong folder; `cd` into `cs374-automata`.
+> - `JSONDecodeError`: missing comma or quote.
+> - `IndexError`: no input string.
+> - `KeyError: '2'`: unknown symbol (Step 1.3 adds checks).
 
 Leave `dfa_core.py` unchanged; the rest of Part 1 fixes both problems in `simulator.py`.
 
@@ -306,7 +310,10 @@ missing transition for state 'odd' on symbol '1'
 simulator.MachineError: target 'qx' is not a declared state
 ```
 
-> **If it fails.** First line only: you raised inside a check instead of appending to `errors`.  A `MachineError` about `eps`: allow `eps` for NFAs.  Silence: a helper returned `None` instead of a list.
+> **If it fails.**
+> - Only the first line of a traceback: you raised inside a check instead of appending to `errors` and raising once.
+> - A `MachineError` about `eps`: your loader rejects `eps` as unknown; allow it for NFAs.
+> - Silence on a broken file: a helper returns `None` instead of a list, or the loader never calls it.
 
 ### Step 1.3: Write `run_dfa` and the Command Line
 
@@ -396,7 +403,9 @@ accept
 ```
 > For the empty string, `accept` alone.  For the third, a one-line reason such as `reject: symbol '2' is not in the alphabet`, then `reject`, no traceback.
 
-> **If it fails.** `KeyError`: the guard is missing or after the lookup.  Trace on a normal run: a print slipped outside its `if trace:`.
+> **If it fails.**
+> - `KeyError`: the guard is missing or after the lookup.
+> - Trace on a normal run: a print slipped outside its `if trace:`.
 
 > **Checkpoint.** Test the parity machine on at least four strings it accepts and four it rejects, recording each with its result in `writeup.md`.
 
@@ -434,7 +443,10 @@ python3 simulator.py machines/ends_in_ab.json ""
 
 > **You should see.** `accept`, `reject`, `reject` (if `""` accepts, you marked the start as accepting; it does not end in `ab`).
 
-> **If it fails.** `MachineError` on a missing pair: a DFA needs an arrow out of every state on both symbols.  `"abb"` accepts, so after `ab`, `b` must forget the suffix.  `"aab"` rejects, so after `a`, another `a` must stay.
+> **If it fails.**
+> - `MachineError` on a missing pair: a DFA needs an arrow out of every state on both symbols.
+> - `"abb"` accepts: after `ab`, `b` must forget the suffix entirely.
+> - `"aab"` rejects: after `a`, another `a` must stay, since the newer `a` could still start the suffix.
 
 ---
 
