@@ -14,7 +14,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # Parsing Expressions, Part 1: Left Factoring and Precedence
 
-Expression parsing is the most common and the trickiest part of building a language.  Without a deliberate grammar, `2 + 3 * 4` can parse as `(2 + 3) * 4 = 20` instead of the correct `2 + (3 * 4) = 14`.  The fix is a layered grammar: each precedence level gets its own rule.  A top-down parser cannot run that grammar until you remove its left recursion, and this activity shows you how, one tier at a time.  The title names two separate grammar rewrites that prepare a grammar for top-down parsing: left factoring pulls a shared prefix out of competing alternatives, and left-recursion removal turns a rule that calls itself first into a loop.  Left-recursion removal is the one you need today.  You will see two top-down strategies that solve the same problem: recursive descent with one function per tier, and Pratt parsing with numeric binding powers.
+Without a deliberate grammar, `2 + 3 * 4` parses as `(2 + 3) * 4 = 20` instead of `2 + (3 * 4) = 14`.  The fix is a layered grammar: one rule per precedence level.  A top-down parser cannot run such a grammar until its left recursion is gone, and this activity shows you how, one tier at a time.  Left factoring, the other rewrite in the title, waits for a later page.  You will meet two top-down answers to the same problem: recursive descent with one function per tier, and Pratt parsing with numeric binding powers.
 
 Next session turns the parse upside down, with *Parsing, Part 2*: the same grammar driven bottom-up from a table.
 
@@ -200,7 +200,7 @@ for src in expressions:
 
 ## Model 1: Trace the Loop
 
-In this model you simulate the `parse_addsub` loop by hand (the loop is in the Code Cell below) so you can see exactly where associativity comes from.  The running `node` variable is a left accumulator.  Each new operator wraps the result so far as its left child, so the tree leans left.  Change which side receives the accumulator and you change the associativity, and with it the numeric result.
+Simulate the `parse_addsub` loop by hand (it is in the Code Cell below).  The running `node` is a left accumulator: each new operator wraps the result so far as its left child, so the tree leans left.  Swap which side takes the accumulator and you swap the associativity.
 
 Consider `addsub` parsing the token stream for `7 - 2 - 1`.
 
@@ -297,7 +297,7 @@ In `parse_addsub`, the line `node = (op, node, right)` places the previous resul
 
 ## 3.  Theory: The Ladder Does Not Scale
 
-The ladder works, and its cost is easy to count.  Every precedence level is one function.  Every one of those functions calls down to the next even when the input has nothing to do with that level.  Parsing the single token `5` in the Part I grammar still walks `expr -> addsub -> muldiv -> unary -> primary`: five functions on the stack to reach one number.
+The ladder works, and its cost is easy to count: every precedence level is one function, and each calls down to the next even when the input has nothing to do with that level.  Parsing the lone token `5` still walks `expr -> addsub -> muldiv -> unary -> primary`, five frames to reach one number.
 
 C has fifteen precedence levels.  As a ladder, that is fifteen functions, fifteen stack frames per literal, and fifteen near-identical bodies to keep in sync when you add an operator.  Adding one operator at a new level means writing a new function and editing its two neighbors.
 
