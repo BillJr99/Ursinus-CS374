@@ -385,7 +385,7 @@ A function `f` uses a variable `config` that it does not declare.  Under **dynam
 
 # Part III: Lifetime, and Your Language
 
-## 5.  Scope Is Space; Lifetime Is Time
+## 3.  Scope Is Space; Lifetime Is Time
 
 **Scope is the region of text where a binding is visible; lifetime is the span of execution during which its storage exists.**  The two usually line up: a local lives while its block runs.  But they can diverge.  Closures are the big exception: when an inner function escapes its enclosing scope, it carries its enclosing bindings with it and keeps them alive.
 
@@ -492,9 +492,9 @@ Expected output: `1, 2, 3` then `1`, and `[2, 2, 2]` against `[0, 1, 2]`.
 
 ### Critical Thinking Questions
 
-23.  In the loop variable trap, all five closures capture the same `i`.  Why?  What is the difference between capturing a name and capturing a value?
-24.  The `i=i` default-argument trick works because Python evaluates default arguments once, at function definition.  Describe how your project interpreter should handle the analogous case with proper closure semantics.
-25.  A C `static` local variable has function scope but program lifetime.  Name one use case where this combination is deliberately useful.
+9.  In the loop variable trap, all five closures capture the same `i`.  Why?  What is the difference between capturing a name and capturing a value?
+10.  The `i=i` default-argument trick works because Python evaluates default arguments once, at function definition.  Describe how your project interpreter should handle the analogous case with proper closure semantics.
+11.  A C `static` local variable has function scope but program lifetime.  Name one use case where this combination is deliberately useful.
 
 ---
 
@@ -563,7 +563,7 @@ In your notebook, answer two prompts.  First: shadowing lets inner code reuse a 
 
 ---
 
-## 6.  Further Reading
+## 4.  Further Reading
 
 - Douglas Thain.  *Introduction to Compilers and Language Design*, Chapter 7.
 - Robert Nystrom.  *Crafting Interpreters*, "Statements and State," "Functions," and "Closures" (online): environments, then closures over them.
@@ -651,9 +651,9 @@ print(c(), c(), c())        # 1 2 3
 
 ### Critical Thinking Questions
 
-26.  In `make_counter_broken`, why does Python raise `UnboundLocalError`?  What rule does Python apply when it sees an assignment inside a function?
-27.  The `nonlocal` keyword names the enclosing scope explicitly.  Why might language designers prefer `nonlocal` (explicit) over always allowing silent mutation of the enclosing scope?
-28.  Scheme uses `set!` to mutate a binding and `define` to create one.  How would you design your interpreter to distinguish "create a new binding" from "update an existing binding"?
+12.  In `make_counter_broken`, why does Python raise `UnboundLocalError`?  What rule does Python apply when it sees an assignment inside a function?
+13.  The `nonlocal` keyword names the enclosing scope explicitly.  Why might language designers prefer `nonlocal` (explicit) over always allowing silent mutation of the enclosing scope?
+14.  Scheme uses `set!` to mutate a binding and `define` to create one.  How would you design your interpreter to distinguish "create a new binding" from "update an existing binding"?
 
 ---
 
