@@ -800,7 +800,7 @@ These exercises build confidence in the mapping between notation and code.  You 
 In a recognizer function for `IDENT "=" expr`, if the input is `x = 2 + 3`, which of the following matches?
 
 [( )] The entire string is one IDENT
-[(X)] IDENT matches `x`, literal `=` matches `=`, IDENT for `expr` would attempt to match `2` (and fail because `2` is not an identifier)
+[(X)] IDENT matches `x`, the literal `=` matches `=`, and `expr` matches the rest, `2 + 3`
 [( )] The rule accepts any input as long as the characters `=` appears somewhere
 [( )] IDENT, `=`, and expr all must match *exactly once* each, in any order
 
