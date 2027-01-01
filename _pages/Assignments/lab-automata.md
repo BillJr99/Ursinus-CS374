@@ -50,7 +50,7 @@ In this lab the class DFA becomes a **program**: a simulator that reads any DFA 
 - **Run and test:** `python3 simulator.py <machine.json> <string> [--trace]`, plus one-line checks.
 - **Graded on:** Part 0 paper work and the Part 1 simulator and design (weights 22/78).
 
-**Pair policy.**  You may work in pairs or alone.  A pair can share one screen, or split the halves and review each other's work.  Both partners submit the same ZIP, name each other in the writeup, and earn the same grade.  This lab needs no individual-work certification.  The reflection asks who did what instead.
+**Pair policy.**  Work in pairs or alone.  Both partners submit the same ZIP, name each other in the writeup, and earn the same grade; the reflection asks who did what.
 
 ---
 
@@ -100,9 +100,7 @@ Use this NFA over `{a, b}` for strings whose second-to-last symbol is `a` (start
 
 ## Set Up
 
-You need Python 3.10 or newer, a terminal, and an editor; nothing to install (standard library only).  If the terminal is new to you, read the [dev environment tutorial]({{ site.baseurl }}/Tutorials/DevEnvironment) and the [shell primer]({{ site.baseurl }}/Tutorials/ShellForLanguageDev) first.
-
-Check the version (`python3 --version`; try `python` if that is missing):
+You need Python 3.10 or newer, a terminal, and an editor; nothing to install.  If the terminal is new to you, read the [dev environment tutorial]({{ site.baseurl }}/Tutorials/DevEnvironment) and the [shell primer]({{ site.baseurl }}/Tutorials/ShellForLanguageDev) first.  Check the version:
 
 ```bash
 python3 --version
@@ -125,7 +123,7 @@ cd cs374-automata
 | `machines/*.json` | one file per machine (provided, broken, and designed) |
 | `writeup.md` | Part 0 work, test strings, state annotations, reflection |
 
-> **Time budget.** About 4 to 5 hours: Part 0 about 0.5, Parts 1 and 2 about 3, Part 3 about 1, and the reflection as you go.  The loader and simulator are the steps that can eat time.  See the course schedule for the assigned dates, the midpoint check, and the due date.
+> **Time budget.** About 4 to 5 hours: Part 0 about 0.5, Parts 1 and 2 about 3, Part 3 about 1.  See the course schedule for the dates.
 
 ---
 
@@ -145,7 +143,7 @@ Every machine is a JSON (JavaScript Object Notation) file with these keys:
 
 For a DFA, `delta` is a nested object: `delta[state][symbol]` gives the next state, and every (state, symbol) pair must exist.
 
-Here is the two-state parity machine for "even number of 1s," as a diagram and then as JSON.  In the diagram, the arrow from nowhere marks the start, a double circle marks accept, and each arrow carries its symbol.
+Here is the two-state parity machine for "even number of 1s," as a diagram and then as JSON.  In the diagram, the arrow from nowhere is the start, a double circle is accept, and each arrow carries its symbol.
 
 ![DFA diagram for even parity; transitions match the JSON below.]({{ site.baseurl }}/files/dotty/even_ones.svg)
 
@@ -169,13 +167,9 @@ Save the JSON as `machines/even_ones.json`, then trace both strings by hand befo
 | `0110` | even → even → odd → even → even | accept |
 | `100` | even → odd → odd → odd | reject |
 
-#### Before You Code: How a DFA Lives in Python
+#### Before You Code
 
-`json.load` turns each JSON object into a dictionary, so `delta[state][symbol]` is two lookups ([walkthrough](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata.md#15)).
-
-**Build / run:** `machines/even_ones.json` (above) and a new file, `dfa_core.py`.  Run `python3 dfa_core.py 0110` and `python3 dfa_core.py 100`.
-
-The whole file is short:
+`json.load` turns each JSON object into a dictionary, so `delta[state][symbol]` is two lookups.  **Build / run:** `machines/even_ones.json` (above) and a new file, `dfa_core.py`.  Run `python3 dfa_core.py 0110` and `python3 dfa_core.py 100`.
 
 ```python
 import json
@@ -194,21 +188,17 @@ else:
     print("reject")
 ```
 
-> **Do this.** Type `dfa_core.py` piece by piece, run both commands above, and **predict** what `python3 dfa_core.py ""` prints, and why.
+> **Do this.** Run both commands, and **predict** what `python3 dfa_core.py ""` prints, and why.
 
-> **You should see.** `accept`, then `reject`; the empty string prints `accept`, because the loop never runs and the machine stays in the accepting start state.
+> **You should see.** `accept`, then `reject`; the empty string prints `accept`, because the loop never runs.
 
-> **If it fails.** `FileNotFoundError`: wrong folder; `cd` into `cs374-automata`.  `JSONDecodeError`: missing comma or quote.  `IndexError`: no input string.  `KeyError: '2'`: unknown symbol (Step 1.3 adds checks).
+> **If it fails.** `FileNotFoundError`: wrong folder.  `JSONDecodeError`: missing comma or quote.  `IndexError`: no input string.  `KeyError: '2'`: unknown symbol (Step 1.3 adds checks).
 
-Leave `dfa_core.py` as it is; the rest of Part 1 fixes both problems in a new file, `simulator.py`.
+Leave `dfa_core.py` unchanged; the rest of Part 1 fixes both problems in `simulator.py`.
 
 ### Step 1.2: Write the Loader
 
-A wrong machine file is the most common bug in this lab.  Your loader checks the file once, up front, and reports every problem at the same time.
-
-**Build / run:** `MachineError`, `is_nfa`, three checker helpers, and `load_machine` in a new file, `simulator.py`.  Do not edit `dfa_core.py`.  Run the one check block at the end.
-
-`load_machine(path)` reads the JSON, checks every row of this contract, and raises one `MachineError` listing every problem one per line.  Write one helper per row: each takes the loaded dictionary (only `load_machine` opens files), returns a list of sentences, and never raises.  Word your messages like the output below.
+Your loader checks a machine file once, up front, and reports every problem at the same time.  **Build / run:** `MachineError`, `is_nfa`, three checker helpers, and `load_machine` in a new file, `simulator.py`.  `load_machine(path)` reads the JSON, checks every row of this contract, and raises one `MachineError` listing every problem one per line.  Write one helper per row: each takes the loaded dictionary, returns a list of sentences, and never raises.
 
 | Input | Check | Message |
 |---|---|---|
@@ -301,7 +291,7 @@ def load_machine(path):
     ...
 ```
 
-**One run: good file, two bad ones.** The good file passes silently; each bad file raises one `MachineError`, one line per problem.  Your wording may differ, but every problem must appear:
+**One run:** the good file passes silently; each bad file raises one `MachineError`, one line per problem.
 
 ```bash
 python3 -c "import simulator; simulator.load_machine('machines/even_ones.json')"
@@ -316,15 +306,11 @@ missing transition for state 'odd' on symbol '1'
 simulator.MachineError: target 'qx' is not a declared state
 ```
 
-> **If it fails.** Only the first line of a traceback: you raised inside a check instead of appending to `errors` and raising once.  A `MachineError` about `eps`: your loader rejects `eps` as unknown; allow it for NFAs.  Silence on a broken file: a helper returns `None` instead of a list, or the loader never calls it.
+> **If it fails.** First line only: you raised inside a check instead of appending to `errors`.  A `MachineError` about `eps`: allow `eps` for NFAs.  Silence: a helper returned `None` instead of a list.
 
 ### Step 1.3: Write `run_dfa` and the Command Line
 
-This step fixes both `dfa_core.py` problems (crash on an unknown symbol, hard-coded path) in `simulator.py` and adds trace mode.
-
-**Build / run:** `run_dfa` and `main` in `simulator.py`, below `load_machine`.  Build `run_dfa` in the three passes below, then run the three commands at the end.
-
-**The core loop.** One variable holds the state and each symbol takes one lookup.  Add this skeleton below `load_machine`, replacing each `TODO` with one line:
+This step fixes both `dfa_core.py` problems and adds trace mode.  **Build / run:** `run_dfa` and `main` in `simulator.py`.  **The core loop:** one variable holds the state and each symbol takes one lookup.
 
 ```python
 def run_dfa(machine, s, trace=False):
@@ -335,7 +321,7 @@ def run_dfa(machine, s, trace=False):
     # TODO: return whether state is in the machine's accept list.
 ```
 
-The same lines as `dfa_core.py`; here is the run on `01` for comparison:
+Run on `01` for comparison:
 
 ```text
 state = even                        the start state
@@ -344,7 +330,7 @@ read 1: delta["even"]["1"] is odd,  so state = odd
 "odd" is not in the accept list, so return False
 ```
 
-Plain `[...]` lookups are safe here: the loader already proved every pair exists.
+The loader already proved every pair exists, so plain lookups are safe.
 
 **Reject an unknown symbol.** The loader never sees the input string, so add this guard as the first thing inside the loop:
 
@@ -380,7 +366,7 @@ if __name__ == "__main__":
     main(sys.argv[1:])
 ```
 
-`main` mentions `run_nfa`, unwritten until the NFA lab, but the line still works for a DFA.  Your file now holds these pieces, top to bottom:
+`main` mentions `run_nfa`, unwritten until the NFA lab, but the line still works for a DFA.  Your file holds these pieces, top to bottom:
 
 ```text
 import json, import sys
@@ -416,13 +402,13 @@ accept
 
 ### Step 1.4: Design the Ends-in-ab DFA
 
-To design a DFA, decide what each state remembers: here, how much of the suffix `ab` the machine has just seen.  Each state stands for one fact about the input so far; every state needs an arrow on both `a` and `b`.  ([The class notes build the mirror image, ends in `ba`.](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2.md#16))
+To design a DFA, decide what each state remembers: here, how much of the suffix `ab` the machine has just seen.  Every state needs an arrow on both `a` and `b`.  ([The class notes build the mirror image, ends in `ba`.](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2.md#16))
 
 > **Do this.** Design a DFA for **Ends in ab**; draw it on paper, then encode it as `machines/ends_in_ab.json`; annotate each state in `writeup.md`; test four accepts and four rejects.
 
 **Build / run:** `machines/ends_in_ab.json`, plus a `writeup.md` heading.  No Python changes.  Run the three commands below, then your own eight.
 
-Worked example: `"aab"` and `"ab"` accept; `"ba"` and `""` reject.  Hint: you need at least three states.  Start from this skeleton, replace each `"TODO"`, and decide which states accept:
+Worked example: `"aab"` and `"ab"` accept; `"ba"` and `""` reject.  Start from this skeleton and replace each `"TODO"`:
 
 ```json
 {
@@ -448,7 +434,7 @@ python3 simulator.py machines/ends_in_ab.json ""
 
 > **You should see.** `accept`, `reject`, `reject` (if `""` accepts, you marked the start as accepting; it does not end in `ab`).
 
-> **If it fails.** `MachineError` on a missing pair: a DFA needs an arrow out of every state on both symbols.  `"abb"` accepts: after `ab`, `b` must forget the suffix entirely.  `"aab"` rejects: after `a`, another `a` must stay, since the newer `a` could still start the suffix.
+> **If it fails.** `MachineError` on a missing pair: a DFA needs an arrow out of every state on both symbols.  `"abb"` accepts, so after `ab`, `b` must forget the suffix.  `"aab"` rejects, so after `a`, another `a` must stay.
 
 ---
 
