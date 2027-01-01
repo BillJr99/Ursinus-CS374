@@ -725,7 +725,7 @@ for u in ["http://localhost:11434", "localhost", "127.0.0.1:8080/v1",
 ```
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
 
-Each piece of the pattern is one of the tools from this part:
+Each piece of the pattern is one of the tools from Part II:
 
 | Piece | Reads as |
 |-------|----------|
