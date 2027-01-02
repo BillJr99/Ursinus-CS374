@@ -27,6 +27,16 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 DECKS = [os.path.join(ROOT, '_pages', 'Activities', f'liascript-lambdacalculus{n}.md') for n in (1, 2)]
+# Lambda Calculus II is split across the class deck and its self-paced practice
+# decks.  Read each course deck as one ordered set, so the blocks still build on
+# one another and still match church.py.
+GROUPS = {
+    1: [DECKS[0]],
+    2: [DECKS[1],
+         os.path.join(ROOT, '_pages', 'Activities', 'liascript-lambdacalculus2-practice.md'),
+         os.path.join(ROOT, '_pages', 'Activities', 'liascript-lambdacalculus2-checks.md'),
+         os.path.join(ROOT, '_pages', 'Activities', 'liascript-lambdacalculus2-going-further.md')],
+}
 CHURCH = os.path.join(ROOT, 'files', 'examples', 'lambda', 'church.py')
 BLOCK = re.compile(r'^<!-- church-py: (\S+) -->\n```python\n(.*?)\n```$', re.M | re.S)
 SECTION = re.compile(r'^# --- church-py: (\S+) ---\n(.*?)(?=^# --- church-py: |^# ===|\Z)', re.M | re.S)
@@ -86,18 +96,22 @@ def main():
     sys.setrecursionlimit(1000)
     all_blocks = []
     grand = 0
-    for n, path in enumerate(DECKS, 1):
-        blocks = deck_blocks(path)
-        name = os.path.basename(path)
-        ids = [i for i, _ in blocks]
-        check(len(ids) == len(set(ids)), f'{name}: duplicate church-py ids')
-        check(len(blocks) > 0, f'{name}: no church-py blocks')
-        raw = open(path, encoding='utf-8').read().count('<!-- church-py:')
-        check(raw == len(blocks), f'{name}: {raw} markers but {len(blocks)} well-formed blocks')
-        ns, total = run_blocks(blocks, name)
+    for n in sorted(GROUPS):
+        blocks = []
+        for path in GROUPS[n]:
+            name = os.path.basename(path)
+            page_blocks = deck_blocks(path)
+            ids = [i for i, _ in page_blocks]
+            check(len(ids) == len(set(ids)), f'{name}: duplicate church-py ids')
+            raw = open(path, encoding='utf-8').read().count('<!-- church-py:')
+            check(raw == len(page_blocks),
+                  f'{name}: {raw} markers but {len(page_blocks)} well-formed blocks')
+            blocks += page_blocks
+        check(len(blocks) > 0, f'lambda{n}: no church-py blocks')
+        ns, total = run_blocks(blocks, f'lambda{n}')
         missing = [k for k in REQUIRED[n] if k not in ns]
-        check(not missing, f'{name}: never defines {missing}')
-        print(f'{name}: {len(blocks)} blocks, {total} assertions passed')
+        check(not missing, f'lambda{n}: never defines {missing}')
+        print(f'lambda{n}: {len(blocks)} blocks, {total} assertions passed')
         grand += total
         all_blocks += blocks
 
@@ -115,7 +129,8 @@ def main():
           f'church.py did not report {grand} assertions: {p.stdout.strip()[-200:]}')
 
     # the test catches a wrong value
-    tampered = [(i, c.replace('== 6', '== 7')) for i, c in all_blocks[len(deck_blocks(DECKS[0])):]]
+    lambda1_count = len(deck_blocks(GROUPS[1][0]))
+    tampered = [(i, c.replace('== 6', '== 7')) for i, c in all_blocks[lambda1_count:]]
     before = len(failures)
     with open(os.devnull, 'w') as quiet:
         old, sys.stdout = sys.stdout, quiet
