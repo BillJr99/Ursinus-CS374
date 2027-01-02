@@ -16,6 +16,10 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 This deck goes with the in-class [Finite Automata, Day 2](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2.md) slides.  Work through it after class, at your own pace: role cards, the rationale and algorithm for converting an NFA to a DFA, worked subset-construction traces with ε-closure, removing ε-moves first, and the construction as code.  Attempt it before the Finite Automata lab.
 
+> **Watch out!**  NFAs and DFAs recognize *exactly the same class of languages*; neither is more powerful.  NFAs are only more *compact to write*, and the gap can be exponential, as Model 4's Try It Yourself table shows.  The subset construction proves the equivalence; we do not assume it.
+
+For each conversion below, we follow the same four beats: the **rationale** (why we want that structure gone), the **algorithm** (the steps and the one formula that drives them), the **intuition** (the sentence to remember when the formula is not in front of you), and **examples** (always more than one).  You can do ε-NFA → DFA in a single pass, too: the "directly" route below combines the first two steps.
+
 ### Role Cards: Subset Construction
 
 Allow 20 minutes for two rounds of 10 minutes each. Rotate roles after the first round. Each card carries one observation and one individual check; do the check alone before the team compares.

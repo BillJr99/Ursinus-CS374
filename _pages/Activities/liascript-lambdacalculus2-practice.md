@@ -47,6 +47,12 @@ How to read the derivations:
 
 ### Today's worked derivations
 
+**Why these shapes.**  Parameters are the arguments a combinator receives; its body says what to do with them.  `K` takes two so `K a` still waits for one more.  `C` swaps a function and two arguments, each used as many times as it appears.
+
+**S** gives the same $x$ to both $f$ and $g$, then applies the first result to the second.  **S** and **K** are *complete*: every closed term rewrites using only those two.  The other birds are conveniences (even **I**, CTQ 1.4).  You use the Cardinal today: flipping makes TRUE FALSE.
+
+Only `S` uses a parameter twice: `(f x) (g x)`.
+
 In Python, `K(I)` returns a function. Does applying it to `a` give back the very same `I`? Check that before supplying `b`.
 
 ```python
@@ -86,6 +92,14 @@ KI a b: b
 ->β ⟦(λb.TRUE) Ω⟧            a := TRUE
 ->β TRUE                      b := Ω, thrown away
 ```
+
+**Why these shapes.**  A boolean chooses one of two.  The unused parameter is no mistake: both take the same two candidates; the discarded one stays out.
+
+Every operator: write the first boolean's two candidates, then hand them over.
+
+- **NOT** = $\lambda b.\, b\ \textbf{FALSE}\ \textbf{TRUE}$.  TRUE keeps FALSE, FALSE keeps TRUE.  No `λx.λy`; the answer exists.
+- **AND** = $\lambda p. \lambda q.\, p\ q\ p$.  Let `p` choose: TRUE gives `q`; FALSE gives FALSE, and `p` already is FALSE, so hand back `p`.
+- **OR** = $\lambda p. \lambda q.\, p\ p\ q$.  Mirrored: TRUE keeps `p`, FALSE keeps `q`.
 
 **Run the discard cases in Python.** In place of an infinite computation, `omega` raises as soon as it is called. In `AND(FALSE)(omega())` and `OR(TRUE)(omega())`, Python calls `omega()` before the second application can select a result. In the lazy versions, pass `omega` without calling it. The selectors choose between two thunks (zero-argument functions), and only the chosen thunk runs.
 
@@ -424,6 +438,8 @@ n f x       = f(f(f(x)))
 f (n f x)   = f(f(f(f(x))))
 SUCC THREE  = f(f(f(f(x))))
 ```
+
+Three questions.  *Why `f` and `x`?*  The answer is a numeral: `λf.λx. ...`.  *Why does `n` get both?*  It idles until given both, reusing the same links.  *Why is the new `f` outside?*  $f^{n+1}(x) = f\,(f^{n}(x))$: one more than `n f x` (inside works too).
 
 **SUCC THREE reduces to FOUR.**  The bound names `g` and `y` of the unfolded `THREE` differ from `SUCC`'s own `f` and `x`, so nothing is captured:
 

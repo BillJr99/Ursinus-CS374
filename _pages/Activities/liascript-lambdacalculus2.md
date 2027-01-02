@@ -63,13 +63,13 @@ Whiteboard reductions; keep Python checks quick; finish Parts II and III, the la
 
 ## Finishing the Lambda Calculus: From Numerals to Factorial, Exactly
 
-We stopped partway through Church numerals.  The class builds the encodings; the [Lambda Calculus Reducer](https://www.billmongan.com/Ursinus-CS374/Tutorials/LambdaCalculusReducer) tutorial works the longer derivations step by step, and the lab asks you to reduce them by hand.
+We stopped partway through Church numerals.  The class builds the encodings; the worked derivations live in the [Derivations, Exactly](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-lambdacalculus2-practice.md) deck, and the lab asks you to reduce them by hand.
 
 | Result | Where it lives |
 |---|---|
 | `ZERO` through `THREE`, `SUCC ONE = TWO`, `SUCC TWO = THREE` | Part III, section 3 |
-| `PLUS`, `MULT`, `ISZERO`, `POW` derivations | Lambda Calculus Reducer tutorial |
-| `PRED`, `SUB`, `Y`/`Z`, factorial | Lambda Calculus Reducer tutorial and the lambda lab |
+| `PLUS`, `MULT`, `ISZERO`, `POW` derivations | [Derivations, Exactly](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-lambdacalculus2-practice.md) |
+| `PRED`, `SUB`, `Y`/`Z`, factorial | [Pairs, the Fixed-Point Combinators and JavaScript](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-lambdacalculus2-going-further.md) and the lambda lab |
 
 How to read the derivations:
 
@@ -842,12 +842,10 @@ print("Z(sum_gen)([1, 2, 3, 4]) =", Z(sum_gen)([1, 2, 3, 4]))
 
 ---
 
----
-
 ## After Class (self-paced)
 
-The exact derivations, the common-misconception checks, the exercises and the later extensions live in two practice decks, at your own pace:
+Three practice decks carry what the class meeting does not use, at your own pace:
 
-- [Derivations, Exactly](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-lambdacalculus2-practice.md): every worked reduction from Church numerals through NOT, EQUALS, IF, MULT, POW and FACT, the common-misconception hierarchy, the check questions, the exercises, and the reflection and further reading.
+- [Derivations, Exactly](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-lambdacalculus2-practice.md): every worked reduction from Church numerals through NOT, EQUALS, IF, MULT, POW and FACT, one redex per line.
 - [Checks, Exercises and Further Reading](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-lambdacalculus2-checks.md): the common-misconception hierarchy, the check questions, the exercises, and the reflection and further reading.
 - [Pairs, the Fixed-Point Combinators and JavaScript](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-lambdacalculus2-going-further.md): pairs and the predecessor, deriving Y and Z, strictness, and the same program running in Python and JavaScript.

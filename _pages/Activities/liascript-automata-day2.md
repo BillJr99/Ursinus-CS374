@@ -404,7 +404,7 @@ The useful question to carry through every conversion is *what structure does th
 
 ## Model 4: Subset Construction, NFA -> DFA
 
-The subset construction makes each DFA state a *frozenset* of NFA states: everywhere the NFA could be after reading this much input.  It is a reachability search over those sets, and Model 3's simulation was already doing it on every string.
+The subset construction makes each DFA state a *frozenset* of NFA states: everywhere the NFA could be after reading this much input.  It is a reachability search over those sets, and Model 3's simulation was already doing it on every string.  NFAs and DFAs recognize exactly the same class of languages; this construction is the proof.
 
 We run it by hand first, on the NFA that Thompson's construction builds for `(a|b)*abb`, and then read the same steps as code.
 
@@ -674,7 +674,7 @@ Apply this to **every** pair $(i, j)$ with an arrow into $k$ and out of $k$, inc
 
 ### Critical Thinking Questions
 
-15.  When eliminating $k$, why is the loop contribution $(R_{kk})^*$ and not $(R_{kk})^+$?  Give a string that `$+$` would lose.
+15.  When eliminating $k$, why is the loop contribution $(R_{kk})^*$ and not $(R_{kk})^+$?  Give a string that `$(R_{kk})^+$` would lose.
 16.  Each conversion in the chain removes one kind of structure.  For DFA → regex, what is removed, and where does that information go?
 
 ---
