@@ -158,5 +158,11 @@ lemma = """```text
 """
 check(run_checker(lemma) == 1, 'checker rejects a ->> lemma that no block in the file proves')
 
-print('%d checks failed' % len(failures) if failures else 'all checks passed')
-sys.exit(1 if failures else 0)
+def test_lambda_results():
+    """pytest entry point: the checks above run at import time."""
+    assert not failures, '%d checks failed' % len(failures)
+
+
+if __name__ == '__main__':
+    print('%d checks failed' % len(failures) if failures else 'all checks passed')
+    sys.exit(1 if failures else 0)

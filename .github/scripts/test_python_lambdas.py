@@ -150,5 +150,10 @@ def main():
     return 0
 
 
+def test_python_lambdas():
+    """pytest entry point: run the whole deck and church.py check."""
+    assert main() == 0
+
+
 if __name__ == '__main__':
     sys.exit(main())
