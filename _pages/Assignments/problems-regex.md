@@ -18,12 +18,18 @@ info:
     - To prove a grammar ambiguous with two parse trees
     - To explain, in words, why a language is not regular
   rubric:
-    - weight: 100
+    - weight: 95
       description: "Written Problems: Regular Expressions (Goals 1 to 6)"
       preemerging: Fewer than four problems are attempted, or the answers are results with no steps shown
       beginning: The derivation has a gap, the regex accepts a string it should not, or the trace keeps one state instead of the set
       progressing: All six are answered with steps, but one or two reasons are missing, or the non-regular argument is asserted, not explained
       proficient: Every problem shows its steps and a reason for one named step; the NFA trace reports a state set at each symbol; the ambiguity proof is two distinct trees for one string; and the non-regular argument names the memory a finite automaton lacks
+    - weight: 5
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
+      proficient: "Submitted on or before the due date and time."
   readings:
     - rtitle: "Regular Expressions Activity"
       rlink: Activities/liascript-regex.md
@@ -42,7 +48,7 @@ tags:
 
 ---
 
-The Regular Expressions assignment is 75 points (10 for the first draft, 65 for the final code) and this set is 25 points: 100 in all. Work alone, in writing, about 90 minutes. Write the steps, not only the answer: for each problem, add one sentence saying why a step is allowed. Typed or handwritten, both fine. Nothing here runs.
+The Regular Expressions final code is 75 points and this set is 25 points: 100 in all. The first draft is 21 points on its own. Work alone, in writing, about 90 minutes. Write the steps, not only the answer: for each problem, add one sentence saying why a step is allowed. Typed or handwritten, both fine. Nothing here runs.
 
 > **Time budget.** About 90 minutes: six paper questions, roughly 15 minutes each.
 

@@ -15,24 +15,30 @@ info:
     - To install and run a Scheme implementation, or run one in a browser, and to read its error messages
     - To write recursive functions over lists using car, cdr, cons, and a base case, since Scheme has no loop
   rubric:
-    - weight: 17
+    - weight: 16
       description: "Part 0: The Functional Rewrite (Goal 1)"
       preemerging: "No rewrite is submitted, or the original loop is not shown"
       beginning: "A rewrite is submitted but it does not run, or it still uses an explicit loop"
       progressing: "The rewrite runs and is equivalent to the original, but the write-up asserts a preference without arguing for it"
       proficient: "Both versions are shown and run; the rewrite uses map, filter, and reduce appropriately; and the write-up argues which is more readable and separates what is about the code from what is about your own habits"
-    - weight: 30
+    - weight: 28.5
       description: "Setup and the Guided Examples (Goal 2)"
       preemerging: "No environment is running and no transcript is submitted"
       beginning: "A REPL is running but the transcripts are retyped by hand rather than captured, or several examples were not run"
       progressing: "All four guided examples run and are captured, but the write-up does not say which route was used or what went wrong along the way"
       proficient: "Every guided example is captured as a real transcript, the write-up names the route taken (local install or browser) with its version, and it reports at least one error you hit and how you read the message"
-    - weight: 53
+    - weight: 50.5
       description: "List Recursion (Goal 3)"
       preemerging: "The recursive functions are missing, or none returns a correct answer on a nonempty list"
       beginning: "Some functions work on typical lists but every one of them errors or loops forever on the empty list"
       progressing: "All functions are correct on nonempty lists and most handle the empty list, but at least one empty-list decision is undocumented or inconsistent with the others"
       proficient: "czr, reverse, count, and the improved largest are all correct; every one has a documented, defended answer for the empty list using pair? or null?; and the improvement to largest is explained in terms of how many recursive calls it makes rather than asserted"
+    - weight: 5
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
+      proficient: "Submitted on or before the due date and time."
   readings:
     - rtitle: "Programming Paradigms, Evaluating Languages, and an Introduction to Functional Programming Activity"
       rlink: Activities/liascript-languageevaluation.md
@@ -61,7 +67,7 @@ You have seen most of these ideas at the board and in the activity decks.  Now y
 
 - **Build:** `part0.md`, `setup.md`, and `recursion.scm`.
 - **Hand in:** a ZIP with those three files and their captured output (see Deliverables).
-- **Graded on:** the functional rewrite, the setup and guided examples, and the list recursion (weights 17/30/53).
+- **Graded on:** the functional rewrite, the setup and guided examples, and the list recursion (weights 16/28.5/50.5).
 
 **This is individual work.** Talk to each other about ideas and error messages as much as you like; the code and the write-up are yours.
 

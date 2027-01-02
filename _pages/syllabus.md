@@ -385,7 +385,7 @@ schedule:
   deliverables:
   - dtitle: "Programming Assignment: Regular Expressions Handed Out"
     dlink: "Assignments/Regex"
-    points: "65"
+    points: "75"
     rubricpath: "_pages/Assignments/asmt-regex.md"
 - week: "5"
   date: "1"
@@ -413,8 +413,9 @@ schedule:
   deliverables:
   - dtitle: "Programming Assignment: Regular Expressions Draft Due"
     dlink: "Assignments/Draft"
-    points: "10"
+    points: "21"
     rubricpath: "_pages/Assignments/asmt-draft.md"
+    rubricsection: first_draft
   readings:
   - rtitle: "Allison, Ch. 6 §6.2: Expression Trees, Operator Precedence, and Associativity"
 - week: "6"
@@ -430,7 +431,7 @@ schedule:
   deliverables:
   - dtitle: "Programming Assignment: Regular Expressions Due"
     dlink: "Assignments/Regex"
-    points: "65"
+    points: "75"
     rubricpath: "_pages/Assignments/asmt-regex.md"
   - dtitle: "Programming Assignment: Regular Expressions Problems Due"
     dlink: "Assignments/RegexProblems"
@@ -446,7 +447,7 @@ schedule:
     rubricpath: "_pages/Assignments/lab-automata-nfa.md"
   - dtitle: "Programming Assignment: Build a Lexer Handed Out"
     dlink: "Assignments/Lexer"
-    points: "65"
+    points: "75"
     rubricpath: "_pages/Assignments/asmt-lexer.md"
   - dtitle: "Participation: One-on-One Interview"
     dlink: "Assignments/Interview"
@@ -473,11 +474,12 @@ schedule:
     rubricpath: "_pages/Assignments/lab-automata-nfa.md"
   - dtitle: "Programming Assignment: Build a Lexer Draft Due"
     dlink: "Assignments/Draft"
-    points: "10"
+    points: "21"
     rubricpath: "_pages/Assignments/asmt-draft.md"
+    rubricsection: first_draft
   - dtitle: "Team Language Project Handed Out"
     dlink: "Projects/TeamLanguage"
-    points: "100"
+    points: "90"
     rubricpath: "_pages/Projects/proj-teamlanguage.md"
   readings:
   - rtitle: "Tutorial: Python for Language Work: generators and yield"
@@ -506,7 +508,7 @@ schedule:
   deliverables:
   - dtitle: "Programming Assignment: Build a Lexer Due"
     dlink: "Assignments/Lexer"
-    points: "65"
+    points: "75"
     rubricpath: "_pages/Assignments/asmt-lexer.md"
   - dtitle: "Programming Assignment: Build a Lexer Problems Due"
     dlink: "Assignments/LexerProblems"
@@ -539,8 +541,9 @@ schedule:
     rubricpath: "_pages/Projects/proj-teamlanguage.md"
   - dtitle: "Team Language Project: First Draft Handed Out"
     dlink: "Projects/TeamLanguage"
-    points: "10"
-    rubricpath: "_pages/Projects/proj-teamlanguage.md"
+    points: "21"
+    rubricpath: "_pages/Assignments/asmt-draft.md"
+    rubricsection: first_draft
   readings:
   - rtitle: "Tutorial: C for Flex and Bison: structs, pointers, strings, linked lists, and Make"
     rlink: "Tutorials/CForFlexAndBison"
@@ -630,8 +633,9 @@ schedule:
     rubricpath: "_pages/Assignments/lab-lambdacalculus.md"
   - dtitle: "Team Language Project: First Draft Due"
     dlink: "Projects/TeamLanguage"
-    points: "10"
-    rubricpath: "_pages/Projects/proj-teamlanguage.md"
+    points: "21"
+    rubricpath: "_pages/Assignments/asmt-draft.md"
+    rubricsection: first_draft
   readings:
   - rtitle: "Church Encodings"
   - rtitle: "Gabriel Lebec, A Flock of Functions, Part II"

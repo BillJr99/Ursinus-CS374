@@ -15,24 +15,30 @@ info:
     - To construct a right-linear grammar for a regular language, starting from the finite memory its recognizer needs
     - To classify languages by Chomsky hierarchy level and justify each classification from the shape of the grammar that generates it
   rubric:
-    - weight: 10
+    - weight: 9.5
       description: "Part 0: Before You Start - Writing the Number and Symbol Rules"
       preemerging: Neither a number production nor a symbol production is written
       beginning: One of the two is written, or both are described in prose rather than as EBNF productions
       progressing: Both are written in EBNF, but one admits a string it should reject or rejects one it should accept, or the six test strings are not checked against the productions
       proficient: Both the number and symbol productions are complete EBNF down to terminals; the symbol production accepts a bare operator, a comparison operator, and a name ending in a question mark or an exclamation point, and rejects a name beginning with a digit; and every test string is checked with the deciding production named
-    - weight: 45
+    - weight: 43
       description: "Building the Scheme Grammar (Goal 1)"
       preemerging: The grammar is not extended past the four productions you were given
       beginning: The EBNF rewrite or the quote and boolean productions are present, but the special forms are not written, or the productions are prose rather than EBNF
       progressing: The grammar covers the special forms, but one production references an undefined nonterminal or does not derive the example it was written from, or the derivation is missing or skips steps
       proficient: The list production is rewritten with EBNF repetition; quote and the booleans are added; the define, lambda, and if productions are correct EBNF and each one derives the example beside it, with the parameter list of lambda parenthesized and the third expression of if optional; every nonterminal appearing on a right-hand side has its own production; the arithmetic expression is derived one cited production per line; and the verification names the blocking production for each rejected string
-    - weight: 45
+    - weight: 42.5
       description: "Grammar Construction and Chomsky Classification (Goals 2, 3)"
       preemerging: The warm-up grammar is not attempted and no classifications are given
       beginning: The warm-up grammar is attempted but generates strings with an odd number of ones, or classifications are assigned without reasons
       progressing: The warm-up grammar is correct and the classifications are correct, but the reasons restate the level name rather than pointing at the shape of the productions, or the empty alternative is placed without saying what would go wrong otherwise
       proficient: The warm-up grammar generates exactly the even-parity strings, with one nonterminal per parity, one terminal consumed per production, the empty alternative on the even nonterminal only, and a line saying what breaks if the odd nonterminal gets one too; every language is classified correctly with a one-sentence reason naming the structural property that forces its level; the regular classifications point at right-linear productions, the s-expression classification reuses the unmatched-parenthesis argument, and the a^n b^n and a^n b^n c^n classifications say what memory each one needs and what the stack can no longer supply for the third block; and the three closing sentences connect the level the atoms need, the level nested s-expressions need, and why a lexer and a parser are separate programs
+    - weight: 5
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
+      proficient: "Submitted on or before the due date and time."
   readings:
     - rtitle: "Syntax and BNF/EBNF Activity"
       rlink: "Activities/liascript-syntaxbnf.md"

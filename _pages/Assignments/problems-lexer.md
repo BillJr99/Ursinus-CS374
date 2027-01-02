@@ -17,12 +17,18 @@ info:
     - To draw the AST of an expression under two precedence rules
     - To say which pipeline stage rejects which error
   rubric:
-    - weight: 100
+    - weight: 95
       description: "Written Problems: The Lexer (Goals 1 to 5)"
       preemerging: Fewer than four problems are attempted, or the answers are results with no steps shown
       beginning: The subset construction is missing a state, the token stream splits a token that should stay whole, or the AST ignores precedence
       progressing: All six problems are answered with steps, but one or two reasons are missing or restate the question
       proficient: Every problem shows its steps and a one-sentence reason for one named step; the DFA states are the reachable subsets; the token stream and both ASTs are correct; and the error assignment names a stage and the information that stage still has
+    - weight: 5
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
+      proficient: "Submitted on or before the due date and time."
   readings:
     - rtitle: "Tokens and Scanning Activity"
       rlink: Activities/liascript-tokensscanning.md
@@ -41,7 +47,7 @@ tags:
 
 ---
 
-The Lexer assignment is 75 points (10 for the first draft, 65 for the final code) and this set is 25 points: 100 in all. Work alone, in writing, about 90 minutes. Write the steps, not only the answer: for each problem, add one sentence saying why a step is allowed. Typed or handwritten, both fine. Nothing here runs.
+The Lexer final code is 75 points and this set is 25 points: 100 in all. The first draft is 21 points on its own. Work alone, in writing, about 90 minutes. Write the steps, not only the answer: for each problem, add one sentence saying why a step is allowed. Typed or handwritten, both fine. Nothing here runs.
 
 > **Time budget.** About 90 minutes: six paper questions, roughly 15 minutes each.
 

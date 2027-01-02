@@ -9,25 +9,25 @@ info:
   tilt:
     task: "Work through three parts: the re API and backtracking, a tested ten-pattern library built on the check() harness, and a text transformer and log parser."
     criteria: "I grade this on your Part 1 write-ups and on the correctness of your patterns, transformer, and log parser.  The rubric below spells out each row."
-  points: 65
+  points: 75
   goals:
     - To use Python's re API deliberately, knowing what search, match, findall, sub, and finditer each return, and to explain backtracking as a search over decision points
     - To write and test a library of regular expressions for real-world data patterns against positive and negative cases
     - To apply regular expressions to realistic log-parsing and data-extraction tasks
   rubric:
-    - weight: 23.75
+    - weight: 22.5
       description: "The re API and Backtracking (Goal 1)"
       preemerging: The cells were not run, or the written answers restate the documentation without evidence from output
       beginning: The cells were run but the findall shape experiment is unanswered, or the answers do not distinguish group(0) from group(1)
       progressing: The questions are answered from real output and the traces are correct, but the finditer rewrite does not report positions
       proficient: Every question is answered from output you produced, the findall shape rule is stated in one sentence you would trust on an exam, and the finditer rewrite prints full text, capture, and start position for each match
-    - weight: 38
+    - weight: 36
       description: "Pattern Library and the check() Harness (Goal 2)"
       preemerging: The harness does not run, or fewer than five patterns are provided
       beginning: The harness runs but several patterns fail on edge cases, such as missing anchors that allow partial matches, or character classes that are too broad or too narrow
       progressing: All ten patterns pass the provided positive and negative test cases, but two or more would fail on hidden inputs, for example by permitting leading zeros in an integer or by leaving a pattern unanchored that should be anchored
       proficient: All ten patterns pass all provided and hidden test cases; every pattern is a raw string; each is named, carries a one-sentence explanation of each non-trivial construct, and is tested with at least three positive and two negative cases through the check() harness
-    - weight: 33.25
+    - weight: 31.5
       description: "Text Transformer and Log Parser (Goals 2, 3)"
       preemerging: Neither the transformer nor the log parser is implemented, or both produce clearly wrong output
       beginning: One of the two is implemented but produces incorrect output on several provided inputs, for example a date conversion using the wrong group references, or a log parser that drops records
@@ -39,6 +39,12 @@ info:
       beginning: The feedback is named, but the final work does not show the changes it prompted
       progressing: The final work shows some of the feedback applied, with a note naming the changes
       proficient: The final submission names the draft feedback that changed the work and shows the change in the code or writeup
+    - weight: 5
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
+      proficient: "Submitted on or before the due date and time."
   readings:
     - rtitle: "Regular Expressions Activity"
       rlink: "Activities/liascript-regex.md"
@@ -60,7 +66,7 @@ In this assignment you learn Python's regex library by running it, then build a 
 
 Work the parts in order: each part uses what the one before it built.  Every code block here runs as it stands.  Write every pattern as a raw string (`r"..."`).
 
-**Three hand-ins.** The [first draft]({{ site.baseurl }}/Assignments/Draft) (10 points, all or nothing) is a complete attempt at Parts 1 through 3, due on the draft date in the syllabus. The final code is 65 points and carries a row for using the draft feedback. The [written problems]({{ site.baseurl }}/Assignments/RegexProblems) are 25 points. 100 in all.
+**Three hand-ins.** The [first draft]({{ site.baseurl }}/Assignments/Draft) is a complete attempt at Parts 1 through 3, due on the draft date in the syllabus; it is scored 1 to 3 in each category and worth 21 points. The final code is 75 points and carries a row for using the draft feedback. The [written problems]({{ site.baseurl }}/Assignments/RegexProblems) are 25 points. The final code and the written problems are 100 in all.
 
 > **Time budget.** About 5 to 6 hours, plus 90 minutes for the written problems: Part 1 about 1.5, Part 2 about 2 to 2.5, Part 3 about 1.5, and the write-up about 0.5.
 
@@ -566,13 +572,13 @@ ERROR lines written to errors.txt
 
 ---
 
-The final code is 65 points, the first draft is 10 points, and the [written problems]({{ site.baseurl }}/Assignments/RegexProblems) are 25 points: 100 in all. The problems are six paper questions, due with the final.
+The final code is 75 points, the [written problems]({{ site.baseurl }}/Assignments/RegexProblems) are 25 points, and the first draft is 21 points on its own. The problems are six paper questions, due with the final.
 
 ---
 
 ## First Draft
 
-The first draft is a complete attempt at Parts 1 through 3: the `re` verbs and traces, the harness with all ten patterns and their cases, and both the transformer and the log parser. Submit the same files you will submit at the final, in their draft state.  Its rules and rubric are on the shared [first draft page]({{ site.baseurl }}/Assignments/Draft): complete earns 10, incomplete or late earns zero.  Name the feedback that changed your work in the final writeup.
+The first draft is a complete attempt at Parts 1 through 3: the `re` verbs and traces, the harness with all ten patterns and their cases, and both the transformer and the log parser. Submit the same files you will submit at the final, in their draft state.  Its rules and rubric are on the shared [first draft page]({{ site.baseurl }}/Assignments/Draft), scored 1 to 3 in each category.  Name the feedback that changed your work in the final writeup.
 
 ## Deliverables
 

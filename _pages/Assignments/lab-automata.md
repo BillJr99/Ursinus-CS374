@@ -16,18 +16,24 @@ info:
     - To trace a small subset construction by hand
     - To connect automata to the regular expressions and lexer of the surrounding course
   rubric:
-    - weight: 22
+    - weight: 21
       description: "Part 0: Before You Start - Regular Expressions and Finite Automata"
       preemerging: Neither the regular expression nor the NFA is attempted
       beginning: A regular expression is written but no NFA is drawn, or the subset construction is not started
       progressing: A regex and a matching NFA are given and the subset construction is begun, but it stalls without the stalling step identified, or no accepted string is named
       proficient: A regular expression for a token class of your choice is given with an NFA that accepts the same language; a small NFA is converted to a DFA by hand over two or three input symbols; one string the DFA accepts is named; and if the state set stopped being obvious, that exact step is marked
-    - weight: 78
+    - weight: 74
       description: "DFA Simulation and Design (Goals 1, 2)"
       preemerging: The DFA simulator fails to run, or fails most provided machines because of major structural errors
       beginning: The DFA simulator runs but fails several test cases because of minor issues such as incorrect transition lookups or missing alphabet validation
       progressing: The DFA simulator passes the provided test cases but mishandles edge cases such as the empty string or symbols outside the alphabet, or the designed DFA lacks state annotations
       proficient: A correct DFA simulator passes all provided test machines, handles the empty string and out-of-alphabet symbols deliberately, supports trace mode, and runs the designed DFA with documented state meanings and passing tests
+    - weight: 5
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
+      proficient: "Submitted on or before the due date and time."
   readings:
     - rtitle: "Finite Automata Activity"
       rlink: "Activities/liascript-automata.md"
@@ -48,7 +54,7 @@ In this lab the class DFA becomes a **program**: a simulator that reads any DFA 
 - **Build:** `dfa_core.py`, then `simulator.py` (loader, `run_dfa`), plus one designed machine file.
 - **Hand in:** a ZIP with the two Python files, the machine files, and `writeup.md` (see Deliverables).
 - **Run and test:** `python3 simulator.py <machine.json> <string> [--trace]`, plus one-line checks.
-- **Graded on:** Part 0 paper work and the Part 1 simulator and design (weights 22/78).
+- **Graded on:** Part 0 paper work and the Part 1 simulator and design (weights 21/74).
 
 **Pair policy.**  Work in pairs or alone.  Both partners submit the same ZIP, name each other in the writeup, and earn the same grade; the reflection asks who did what.
 

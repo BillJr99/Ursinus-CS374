@@ -14,18 +14,24 @@ info:
     - To implement a scope table with parent chaining that supports nested scopes and shadowing
     - To distinguish definition (creating a name in the current scope) from assignment (updating the nearest enclosing binding)
   rubric:
-    - weight: 70
+    - weight: 66.5
       description: "The Scope Table (Goals 1, 2)"
       preemerging: define, lookup, and assign are missing, or lookup never consults an enclosing scope
       beginning: lookup walks the chain, but define and assign are conflated, so an inner assignment creates a new binding instead of updating the outer one
       progressing: define and assign are distinguished and shadowing works, but assigning to an undefined name does not raise LangNameError, or a test among 1 through 6 still fails
       proficient: define writes only into the current scope, lookup walks the chain to any depth, assign updates the nearest enclosing binding and raises LangNameError naming the variable when no binding exists, and tests 1 through 6 all pass
-    - weight: 30
+    - weight: 28.5
       description: "Predicting the Scope Trace (Goal 2)"
       preemerging: No predictions are written, or they were written after the run
       beginning: Predictions are written, but more than two of the six are wrong and no miss is explained
       progressing: All six predictions are written before the run, and each miss is noted, but at least one explanation does not name the rule that was misapplied
       proficient: All six predictions are written before the run, and every miss is explained by naming the rule misapplied (define versus assign, or the scope where a lookup starts)
+    - weight: 5
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
+      proficient: "Submitted on or before the due date and time."
   readings:
     - rtitle: "Binding, Scope, and Environments Activity"
       rlink: "Activities/liascript-bindingscope.md"
