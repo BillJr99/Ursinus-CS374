@@ -2159,7 +2159,6 @@ def describe(node):
 
 print(describe(("+", ("num", 2), ("neg", ("num", 3)))))
 ```
-@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-project-language-guide-18) <!-- code-viz link -->
 
 *The cost and the criterion.*  A new syntactic form spends readability up front and repays it in every dissection.  Exhaustiveness is the other half: ML-family compilers *prove* you handled every case, a reliability win your `evaluate`'s if-chain never gets.  Notice the example: pattern matching is practically purpose-built for tree walks like yours.
