@@ -25,8 +25,15 @@ import tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import check_lambda_derivations as C  # noqa: E402
 
-DECK = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..',
-                    '_pages', 'Activities', 'liascript-lambdacalculus2.md')
+# The Lambda Calculus II material is split across the class deck and its
+# self-paced practice decks.  Read them together, in teaching order.
+_HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
+DECKS = [
+    os.path.join(_HERE, '_pages', 'Activities', 'liascript-lambdacalculus2.md'),
+    os.path.join(_HERE, '_pages', 'Activities', 'liascript-lambdacalculus2-practice.md'),
+    os.path.join(_HERE, '_pages', 'Activities', 'liascript-lambdacalculus2-checks.md'),
+    os.path.join(_HERE, '_pages', 'Activities', 'liascript-lambdacalculus2-going-further.md'),
+]
 
 failures = []
 
@@ -82,7 +89,7 @@ NORMAL_ORDER_BLOCKS = [
     'ISZERO ZERO', 'ISZERO ONE', 'ISZERO TWO', 'MULT TWO THREE',
     'PRED ONE', 'PRED TWO', 'Y g', 'Y (K a)', 'FACT ZERO', 'Z g',
 ]
-text = open(DECK, encoding='utf-8').read()
+text = '\n\n'.join(open(path, encoding='utf-8').read() for path in DECKS)
 found = {}
 for lineno, blk in C.blocks(text):
     rows = [r for r in blk if r.strip()]
@@ -151,5 +158,11 @@ lemma = """```text
 """
 check(run_checker(lemma) == 1, 'checker rejects a ->> lemma that no block in the file proves')
 
-print('%d checks failed' % len(failures) if failures else 'all checks passed')
-sys.exit(1 if failures else 0)
+def test_lambda_results():
+    """pytest entry point: the checks above run at import time."""
+    assert not failures, '%d checks failed' % len(failures)
+
+
+if __name__ == '__main__':
+    print('%d checks failed' % len(failures) if failures else 'all checks passed')
+    sys.exit(1 if failures else 0)
