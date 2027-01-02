@@ -1,14 +1,14 @@
 {
  "course": "cs374",
  "site": "https://billjr99.github.io/Ursinus-CS374",
- "built": "2027-01-02 09:28",
+ "built": "2027-01-02 10:15",
  "examples": [
   {
    "id": "cs374-liascript-ast-1",
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-ast.md",
-   "line": 123,
+   "line": 120,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-ast.md",
    "error": null,
    "steps": 163,
@@ -22,7 +22,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-ast.md",
-   "line": 252,
+   "line": 242,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-ast.md",
    "error": null,
    "steps": 79,
@@ -36,7 +36,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-ast.md",
-   "line": 305,
+   "line": 289,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-ast.md",
    "error": null,
    "steps": 63,
@@ -50,7 +50,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-ast.md",
-   "line": 382,
+   "line": 366,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-ast.md",
    "error": null,
    "steps": 325,
@@ -64,7 +64,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-ast.md",
-   "line": 501,
+   "line": 485,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-ast.md",
    "error": null,
    "steps": 198,
@@ -78,7 +78,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-ast.md",
-   "line": 618,
+   "line": 602,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-ast.md",
    "error": null,
    "steps": 574,
@@ -92,7 +92,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-ast.md",
-   "line": 706,
+   "line": 683,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-ast.md",
    "error": null,
    "steps": 230,
@@ -106,7 +106,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-ast.md",
-   "line": 767,
+   "line": 744,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-ast.md",
    "error": null,
    "steps": 243,
@@ -120,10 +120,94 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-ast.md",
-   "line": 919,
+   "line": 866,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-ast.md",
    "error": null,
    "steps": 265,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-liascript-automata-day2-11",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Activities/liascript-automata-day2-applications.md",
+   "line": 32,
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2-applications.md",
+   "error": null,
+   "steps": 228,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-liascript-automata-day2-12",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Activities/liascript-automata-day2-applications.md",
+   "line": 90,
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2-applications.md",
+   "error": null,
+   "steps": 89,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-liascript-automata-day2-13",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Activities/liascript-automata-day2-applications.md",
+   "line": 159,
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2-applications.md",
+   "error": null,
+   "steps": 526,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-liascript-automata-day2-10",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Activities/liascript-automata-day2-dfa-regex.md",
+   "line": 156,
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2-dfa-regex.md",
+   "error": null,
+   "steps": 800,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-liascript-automata-day2-7",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Activities/liascript-automata-day2-practice.md",
+   "line": 357,
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2-practice.md",
+   "error": null,
+   "steps": 342,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-liascript-automata-day2-9",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Activities/liascript-automata-day2-practice.md",
+   "line": 444,
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2-practice.md",
+   "error": null,
+   "steps": 800,
    "modes": [
     "run",
     "explain"
@@ -134,7 +218,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-automata-day2.md",
-   "line": 62,
+   "line": 60,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2.md",
    "error": null,
    "steps": 274,
@@ -148,7 +232,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-automata-day2.md",
-   "line": 110,
+   "line": 108,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2.md",
    "error": null,
    "steps": 259,
@@ -175,7 +259,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-automata-day2.md",
-   "line": 191,
+   "line": 189,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2.md",
    "error": null,
    "steps": 17,
@@ -189,7 +273,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-automata-day2.md",
-   "line": 222,
+   "line": 218,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2.md",
    "error": null,
    "steps": 19,
@@ -203,24 +287,10 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-automata-day2.md",
-   "line": 751,
+   "line": 416,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2.md",
    "error": null,
    "steps": 800,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-automata-day2-7",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-automata-day2.md",
-   "line": 850,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2.md",
-   "error": null,
-   "steps": 342,
    "modes": [
     "run",
     "explain"
@@ -231,80 +301,10 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-automata-day2.md",
-   "line": 937,
+   "line": 515,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2.md",
    "error": null,
    "steps": 723,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-automata-day2-9",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-automata-day2.md",
-   "line": 1001,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2.md",
-   "error": null,
-   "steps": 800,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-automata-day2-10",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-automata-day2.md",
-   "line": 1273,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2.md",
-   "error": null,
-   "steps": 800,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-automata-day2-11",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-automata-day2.md",
-   "line": 1539,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2.md",
-   "error": null,
-   "steps": 228,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-automata-day2-12",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-automata-day2.md",
-   "line": 1597,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2.md",
-   "error": null,
-   "steps": 89,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-automata-day2-13",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-automata-day2.md",
-   "line": 1666,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2.md",
-   "error": null,
-   "steps": 526,
    "modes": [
     "run",
     "explain"
@@ -534,6 +534,188 @@
    ]
   },
   {
+   "id": "cs374-liascript-calculator-to-scheme-10",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Activities/liascript-calculator-to-scheme-practice.md",
+   "line": 50,
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-calculator-to-scheme-practice.md",
+   "error": null,
+   "steps": 191,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-liascript-calculator-to-scheme-11",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Activities/liascript-calculator-to-scheme-practice.md",
+   "line": 142,
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-calculator-to-scheme-practice.md",
+   "error": null,
+   "steps": 105,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-liascript-calculator-to-scheme-12",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Activities/liascript-calculator-to-scheme-practice.md",
+   "line": 209,
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-calculator-to-scheme-practice.md",
+   "error": null,
+   "steps": 177,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-liascript-calculator-to-scheme-20",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Activities/liascript-calculator-to-scheme-repl.md",
+   "line": 52,
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-calculator-to-scheme-repl.md",
+   "error": null,
+   "steps": 659,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-liascript-calculator-to-scheme-21",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Activities/liascript-calculator-to-scheme-repl.md",
+   "line": 158,
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-calculator-to-scheme-repl.md",
+   "error": null,
+   "steps": 650,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-liascript-calculator-to-scheme-22",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Activities/liascript-calculator-to-scheme-repl.md",
+   "line": 241,
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-calculator-to-scheme-repl.md",
+   "error": null,
+   "steps": 330,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-liascript-calculator-to-scheme-13",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Activities/liascript-calculator-to-scheme-truth.md",
+   "line": 42,
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-calculator-to-scheme-truth.md",
+   "error": null,
+   "steps": 71,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-liascript-calculator-to-scheme-14",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Activities/liascript-calculator-to-scheme-truth.md",
+   "line": 76,
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-calculator-to-scheme-truth.md",
+   "error": null,
+   "steps": 81,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-liascript-calculator-to-scheme-15",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Activities/liascript-calculator-to-scheme-truth.md",
+   "line": 144,
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-calculator-to-scheme-truth.md",
+   "error": null,
+   "steps": 26,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-liascript-calculator-to-scheme-16",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Activities/liascript-calculator-to-scheme-truth.md",
+   "line": 212,
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-calculator-to-scheme-truth.md",
+   "error": null,
+   "steps": 72,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-liascript-calculator-to-scheme-17",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Activities/liascript-calculator-to-scheme-truth.md",
+   "line": 287,
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-calculator-to-scheme-truth.md",
+   "error": null,
+   "steps": 18,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-liascript-calculator-to-scheme-18",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Activities/liascript-calculator-to-scheme-truth.md",
+   "line": 334,
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-calculator-to-scheme-truth.md",
+   "error": null,
+   "steps": 31,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-liascript-calculator-to-scheme-19",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Activities/liascript-calculator-to-scheme-truth.md",
+   "line": 387,
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-calculator-to-scheme-truth.md",
+   "error": null,
+   "steps": 196,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
    "id": "cs374-liascript-calculator-to-scheme-1",
    "viz": "env",
    "lang": "python",
@@ -654,188 +836,6 @@
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-calculator-to-scheme.md",
    "error": null,
    "steps": 169,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-calculator-to-scheme-10",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-calculator-to-scheme.md",
-   "line": 802,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-calculator-to-scheme.md",
-   "error": null,
-   "steps": 191,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-calculator-to-scheme-11",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-calculator-to-scheme.md",
-   "line": 894,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-calculator-to-scheme.md",
-   "error": null,
-   "steps": 105,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-calculator-to-scheme-12",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-calculator-to-scheme.md",
-   "line": 962,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-calculator-to-scheme.md",
-   "error": null,
-   "steps": 177,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-calculator-to-scheme-13",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-calculator-to-scheme.md",
-   "line": 1139,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-calculator-to-scheme.md",
-   "error": null,
-   "steps": 71,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-calculator-to-scheme-14",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-calculator-to-scheme.md",
-   "line": 1173,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-calculator-to-scheme.md",
-   "error": null,
-   "steps": 81,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-calculator-to-scheme-15",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-calculator-to-scheme.md",
-   "line": 1241,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-calculator-to-scheme.md",
-   "error": null,
-   "steps": 26,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-calculator-to-scheme-16",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-calculator-to-scheme.md",
-   "line": 1309,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-calculator-to-scheme.md",
-   "error": null,
-   "steps": 72,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-calculator-to-scheme-17",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-calculator-to-scheme.md",
-   "line": 1384,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-calculator-to-scheme.md",
-   "error": null,
-   "steps": 18,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-calculator-to-scheme-18",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-calculator-to-scheme.md",
-   "line": 1431,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-calculator-to-scheme.md",
-   "error": null,
-   "steps": 31,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-calculator-to-scheme-19",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-calculator-to-scheme.md",
-   "line": 1484,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-calculator-to-scheme.md",
-   "error": null,
-   "steps": 196,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-calculator-to-scheme-20",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-calculator-to-scheme.md",
-   "line": 1612,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-calculator-to-scheme.md",
-   "error": null,
-   "steps": 659,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-calculator-to-scheme-21",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-calculator-to-scheme.md",
-   "line": 1718,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-calculator-to-scheme.md",
-   "error": null,
-   "steps": 650,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-calculator-to-scheme-22",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-calculator-to-scheme.md",
-   "line": 1801,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-calculator-to-scheme.md",
-   "error": null,
-   "steps": 330,
    "modes": [
     "run",
     "explain"
@@ -1018,6 +1018,62 @@
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-derivationsambiguity.md",
    "error": null,
    "steps": 800,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-liascript-functional-18",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Activities/liascript-functional-practice.md",
+   "line": 28,
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-functional-practice.md",
+   "error": null,
+   "steps": 800,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-liascript-functional-19",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Activities/liascript-functional-practice.md",
+   "line": 175,
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-functional-practice.md",
+   "error": "NameError: name 'DEFAULT_RECURSION_LIMIT' is not defined",
+   "steps": 77,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-liascript-functional-20",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Activities/liascript-functional-practice.md",
+   "line": 257,
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-functional-practice.md",
+   "error": null,
+   "steps": 76,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-liascript-functional-21",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Activities/liascript-functional-practice.md",
+   "line": 352,
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-functional-practice.md",
+   "error": null,
+   "steps": 403,
    "modes": [
     "run",
     "explain"
@@ -1242,62 +1298,6 @@
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-functional.md",
    "error": null,
    "steps": 229,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-functional-18",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-functional.md",
-   "line": 1181,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-functional.md",
-   "error": null,
-   "steps": 800,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-functional-19",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-functional.md",
-   "line": 1328,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-functional.md",
-   "error": "NameError: name 'DEFAULT_RECURSION_LIMIT' is not defined",
-   "steps": 77,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-functional-20",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-functional.md",
-   "line": 1410,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-functional.md",
-   "error": null,
-   "steps": 76,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-functional-21",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-functional.md",
-   "line": 1505,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-functional.md",
-   "error": null,
-   "steps": 403,
    "modes": [
     "run",
     "explain"
@@ -1550,11 +1550,95 @@
    ]
   },
   {
+   "id": "cs374-liascript-lambdacalculus2-6",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Activities/liascript-lambdacalculus2-checks.md",
+   "line": 122,
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-lambdacalculus2-checks.md",
+   "error": null,
+   "steps": 243,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-liascript-lambdacalculus2-8",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Activities/liascript-lambdacalculus2-going-further.md",
+   "line": 39,
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-lambdacalculus2-going-further.md",
+   "error": null,
+   "steps": 800,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-liascript-lambdacalculus2-9",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Activities/liascript-lambdacalculus2-going-further.md",
+   "line": 658,
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-lambdacalculus2-going-further.md",
+   "error": null,
+   "steps": 800,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-liascript-lambdacalculus2-10",
+   "viz": "env",
+   "lang": "scheme",
+   "page": "_pages/Activities/liascript-lambdacalculus2-going-further.md",
+   "line": 703,
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-lambdacalculus2-going-further.md",
+   "error": null,
+   "steps": 40,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-liascript-lambdacalculus2-1",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Activities/liascript-lambdacalculus2-practice.md",
+   "line": 163,
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-lambdacalculus2-practice.md",
+   "error": null,
+   "steps": 18,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs374-liascript-lambdacalculus2-3",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Activities/liascript-lambdacalculus2-practice.md",
+   "line": 255,
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-lambdacalculus2-practice.md",
+   "error": null,
+   "steps": 335,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
    "id": "cs374-liascript-lambdacalculus2-11",
    "viz": "lambda",
    "lang": "lambda",
    "page": "_pages/Activities/liascript-lambdacalculus2.md",
-   "line": 252,
+   "line": 237,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-lambdacalculus2.md",
    "error": null,
    "steps": 4,
@@ -1568,7 +1652,7 @@
    "viz": "lambda",
    "lang": "lambda",
    "page": "_pages/Activities/liascript-lambdacalculus2.md",
-   "line": 272,
+   "line": 257,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-lambdacalculus2.md",
    "error": null,
    "steps": 5,
@@ -1582,7 +1666,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-lambdacalculus2.md",
-   "line": 294,
+   "line": 279,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-lambdacalculus2.md",
    "error": null,
    "steps": 90,
@@ -1596,7 +1680,7 @@
    "viz": "lambda",
    "lang": "lambda",
    "page": "_pages/Activities/liascript-lambdacalculus2.md",
-   "line": 502,
+   "line": 484,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-lambdacalculus2.md",
    "error": null,
    "steps": 4,
@@ -1610,7 +1694,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-lambdacalculus2.md",
-   "line": 584,
+   "line": 566,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-lambdacalculus2.md",
    "error": null,
    "steps": 49,
@@ -1624,7 +1708,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-lambdacalculus2.md",
-   "line": 607,
+   "line": 589,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-lambdacalculus2.md",
    "error": null,
    "steps": 424,
@@ -1638,94 +1722,10 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-lambdacalculus2.md",
-   "line": 797,
+   "line": 779,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-lambdacalculus2.md",
    "error": null,
    "steps": 800,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-lambdacalculus2-1",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-lambdacalculus2.md",
-   "line": 973,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-lambdacalculus2.md",
-   "error": null,
-   "steps": 18,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-lambdacalculus2-3",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-lambdacalculus2.md",
-   "line": 1065,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-lambdacalculus2.md",
-   "error": null,
-   "steps": 335,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-lambdacalculus2-6",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-lambdacalculus2.md",
-   "line": 1893,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-lambdacalculus2.md",
-   "error": null,
-   "steps": 243,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-lambdacalculus2-8",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-lambdacalculus2.md",
-   "line": 2106,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-lambdacalculus2.md",
-   "error": null,
-   "steps": 800,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-lambdacalculus2-9",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-lambdacalculus2.md",
-   "line": 2725,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-lambdacalculus2.md",
-   "error": null,
-   "steps": 800,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-lambdacalculus2-10",
-   "viz": "env",
-   "lang": "scheme",
-   "page": "_pages/Activities/liascript-lambdacalculus2.md",
-   "line": 2770,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-lambdacalculus2.md",
-   "error": null,
-   "steps": 40,
    "modes": [
     "run",
     "explain"
@@ -2067,7 +2067,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-recursivedescent.md",
-   "line": 954,
+   "line": 765,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-recursivedescent.md",
    "error": null,
    "steps": 800,
@@ -2333,7 +2333,7 @@
    "viz": "env",
    "lang": "scheme",
    "page": "_pages/Activities/liascript-scheme.md",
-   "line": 203,
+   "line": 194,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scheme.md",
    "error": null,
    "steps": 9,
@@ -2347,7 +2347,7 @@
    "viz": "env",
    "lang": "scheme",
    "page": "_pages/Activities/liascript-scheme.md",
-   "line": 215,
+   "line": 206,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scheme.md",
    "error": null,
    "steps": 32,
@@ -2361,7 +2361,7 @@
    "viz": "env",
    "lang": "scheme",
    "page": "_pages/Activities/liascript-scheme.md",
-   "line": 229,
+   "line": 220,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scheme.md",
    "error": null,
    "steps": 17,
@@ -2375,7 +2375,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-scheme.md",
-   "line": 246,
+   "line": 237,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scheme.md",
    "error": null,
    "steps": 800,
@@ -2389,7 +2389,7 @@
    "viz": "env",
    "lang": "scheme",
    "page": "_pages/Activities/liascript-scheme.md",
-   "line": 310,
+   "line": 295,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scheme.md",
    "error": null,
    "steps": 4,
@@ -2403,7 +2403,7 @@
    "viz": "env",
    "lang": "scheme",
    "page": "_pages/Activities/liascript-scheme.md",
-   "line": 322,
+   "line": 307,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scheme.md",
    "error": null,
    "steps": 7,
@@ -2417,7 +2417,7 @@
    "viz": "env",
    "lang": "scheme",
    "page": "_pages/Activities/liascript-scheme.md",
-   "line": 336,
+   "line": 321,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scheme.md",
    "error": null,
    "steps": 11,
@@ -2431,7 +2431,7 @@
    "viz": "env",
    "lang": "scheme",
    "page": "_pages/Activities/liascript-scheme.md",
-   "line": 354,
+   "line": 339,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scheme.md",
    "error": null,
    "steps": 27,
@@ -2445,7 +2445,7 @@
    "viz": "env",
    "lang": "scheme",
    "page": "_pages/Activities/liascript-scheme.md",
-   "line": 408,
+   "line": 393,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scheme.md",
    "error": null,
    "steps": 4,
@@ -2459,7 +2459,7 @@
    "viz": "env",
    "lang": "scheme",
    "page": "_pages/Activities/liascript-scheme.md",
-   "line": 438,
+   "line": 416,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scheme.md",
    "error": null,
    "steps": 5,
@@ -2473,7 +2473,7 @@
    "viz": "env",
    "lang": "scheme",
    "page": "_pages/Activities/liascript-scheme.md",
-   "line": 451,
+   "line": 429,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scheme.md",
    "error": null,
    "steps": 5,
@@ -2487,7 +2487,7 @@
    "viz": "env",
    "lang": "scheme",
    "page": "_pages/Activities/liascript-scheme.md",
-   "line": 479,
+   "line": 453,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scheme.md",
    "error": null,
    "steps": 15,
@@ -2501,7 +2501,7 @@
    "viz": "env",
    "lang": "scheme",
    "page": "_pages/Activities/liascript-scheme.md",
-   "line": 491,
+   "line": 465,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scheme.md",
    "error": null,
    "steps": 11,
@@ -2515,7 +2515,7 @@
    "viz": "env",
    "lang": "scheme",
    "page": "_pages/Activities/liascript-scheme.md",
-   "line": 531,
+   "line": 497,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scheme.md",
    "error": null,
    "steps": 2,
@@ -2529,7 +2529,7 @@
    "viz": "env",
    "lang": "scheme",
    "page": "_pages/Activities/liascript-scheme.md",
-   "line": 540,
+   "line": 506,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scheme.md",
    "error": null,
    "steps": 2,
@@ -2543,7 +2543,7 @@
    "viz": "env",
    "lang": "scheme",
    "page": "_pages/Activities/liascript-scheme.md",
-   "line": 552,
+   "line": 518,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scheme.md",
    "error": null,
    "steps": 2,
@@ -2557,7 +2557,7 @@
    "viz": "env",
    "lang": "scheme",
    "page": "_pages/Activities/liascript-scheme.md",
-   "line": 650,
+   "line": 610,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scheme.md",
    "error": null,
    "steps": 9,
@@ -2571,7 +2571,7 @@
    "viz": "env",
    "lang": "scheme",
    "page": "_pages/Activities/liascript-scheme.md",
-   "line": 683,
+   "line": 636,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scheme.md",
    "error": null,
    "steps": 22,
@@ -2585,7 +2585,7 @@
    "viz": "env",
    "lang": "scheme",
    "page": "_pages/Activities/liascript-scheme.md",
-   "line": 719,
+   "line": 666,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scheme.md",
    "error": null,
    "steps": 18,
@@ -2599,7 +2599,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-scheme.md",
-   "line": 823,
+   "line": 750,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scheme.md",
    "error": null,
    "steps": 800,
@@ -2613,7 +2613,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-scheme.md",
-   "line": 875,
+   "line": 793,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scheme.md",
    "error": null,
    "steps": 800,
@@ -2847,11 +2847,25 @@
    ]
   },
   {
+   "id": "cs374-liascript-tokensscanning-9",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Activities/liascript-tokensscanning-build.md",
+   "line": 422,
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-tokensscanning-build.md",
+   "error": null,
+   "steps": 11,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
    "id": "cs374-liascript-tokensscanning-1",
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-tokensscanning.md",
-   "line": 84,
+   "line": 83,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-tokensscanning.md",
    "error": null,
    "steps": 8,
@@ -2865,7 +2879,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-tokensscanning.md",
-   "line": 111,
+   "line": 110,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-tokensscanning.md",
    "error": null,
    "steps": 398,
@@ -2879,7 +2893,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-tokensscanning.md",
-   "line": 187,
+   "line": 186,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-tokensscanning.md",
    "error": null,
    "steps": 28,
@@ -2893,7 +2907,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-tokensscanning.md",
-   "line": 247,
+   "line": 246,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-tokensscanning.md",
    "error": null,
    "steps": 444,
@@ -2907,7 +2921,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-tokensscanning.md",
-   "line": 324,
+   "line": 323,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-tokensscanning.md",
    "error": null,
    "steps": 32,
@@ -2921,7 +2935,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-tokensscanning.md",
-   "line": 349,
+   "line": 348,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-tokensscanning.md",
    "error": null,
    "steps": 584,
@@ -2935,24 +2949,10 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-tokensscanning.md",
-   "line": 468,
+   "line": 467,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-tokensscanning.md",
    "error": null,
    "steps": 697,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs374-liascript-tokensscanning-9",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-tokensscanning.md",
-   "line": 1014,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-tokensscanning.md",
-   "error": null,
-   "steps": 11,
    "modes": [
     "run",
     "explain"
