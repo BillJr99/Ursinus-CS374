@@ -23,9 +23,9 @@ We stopped partway through Church numerals; after the meeting, finish this deck 
 | # | Result | Where it is in this deck |
 |---|--------|--------------------------|
 | 1 | `ZERO` through `THREE`, and `SUCC ONE = TWO`, `SUCC TWO = THREE` | Part III, section 3 |
-| 2 | `PLUS ONE TWO = THREE` | Today's worked derivations, in this deck |
-| 3 | `ISZERO ZERO = TRUE`, `ISZERO ONE = FALSE`, `ISZERO TWO = FALSE` | Today's worked derivations, in this deck |
-| 4 | `MULT TWO THREE = SIX` | Today's worked derivations, in this deck |
+| 2 | `PLUS ONE TWO = THREE` | Today's worked derivations, below the line |
+| 3 | `ISZERO ZERO = TRUE`, `ISZERO ONE = FALSE`, `ISZERO TWO = FALSE` | Today's worked derivations, below the line |
+| 4 | `MULT TWO THREE = SIX` | Today's worked derivations, below the line |
 | 5 | `PRED ONE = ZERO`, `PRED TWO = ONE`, and `SUB TWO ONE = ONE` | Extension: Pairs and the Predecessor |
 | 6 | `Y g = g (Y g)`, and why `Y` loops under call-by-value while `Z` does not | Extension: Y from the Equation, sections 11 and 12 |
 | 7 | `FACT ZERO = ONE`, `FACT ONE = ONE`, `FACT TWO = TWO` | Extension: Y from the Equation, Worked: Recursion That Stops |

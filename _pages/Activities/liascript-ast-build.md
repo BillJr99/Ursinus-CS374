@@ -24,7 +24,7 @@ Part VI starts a build that runs across three activities.  When it ends, your `c
 
 | Stage | Activity | Build Steps | What you have at the end |
 |---|---|---|---|
-| 1 | *Abstract Syntax Trees*, Stage 1 build (this page) | 1 to 9 | every node class and `pretty` in `ast_nodes.py` |
+| 1 | *Abstract Syntax Trees*, Part VI (here) | 1 to 9 | every node class and `pretty` in `ast_nodes.py` |
 | 2 | [Recursive Descent](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-recursivedescent.md), Part IV | 10 to 22 | `ParseError`, `expect`, and every statement in `parser.py`, plus `test_parser.py` |
 | 3 | [Parsing Expressions](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-parsingexpressions.md), Part III | 23 to 32 | the whole expression ladder |
 | 4 | [*Abstract Syntax Trees*, Stage 4 unparse](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-ast-unparse.md) | 33 to 40 | `unparse`, the round-trip tests, and a finished suite |
