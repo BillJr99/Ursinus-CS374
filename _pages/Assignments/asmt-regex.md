@@ -85,15 +85,13 @@ tags:
 
 ---
 
-In this assignment you learn Python's regex library by running it, then build a tested pattern library, a text transformer, and a log parser.  Parts 1 and 2 build the `check()` harness and the library; Part 3 puts those patterns to work.
+You learn Python's regex library by running it, then build a tested pattern library, a text transformer, and a log parser. Parts 1 and 2 build the `check()` harness; Part 3 puts the patterns to work. Work in order and write every pattern as a raw string (`r"..."`); every code block runs as it stands.
 
-Work the parts in order: each part uses what the one before it built.  Every code block here runs as it stands.  Write every pattern as a raw string (`r"..."`).
+**Three hand-ins.** The first draft is a complete attempt at Parts 1 through 3, due on the draft date; it is scored 1 to 3 and worth 15 points. The final code is 75 points and carries a row for using the draft feedback, and the [written problems]({{ site.baseurl }}/Assignments/RegexProblems) are 25.
 
-**Three hand-ins.** The first draft is a complete attempt at Parts 1 through 3, due on the draft date in the syllabus; it is scored 1 to 3 in each category and worth 15 points. The final code is 75 points and carries a row for using the draft feedback. The [written problems]({{ site.baseurl }}/Assignments/RegexProblems) are 25 points. The final code and the written problems are 100 in all.
+> **Time budget.** About 5 to 6 hours, plus 90 minutes for the written problems.
 
-> **Time budget.** About 5 to 6 hours, plus 90 minutes for the written problems: Part 1 about 1.5, Part 2 about 2 to 2.5, Part 3 about 1.5, and the write-up about 0.5.
-
-**Pair policy.**  Parts 1 and 2 may be done in pairs; each partner submits the same files and names the other in the readme.  Part 3 is individual.
+**Pair policy.** Parts 1 and 2 may be done in pairs; Part 3 is individual.
 
 ---
 
@@ -101,11 +99,11 @@ Work the parts in order: each part uses what the one before it built.  Every cod
 
 ### Environment and Setup
 
-This assignment uses dictionaries, f-strings, and files as well as `re`; [Python for Language Work]({{ site.baseurl }}/Tutorials/PythonForLanguageWork) covers them.  You need Python 3.10 or newer (standard library only), a terminal, and an editor.  If the terminal is new, read the [dev environment page]({{ site.baseurl }}/Tutorials/DevEnvironment) and the [shell primer]({{ site.baseurl }}/Tutorials/ShellForLanguageDev).
+This assignment uses dictionaries, f-strings, and files as well as `re`; [Python for Language Work]({{ site.baseurl }}/Tutorials/PythonForLanguageWork) covers them. You need Python 3.10+, a terminal, and an editor; if the terminal is new, read the [dev environment page]({{ site.baseurl }}/Tutorials/DevEnvironment) and the [shell primer]({{ site.baseurl }}/Tutorials/ShellForLanguageDev).
 
-Confirm your Python version from the terminal (`python3 --version`; any 3.10 or newer is fine; use `python` if `python3` is not found):
+Confirm your version (`python3 --version`; use `python` if `python3` is not found):
 
-> **Do this.** Make a project folder, move into it, and create the six files below: `writeups.md` (Part 1 and the reflection), `patterns.py` (Part 2), `transformer.py` (Part 3), `log_parser.py` and `config.json` (Part 3), and `readme.md`.  Every command on this page runs from inside this folder.  `touch` works in the macOS and Linux shells and in Git Bash on Windows; you can also save each new empty file from your editor into `cs374-regex/`.
+> **Do this.** Make `cs374-regex` and the six files below; every command runs from inside it.
 >
 > ```bash
 > mkdir cs374-regex
@@ -115,7 +113,7 @@ Confirm your Python version from the terminal (`python3 --version`; any 3.10 or 
 
 ### Suggested Pacing
 
-Finish Parts 1 and 2 first; Part 3 builds on both.  Suggested sequence:
+Suggested sequence:
 
 | Checkpoint | You should have |
 |------------|----------------|
@@ -128,7 +126,7 @@ Finish Parts 1 and 2 first; Part 3 builds on both.  Suggested sequence:
 
 ## Part 1: The `re` API, and Watching the Engine Backtrack
 
-Python's `re` library adds engineering conveniences to the formal theory of regular expressions.  The first table lists the pattern syntax this assignment relies on, and the second lists the functions that do the work.
+Python's `re` library adds engineering conveniences to regular expressions. The tables list the syntax and the functions.
 
 | Syntax | Meaning | Example |
 |--------|---------|---------|
@@ -142,7 +140,7 @@ Python's `re` library adds engineering conveniences to the formal theory of regu
 | `(?P<name>...)` | Named group: a capturing group you read by name instead of by number | `(?P<year>\d{4})` |
 | `r"..."` | Raw string (Python, not regex): keeps Python's own backslash handling out of your way, so `r"\d"` reaches the engine as `\d`.  Use raw strings always. | `r"\b\d{5}\b"` |
 
-Seven functions carry the work.  The first three differ only in *where* the pattern must match; the next two differ in *how many* matches you get back and in what form.  There is no `re.matchall`: if you want every match, use `findall` or `finditer`; if you want the whole string to match, use `fullmatch`.
+The first three functions differ only in where the pattern must match; the next two in how many matches you get and in what form. There is no `re.matchall`: use `findall` or `finditer` for every match, and `fullmatch` to match the whole string.
 
 | Function | Where it looks | Returns | Use it when |
 |----------|----------------|---------|-------------|
@@ -154,7 +152,7 @@ Seven functions carry the work.  The first three differ only in *where* the patt
 | `re.sub(p, repl, s)` | All non-overlapping matches | A new string with each match replaced by `repl` (which may use `\1` or `\g<name>`) | You want to rewrite or redact text |
 | `re.compile(p)` | (none yet) | A compiled pattern with the same methods: `pat.search(s)`, `pat.finditer(s)`, and so on | You reuse one pattern many times, or want to name it once at the top of a file |
 
-Each function also takes `flags=`: this assignment uses `re.IGNORECASE` (either case) and `re.MULTILINE` (`^` and `$` match at every line break).
+Each function takes `flags=`; this assignment uses `re.IGNORECASE` and `re.MULTILINE`.
 
 ### Step 1.1: Two walkthroughs, and the `findall` shape experiment
 
@@ -188,7 +186,7 @@ for m in re.finditer(r"order", text, flags=re.IGNORECASE):
     print(f"'order' at characters {m.start()}-{m.end()}")
 ```
 
-> **You should see.** Six lines.  The fourth is the sentence with the zip code replaced, and the last two give character offsets.
+> **You should see.** Six lines; the fourth redacts the zip code, and the last two give character offsets.
 
 ```text
 first order number: 1042
@@ -199,7 +197,7 @@ Order #1042 shipped 2026-09-18 to Collegeville, PA [ZIP]; order #1043 pending.
 'order' at characters 58-63
 ```
 
-> **Now try this.** Replace `19426` with `194260`: the `[ZIP]` disappears, because `\b\d{5}\b` needs boundaries on both sides.  Put it back and confirm.
+> **Now try this.** Replace `19426` with `194260`: the `[ZIP]` disappears, because `\b\d{5}\b` needs boundaries on both sides.
 
 **Reading the code.**  Ways to read a match object `m` (every use above checks `m` first, since `re.search` returns `None` on no match):
 
@@ -220,15 +218,11 @@ Order #1042 shipped 2026-09-18 to Collegeville, PA [ZIP]; order #1043 pending.
 | Exactly one | A list of just that group's text | `r"#(\d+)"` gives `['1042', '1043']` |
 | Two or more | A list of tuples, one tuple per match | `r"#(\d)(\d+)"` gives `[('1', '042'), ('1', '043')]` |
 
-Two more details.  `\b` matches a position, not a character, so without it `\d{5}` matches the first five digits of a longer number.  And `finditer` yields match objects with positions, which is why a lexer is built on `finditer` rather than `findall`.
+`\b` matches a position, not a character, so without it `\d{5}` matches the first five digits of a longer number; and `finditer` yields positions, which is why a lexer uses it.
 
 Four nearly identical patterns give four different shapes.  Predict first, then run.
 
-> **Do this.**
-> 1. Create `findall_shapes.py` in the same folder and paste the code below into it.
-> 2. Before you run it, write down what you expect each of the four lines to print.
-> 3. Run `python3 findall_shapes.py` and compare.
-> 4. Complete the `TODO` at the bottom of the file and run it again.
+> **Do this.** Create `findall_shapes.py` and paste the code below. Predict the four lines, run it, compare, then complete the `TODO` and run again.
 
 ```python
 import re
@@ -249,7 +243,7 @@ for pattern, label in experiments:
 #       the full text (m.group(0)), the captured digits, and m.start().
 ```
 
-> **You should see.** Before the `TODO`, four lines in four shapes: strings, strings, tuples, strings.  After it, three lines giving full text, digits, and start position: 0, 16, 36.
+> **You should see.** Before the `TODO`, four lines in four shapes: strings, strings, tuples, strings. After it, three lines giving text, digits, and position: 0, 16, 36.
 
 ```text
   no groups                          findall -> ['CS374', 'MATH-111', 'CS173']
@@ -260,13 +254,13 @@ for pattern, label in experiments:
 
 ### Step 1.2: What to write up
 
-Answer these questions in `writeups.md`, using output you produced.  The Reflection Prompts go in the same file.
+Answer these in `writeups.md`, using output you produced; the Reflection Prompts go in the same file.
 
 1.  Predict the redaction line's output.  What does `\b` contribute, and what over-matches without it?
 2.  Design a one-line experiment distinguishing `re.match` from `re.search`; run it and state the rule.
 3.  The date pattern accepts `2026-99-99`.  Is that a defect of regex, of this pattern, or of syntax doing semantics?  Where would the 99th month be caught?
 4.  State the `findall` shape rule in one sentence you would trust on an exam.
-5.  In two sentences, explain why a lexer needs `finditer`'s offsets and not only `findall`.
+5.  In two sentences, explain why a lexer needs `finditer`'s offsets.
 
 Complete the `TODO` in `findall_shapes.py` and include the file.
 
@@ -314,7 +308,7 @@ for s in ["aaab", "ab", "b", "aaa"]:
     print(f"  re.fullmatch agrees: {real == mine} (engine says {'MATCH' if real else 'no match'})\n")
 ```
 
-> **You should see.** Four blocks, one per input.  Each narrated line is one attempt, and every block ends with `re.fullmatch agrees: True`.
+> **You should see.** Four blocks, one per input; every block ends with `re.fullmatch agrees: True`.
 
 ```text
 Pattern a*ab vs 'aaab':
@@ -341,11 +335,11 @@ Pattern a*ab vs 'aaa':
   re.fullmatch agrees: True (engine says no match)
 ```
 
-> **Checkpoint.** Compare the `'ab'` block with your paper trace.  If your trace had `a*` start with `''` instead of `'a'`, you traced a reluctant star, not a greedy one.
+> **Checkpoint.** Compare the `'ab'` block with your paper trace; if `a*` started with `''`, you traced a reluctant star, not a greedy one.
 
-**Reading the code.**  `max_a` is the most `a*` could take; the descending loop tries the longest take first and gives characters back only when forced (a reluctant `a*?` would count upward from 0).
+**Reading the code.**  `max_a` is the most `a*` could take; the descending loop tries the longest first and gives back only when forced (a reluctant `a*?` counts upward).
 
-> **Watch out.** On pathological patterns such as `(a+)+` against input that almost matches, decision points explode and matching can take exponential time (catastrophic backtracking).  Knowing where decisions accumulate is how you avoid writing such patterns.
+> **Watch out.** On pathological patterns such as `(a+)+` against input that almost matches, decision points explode and matching can take exponential time (catastrophic backtracking).
 
 ---
 
@@ -434,7 +428,7 @@ PASS COURSE_CODE (3 positive, 2 negative)
 - Match: `[Google](https://google.com)`, `[CS374](../index.html)`, `[x](y)`
 - No match: `[Google]`, `(https://google.com)`, `Google(https://google.com)`
 
-> **You should see.** After the tenth pattern: ten `PASS` lines, no `FAIL` lines.  The counts are yours; they differ from these once you add cases.
+> **You should see.** Ten `PASS` lines and no `FAIL` lines; the counts differ once you add cases.
 
 ```text
 PASS COURSE_CODE (4 positive, 4 negative)
@@ -449,16 +443,7 @@ PASS IPV4_ADDRESS (4 positive, 3 negative)
 PASS MARKDOWN_LINK (3 positive, 3 negative)
 ```
 
-> **If it fails.**
-> - `Should NOT match but DID`: the pattern is too permissive; narrow the class, quantifier, or optional piece that let the string through.
-> - `SHOULD match but did NOT`: escape the literal (`.`, `(`, `[`) or add the missing `?`.
-> - `re.error` before any `PASS` or `FAIL` line: the message reports the unbalanced bracket's position.
-> - Still stuck on *why*?  Paste the pattern and failing string into [pythex](https://pythex.org/) or [regex101](https://regex101.com/) (Flavor: Python).
-
-> **Watch out.**
-> - P6 lists only two positive cases; add your own wherever the count falls short.
-> - Hidden tests include leading zeros where the description forbids them; add those negatives yourself.
-> - `check()` uses `fullmatch`, so Part 3 reuses P5 and P6 without anchors; decide deliberately.
+> **If it fails.** `Should NOT match but DID` means the pattern is too permissive; `SHOULD match but did NOT` means an unescaped literal or a missing `?`. A `re.error` names the unbalanced bracket. Still stuck? Paste the pattern and string into [pythex](https://pythex.org/) or [regex101](https://regex101.com/). Hidden tests include leading zeros, and `check()` uses `fullmatch`, so Part 3 reuses P5 and P6 without anchors.
 
 ---
 
@@ -476,7 +461,7 @@ In `transformer.py`, write a `transform(text: str) -> str` function that applies
 2.  Convert `MM/DD/YYYY` dates to ISO `YYYY-MM-DD`, capturing month, day, and year and reordering them with group references.
 3.  Redact US phone numbers (P6) as `[PHONE]`.
 
-> **Contract for the date step.** `US_DATE` matches `MM/DD/YYYY` with a valid month and day, as three capture groups in month/day/year order with `\b` at both ends; `DATE_ISO` reorders them into `YYYY-MM-DD`.  Work it alone with the self-test before wiring it in.
+> **Contract for the date step.** `US_DATE` matches `MM/DD/YYYY` with a valid month and day, as three capture groups in month/day/year order with `\b` at both ends; `DATE_ISO` reorders them into `YYYY-MM-DD`.
 
 Paste this self-test below the skeleton in `transformer.py`.  Every line prints `ok` once `US_DATE` and `DATE_ISO` are right.  The last three cases must come through *unchanged*.
 
@@ -518,7 +503,7 @@ if __name__ == "__main__":
     print(transform(SAMPLE))
 ```
 
-> **You should see.** These three lines.  Everything outside the redacted and converted pieces stays exactly as it was in `SAMPLE`.
+> **You should see.** These three lines; everything else in `SAMPLE` stays as it was.
 
 ```text
 Contact MONGAN, WILLIAM at [EMAIL] or call [PHONE].
@@ -526,14 +511,7 @@ The registration deadline was 2026-09-01.
 A second contact: [EMAIL], deadline 2026-12-15.
 ```
 
-> **If it fails.**
-> - Nothing is replaced: strip the `^` and `$` carried over from Part 2.
-> - Wrong date order: the group references do not run month, day, year left to right.
-> - `\x01` in the output: the replacement string is missing its `r` prefix.
-> - Partial changes or `--` slots: wrap the alternation in parentheses so `|` does not split the whole pattern.
-> - `re.error: invalid group reference`: the replacement names a group the pattern does not have (`(?:...)` does not count).
-> - `13/01/2026` or `109/01/20265` gets rewritten: the month range or `\b` boundaries are missing (see the contract above).
-> - Phone number survives: escape its parentheses so `(` matches a literal `(`.
+> **If it fails.** Nothing replaced means the `^` and `$` came over from Part 2. Wrong date order means the group references are out of order. `\x01` in the output means the replacement lacks its `r` prefix. `13/01/2026` rewritten means the month range or `\b` is missing. A surviving phone number means an unescaped parenthesis.
 
 ### Step 3.3: Log Parser
 
@@ -547,7 +525,7 @@ In `log_parser.py`, write `parse_log(log_path: str, config_path: str)` for the p
 
 The named-group pattern must match `YYYY-MM-DD HH:MM:SS LEVEL message text here` exactly.  Store the log path and the `errors.txt` path in the JSON configuration, not in the code.
 
-> **Do this.** Paste the two-key object below into `config.json`, and save [server.log]({{ site.baseurl }}/files/starters/regex/server.log) in `cs374-regex/`.  Then paste the skeleton into `log_parser.py`, fill in the pattern and the `# TODO` markers, and run `python3 log_parser.py`.
+> **Do this.** Paste the two-key object into `config.json` and save [server.log]({{ site.baseurl }}/files/starters/regex/server.log) in `cs374-regex/`. Paste the skeleton into `log_parser.py`, fill in the pattern and the `# TODO` markers, and run it.
 
 ```json
 {
@@ -576,7 +554,7 @@ if __name__ == "__main__":
     parse_log(cfg["log_path"], "config.json")
 ```
 
-> **You should see.** Five report lines in this shape, and a new `errors.txt` in `cs374-regex/`.  With the provided log, treating `DEBUG` lines as well-formed but uncounted, and reporting (not dropping) malformed lines, prints exactly these values.  Open `errors.txt` and confirm each line begins with its line number from the original log.
+> **You should see.** Five report lines in this shape, and a new `errors.txt`. With the provided log, treating `DEBUG` as uncounted and reporting malformed lines, the values are exactly these; open `errors.txt` and confirm each line begins with its line number.
 
 ```text
 Counts: INFO=37, WARN=10, ERROR=4
@@ -586,12 +564,9 @@ Max WARN percentage: 91%
 ERROR lines written to errors.txt
 ```
 
-> **If it fails.**
-> - `FileNotFoundError: server.log`: the log is not in `cs374-regex/`, or you ran the command from a different folder.
-> - Every count is zero: the pattern matches nothing.  If you anchored it with `^` and `$` and run `finditer` over the whole file, add the `re.MULTILINE` flag so the anchors match at each line, not only at the ends of the file.
-> - `KeyError: 'date'`: a named group is misspelled, or the pattern uses a plain group `(...)` where a named group `(?P<date>...)` is required.
+> **If it fails.** `FileNotFoundError` means the log is not in `cs374-regex/`. All counts zero means the pattern matches nothing; over the whole file, add `re.MULTILINE`. `KeyError: 'date'` means a misspelled or plain group.
 
-> **Watch out.** The rubric asks for more than the five items above: malformed lines must be reported with their line number, the configuration must live in `config.json`, and `errors.txt` must be generated by the program.  `enumerate(lines, start=1)` keeps a line number next to each line.
+> **Watch out.** Malformed lines need their line number, the configuration lives in `config.json`, and `errors.txt` is generated by the program; `enumerate(lines, start=1)` keeps the number.
 
 ---
 
@@ -601,7 +576,7 @@ The final code is 75 points, the [written problems]({{ site.baseurl }}/Assignmen
 
 ## First Draft
 
-The first draft is a complete attempt at Parts 1 through 3: the `re` verbs and traces, the harness with all ten patterns and their cases, and both the transformer and the log parser. Submit the same files you will submit at the final, in their draft state.  Its rules and rubric are the first-draft rubric on this page, scored 1 to 3 in each category.  Name the feedback that changed your work in the final writeup.
+The first draft is a complete attempt at Parts 1 through 3: the `re` verbs and traces, the harness with all ten patterns, and both programs. Submit the final files in their draft state. Its rubric is the first-draft rubric above, scored 1 to 3; name the feedback that changed your work in the final writeup.
 
 ## Deliverables
 
