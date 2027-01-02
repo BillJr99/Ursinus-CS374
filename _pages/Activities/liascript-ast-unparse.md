@@ -16,13 +16,13 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 This deck goes with the in-class [Abstract Syntax Trees](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-ast.md) slides.  Work through it after class, at your own pace: `unparse`, parentheses only where the tree needs them, the round-trip tests, random trees, and the Stage 4 blanks, questions and answers.  Finish Stage 1 in the [Stage 1 build deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-ast-build.md) first.
 
-# Part VII: Build It, Stage 4 (at home)
+# Part VI: Build It, Stage 4 (at home)
 
 ## Build Stage 4: From the Tree Back to Source
 
-Come here after [Parsing Expressions](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-parsingexpressions.md), Part III.  Your parser now reads every construct, so the last stage goes the other way, as Part IV's `unparse` did, and then checks both directions against each other.
+Come here after [Parsing Expressions](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-parsingexpressions.md), Part III.  Your parser now reads every construct, so the last stage goes the other way, as Part III's `unparse` did, and then checks both directions against each other.
 
-Part IV's cell handled four node types and passed a precedence number down the tree.  Your version handles every node and puts the decision in one helper, `unparse_child`, where the two extra rules this language needs are easy to find: comparisons do not chain, and `not` is a word.  It goes in `ast_nodes.py`, below `pretty`.
+Part III's cell handled four node types and passed a precedence number down the tree.  Your version handles every node and puts the decision in one helper, `unparse_child`, where the two extra rules this language needs are easy to find: comparisons do not chain, and `not` is a word.  It goes in `ast_nodes.py`, below `pretty`.
 
 ---
 
@@ -278,7 +278,7 @@ if a {
 
 ## Build Step 39: The Round Trip on Fixed Programs
 
-Part IV named the law: parse a program, unparse the tree, parse the text again, and the two trees must match.  `==` can test that directly, because Build Step 2 made positions invisible to it, and the unparsed text puts nodes in different columns.  Each program in the list tests the parser and the unparser against each other.
+Part III named the law: parse a program, unparse the tree, parse the text again, and the two trees must match.  `==` can test that directly, because Build Step 2 made positions invisible to it, and the unparsed text puts nodes in different columns.  Each program in the list tests the parser and the unparser against each other.
 
 ```python
 # Step 39, test_parser.py: add above the main block

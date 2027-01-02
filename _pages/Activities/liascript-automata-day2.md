@@ -18,7 +18,7 @@ Day 1 built deterministic machines and traced them by hand.  Today the machine i
 
 > This is the second of two sessions on this topic.  If you have not done Day 1, start there: [Finite Automata](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata.md).
 
-# Part II: Nondeterminism and Equivalence (Day 2)
+# Part II, continued: Nondeterminism and Equivalence (Day 2)
 
 ## 3.  NFAs: Generous Machines
 

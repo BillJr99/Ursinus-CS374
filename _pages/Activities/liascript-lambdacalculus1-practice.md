@@ -621,7 +621,7 @@ Up next: *Lambda Calculus II* builds booleans, numbers, and arithmetic from noth
 
 ---
 
-# Part IV: Practical Lambdas in Python and JavaScript
+# Part V: Practical Lambdas in Python and JavaScript
 
 The `lambda` in the calculus and the `lambda` in Python are the same idea: an anonymous function.  This part shows what that is good for outside the theory: transforming, filtering and combining lists with a short function written right where it is needed.  The programs are in the course repository as [`pythonic.py`](https://www.billmongan.com/Ursinus-CS374/files/examples/lambda/pythonic.py) and [`arrays.js`](https://www.billmongan.com/Ursinus-CS374/files/examples/lambda/arrays.js).
 

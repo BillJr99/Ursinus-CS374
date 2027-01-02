@@ -526,6 +526,8 @@ schedule:
 - week: "10"
   date: "0"
   title: "Parsing, Part 2, Day 2: Conflicts, Flex and Bison"
+  link: "Activities/liascript-parsing2.md"
+  liapage: true
   readings:
   - rtitle: "Tutorial: Flex and Bison from Zero to a Working Language"
     rlink: "Tutorials/FlexAndBison"

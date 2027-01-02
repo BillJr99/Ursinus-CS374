@@ -20,7 +20,7 @@ In this reading you write grammars.  Day 1 defined what a grammar is and placed 
 
 > This is the second of two readings on this topic.  If you have not read Day 1, start there: [Grammars](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-grammars.md).
 
-# Part II: Writing Context-Free Grammars (Day 2)
+# Part II, continued: Writing Context-Free Grammars (Day 2)
 
 ## Model 2: Grammar Construction Workshop
 
