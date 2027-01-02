@@ -48,27 +48,25 @@ tags:
 
 This is the first half of the Parser assignment: **Parser 1: An LR(1) Calculator in Python**. It covers Part 1. The second half, [Parser 2: Flex, Bison, and Variables]({{ site.baseurl }}/Assignments/ParserFlexBison), covers Part 2 and Part 3.
 
-Start with `1 + 2 * 3`. Your calculator should return `7`. What tells the parser to finish the multiplication before it adds? In this half you build the LR(1) tables that make that decision, then run them with a small parser driver.
+Start with `1 + 2 * 3`; your calculator should return `7`. What tells the parser to finish the multiplication before it adds? You build the LR(1) tables that make that decision, then run them.
 
 > **Time budget.** About 7 to 8 hours: Steps 1.1 and 1.2 about 1.5, Steps 1.3 through 1.5 about 2, Steps 1.6 and 1.7 about 2 to 3, Step 1.8 about 1, and the hand trace about 0.5.  No install beyond Python.
 
-You can start here without completing an earlier assignment. Both calculators compute values during reductions; neither builds a syntax tree.
+You can start here without an earlier assignment; both calculators compute values during reductions, and neither builds a syntax tree.
 
 - **Build:** `python/calculator.py` and `notes.md` inside `cs374-parser`.
 - **Hand in:** a ZIP of those two files (see Deliverables).
 - **Graded on:** items, FIRST, closure, and goto, and the tables and driver (weights 48/47).
 
-**This is individual work.** Talk to each other about ideas and error messages as much as you like; the code and the write-up are yours.
+**This is individual work**; talk about ideas and errors, but the code and write-up are yours.
 
-> **Continuing to Parser 2.** Parser 2 needs this half's `python/` folder and its arithmetic grammar, and it extends `calculator.py` with variables. If a check here failed, fix it from the feedback first; Parser 2 assumes this file runs. There are no solution files for either half.
+> **Continuing to Parser 2.** Parser 2 needs this half's `python/` folder and extends `calculator.py` with variables; fix any failed check first, since Parser 2 assumes this file runs. There are no solution files.
 
 ---
 
 ## Before You Start
 
-You need Python 3.10 or newer.
-
-Make `cs374-parser/python` and copy the starter kit's `python` folder into it unchanged. The smaller excerpts on this page show where to edit the full files; do not save them separately. Run each check after its TODOs.
+You need Python 3.10 or newer. Make `cs374-parser/python` and copy the starter kit's `python` folder into it unchanged; the excerpts show where to edit the full files, so do not save them separately. Run each check after its TODOs.
 
 ## Part 1: An LR(1) Calculator in Python
 
@@ -284,7 +282,7 @@ Here is the grammar.  It is small enough that you can look at every state.
 
 Precedence lives in the levels: an `E` is built from `T`s, and a `T` is built from `F`s, so `*` is reduced before `+`.  The rules are left-recursive, which an LR parser handles without trouble, so `8 - 3 - 2` means `(8 - 3) - 2`.
 
-An LR parser keeps a stack and repeats one of two moves.  It *shifts* the next token onto the stack, or it *reduces* the top of the stack to a non-terminal when a right-hand side is complete.  The tables tell it which move to make, so most of this part builds those tables.
+An LR parser keeps a stack and either *shifts* the next token onto it or *reduces* the top to a non-terminal when a right-hand side is complete. The tables tell it which move to make.
 
 ### Step 1.1: Trace a tiny grammar by hand
 
@@ -298,16 +296,16 @@ Trace this grammar on paper first, in `notes.md`.  Every function you write does
 
 Items, closure, and lookaheads are worked on a smaller grammar in [LR(1) items, by hand]({{ site.baseurl }}/Tutorials/LRConstruction#lr1-items-by-hand), and the shift-reduce idea in [Bottom-Up in One Picture](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-parsing2.md#5).
 
-An **LR(1) item** is a production, a dot showing how much of it the parser has seen, and a lookahead: the token that must come next once the production is complete.  `[E -> E . + n, $]` means "I have seen an `E`, I expect `+ n`, and after that I expect `$`."
+An **LR(1) item** is a production, a dot showing how much of it the parser has seen, and a lookahead: the token that must come next once the production is complete. `[E -> E . + n, $]` means "I have seen an `E`, I expect `+ n`, then `$`."
 
-Closure: if the dot is before a non-terminal `B` (`[A -> x . B y, a]`), add `[B -> . z, b]` for every `B -> z`, where `b` is any token that can follow this `B`: the first terminal a nonempty `y` can produce, or `a` if `y` is empty. No Part 1 grammar has empty productions.
+Closure: if the dot is before a non-terminal `B` (`[A -> x . B y, a]`), add `[B -> . z, b]` for every `B -> z`, where `b` is the first terminal a nonempty `y` can produce, or `a` if `y` is empty. No Part 1 grammar has empty productions.
 
 > **Do this.**
 > 1. Compute the closure of `[S' -> . E, $]` one pass at a time (five items).
 > 2. Say in one sentence why a second pass was needed.
 > 3. Trace `n + n $` with stack, input, and action columns (five moves).
 
-The starter kit has an [optional `notes.md` template]({{ site.baseurl }}/files/starters/parser/notes.md) for this same hand trace. You can use it or write the trace in your own `notes.md`.
+The starter kit's [optional `notes.md` template]({{ site.baseurl }}/files/starters/parser/notes.md) covers this trace; use it or your own `notes.md`.
 
 ### Step 1.2: Items
 
@@ -382,7 +380,7 @@ For **1.4.1**, take `beta`, the suffix *after* the expected non-terminal, the pa
 | `beta[0]` is a terminal | A set containing that terminal | For `beta = ['+', 'T']`, the answer is `{'+'}`, even if `a` is `$`. |
 | `beta[0]` is a non-terminal | Its set in `first` | For `beta = ['T']` and `a = '$'`, `FIRST(T $)` is `{'(', 'num'}`. |
 
-The last case illustrates the helper: the calculator's suffixes at prediction sites are either empty or start with a terminal. Treat `first` as read-only. Because nothing in this grammar can vanish, a nonempty suffix determines the answer without consulting `a`.
+The suffixes at prediction sites are either empty or start with a terminal, and nothing can vanish, so a nonempty suffix determines the answer without `a`. Treat `first` as read-only.
 
 For **1.4.2**, compute `first_sets()` once and copy `items` into a working set. Repeat:
 
@@ -393,7 +391,7 @@ For **1.4.2**, compute `first_sets()` once and copy `items` into a working set. 
 
 #### Work through state 0
 
-Start with `(0, 0, '$')`, or `[S' -> . E, $]`. This is the **calculator** grammar, not the hand-trace grammar. Each row scans only items already available at the start of the pass; its pending column counts items that were not already present.
+Start with `(0, 0, '$')`, or `[S' -> . E, $]`, in the **calculator** grammar. Each row scans only items present at the start of the pass.
 
 | Pass | Where the lookaheads come from | New pending items | Total |
 | --- | --- | --- | ---: |
@@ -406,17 +404,9 @@ Start with `(0, 0, '$')`, or `[S' -> . E, $]`. This is the **calculator** gramma
 
 ![Two prediction paths inside calculator state 0, one carrying + and one carrying end of input.]({{ site.baseurl }}/images/parser-closure.svg)
 
-Each arrow in the figure adds a prediction **inside state 0**. None moves the dot in an existing item, changes the state, or consumes input. To read an arrow, ask: **When the predicted production finishes, what could come next?** That answer is the new item's lookahead. It is not necessarily the token under the dot now.
+Each arrow in the figure adds a prediction **inside state 0**: it moves no dot and consumes no input. To read an arrow, ask what could come next when the predicted production finishes; that is the new item's lookahead. In the left path, `[E -> . E + T, $]` with `E -> T` adds `[E -> . T, +]`; in the right path, `[S' -> . E, $]` passes `$` down.
 
-- **Left path, `+`:** In `[E -> . E + T, $]`, if the inner `E` uses `E -> T`, add `[E -> . T, +]` (`beta = ['+','T']`), while the outer item keeps `$`.
-- **Right path, `$`:** In `[S' -> . E, $]`, nothing follows `E`, so `[E -> . T, $]` inherits `$`, as do `T -> F` and `F -> num`.
-
-**Try `5` and `5 + 4`.** Both shift `num` for `5` out of state 0. With `F -> num .` complete, the next token decides whether to reduce:
-
-- `5 $`: Reduce `F -> num`, `T -> F`, `E -> T`; `[S' -> E ., $]` accepts with `$` unread.
-- `5 + 4 $`: On `+`, make the same three reductions without consuming `+`. The state reached on `E` also has `[E -> E . + T, $]`, so shift `+`, shift `num`, then reduce to `F`, `T`, and `E + T`. Accept with `$` unread.
-
-State 0 predicts both ways for the first number. The lookahead decides when a completed item may reduce; the dot before `+` lets you shift it.
+**Try `5` and `5 + 4`.** Both shift `num` for `5` out of state 0. With `F -> num .` complete, the next token decides whether to reduce: `5 $` reduces to `E` and accepts, while `5 + 4 $` reduces without consuming `+`, then shifts and reduces to `E + T`. The lookahead decides when a completed item may reduce.
 
 ```bash
 python3 -c "from calculator import closure; print(len(closure({(0, 0, '\$')})))"
@@ -424,7 +414,7 @@ python3 -c "from calculator import closure; print(len(closure({(0, 0, '\$')})))"
 
 > **You should see.** `35`.  This is state 0.
 
-> If every lookahead is `$`, check whether `lookaheads` uses the suffix after the nonterminal. If the loop stops too soon, check that it processes newly added items on the next pass. If it never stops, check that you stop when no new tuples are added.
+> If every lookahead is `$`, check that `lookaheads` uses the suffix. If the loop stops too soon, process newly added items on the next pass; if it never stops, stop when no new tuples are added.
 
 ### Step 1.5: Goto
 
@@ -440,7 +430,7 @@ def goto(state, symbol):
 
 For **1.5**, keep items whose `rhs[dot]` matches `symbol`, increment their dot, carry lookaheads unchanged, and pass the moved set to `closure` (an empty result means no edge). In state 0, `num` moves `[F -> . num, $]` to `[F -> num ., $]`, and `F` moves `[T -> . F, $]` to `[T -> F ., $]`. A terminal edge shifts a token; an `F` edge follows a reduction.
 
-For `)`: move on `(` from state 0. `(7, 1, '$')`, or `[F -> ( . E ), $]`, expects `E`; its suffix is `[')']`, so closure predicts the `E` productions on `)` and passes that lookahead down to `F -> . num`. The operators still work inside the parentheses; a completed `num` reduces on `)` instead of `$`.
+For `)`: `(7, 1, '$')`, or `[F -> ( . E ), $]`, expects `E` with suffix `[')']`, so closure predicts the `E` productions on `)`; a completed `num` reduces on `)` instead of `$`.
 
 ```bash
 python3 -c "from calculator import *; i0 = closure({(0, 0, '\$')}); print(*sorted(show_item(i) for i in goto(i0, 'num'))); print(*sorted(show_item(i) for i in goto(goto(i0, '('), 'num'))); print(len(goto(i0, '+')))"
@@ -456,9 +446,7 @@ python3 -c "from calculator import *; i0 = closure({(0, 0, '\$')}); print(*sorte
 
 ### Step 1.6: Build the states
 
-Open `build_states` in [`calculator.py`]({{ site.baseurl }}/files/starters/parser/python/calculator.py). A state is a `frozenset` of items, so you can use the *whole state* as a dictionary key. Keep a list that maps number to state and a dictionary that maps state to number.
-
-Keep the `SYMBOLS` list in its supplied order. That order determines which edge you try first:
+Open `build_states` in [`calculator.py`]({{ site.baseurl }}/files/starters/parser/python/calculator.py). A state is a `frozenset` of items, so use the whole state as a dictionary key, with a list mapping number to state and a dictionary mapping state to number. Keep the `SYMBOLS` order; it decides which edge you try first:
 
 ```python
 SYMBOLS = ["E", "T", "F", "num", "+", "-", "*", "/", "(", ")"]
@@ -475,7 +463,7 @@ def build_states():
     raise NotImplementedError("build_states")
 ```
 
-For **1.6**, seed a FIFO worklist with state 0. For each state taken from the front, try `goto` on every `SYMBOLS` entry in order, skip empty results, number each new state, enqueue it, and record every nonempty edge. Return when the worklist empties. Wrong edge numbers usually mean the worklist or symbol order drifted.
+For **1.6**, seed a FIFO worklist with state 0. For each state, try `goto` on every `SYMBOLS` entry in order, skip empty results, number each new state, enqueue it, and record every nonempty edge. Wrong edge numbers mean the worklist or symbol order drifted.
 
 ```bash
 python3 -c "from calculator import *; s, t = build_states(); print(len(s), t[(0, 'E')], t[(0, 'num')], t[(0, '(')])"
@@ -483,7 +471,7 @@ python3 -c "from calculator import *; s, t = build_states(); print(len(s), t[(0,
 
 > **You should see.** `30 1 4 5`
 
-Those are edges from state 0: `E` to 1, `num` to 4, `(` to 5. States are full `frozenset`s, so the two completed `num` states get different numbers.
+Those are edges from state 0: `E` to 1, `num` to 4, `(` to 5.
 
 ![Selected LR transitions: 0 goes to 4 on num and to 5 on an opening parenthesis; 5 goes to 13 on num.]({{ site.baseurl }}/images/parser-lr-transitions.svg)
 
@@ -493,7 +481,7 @@ In states 4 and 13, `[F -> num ., a]` is complete. State 4 allows `$`, `+`, `-`,
 
 ### Step 1.7: Build the tables
 
-Open `build_tables` in [`calculator.py`]({{ site.baseurl }}/files/starters/parser/python/calculator.py). Make a row for each state in `action` and `goto_table`, even when a row is empty. The key inside an ACTION row is a terminal; inside a GOTO row it is a non-terminal.
+Open `build_tables` in [`calculator.py`]({{ site.baseurl }}/files/starters/parser/python/calculator.py). Make a row for each state in `action` and `goto_table`, even when empty; an ACTION row keys on terminals, a GOTO row on non-terminals.
 
 ```python
 def build_tables(states, transitions):
@@ -527,11 +515,11 @@ python3 -c "from calculator import *; s, t = build_states(); a, g, c = build_tab
 > [('$', ('r', 8)), ('*', ('r', 8)), ('+', ('r', 8)), ('-', ('r', 8)), ('/', ('r', 8))]
 > ```
 
-The state 0 edge on `num` becomes `ACTION[0, num] = shift 4`, while the edge on `E` becomes `GOTO[0, E] = 1`. The row for state 4 comes from its completed items rather than outgoing edges: it reduces `F -> num` on `$` and the four operators. The corresponding row after `(` and `num` reduces on `)` instead of `$`.
+The state 0 edge on `num` becomes `ACTION[0, num] = shift 4`, and the edge on `E` becomes `GOTO[0, E] = 1`; state 4 reduces `F -> num` on `$` and the operators.
 
 ### Step 1.8: Run the table, and compute as you reduce
 
-Open `reduce_value` and `run` in [`calculator.py`]({{ site.baseurl }}/files/starters/parser/python/calculator.py). `reduce_value(p, v)` receives the production index and the right-hand-side values in grammar order. `run(tokens, action, goto_table)` uses the tables from Step 1.7 and the token list from [`lexer.py`]({{ site.baseurl }}/files/starters/parser/python/lexer.py). The supplied `calculate` builds the tables for the current grammar, calls `tokenize`, and passes the tokens and tables to `run`. Running the file directly passes the first command-line argument to `calculate` and prints the result.
+Open `reduce_value` and `run` in [`calculator.py`]({{ site.baseurl }}/files/starters/parser/python/calculator.py). `reduce_value(p, v)` receives the production index and the right-hand-side values in grammar order. `run(tokens, action, goto_table)` uses the tables from Step 1.7 and the tokens from [`lexer.py`]({{ site.baseurl }}/files/starters/parser/python/lexer.py). The supplied `calculate` builds the tables and runs the first command-line argument.
 
 ```python
 # TODO 3.1.3 (Part 3): Add the symbol table here so names persist across
@@ -574,7 +562,7 @@ def calculate(text):
 2. **1.8.2:** Start with state stack `[0]`, an empty value stack, `pos = 0`. Read `action` by top state and `tokens[pos].type`; a missing cell raises `ParseError(found, col)`.
 3. Shift pushes the destination and token value, advancing `pos`. Reduce pops `len(rhs)` entries per stack, pushes `goto_table[exposed state, lhs]` and `reduce_value`'s output, and consumes nothing. Accept returns the top value.
 
-Follow `1 + 2 * 3`: shift `1` into state 4, reduce by 8, `GOTO[0, F] = 3`, then reduce to `T` and `E` before shifting `+`. Later `T -> T * F` combines 2 and 3 before `E -> E + T` combines 1 and 6. The driver needs no precedence test of its own.
+Follow `1 + 2 * 3`: shift `1`, reduce by 8, `GOTO[0, F] = 3`, reduce to `T` and `E`, then shift `+`; `T -> T * F` combines 2 and 3 before `E -> E + T` combines 1 and 6. The driver needs no precedence test.
 
 ```bash
 python3 calculator.py "1 + 2 * 3"

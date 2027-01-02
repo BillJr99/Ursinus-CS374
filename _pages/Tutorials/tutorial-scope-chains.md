@@ -1,7 +1,7 @@
 ---
 layout: textbook
 permalink: /Tutorials/ScopeChains
-title: "CS374: Scope Chains and Closures, a Worked Tutorial"
+title: "CS374: Scope Chains, a Worked Tutorial"
 info:
   coursenum: CS374
   eyebrow: "Tutorial"
@@ -9,24 +9,21 @@ info:
   objectives:
     - "Implement an `Environment` class as a chain of dictionaries linked by parent pointers, and explain why a flat dictionary cannot model nested scope"
     - "Trace the four environment operations (`define`, `lookup`, `assign`, and scope entry/exit) on a program with nested blocks, and predict the value printed at each point in a program with shadowed names"
-    - "Define a closure as a pair of code and its defining environment, and explain why a language with first-class functions and static scope needs it"
-    - "Trace environment diagrams for closure creation and invocation, identifying captured variable bindings and parent environment pointers"
-    - "Add `lambda` to a small Scheme, using a scope chain for its parameters"
 tags:
   - scope
   - closures
   - tutorial
 ---
 
-# Tutorial: Scope Chains and Closures, Worked
+# Tutorial: Scope Chains, Worked (Part 1 of 2)
 
 ## Learning Goals
 
-This is the worked companion to the [Scope Chains and Closures activity]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-scope-chains.md).  The activity keeps the in-class sequence and the small checks; this tutorial carries the full explanations and line-by-line readings.  The five objectives in the front matter are the learning goals.
+This is part 1 of the worked companion to the [Scope Chains and Closures activity]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-scope-chains.md).  The activity keeps the in-class sequence and the small checks; this part carries the full explanations for the environment chain and blocks.  The two objectives in the front matter are its learning goals.
 
 ## How to Use This Tutorial
 
-Work Parts I through V of the activity in class.  Then read the matched section here when a model feels thin, and work the extensions on your own.  Each section names the activity model it explains.
+Work Parts I and II of the activity in class, then read the matched section here when a model feels thin.  Parts III through V and the closure extensions are in [Part 2: Closures]({{ site.baseurl }}/Tutorials/ScopeClosures).
 
 ---
 
@@ -34,19 +31,17 @@ Work Parts I through V of the activity in class.  Then read the matched section 
 
 ## 1.1 One Dictionary Cannot Shadow
 
-A single flat dictionary makes every variable global: a block that declares `x` overwrites any outer `x` for good, and nothing goes away when the block ends.  The fix mirrors the source text: one dictionary per scope, each holding a pointer to its parent.  Entering a block creates a child environment; leaving it returns to the parent and the child's bindings vanish.  An inner binding that hides an outer one shadows it.
+A single flat dictionary makes every variable global: a block that declares `x` overwrites any outer `x` for good, and nothing goes away when the block ends. The fix is one dictionary per scope, each with a parent pointer. Entering a block creates a child environment; leaving it returns to the parent and the child's bindings vanish. An inner binding that hides an outer one shadows it.
 
 Lookup walks the chain: check the current environment, then the parent, until the root; past the root is a name error.  That walk is static scope in code.
 
 ## 1.2 The Sticky-Note Picture
 
-Global bindings live on the page; each inner block adds a sticky note on top.  You read the top note first, then the page under it.  When the block ends, you peel the note off and anything it covered is visible again.  The analogy stops at one point: a real note covers everything under it, but an environment hides only the names it defines.
+Global bindings live on the page; each inner block adds a sticky note on top, and you read the top note first. When the block ends, you peel the note off and anything it covered is visible again. A real note covers everything under it; an environment hides only the names it defines.
 
 ## 1.3 Model 3: The Paper Machine
 
-A paper machine is a trace you run by hand: you play the interpreter and draw each environment as a box.  The activity shows the program (block braces create scopes).
-
-The activity poses CTQs 9 through 12 on this program.  Draw the two boxes at line P1, resolve each name by walking the chain, and predict P2 before you run the cell.
+A paper machine is a trace you run by hand: you play the interpreter and draw each environment as a box. The activity poses CTQs 9 through 12 on this program; draw the two boxes at line P1, resolve each name, and predict P2 before you run the cell.
 
 ## 1.4 Reading the Model 3 Cell
 
@@ -57,16 +52,16 @@ Run this cell to check your answers to questions 9 through 12.  This cell holds 
 - The data structure is only `vars` and `parent`: one frame per box, and every method a walk over the chain.
 - `define` writes to `self.vars` and never looks at `parent`; `assign` never writes to `self.vars` unless the name is already there.  That difference separates declaring from updating.
 - `lookup` walks outward and stops at the first frame with the name.  Shadowing falls out of stopping early.
-- Leaving a block is not an operation: the code stops using `block`, and Python's garbage collector reclaims it.  A closure created inside can keep the environment alive after the block's scope ends.
+- Leaving a block is not an operation: the code stops using `block` and Python reclaims it, unless a closure keeps it alive.
 - `__repr__` prints the chain outward with `->`.
 
 ## 1.5 Try It Yourself: Break the Chain
 
-Break the chain on purpose and watch which operation notices.  Run the Try It Yourself cell in the activity, then check the notes here.  The chain prints as `inner:{} -> global:{'total': 0}` at the start and end; each TODO changes one thing, so run the cell after each.
+Break the chain on purpose: run the activity's Try It Yourself cell, then check the notes here. The chain prints as `inner:{} -> global:{'total': 0}` at the start and end; each TODO changes one thing, so run it after each.
 
 ## 1.6 Model 4: Read the Class
 
-Read the class as three operations that differ in where they write.  `define` writes to the current frame only; `lookup` reads, asking each frame up the chain; `assign` updates the existing binding wherever it lives and never creates a duplicate.  Mixing up `define` and `assign` is the most common environment bug.
+Read the class as three operations that differ in where they write: `define` writes the current frame only, `lookup` reads up the chain, and `assign` updates the existing binding wherever it lives. Mixing up `define` and `assign` is the most common environment bug.
 
 # Part II: Define, Assign, and Blocks
 
@@ -83,17 +78,15 @@ Read the class as three operations that differ in where they write.  `define` wr
 | **Assign** | `assign(name, val)` | walks outward, updates first match | bare `x = ...` assignments |
 | **Push** | `Environment(parent=e)` | creates a new innermost | entering a block `{ ... }` |
 
-`define` writes to `self.vars` without checking ancestors, so a child silently shadows.  `assign` walks first, then writes where the name was first declared.  The demo runs the same two-line program twice, once with each; after the `define` run `inner` holds its own `x`, and after the `assign` run `inner2` is empty and `outer2`'s `x` changed.  Neither operation copies a frame, so a change deep inside a block is visible after the block ends.
+`define` writes to `self.vars` without checking ancestors, so a child silently shadows; `assign` walks first, then writes where the name was first declared. Neither copies a frame, so a change deep inside a block is visible after the block ends.
 
 ## 2.2 Blocks Push, Statements Thread
 
-`execute(Block(stmts), env)` creates `child = Environment(parent=env)` and executes the statements against it.  `Let` calls `define`; `Assign` calls `assign`; `Var` calls `lookup`.  Conditionals and loops then inherit a design decision: does an `if` or `while` body get its own scope?  C says yes with braces, Python says no.  Your language must say something, in `SEMANTICS.md`.
-
-> Watch out: every recursive call to `execute` or `evaluate` must receive the correct environment as an argument, never through a global.  If variables resolve to wrong values inside blocks, first check that the right environment is threaded through every call.
+`execute(Block(stmts), env)` creates `child = Environment(parent=env)` and executes the statements against it; `Let` calls `define`, `Assign` calls `assign`, and `Var` calls `lookup`. Does an `if` or `while` body get its own scope? C says yes with braces, Python says no; your language must say something in `SEMANTICS.md`. Thread the correct environment into every recursive `execute` and `evaluate` call, never a global.
 
 ## 2.3 Model 6: Blocks, Loops, and Per-Iteration Scope
 
-When a loop body gets a fresh scope per iteration, a variable declared in one iteration is invisible to the next and gone after the loop.  The activity's cell simulates a `while` loop where each iteration pushes a child environment.  If the body used `define` for `n` instead of `assign`, the outer `n` would never decrease and the loop would never end.
+When a loop body gets a fresh scope per iteration, a variable declared in one iteration is invisible to the next and gone after the loop. The activity's cell simulates a `while` loop that pushes a child environment per iteration; if the body used `define` for `n` instead of `assign`, the outer `n` would never decrease.
 
 ### Reading the Code
 
@@ -131,91 +124,13 @@ print x + y;      x found in block, y found in global:  30
 print x + y;      the inner x is gone:                  21
 ```
 
-- `Scope` is the same idea as `Environment`: a dictionary and a parent link.
-- `statement` handles `{` with a recursive call per statement, so nested blocks work with no extra code.
-- Nothing deletes the inner dictionary; the parser stops pointing at it.
+- `Scope` is `Environment` by another name; `statement` handles `{` with a recursive call, so nested blocks work; nothing deletes the inner dictionary, the parser stops pointing at it.
 
-# Part III: Closures, the Problem and the Mechanism
+---
 
-A language has **first-class functions** when a function is an ordinary value: stored, passed, returned.  It has static scope when a name refers to the variable declared where the function was written.  Together, a function can escape the scope where it was born; to keep working it carries that scope with it.  The bundle of code plus captured environment is a closure.
+# Self-Paced Extensions: Environments
 
-## 3.1 Key Concepts
-
-| Term | Plain-English meaning | Why it matters |
-|------|-----------------------|----------------|
-| **Closure** | A function bundled with the environment where it was defined | Lets a function read variables after their scope ends |
-| **First-class function** | A function treated as an ordinary value | Without this, closures never arise |
-| **Defining environment** | The scope chain in effect when a function is created | What the closure captures, never the caller's environment |
-| **Captured variable** | A variable from an enclosing scope that an inner function reads | The closure keeps it alive after its scope returns |
-| **Capture by reference** | The closure holds a pointer to the binding, not a snapshot | Explains later changes and the loop-variable trap |
-| **Lexical (static) scope** | Names resolve where the function was written | The rule Python, JavaScript and Scheme use |
-| **Dynamic scope** | Names resolve in whoever called the function | The historical alternative |
-| **Environment diagram** | Boxes for scopes, arrows for parent and capture | Makes every closure question answerable |
-| **Loop-variable trap** | Closures made in a loop share one binding | The most common closure bug |
-| **Factory function** | Each call creates a fresh scope and returns a closure | The standard fix for the trap |
-| **Mutable cell / `nonlocal`** | How an inner function assigns into a captured binding | How closures hold changing state |
-
-## 3.2 A Function Outlives Its Scope
-
-A function defined inside another function keeps reading the variables of its birth environment after the enclosing function returns.  A contractor trained in your workshop still knows its tools after the workshop closes; a closure carries a live link, not a memory.
-
-Run the `make_adder` cell in the activity.  By the lifetime rules, `make_adder`'s local scope should die at `return` and take `n` with it, yet `add5` still finds `n = 5`.  A function value is a **closure**, a pair of `(code, defining_environment)`.  When Python created `adder`, it captured the environment where `n` was bound, and that environment survives because the closure points to it.  Lifetime follows reachability.
-
-Calling a closure creates a fresh environment for the parameter (`x = 10`) whose parent is the closure's captured environment (where `n = 5`), not the caller's.  That parent choice is static scoping enforced at runtime, and it is the whole difference between lexical and dynamic scope.
-
-> **CTQ 5.2** After `add5 = make_adder(5)` and `add10 = make_adder(10)`, how many `make_adder` environments exist at once?  What does each captured pointer tell you about whether closures copy or reference?
->
-> **CTQ 5.3** In the lambda calculus, `(λn. λx. x + n) 5` reduces by substitution.  Closures are an implementation strategy for what substitution specifies.  Why might an interpreter prefer environments over literal substitution for large bodies?
-
-## 3.3 Closures Capture, Not Copy
-
-A closure holds a live reference to a binding; any change after the closure is created is visible through it.  A security camera pointed at a shelf, not a photograph: the feed shows whatever is there now, and a closure can also write through `nonlocal` or a mutable cell.
-
-> **Watch out!**  A closure does not copy the value at creation; it captures a reference to the binding.  If the variable changes, the closure sees the new value.
-
-Run the capture cell in the activity (CTQ 5.4).  Then:
-
-> **CTQ 5.5** `make_counter` has two closures (`increment` and `reset`) sharing one captured environment.  Draw the diagram.  Which arrow makes them share state?
-
-### Reading the Code
-
-- The first block reassigns the captured variable after the closure is built, and the closure reports the new value: capture by reference.
-- `get_x_snapshot(val=x)` evaluates `x` once at definition and stores it in `val`; it is not a closure over `x`.
-- Two functions closing over one binding is how you get an object with two methods.
-
-# Part IV: Functions in Our Scheme
-
-Here is the Scheme from *From Calculator to Scheme* again.  Three things changed: `symbols` became a chain called `Env`, `evaluate` takes the environment it is working in, and `lambda` makes a `Closure`, which a call turns into a new scope.
-
-Run the Scheme cell in the activity, then read the trace:
-
-```text
-evaluate(add3)     finds a Closure in the global scope: params (b), and env = the scope from (adder 3)
-call_env           [ b: 4 ] -> [ a: 3 ] -> [ global ]
-evaluate (+ a b)   + walks all the way out to global; a is one link out; b is right here    -> 7
-```
-
-The Team Language Project's Interpreter starter's `scheme.c` does the same thing in C.
-
-# Part V: Two Ways to Get What the Calculus Lacks
-
-In *Lambda Calculus II* you derived **Z** and **Y** and used **Z** to make a function call itself with no name in the term.  Nothing was captured and nothing was mutated; there was only application and substitution.
-
-A closure is the opposite: it gets its power from holding a *binding*, and `set!` from writing to that binding.  The counter remembers because the frame outlived the call and because somebody could change it.  The two mechanisms are unrelated, yet both buy the same missing thing: the calculus gives no way to refer back to something, and the combinator buys self-reference without names while the closure buys names that persist without a global.
-
-When `Fun` runs, the function's own name is not in `env` yet, so a closure cannot capture it.  The fix is to reach into the captured environment afterward and point the name at the closure, called *tying the knot*.  It is the mutation-based answer to what **Y** solves without mutation.  Most real languages pick the knot.
-
-## Model 7: Choose Your Mechanism
-
-> **CTQ 7.1** Scheme ships both mechanisms.  Write `factorial` twice, once with `define` and a self-reference, once with **Z** and a generator.  Which would you hand a first-year student, and which would you rather implement?
->
-> **CTQ 7.2** Tying the knot creates a cycle: an environment holds a closure whose captured environment is that same environment.  **Z** creates no cycle.  What does that difference cost a garbage collector?
->
-> **CTQ 7.3** A memoized function keeps a cache in a captured binding, so it mutates on every miss.  Could you memoize a **Z**-built function without mutation?  If not, what would have to change?
-
-# Self-Paced Extensions
-
-Nothing in class assumes these.  Each one is a model you run on your own; the activity links here.
+Nothing in class assumes these; each is a model you run on your own.  The closure extensions are in [Part 2]({{ site.baseurl }}/Tutorials/ScopeClosures).
 
 # Extension: Define When You Meant Assign (self-paced)
 
@@ -225,7 +140,7 @@ Nothing in class assumes these.  Each one is a model you run on your own; the ac
 
 ## Model 8: Define When You Meant Assign
 
-The most common environment bug is quiet.  A student forgets that updating a loop counter needs `assign`, not `define`.  The code runs, but the outer counter never changes, so the loop runs forever (or returns wrong answers without complaint).  Nothing new goes into the class here.  Run the cell and watch the bug unfold.  With `assign` instead, the outer counter would reach 0 after three iterations; Model 6 shows that working version inside a real loop.
+The most common environment bug is quiet: updating a loop counter needs `assign`, not `define`. The code runs, but the outer counter never changes, so the loop runs forever. With `assign`, the counter would reach 0 after three iterations; Model 6 shows that working version.
 
 <!-- run: id=cs374-liascript-scope-chains-11 viz=env -->
 ```python
@@ -290,9 +205,9 @@ print(f"  outer counter at end = {glob2.lookup('counter')}")  # still 3!
 
 ### Critical Thinking Questions
 
-29.  In the buggy version, the outer `counter` never decreases.  Explain step by step why `body_env2.define('counter', ...)` fails to update `glob2`'s binding, even though `glob2` is the parent environment.
-30.  In your mini-language, `let x = ...` should map to `define` and bare `x = ...` should map to `assign`.  Suppose a student writes `let x = 1` inside a `while` loop, intending to update `x` each iteration.  What actually happens, and what error would you report?
-31.  Suppose `assign` cannot find the variable anywhere in the chain, because the programmer wrote `x = 5` without ever declaring `let x = ...`.  Should this be a `NameError` (strict), or should your interpreter auto-declare the variable in the global scope (permissive)?  List one language that takes each approach.
+29.  Why does `body_env2.define('counter', ...)` leave `glob2`'s binding unchanged, even though `glob2` is the parent?
+30.  Suppose a student writes `let x = 1` inside a `while` loop, intending to update `x` each iteration. What happens, and what error would you report?
+31.  If `assign` cannot find the variable anywhere, should that be a `NameError` (strict) or auto-declare it globally (permissive)? Name one language for each.
 
 ---
 
@@ -300,11 +215,11 @@ print(f"  outer counter at end = {glob2.lookup('counter')}")  # still 3!
 
 > Nothing in class assumes it.  It is the closest rehearsal for the lab's paper trace.
 
-**Intuition for Model 9:** In a statically scoped language, the chain is fixed by where code appears in the source, not by who called it.  A three-level nest stacks three frames in the order the blocks enclose one another, and lookup searches innermost first.  The tracer built into `lookup` prints every hop, so you can check the counts against your own trace.
+**Intuition for Model 9:** The chain is fixed by where code appears in the source, not by who called it: a three-level nest stacks three frames in source order, and lookup searches innermost first. The tracer prints every hop.
 
-> Watch out: in lexical (static) scoping, the environment chain follows the source code structure.  In dynamic scoping, it follows the runtime call stack.  Your class is lexical because the parent pointer is set when the child environment is created (at block entry), not when a function is called.  Set parents from the call stack instead and your language silently becomes dynamically scoped, which is almost certainly not what you want.
+> Watch out: lexical scope follows the source structure; dynamic scope follows the call stack. Your class is lexical because the parent is set at block entry. Set it from the call stack and your language silently becomes dynamically scoped.
 
-Before you run the cell, trace line INNER by hand.  `lookup("x")` misses in `inner-block` and `mid-block` and finds `x = 1` in `global`: 3 hops.  `lookup("y")` finds the shadowing `y = 20` in `mid-block`: 2 hops, because the first match beats `global`'s `y = 2`.  `lookup("z")` and `lookup("w")` hit at once in `inner-block`: 1 hop each.  Total hops: 3 + 2 + 1 + 1 = 7.  The result is 1 + 20 + 300 + 400 = 721.  Check both numbers against the trace output.
+Before you run the cell, trace line INNER by hand: `x` is found in `global` after 3 hops, `y` in `mid-block` after 2, and `z` and `w` in `inner-block` after 1 each, for 7 hops and a result of 721. Check both against the trace output.
 
 ## Model 9: A Three-Level Environment Chain Trace
 
@@ -525,524 +440,3 @@ trace_program()
 37.  Extend the cell with a shadowing experiment: `outer` holds `x = 10`, and its child `inner2` holds its own `x = 99`.  `inner2.assign("x", 42)` updates the inner binding, because that is the first match on the walk.  With `inner2.define("x", 42)` instead, what would `inner2.lookup("x")` and `outer.lookup("x")` return?  State the `define`/`assign` difference in one sentence.
 
 ---
-
-# Extension: Closures in an AST Interpreter (self-paced)
-
-## 7.  Theory: One Field, One Line
-
-Part III used Python to show you *its* closures.  Now you build your own.  It takes very little: a closure is a three-field record, and the entire static-versus-dynamic decision is one word in one line.
-
-When the evaluator meets a function expression, it does **not** evaluate the body.  It packages three things and returns them:
-
-```
-Closure(param, body, env)
-```
-
-The `param` and `body` come straight off the abstract syntax tree (AST).  The third field, `env`, is the environment at the moment the function was created.  This is the function's lexical environment: the scope chain in force where the function appears in the source.  The record exists to capture that environment.
-
-When the evaluator later meets a call, it evaluates the function, evaluates the argument, and then evaluates the body in
-
-```
-closure.env.extend(closure.param, argument)
-```
-
-Read that line carefully, because the session turns on it.  The body runs in a child of the closure's captured environment, not a child of the environment where the call sits.  Change `closure.env` to the caller's `env` on that one line and you have written a dynamically scoped language.  Nothing else has to change.
-
-## Examples: Which Environment Wins, by Hand
-
-Take this program and work out both answers before running anything:
-
-```
-let x = 10 in
-let f = fun y -> x + y in
-let x = 99 in
-  f(1)
-```
-
-Fill in the table.  The only question that matters is which `x` the body of `f` sees.
-
-| Rule | Which `x` does `f`'s body find | Result |
-|------|-------------------------------|--------|
-| Lexical: body runs in a child of `closure.env` | the `x` in scope where `fun` was written | ? |
-| Dynamic: body runs in a child of the caller's `env` | the `x` in scope where `f(1)` was written | ? |
-
-Now say which line of code you would change to move from one row to the other.  There is exactly one.
-
-## Model 6: Build the Closure, Then Flip the Switch
-
-This is a complete evaluator for a language with first-class functions.  The `LEXICAL` flag at the top selects which environment a call body runs in, and the *same* program runs under both settings.
-
-<!-- run: id=cs374-liascript-scope-chains-14 viz=env -->
-```python
-from dataclasses import dataclass
-from typing import Any
-
-@dataclass
-class Num:  value: float
-@dataclass
-class Var:  name: str
-@dataclass
-class Add:  left: Any; right: Any
-@dataclass
-class Fun:  param: str; body: Any
-@dataclass
-class Call: fn: Any; arg: Any
-@dataclass
-class Let:  name: str; val: Any; body: Any
-
-class Env:
-    def __init__(self, bindings=None, parent=None):
-        self.bindings = bindings or {}
-        self.parent = parent
-    def lookup(self, name):
-        env = self
-        while env is not None:
-            if name in env.bindings:
-                return env.bindings[name]
-            env = env.parent
-        raise NameError(f"undefined: {name!r}")
-    def extend(self, name, value):
-        return Env({name: value}, self)
-
-@dataclass
-class Closure:
-    param: str
-    body:  Any
-    env:   Any          # <-- THE capture. Everything else is bookkeeping.
-
-def interp(e, env, lexical):
-    if isinstance(e, Num): return e.value
-    if isinstance(e, Var): return env.lookup(e.name)
-    if isinstance(e, Add): return interp(e.left, env, lexical) + interp(e.right, env, lexical)
-
-    if isinstance(e, Fun):
-        return Closure(e.param, e.body, env)        # capture the DEFINING env
-
-    if isinstance(e, Let):
-        v = interp(e.val, env, lexical)
-        return interp(e.body, env.extend(e.name, v), lexical)
-
-    if isinstance(e, Call):
-        fn  = interp(e.fn,  env, lexical)
-        arg = interp(e.arg, env, lexical)
-        if not isinstance(fn, Closure):
-            raise TypeError(f"not a function: {fn!r}")
-        # ------------------------------------------------------------------
-        # THE ONE LINE. fn.env is lexical scope; env is dynamic scope.
-        base = fn.env if lexical else env
-        # ------------------------------------------------------------------
-        return interp(fn.body, base.extend(fn.param, arg), lexical)
-
-    raise ValueError(f"unknown node: {type(e).__name__}")
-
-#   let x = 10 in let f = fun y -> x + y in let x = 99 in f(1)
-program = Let("x", Num(10),
-          Let("f", Fun("y", Add(Var("x"), Var("y"))),
-          Let("x", Num(99),
-          Call(Var("f"), Num(1)))))
-
-print("=== The same program, the same evaluator, one line different ===")
-for lexical in (True, False):
-    label = "lexical (fn.env)" if lexical else "dynamic (env)"
-    print(f"  {label:20} -> {interp(program, Env(), lexical)}")
-
-print("\n  11 means the body found the x that was in scope where 'fun' was")
-print("     written. 100 means it found the x in scope at the call.")
-
-# A second program, to show this is not a fluke of that one shape.
-#   let n = 1 in
-#   let bump = fun k -> n + k in
-#   let n = 500 in bump(bump(0))
-program2 = Let("n", Num(1),
-           Let("bump", Fun("k", Add(Var("n"), Var("k"))),
-           Let("n", Num(500),
-           Call(Var("bump"), Call(Var("bump"), Num(0))))))
-
-print("\n=== Nested calls, same switch ===")
-for lexical in (True, False):
-    label = "lexical" if lexical else "dynamic"
-    print(f"  {label:20} -> {interp(program2, Env(), lexical)}")
-```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-scope-chains-14) <!-- code-viz link -->
-
-### Reading the Code
-
-- The `Fun` branch is three words long and never touches the body.  A function value is *not* a running thing.  It is a suspended thing plus the environment it was suspended in.
-- `Closure.env` is the single field that implements static scope.  The evaluator fills it in at `Fun`, reads it at `Call`, and never modifies it.
-- `base = fn.env if lexical else env` is the entire scoping discipline of the language, on one line.  Every hard question about scope reduces to which of those two names you write there.
-- `extend` returns a *new* `Env` rather than mutating.  That is what lets two calls to the same closure run without seeing each other's arguments, and it is why recursion works at all.
-- `Call` evaluates `fn` and `arg` in the *current* `env` under both settings.  Only the body's environment changes.  Getting that wrong gives a language where even the argument expression resolves strangely.
-
-> **Watch out!**  It is tempting to store the *values* of the free variables in the closure instead of the environment: capture `x = 10` rather than a pointer to the frame holding `x`.  That works until something reassigns `x`.  Then your closure reads a stale copy while Python's would see the update.  Model 5 already showed the difference; this is where you either preserve it or lose it.
-
-Remember two things from this part.  `Fun` captures the defining environment and evaluates nothing.  `Call` extends that captured environment, and swapping it for the caller's environment turns lexical scope into dynamic scope.
-
-### Critical Thinking Questions
-
-> **CTQ 6.1** Run the model and record all four numbers.  For the first program, which result is 11 and which is 100?  Explain each in one sentence using the words "defining" and "calling."
-
-> **CTQ 6.2** `Closure` holds `env`, but `Env.extend` never copies bindings.  If some later statement reassigns `x` in the captured frame, does the closure see the new value or the old one?  Which of the two capture strategies from Model 5 does that make this?
-
-> **CTQ 6.3** Recursion is not implemented anywhere in this evaluator, yet `bump(bump(0))` works.  What would you have to add for a function to call *itself* by name, and why is that harder than it looks?  (Hint: at the moment `Fun` runs, is the function's own name in `env` yet?)
-
-> **CTQ 6.4** Write down what your team's language does, and put it in `SEMANTICS.md` as one sentence naming the environment a call body runs in.
-
-### Try It Yourself
-
-Add recursion, which is the one thing the model above cannot do.
-
-<!-- run: id=cs374-liascript-scope-chains-15 viz=env -->
-```python
-from dataclasses import dataclass
-from typing import Any
-
-@dataclass
-class Num:  value: float
-@dataclass
-class Var:  name: str
-@dataclass
-class Add:  left: Any; right: Any
-@dataclass
-class Mul:  left: Any; right: Any
-@dataclass
-class If0:  test: Any; then_e: Any; else_e: Any
-@dataclass
-class Fun:  param: str; body: Any
-@dataclass
-class Call: fn: Any; arg: Any
-@dataclass
-class Let:  name: str; val: Any; body: Any
-
-class Env:
-    def __init__(self, bindings=None, parent=None):
-        self.bindings = bindings or {}
-        self.parent = parent
-    def lookup(self, name):
-        env = self
-        while env is not None:
-            if name in env.bindings: return env.bindings[name]
-            env = env.parent
-        raise NameError(f"undefined: {name!r}")
-    def extend(self, name, value):
-        return Env({name: value}, self)
-
-@dataclass
-class Closure:
-    param: str; body: Any; env: Any
-
-def interp(e, env):
-    if isinstance(e, Num): return e.value
-    if isinstance(e, Var): return env.lookup(e.name)
-    if isinstance(e, Add): return interp(e.left, env) + interp(e.right, env)
-    if isinstance(e, Mul): return interp(e.left, env) * interp(e.right, env)
-    if isinstance(e, If0):
-        return interp(e.then_e, env) if interp(e.test, env) == 0 else interp(e.else_e, env)
-    if isinstance(e, Fun):  return Closure(e.param, e.body, env)
-    if isinstance(e, Let):
-        v = interp(e.val, env)
-        return interp(e.body, env.extend(e.name, v))
-    if isinstance(e, Call):
-        fn, arg = interp(e.fn, env), interp(e.arg, env)
-        return interp(fn.body, fn.env.extend(fn.param, arg))
-    raise ValueError(type(e).__name__)
-
-#   let fact = fun n -> if0 n then 1 else n * fact(n - 1) in fact(5)
-fact_body = If0(Var("n"),
-                Num(1),
-                Mul(Var("n"), Call(Var("fact"), Add(Var("n"), Num(-1)))))
-program = Let("fact", Fun("n", fact_body), Call(Var("fact"), Num(5)))
-
-try:
-    print(f"  fact(5) = {interp(program, Env())}")
-except NameError as err:
-    print(f"  fact(5) -> NameError: {err}")
-    print("  The closure captured env BEFORE 'fact' was bound into it,")
-    print("  so the body cannot see its own name.")
-
-# TODO 1: fix it. The trick has a name: tie the knot. After building the
-#         Closure for fact, reach into the closure's captured environment
-#         and define "fact" to point at the closure itself.
-#         Two lines, and fact(5) prints 120.
-#
-# TODO 2: having done that, draw the environment. It now contains a
-#         pointer to a closure whose env is that same environment. What
-#         is that structure called, and what does it mean for the garbage
-#         collector?
-#
-# TODO 3: most real languages give recursion its own form (letrec, or a
-#         'def' statement) rather than making the programmer tie the knot.
-#         Which does your language do, and why?
-```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-scope-chains-15) <!-- code-viz link -->
-
-Expected output as written: a `NameError` naming `fact`, with the explanation.  Once TODO 1 is in, `fact(5) = 120`.  Those two lines are why `letrec` exists at all.
-
----
-
----
-
-# Extension: The Loop-Variable Trap (self-paced)
-
-> Nothing in class assumes it.  You met the trap in Part III of *Binding and Scope*; this extension draws it as boxes.
-
-The loop-variable trap is one of the most common beginner bugs in Python and JavaScript alike.  It happens when every closure created in a loop captures the same variable binding instead of its own private copy.  One analogy: every worker on a factory floor shares one whiteboard for the current job number.  By the time any worker reads the board, the number has moved on to the last job.  The analogy stops at the sharing, because the fix in code is to give each closure its own board, which a factory cannot do by rewriting one line.
-
-> **Watch out!**  When you write `[lambda: i for i in range(3)]`, all three lambdas capture *one* variable `i`, the same loop variable.  By the time any of them is called, the loop has finished and `i` is `2`.  This is not a bug in Python.  It is the correct behavior of reference capture.  The two fixes shown (default argument and factory function) both work by creating a separate binding per iteration.
-
-## 13.  The Famous Python Bug
-
-<!-- run: id=cs374-liascript-scope-chains-16 viz=env -->
-```python
-# The loop-variable trap, every Python programmer falls into this once
-fns = [lambda: i for i in range(3)]
-print("Results:", [f() for f in fns])     # [2, 2, 2], not [0, 1, 2]!
-
-# Why? All three lambdas captured the SAME binding of 'i'.
-# By the time they're called, i == 2.
-print("i after loop:", end=" ")
-try:
-    print(i)  # i still exists after the loop! (Python scoping quirk)
-except NameError:
-    print("not available")
-
-# Fix 1: default argument captures VALUE at definition time
-fns_fixed1 = [lambda i=i: i for i in range(3)]
-print("Fix 1 (default arg):", [f() for f in fns_fixed1])   # [0, 1, 2]
-
-# Fix 2: factory function creates a new scope per iteration
-def make_fn(i):
-    return lambda: i
-
-fns_fixed2 = [make_fn(i) for i in range(3)]
-print("Fix 2 (factory):", [f() for f in fns_fixed2])   # [0, 1, 2]
-
-# The lesson: each iteration needs its OWN binding, not a shared one
-# JavaScript's 'let' fixed this at the ecosystem scale (was 'var' before)
-```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-scope-chains-16) <!-- code-viz link -->
-
-> **CTQ 10.1** All three lambdas captured the same `i` binding.  After the loop, what is `i`?  Why do all three lambdas return 2?
-
-> **CTQ 10.2** Fix 1 uses `lambda i=i: i`.  Python evaluates the outer `i` (the default argument value) at *definition time*, which captures the current value.  Why does this work, while the capture in the original version does not?
-
-> **CTQ 10.3** Fix 2 uses a factory function `make_fn(i)` that creates a new scope.  Draw the environment diagram showing why each returned lambda has a *different* captured environment.
-
-> **CTQ 10.4** JavaScript's historic `var` scoping caused the same bug; `let` was introduced to fix it.  How does `let` create "per-iteration" scope?  Why can't `var` do this?
-
----
-
-The code above showed the trap and two fixes.  The notes below explain the code, the Try It Yourself asks you to predict five variants, and Model 10 then draws the trap as boxes.  The broken and fixed versions differ by exactly one thing (how many environment boxes exist), and the box diagram makes the bug visible at a glance.
-
-### Reading the Code
-
-- `[lambda: i for i in range(3)]` builds three functions that all close over the *same* `i`.  That is capture-by-reference, the behavior Model 5 demonstrated, rather than a bug in Python.
-- The two fixes attack different halves.  The default argument stops closing over `i` at all, so there is nothing to share.  The factory function makes a new binding per iteration, so there are three `i`s to close over instead of one.
-- JavaScript's `var` had this exact shape, and `let` changed it by giving loop bodies per-iteration bindings.  You made the same decision in the Model 6 Try It Yourself in Part II; JavaScript made it at ecosystem scale.
-
-### Try It Yourself
-
-Predict, then check, which of these five loops has the trap.
-
-<!-- run: id=cs374-liascript-scope-chains-17 viz=env -->
-```python
-def factory(v):
-    return lambda: v
-
-print("=== Five loops. Which give [0, 1, 2]? ===")
-
-a = [lambda: i for i in range(3)]
-b = [lambda i=i: i for i in range(3)]
-c = [factory(i) for i in range(3)]
-d = []
-for i in range(3):
-    d.append(lambda: i)
-e = []
-for i in range(3):
-    e.append(factory(i))
-
-# TODO: predict all five BEFORE running. Write your predictions down.
-for name, fns in [("a  comprehension, bare lambda", a),
-                  ("b  comprehension, default arg", b),
-                  ("c  comprehension, factory    ", c),
-                  ("d  for-loop, bare lambda     ", d),
-                  ("e  for-loop, factory         ", e)]:
-    print(f"  {name} -> {[f() for f in fns]}")
-
-print("\nTwo of these share one binding and three do not.")
-print("For each, say WHERE the per-iteration binding comes from,")
-print("or why there isn't one.")
-```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-scope-chains-17) <!-- code-viz link -->
-
-Expected output: `a` and `d` give `[2, 2, 2]`; `b`, `c`, and `e` give `[0, 1, 2]`.  If you predicted the comprehension and the for-loop would differ, note that they do not.  The comprehension's scope is not what saves you.
-
-## Model 10: The Loop Trap, Drawn as Boxes
-
-**Broken:** `fns = [lambda: i for i in range(3)]`.  The comprehension runs in a single scope, so there is exactly one box holding `i`, and every lambda's capture arrow points at it:
-
-```
-        +----------------------------+
-        | comprehension scope        |
-        |   i = 2   (final value)    |
-        +----------------------------+
-             ^         ^         ^
-             |         |         |
-           lam0      lam1      lam2
-   three closures, ONE shared box: all see i = 2 at call time
-```
-
-**Fixed (factory):** `fns = [make_fn(i) for i in range(3)]`.  Each *call* to `make_fn` creates a fresh box, and each lambda captures its own:
-
-```
-   +-----------+   +-----------+   +-----------+
-   | E0: i = 0 |   | E1: i = 1 |   | E2: i = 2 |
-   +-----------+   +-----------+   +-----------+
-        ^               ^               ^
-        |               |               |
-      lam0            lam1            lam2
-   three closures, three boxes: one binding per closure
-```
-
-Here is the broken version's history as a timeline.  The trap is a *timing* bug: capture is by reference, and the calls happen after the last write.
-
-| Loop step | Shared box's `i` | Closures created so far | What each would return *if called now* |
-|-----------|------------------|-------------------------|----------------------------------------|
-| iteration 0 | 0 | lam0 | lam0 -> 0 |
-| iteration 1 | 1 | lam0, lam1 | both -> 1 |
-| iteration 2 | 2 | lam0, lam1, lam2 | all -> 2 |
-| after the loop (calls happen here) | 2 | all three | **all -> 2** |
-
-<!-- run: id=cs374-liascript-scope-chains-18 viz=env -->
-```python
-# Evidence for the diagrams: inspect the closure cells directly
-broken = [lambda: i for i in range(3)]
-print("broken results:", [f() for f in broken])
-print("one shared box?",
-      broken[0].__closure__[0] is broken[1].__closure__[0] is broken[2].__closure__[0])
-
-def make_fn(i):
-    return lambda: i
-
-fixed = [make_fn(i) for i in range(3)]
-print("\nfixed results:", [f() for f in fixed])
-print("distinct boxes?",
-      fixed[0].__closure__[0] is not fixed[1].__closure__[0])
-print("each box's contents:", [f.__closure__[0].cell_contents for f in fixed])
-
-# Fix 1 (default argument) is different again: no closure at all
-fix1 = [lambda i=i: i for i in range(3)]
-print("\nfix1 results:", [f() for f in fix1])
-print("fix1 closures:", [f.__closure__ for f in fix1])   # [None, None, None]
-```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-scope-chains-18) <!-- code-viz link -->
-
-`fns = [lambda: i for i in range(3)]` yields functions that all return 2, and `fns[0].__closure__[0] is fns[1].__closure__[0]` prints `True`.  Together these show:
-
-a) The lambdas were compiled to the same code object, which forces one result
-b) All three closures captured the very same binding (cell) for `i`, whose final value is 2
-c) Python evaluates lambda bodies eagerly at definition time
-d) The list comprehension copied the last lambda three times
-
-<details markdown="1">
-<summary>Answer</summary>
-
-**b)** All three closures captured the very same binding (cell) for `i`, whose final value is 2.
-
-The output shows `fns[0].__closure__[0] is fns[1].__closure__[0]` printing `True`: the three lambdas close over one shared cell, and that cell holds the loop variable's final value, 2, when they are called later.
-</details>
-
-Remember two things from this part.  Closures made in one scope share one binding, so they all see its final value.  A factory call makes a fresh scope, so each closure gets its own binding.
-
-**Critical Thinking Questions (CTQs)**
-
-> **CTQ 10.5** Which single line of the cell's output is direct evidence for the "three arrows, one box" picture?  Which line is evidence for "three boxes"?
-
-> **CTQ 10.6** In the fixed diagram, what act creates each new box: the `lambda` *definition*, or the *call* to `make_fn`?  Justify your answer with the environment-creation rule from Part III (a call builds a new environment).
-
-> **CTQ 10.7** Fix 1's lambdas report `__closure__ = None`; they are not closures at all.  Where does each one's `i` live instead, and why does that location make capture unnecessary?
-
----
-
-Two closures created by separate calls to `make_adder(5)` and `make_adder(3)` return different results for the same input because:
-
-a) The function body's code differs between them
-b) Each closure captured a different defining environment in which `n` is bound to a different value
-c) Python caches the most recent return value
-d) Closures copy the global environment at call time
-
-<details markdown="1">
-<summary>Answer</summary>
-
-**b)** Each closure captured a different defining environment in which `n` is bound to a different value.
-
-Each call to `make_adder` builds a new environment for its parameter `n`; the returned closure keeps that environment, so `make_adder(5)` and `make_adder(3)` close over different bindings and return different results.
-</details>
-
----
-
-# Extension: Closures vs. Objects (self-paced)
-
-> Nothing in class assumes it.  Read it before your team decides whether its language gets objects, closures, or both.
-
-Objects and closures do the same job.  Both bundle state with behavior, and both control which code can reach that state.  They look different at first: an object is a class instance with named fields, and a closure is a function bundled with hidden environment variables.  This model builds a counter both ways, side by side, so you can see the parallel directly.
-
-> **Watch out!**  Closures are not limited to functional languages.  Python, JavaScript, Ruby, and Java (through lambdas) all have closures.  A common misconception is that "closures = Haskell/Scheme only."  In modern JavaScript, you use a closure every time you write a callback, an event handler, or a `useEffect` hook in React.
-
-## 14.  Closures and Objects Are Two Views of One Idea
-
-A well-known saying in the field puts it this way: "Closures are a poor man's objects; objects are a poor man's closures."  Each can stand in for the other.  They are dual.
-
-<!-- run: id=cs374-liascript-scope-chains-19 viz=env -->
-```python
-# Objects approach: counter using a class
-class Counter:
-    def __init__(self, start=0):
-        self._count = start
-    def increment(self):
-        self._count += 1
-        return self._count
-    def reset(self):
-        self._count = 0
-    def value(self):
-        return self._count
-
-# Closures approach: counter using closures (no class!)
-def make_counter(start=0):
-    count = [start]   # mutable cell
-    return {
-        'increment': lambda: (count.__setitem__(0, count[0] + 1), count[0])[1],
-        'reset':     lambda: count.__setitem__(0, 0),
-        'value':     lambda: count[0],
-    }
-
-obj_counter = Counter(0)
-clo_counter = make_counter(0)
-
-obj_counter.increment(); obj_counter.increment()
-print(f"Object counter: {obj_counter.value()}")
-
-clo_counter['increment'](); clo_counter['increment']()
-print(f"Closure counter: {clo_counter['value']()}")
-
-# Both share mutable state via different mechanisms:
-# Object: self._count (field in object's dictionary)
-# Closure: count (binding in captured environment)
-# They are structurally dual.
-```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-scope-chains-19) <!-- code-viz link -->
-
-> **CTQ 11.1** In the closure-based counter, `count` is a shared mutable cell.  In the object-based counter, `self._count` is a field.  What is the structural difference?  What is the conceptual difference?
-
-> **CTQ 11.2** The closure counter uses a list `[start]` to work around Python's scoping rules for `nonlocal`.  Rewrite it using `nonlocal count` (Python 3) instead of a list.  Why is `nonlocal` cleaner?
-
-> **CTQ 11.3** Languages like OCaml and Haskell have closures but no classes.  Java before version 8 had classes but no lambdas; its nearest thing to a closure was an anonymous inner class, an object that could capture only `final` local variables.  From what you now know about the implementation of each, argue: which is more fundamental?
-
----
-
-## Extension Exercises
-
-1.  *Instrumented environment.*  Add a `lookup_count` counter to `Environment` that accumulates across the chain and resets at each top-level `execute` call; print it after the Model 9 trace program.  Then make `lookup` cache the most recent successful lookup per name, and benchmark (`time.perf_counter`) the speedup on a tight loop that reads the same variable 10,000 times.
-
-2.  *Trap tour (15 min).*  Reproduce the loop-variable trap in your language (or Python), apply both fixes, and explain each fix's mechanism with environment diagrams.
-
-3.  *Scope flip experiment (20 min).*  Apply the one-line change from Model 6 (`base = fn.env` becomes `base = env`) to make your interpreter dynamically scoped.  Rerun the `show`/`demo` program from Model 2 of the *Binding and Scope* activity in your language.  Report the output difference and explain with a diagram which environment chain the dynamically scoped version follows.

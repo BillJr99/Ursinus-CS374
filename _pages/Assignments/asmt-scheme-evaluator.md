@@ -50,9 +50,9 @@ tags:
 
 This is the second half of the Functional Programming with Scheme assignment: **Scheme 2: Functions as Values and an Evaluator**. It covers Part 3, a short tools primer, and Part 4. The first half, [Scheme 1: List Recursion]({{ site.baseurl }}/Assignments/Scheme), covered Part 0, Part 1, and Part 2.
 
-It needs your `square` from Scheme 1 and the `let` from Part 2's `largest`; fix any failed check from that feedback first.  There are no solution files for either half.
+It needs your `square` from Scheme 1 and the `let` from Part 2's `largest`; fix any failed check first. There are no solution files.
 
-Work it in order. Part 3 is the higher-order exercises, then the primer introduces four forms the evaluator needs, then Part 4 is the evaluator itself, and it is the part I most want to read.
+Work it in order: Part 3, the tools primer, then the evaluator in Part 4.
 
 > **Time budget.** About 4 to 5 hours, plus 90 minutes for the [written problems]({{ site.baseurl }}/Assignments/SchemeProblems): Part 3 about 1.5 to 2, the tools primer about 0.5, Part 4 about 2, and the write-up about 0.5.
 
@@ -111,7 +111,7 @@ Run it, then draw (on paper, and describe in your write-up) how `a` and `b` bind
       count)))
 ```
 
-Run it with two counters interleaved. Then answer in your write-up: what exactly did each returned function capture, and where does that captured value live once `make-counter` has returned? Compare a closure with an object in two or three sentences.
+Run it with two counters interleaved, then answer: what exactly did each returned function capture, and where does it live after `make-counter` returns? Compare a closure with an object in two or three sentences.
 
 The `(let ((count 0)) ...)` gives the counter a private variable; the primer below covers `let`.  Read it first if you have not used `let`.
 
@@ -161,13 +161,13 @@ The recursive case has three steps. Work them in order. Each step reaches for on
 (car '(+ 1 2))                   ; +
 ```
 
-That looks like it gave you addition. It did not. It gave you the **symbol** `+`, which is a name rather than the procedure that adds. Run the next line and read the error. This is the single place most students lose twenty minutes, so lose it deliberately now:
+That gave you the **symbol** `+`, a name, not the procedure that adds. Run the next line and read the error, which is the single place most students lose twenty minutes:
 
 ```scheme
 ((car '(+ 1 2)) 1 2)             ; error: + is not a procedure
 ```
 
-You must convert the symbol into the procedure yourself. Two ways work, and you should understand both. The primer previewed each one.
+Convert the symbol to the procedure yourself; two ways work, and the primer previewed both.
 
 ```scheme
 ; Way A: dispatch with cond
@@ -190,9 +190,7 @@ You must convert the symbol into the procedure yourself. Two ways work, and you 
           (error "unknown operator:" sym)))))
 ```
 
-Way B is the primer's `ops`/`lookup` pattern with the error message naming the operator. Its values **are procedures**, Part 3's functions-as-values doing real work. Either way is acceptable; say which you chose.
-
-If you choose Way B, the `let` inside `lookup-op` serves the same purpose it served in Part 2's `largest`. The expression `(assq sym ops)` is used twice, once in the `if` test and once in the `cdr`, so you compute it once and name it.
+Way B is the primer's `ops`/`lookup` pattern with the error naming the operator; its values are procedures, Part 3's functions-as-values doing real work. Either way is acceptable; say which you chose. In Way B the `let` computes `(assq sym ops)` once, since the `if` test and the `cdr` both use it.
 
 **Checkpoint.** Test `lookup-op` on its own before wiring it into anything:
 
@@ -202,7 +200,7 @@ If you choose Way B, the `let` inside `lookup-op` serves the same purpose it ser
 (lookup-op '&)                   ; error: unknown operator: &
 ```
 
-The second line is the payoff. You now hold the procedure itself, so you can call it. The third line is the unknown-operator requirement below, already satisfied.
+The second line is the payoff: you hold the procedure itself. The third line is the unknown-operator requirement, already satisfied.
 
 **Step 2: evaluate the operands.** Each operand may itself be a whole expression, so each one needs the same treatment. That means `evaluate` calls itself:
 
@@ -210,7 +208,7 @@ The second line is the payoff. You now hold the procedure itself, so you can cal
 (map evaluate (cdr expr))        ; on (* (+ 2 3) 4), the cdr is ((+ 2 3) 4) => (5 4)
 ```
 
-This is the same `map` from Part 1's Example 4 and from the primer, except that the function you pass it is `evaluate` itself, the procedure you are in the middle of writing.
+This is the same `map` from the primer, except the function is `evaluate` itself.
 
 `(cdr expr)` drops the operator, `map` calls its function once per element, and the result has one entry per operand:
 
@@ -221,7 +219,7 @@ This is the same `map` from Part 1's Example 4 and from the primer, except that 
 (map evaluate '((+ 2 3) 4))      ; (5 4)            both, in one call
 ```
 
-The last line is the first three lines combined. `map` did nothing clever: it made the same two calls you just made by hand and collected the answers into a list, in order.
+The last line combines the first three: `map` makes the same two calls and collects the answers in order.
 
 `(+ 2 3)` is a list, so it takes the recursive branch and returns `5`; `4` takes the base case. Nesting only means the recursive branch runs again before the answer returns:
 
@@ -229,11 +227,11 @@ The last line is the first three lines combined. `map` did nothing clever: it ma
 (map evaluate (cdr '(+ 1 (* 2 (- 5 3)))))   ; (1 4)
 ```
 
-Here the second operand is `(* 2 (- 5 3))`, whose own operand list is evaluated by this same line one level down, giving `(2 2)` before `*` is applied to it. Every level of nesting is one more trip through Steps 1 to 3.
+The second operand is evaluated one level down by the same line; every level of nesting is one more trip through Steps 1 to 3.
 
 Unlike the primer's `(map square '(2 (+ 1 2) 4))`, which failed because `square` cannot take a list, `evaluate` handles lists: that is its recursive case.
 
-After Step 2 you have a **list of numbers**, and nothing in it is still an expression. That is exactly the shape Step 3 needs.
+After Step 2 you have a list of numbers, the shape Step 3 needs.
 
 **Step 3: apply.** You now hold two things: a procedure, from Step 1, and a list of numbers, from Step 2. Those are exactly what `apply` takes.
 
@@ -241,22 +239,22 @@ After Step 2 you have a **list of numbers**, and nothing in it is still an expre
 (apply + '(5 4))                 ; 9
 ```
 
-This is the same `apply` from the primer's `(apply * '(2 3 4))` practice step, with the procedure coming from `lookup-op` instead of being written literally.
+This is the primer's `apply`, with the procedure from `lookup-op`.
 
-`apply` exists because of a mismatch between what you have and what `+` wants. You have one list, `(5 4)`. `+` wants its numbers as separate arguments. `apply` is the translation between the two, so these two lines mean the same thing:
+`apply` translates between the list you have, `(5 4)`, and the separate arguments `+` wants, so these two lines mean the same thing:
 
 ```scheme
 (apply + '(5 4))                 ; 9
 (+ 5 4)                          ; 9, the same call, written by hand
 ```
 
-Calling the procedure on the list directly is the error this avoids, and it is worth producing once so you recognize it later:
+Calling the procedure on the list directly is the error this avoids:
 
 ```scheme
 ((lookup-op '+) '(5 4))          ; error: + expects a number, given (5 4)
 ```
 
-The translation does not care how long the list is, which is what makes the evaluator work for expressions of any width without extra code:
+The translation does not care how long the list is, so the evaluator works for any width:
 
 ```scheme
 (apply + '(5 4))                 ; 9       same as (+ 5 4)
@@ -264,32 +262,30 @@ The translation does not care how long the list is, which is what makes the eval
 (apply * (map evaluate (cdr '(* (+ 2 3) 4))))   ; 20, both steps together
 ```
 
-That line is the whole branch in miniature. Read it inside out: `(cdr ...)` gives the operands, `map evaluate` yields `(5 4)`, `apply` spreads it into `(* 5 4)`. Replace `*` with `(lookup-op (car expr))` and the branch is written.
+That line is the whole branch: `(cdr ...)` gives the operands, `map evaluate` yields `(5 4)`, `apply` spreads it into `(* 5 4)`. Replace `*` with `(lookup-op (car expr))`.
 
 `map` walks a list and returns a list; `apply` takes a list apart and hands the pieces to one procedure. Step 2 is the first, Step 3 the second.
 
 ### Assembling the three steps
 
-The three steps compose into one procedure. Write it yourself rather than looking for a finished version to copy. Nothing below is new material; it is a method for putting together the three pieces you have already run.
+The three steps compose into one procedure. Write it yourself; nothing below is new, it is a method for the three pieces you already ran.
 
-**Build against a real value first.** `expr` is a parameter, so bind it at the REPL and build each piece against a real expression:
+**Build against a real value first:** bind `expr` at the REPL and build each piece against it:
 
 ```scheme
 (define expr '(* (+ 2 3) 4))     ; a scratch binding, only while you build
 ```
 
-Now every fragment you write is something you can run.
-
-**Work out the two arguments separately.** The recursive branch is a single call to `apply`, and `apply` takes exactly two arguments here. Build each one alone, at the REPL, against that scratch binding:
+**Work out the two arguments separately** at the REPL, against the scratch binding:
 
 - **First argument, a procedure.** Call `lookup-op` on the operator from `expr`; the result must print as a procedure, not a symbol.
-- **The second argument is a list of numbers.** You wrote this one in Step 2, complete. Run it against the scratch binding: it must return `(5 4)`. Two numbers, no remaining lists. If a sub-expression is still there unevaluated, the function you mapped is wrong.
+- **The second argument is a list of numbers.** Run the Step 2 expression: it must return `(5 4)`, with no sub-expression left unevaluated.
 
-**Substitute, then generalize.** Put the fragments into the `apply` call, replace the `...` in the skeleton with it (true branch still returns `expr`), and delete the scratch `define`.
+**Substitute, then generalize:** put the fragments into the `apply` call, replace the `...`, and delete the scratch `define`.
 
-**Check parentheses by counting closers.** Scheme reports these errors far from the cause. The `apply` closes before the `if`, the `if` before the `lambda`, the `lambda` before the `define`: four closers. Unexpected end of input means one short; an extra closer means one too many.
+**Check parentheses by counting closers:** the `apply`, `if`, `lambda`, and `define` close in that order, four in all. Unexpected end of input means one short; an extra closer means one too many.
 
-Nothing else belongs in the procedure. A `cond` with more than two branches, or a helper you did not test in a step above, means you have added something the three steps did not ask for.
+Nothing else belongs in the procedure: an untested helper means you added something the three steps did not ask for.
 
 **Checkpoint.** Your assembled procedure must produce these:
 
@@ -299,7 +295,7 @@ Nothing else belongs in the procedure. A `cond` with more than two branches, or 
 (evaluate '(* (+ 2 3) 4))        ; 20   <- one level of nesting
 ```
 
-Work them in that order, because each one tests strictly more than the last. Read a failure this way:
+Work them in order; each tests more than the last. Read a failure this way:
 
 | What fails | Where to look |
 |---|---|
@@ -362,13 +358,11 @@ The second argument is an association list mapping symbols to values, exactly as
 
 Scheme gives you `symbol?` to test the second case, the way `number?` tests the first.
 
-**Change 3: the lookup.** Use `assq` on the environment and `cdr` the pair to reach the value. Decide what an unbound variable does and write it down; reporting it with `error`, naming the symbol, matches the unknown-operator rule.
+**Change 3: the lookup.** Use `assq` and `cdr` to reach the value. Decide what an unbound variable does; reporting it with `error`, naming the symbol, matches the unknown-operator rule.
 
-**Change 4: threading the environment.** This is the part that catches people, so work it deliberately. Every recursive call needs the same environment, but `map` calls the function you give it with exactly one argument, the list element. Your `evaluate` now wants two. Those do not fit.
+**Change 4: threading the environment.** Every recursive call needs the same environment, but `map` calls its function with one argument. The fix is a closure, as in `make-counter`: hand `map` a one-argument `lambda` that calls `evaluate` with the element and the captured environment. In the write-up, say what was captured and where it lives.
 
-The fix is a closure, as in `make-counter`: hand `map` a one-argument `lambda` that calls `evaluate` with the element **and** the environment captured from the surrounding scope. In the write-up, say what was captured and where it lives.
-
-**One subtle trap.** The operator in `(+ x 1)` is a symbol too. If you map `evaluate` over the whole list, it looks for `+` in the environment and reports it as unbound. Keep the operator on the `lookup-op` path and evaluate only the operands, `(cdr expr)`.
+**One subtle trap.** The operator in `(+ x 1)` is a symbol too; if you map `evaluate` over the whole list, it reports `+` as unbound. Keep the operator on the `lookup-op` path and evaluate only `(cdr expr)`.
 
 **Test these.** A bare variable `'x`, a nested variable `'(* x (+ y 1))`, an unbound variable, and an expression with no variables.
 
