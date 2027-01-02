@@ -67,6 +67,29 @@ info:
       beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
       progressing: "Submitted up to one day late. The 10% late penalty also applies."
       proficient: "Submitted on or before the due date and time."
+  first_draft:
+    description: "A complete attempt at the first draft, scored 1 to 3 in each category. I return written feedback; use it in the final submission."
+    rubric:
+      - description: "Plan"
+        one: "No plan yet."
+        two: "A plan with gaps: the direction, the starter, or the first sprint is unclear."
+        three: "A clear plan: the direction, the starter, the first sprint's tasks, and how the team will check the distinctive feature."
+      - description: "Working start"
+        one: "The repository does not run from a fresh clone."
+        two: "The repository runs the starter, but the core of the team's language is not yet visible on a sample program."
+        three: "A fresh clone runs the core of the language on one sample program."
+      - description: "Documentation"
+        one: "No README or SEMANTICS.md, and no list of what is missing."
+        two: "The README or SEMANTICS.md is started, but one is thin or the list of what is missing is absent."
+        three: "The README and SEMANTICS.md are started, and a list of what is missing is included."
+      - description: "Questions for feedback"
+        one: "No questions or notes."
+        two: "A question or blocker is described, but not what the team tried."
+        three: "Specific questions about what is hard, with what the team already tried."
+      - description: "Submitted on time"
+        one: "Submitted two or more days late, or not at all."
+        two: "Submitted up to one day late."
+        three: "Submitted on or before the due date and time."
   readings:
     - rtitle: "The Project Language Guide, including the Grammar v0 starter and the feature menu"
       rlink: "../Tutorials/ProjectLanguageGuide"
@@ -98,13 +121,13 @@ Your team designs, builds, documents, and presents a programming language of you
 
 ## Milestone Timeline
 
-The final submission is worth **90 points**, earned at the proposal (28 points) and the Demo Day Presentations deliverable (62 points), which you submit on the last class day and present at Demo Day.  The first draft is a separate 21-point deliverable, scored 1 to 3 in each category.  Your peer review and release work goes in with the final submission.  The course schedule is the source of truth for every date below.
+The final submission is worth **90 points**, earned at the proposal (28 points) and the Demo Day Presentations deliverable (62 points), which you submit on the last class day and present at Demo Day.  The first draft is a separate 15-point deliverable, scored 1 to 3 in each category.  Your peer review and release work goes in with the final submission.  The course schedule is the source of truth for every date below.
 
 | Milestone (see the course schedule for dates) | What is due | Points |
 |---|---|---|
 | Project hand-out | Nothing is submitted. Form a team of three and discuss possible niches. | - |
 | **Proposal** | **One plan per team: name your partners, describe what you will build, and say how you will divide and check the work. No prototype.** | **28** |
-| **First Draft** | **A fresh clone of the team repository that runs the core of the language on one sample program, with the README and SEMANTICS.md started and a list of what is missing.** | **21** |
+| **First Draft** | **A fresh clone of the team repository that runs the core of the language on one sample program, with the README and SEMANTICS.md started and a list of what is missing.** | **15** |
 | **Demo Day Presentations: submitted on the last class day, then presented at Demo Day (final exam period)** | **The final submission, due on the last class day, including your peer review cards and triage and the ShipIt Release Checklist, and the presentation at Demo Day** | **62** |
 
 Demo Day runs in the final exam period; the final submission is due earlier, on the last class day.  There is no written final exam, and no work is accepted after Demo Day.
@@ -236,9 +259,9 @@ Roles, rotated each sprint so everyone holds each one: **Coordinator** (sprint p
 
 Signed: ____________________  Date: ____________________
 
-### The First Draft (21 points)
+### The First Draft (15 points)
 
-The first draft is due about two weeks before the final submission (see the schedule).  It is scored 1 to 3 in each category on the shared [first draft page]({{ site.baseurl }}/Assignments/Draft), not on polish.  Hand in the repository link; from a fresh clone it must run the core on one sample program, start the README and `SEMANTICS.md`, and list what is missing.  You get written feedback; the final report says in half a page what changed because of it.
+The first draft is due about two weeks before the final submission (see the schedule).  It is scored 1 to 3 in each category on the first-draft rubric on this page, not on polish.  Hand in the repository link; from a fresh clone it must run the core on one sample program, start the README and `SEMANTICS.md`, and list what is missing.  You get written feedback; the final report says in half a page what changed because of it.
 
 ---
 

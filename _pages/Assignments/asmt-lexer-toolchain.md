@@ -130,4 +130,4 @@ Flex pairs with Bison (or PLY's `yacc` module); that half is out of scope here. 
 
 ---
 
-The final code is 75 points, the [written problems]({{ site.baseurl }}/Assignments/LexerProblems) are 25 points, and the [first draft]({{ site.baseurl }}/Assignments/Draft) is 21 points on its own. The problems are six paper questions, due with the final.
+The final code is 75 points, the [written problems]({{ site.baseurl }}/Assignments/LexerProblems) are 25 points, and the first draft is 15 points on its own. The problems are six paper questions, due with the final.

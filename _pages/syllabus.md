@@ -412,9 +412,9 @@ schedule:
   liapage: true
   deliverables:
   - dtitle: "Programming Assignment: Regular Expressions Draft Due"
-    dlink: "Assignments/Draft"
-    points: "21"
-    rubricpath: "_pages/Assignments/asmt-draft.md"
+    dlink: "Assignments/Regex"
+    points: "15"
+    rubricpath: "_pages/Assignments/asmt-regex.md"
     rubricsection: first_draft
   readings:
   - rtitle: "Allison, Ch. 6 §6.2: Expression Trees, Operator Precedence, and Associativity"
@@ -473,9 +473,9 @@ schedule:
     points: "8"
     rubricpath: "_pages/Assignments/lab-automata-nfa.md"
   - dtitle: "Programming Assignment: Build a Lexer Draft Due"
-    dlink: "Assignments/Draft"
-    points: "21"
-    rubricpath: "_pages/Assignments/asmt-draft.md"
+    dlink: "Assignments/Lexer"
+    points: "15"
+    rubricpath: "_pages/Assignments/asmt-lexer.md"
     rubricsection: first_draft
   - dtitle: "Team Language Project Handed Out"
     dlink: "Projects/TeamLanguage"
@@ -541,8 +541,8 @@ schedule:
     rubricpath: "_pages/Projects/proj-teamlanguage.md"
   - dtitle: "Team Language Project: First Draft Handed Out"
     dlink: "Projects/TeamLanguage"
-    points: "21"
-    rubricpath: "_pages/Assignments/asmt-draft.md"
+    points: "15"
+    rubricpath: "_pages/Projects/proj-teamlanguage.md"
     rubricsection: first_draft
   readings:
   - rtitle: "Tutorial: C for Flex and Bison: structs, pointers, strings, linked lists, and Make"
@@ -633,8 +633,8 @@ schedule:
     rubricpath: "_pages/Assignments/lab-lambdacalculus.md"
   - dtitle: "Team Language Project: First Draft Due"
     dlink: "Projects/TeamLanguage"
-    points: "21"
-    rubricpath: "_pages/Assignments/asmt-draft.md"
+    points: "15"
+    rubricpath: "_pages/Projects/proj-teamlanguage.md"
     rubricsection: first_draft
   readings:
   - rtitle: "Church Encodings"

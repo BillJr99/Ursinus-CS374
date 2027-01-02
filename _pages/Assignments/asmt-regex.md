@@ -45,6 +45,29 @@ info:
       beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
       progressing: "Submitted up to one day late. The 10% late penalty also applies."
       proficient: "Submitted on or before the due date and time."
+  first_draft:
+    description: "A complete attempt at Parts 1 through 3, scored 1 to 3 in each category. I return written feedback; use it in the final."
+    rubric:
+      - description: "Part 1 write-ups"
+        one: "The re verbs are not run, or the answers restate the documentation without output."
+        two: "Some questions are answered from output, but the findall shape rule or the finditer rewrite is missing."
+        three: "Every Part 1 question is answered from output you produced, with the findall shape rule and the finditer rewrite."
+      - description: "Pattern library"
+        one: "Fewer than five patterns, or the harness does not run."
+        two: "The harness runs and most patterns pass the provided cases, but several would fail on hidden inputs."
+        three: "All ten patterns pass the provided cases, are raw strings, and carry a one-sentence explanation and positive and negative tests."
+      - description: "Transformer and log parser"
+        one: "Neither is implemented, or both produce clearly wrong output."
+        two: "One is implemented, or both run but produce incorrect output on several inputs."
+        three: "Both run correctly on the provided inputs, with malformed log lines reported by line number."
+      - description: "Questions for feedback"
+        one: "No questions or notes."
+        two: "A question or blocker is described, but not what you tried."
+        three: "Specific questions about what is hard, with what you already tried."
+      - description: "Submitted on time"
+        one: "Submitted two or more days late, or not at all."
+        two: "Submitted up to one day late."
+        three: "Submitted on or before the due date and time."
   readings:
     - rtitle: "Regular Expressions Activity"
       rlink: "Activities/liascript-regex.md"
@@ -66,7 +89,7 @@ In this assignment you learn Python's regex library by running it, then build a 
 
 Work the parts in order: each part uses what the one before it built.  Every code block here runs as it stands.  Write every pattern as a raw string (`r"..."`).
 
-**Three hand-ins.** The [first draft]({{ site.baseurl }}/Assignments/Draft) is a complete attempt at Parts 1 through 3, due on the draft date in the syllabus; it is scored 1 to 3 in each category and worth 21 points. The final code is 75 points and carries a row for using the draft feedback. The [written problems]({{ site.baseurl }}/Assignments/RegexProblems) are 25 points. The final code and the written problems are 100 in all.
+**Three hand-ins.** The first draft is a complete attempt at Parts 1 through 3, due on the draft date in the syllabus; it is scored 1 to 3 in each category and worth 15 points. The final code is 75 points and carries a row for using the draft feedback. The [written problems]({{ site.baseurl }}/Assignments/RegexProblems) are 25 points. The final code and the written problems are 100 in all.
 
 > **Time budget.** About 5 to 6 hours, plus 90 minutes for the written problems: Part 1 about 1.5, Part 2 about 2 to 2.5, Part 3 about 1.5, and the write-up about 0.5.
 
@@ -572,13 +595,13 @@ ERROR lines written to errors.txt
 
 ---
 
-The final code is 75 points, the [written problems]({{ site.baseurl }}/Assignments/RegexProblems) are 25 points, and the first draft is 21 points on its own. The problems are six paper questions, due with the final.
+The final code is 75 points, the [written problems]({{ site.baseurl }}/Assignments/RegexProblems) are 25 points, and the first draft is 15 points on its own. The problems are six paper questions, due with the final.
 
 ---
 
 ## First Draft
 
-The first draft is a complete attempt at Parts 1 through 3: the `re` verbs and traces, the harness with all ten patterns and their cases, and both the transformer and the log parser. Submit the same files you will submit at the final, in their draft state.  Its rules and rubric are on the shared [first draft page]({{ site.baseurl }}/Assignments/Draft), scored 1 to 3 in each category.  Name the feedback that changed your work in the final writeup.
+The first draft is a complete attempt at Parts 1 through 3: the `re` verbs and traces, the harness with all ten patterns and their cases, and both the transformer and the log parser. Submit the same files you will submit at the final, in their draft state.  Its rules and rubric are the first-draft rubric on this page, scored 1 to 3 in each category.  Name the feedback that changed your work in the final writeup.
 
 ## Deliverables
 

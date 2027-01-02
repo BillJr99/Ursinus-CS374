@@ -47,7 +47,7 @@ tags:
 
 ---
 
-The Lexer final code is 75 points and this set is 25 points: 100 in all. The first draft is 21 points on its own. Work alone, in writing, about 90 minutes. Write the steps, not only the answer: for each problem, add one sentence saying why a step is allowed. Typed or handwritten, both fine. Nothing here runs.
+The Lexer final code is 75 points and this set is 25 points: 100 in all. The first draft is 15 points on its own. Work alone, in writing, about 90 minutes. Write the steps, not only the answer: for each problem, add one sentence saying why a step is allowed. Typed or handwritten, both fine. Nothing here runs.
 
 > **Time budget.** About 90 minutes: six paper questions, roughly 15 minutes each.
 

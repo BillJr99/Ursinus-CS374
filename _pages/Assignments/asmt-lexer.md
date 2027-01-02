@@ -53,6 +53,29 @@ info:
       beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
       progressing: "Submitted up to one day late. The 10% late penalty also applies."
       proficient: "Submitted on or before the due date and time."
+  first_draft:
+    description: "A complete attempt at Parts 0 through 3, scored 1 to 3 in each category. I return written feedback; use it in the final."
+    rubric:
+      - description: "Part 0 answers"
+        one: "The line is not tokenized and no token-class patterns are written."
+        two: "The line is tokenized but the awkward cases are not answered, or fewer than three patterns are written."
+        three: "The line is hand-tokenized with types and values, the 12foo and == cases are answered with a defended position, and three patterns with one overlapping pair are written."
+      - description: "Token specification"
+        one: "Fewer than half the token types are defined, or the patterns cannot tokenize simple programs."
+        two: "Most token types are defined, but several patterns are wrong or the ordering is missing."
+        three: "Every token type is defined in the correct priority order and externalized in a loadable JSON file or an ordered Flex or PLY specification."
+      - description: "Lexer component"
+        one: "The Lexer class does not exist, or peek and advance are broken."
+        two: "peek and advance work for most inputs, but one is incorrect or EOF is not handled."
+        three: "peek is idempotent, advance and expect work, and expect raises a located LexError on mismatch."
+      - description: "Errors and tests"
+        one: "Errors crash the program, positions are absent, and no test suite exists."
+        two: "Errors are reported with positions, but collect-all mode or escape sequences are missing and the test suite is thin."
+        three: "Every error has line, column and text, collect-all mode gathers every error, and the test suite covers the token types, escapes and deliberate error programs."
+      - description: "Submitted on time"
+        one: "Submitted two or more days late, or not at all."
+        two: "Submitted up to one day late."
+        three: "Submitted on or before the due date and time."
   readings:
     - rtitle: "Tokens and Scanning Activity"
       rlink: "Activities/liascript-tokensscanning.md"
@@ -71,12 +94,12 @@ tags:
 ---
 You turn the class tokenizer into a **component**: a module that other code imports unchanged.  You leave with a `Lexer` class behind a three-method contract (`peek`, `advance`, and `expect`), a token specification you can swap out with a JSON file, and a test suite that proves both.
 
-**Three hand-ins.** The [first draft]({{ site.baseurl }}/Assignments/Draft) is a complete attempt at Parts 0 through 3, due on the draft date in the syllabus; it is scored 1 to 3 in each category and worth 21 points. The final code is 75 points and carries a row for using the draft feedback. The [written problems]({{ site.baseurl }}/Assignments/LexerProblems) are 25 points. The final code and the written problems are 100 in all.
+**Three hand-ins.** The first draft is a complete attempt at Parts 0 through 3, due on the draft date in the syllabus; it is scored 1 to 3 in each category and worth 15 points. The final code is 75 points and carries a row for using the draft feedback. The [written problems]({{ site.baseurl }}/Assignments/LexerProblems) are 25 points. The final code and the written problems are 100 in all.
 
 - **Build:** Parts 1-3 step by step (hand-rolled direction), or the same component from a generator specification.
 - **Hand in:** one ZIP with `lexer.py`, `token_spec.json`, `token_spec_alt.json`, `test_lexer.py`, `test_output.txt`, and `readme.md`.  See [Deliverables](#deliverables).
 - **Run and test:** `python3 test_lexer.py`, from your project folder, after each test class.
-- **Graded on:** the final code is 75 points (token specification, `Lexer` class, errors/positions/test suite, warm-up, and using the first-draft feedback). The [first draft]({{ site.baseurl }}/Assignments/Draft) is 21 points and the [written problems]({{ site.baseurl }}/Assignments/LexerProblems) are 25. The final code and the written problems are 100 in all.
+- **Graded on:** the final code is 75 points (token specification, `Lexer` class, errors/positions/test suite, warm-up, and using the first-draft feedback). The first draft is 15 points and the [written problems]({{ site.baseurl }}/Assignments/LexerProblems) are 25. The final code and the written problems are 100 in all.
 
 > **Time budget.** About 8 to 10 hours, plus 90 minutes for the [written problems]({{ site.baseurl }}/Assignments/LexerProblems): Set Up and Part 0 about 1, the token specification about 2, the Lexer component about 3 to 4, errors and the test suite about 2, and the readme about 0.5.
 
@@ -169,7 +192,7 @@ Answer three written questions from the Tokens and Scanning session in `readme.m
 
 ## First Draft
 
-The first draft is a complete attempt at Parts 0 and 1 on this page and Parts 2 and 3 on the [hand-rolled Python page]({{ site.baseurl }}/Assignments/LexerPython): the hand-worked Part 0 answers, the token specification, the `Lexer` component, error modes, and the test suite. Submit the same files you will submit at the final, in their draft state.  Its rules and rubric are on the shared [first draft page]({{ site.baseurl }}/Assignments/Draft), scored 1 to 3 in each category.  Name the feedback that changed your work in the final readme.
+The first draft is a complete attempt at Parts 0 and 1 on this page and Parts 2 and 3 on the [hand-rolled Python page]({{ site.baseurl }}/Assignments/LexerPython): the hand-worked Part 0 answers, the token specification, the `Lexer` component, error modes, and the test suite. Submit the same files you will submit at the final, in their draft state.  Its rules and rubric are the first-draft rubric on this page, scored 1 to 3 in each category.  Name the feedback that changed your work in the final readme.
 
 ## Deliverables
 
