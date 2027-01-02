@@ -59,10 +59,10 @@ We will use an electronic shared notebook throughout the class.  You'll be able 
 Please take a moment to familiarize yourself with [the course syllabus]({{ site.baseurl }}).  Then **please include your answers to the following questions in your Canvas submission**:
 
 1.  What is the grade reduction per day for late work?
-2.  How does the flexible submission policy work, and how can you request an extension?
+2.  When does a late assignment close, and does an accommodation move that closing date?
 3.  When and where are my office hours, and how can you sign up for a one-on-one appointment?
 4.  Where on {{ page.info.chatname }} can you go to ask questions about the course?
-5.  How many classes may you miss before it affects your grade, according to the attendance policy?
+5.  How is a first draft scored, and what do you hand in with the final version about its feedback?
 6.  AI disclosure: list any generative-AI tools you used, for what, and how you verified the results (or state 'none').
 
 ### Syllabus Quiz

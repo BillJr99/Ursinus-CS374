@@ -471,7 +471,7 @@ To remember: an analysis is a tree walk that returns a value instead of printing
 
 ---
 
-**End of Day 1.**  Part I is the first meeting: what an AST keeps, node classes, and the walks that print, evaluate and measure a tree.  Day 2 begins here with Part II, building trees in the parser, and Part IV, the `unparse` round-trip.
+**End of Day 1.**  Part I is the first meeting: what an AST keeps, node classes, and the walks that print, evaluate and measure a tree.  Day 2 begins here with Part II, building trees in the parser, and Part III, the `unparse` round-trip.
 
 # Part II: Building Trees in the Parser
 
@@ -734,7 +734,7 @@ To remember: an optimizer is a tree walk that returns a new tree, and it folds c
 
 ---
 
-# Part IV: The `unparse` Round-Trip
+# Part III: The `unparse` Round-Trip
 
 ## 3.  Back to Source
 
@@ -844,7 +844,7 @@ Adding a new consumer of the AST (a type checker, a pretty printer, an optimizer
 
 ---
 
-# Part V: Expression Trees in Practice, Adapted Examples
+# Part IV: Expression Trees in Practice, Adapted Examples
 
 These models adapt code from *Foundations of Computing* by Chuck Allison (Fresh Sources, Inc.), used under the [MIT License](https://github.com/chuckallison/foundations-of-computing/blob/main/LICENSE).  The adapted example rewrites Allison's binary-tree traversal as a typed `ExprNode` dataclass.  It connects preorder, inorder, and postorder traversal directly to prefix, infix, and postfix notation, the same connection your parser and evaluator rely on.
 

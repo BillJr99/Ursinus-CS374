@@ -202,7 +202,7 @@ Note where this one stops: at the *last element*, not at the empty list. That me
 
 `cond` is `if` with more than two branches. `map` takes a *function* as its first argument and applies it across a list. `apply` does the opposite: it takes one function and one list, and spreads the list out as that function's arguments, so `(apply + '(1 2 3))` is `(+ 1 2 3)`.
 
-We will come back to both `map` and `apply` in the primer before Part 4, so do not worry yet about using them fluently; for now, just get the transcript above running and matching the comments.
+We will come back to both `map` and `apply` in the primer before Scheme 2's Part 4, so do not worry yet about using them fluently; for now, just get the transcript above running and matching the comments.
 
 ### What to write up
 
@@ -231,7 +231,7 @@ Put these in `recursion.scm`, with a test call after each one. Every function he
 
 Look closely at that second branch: `(largest (cdr L))` appears **twice**, once in the `if` test and once again if the test fails. Scheme does not remember the answer from the first call; it walks all the way to the end of the list and back a second time, from scratch, just to get a value it already computed once. The improvement is not a style preference. Count the recursive calls each version makes on `'(1 2 3 4 5 6 7 8)`, where the largest element is last, and report both numbers. Your write-up should explain the difference in terms of what gets recomputed, not in terms of which one looks nicer.
 
-Here is the hint. Add a `(let ((X y)) ...)` to the lambda, where `X` is a name and `y` is an expression. Which expression should you bind to `X` so that Scheme computes it only once? The primer before Part 4 introduces `let`. Skim it now if this hint does not land.
+Here is the hint. Add a `(let ((X y)) ...)` to the lambda, where `X` is a name and `y` is an expression. Which expression should you bind to `X` so that Scheme computes it only once? The primer before Scheme 2's Part 4 introduces `let`. Skim it now if this hint does not land.
 
 {:start="5"}
 5. **The empty-list question**: `sumlist` from Part 1 errors on `'()`. Fix it so it returns 0, and then argue in two or three sentences whether that was a bug in `sumlist` or a deliberate choice about what summing nothing should mean. There is a defensible answer either way; I am grading the argument.

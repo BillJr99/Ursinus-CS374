@@ -504,7 +504,7 @@ The values go to standard output and the error goes to standard error. When the 
 
 ---
 
-This assignment is 75 points and the [written problems]({{ site.baseurl }}/Assignments/ParserProblems) are 25 points: 100 in all. The problems are six paper questions, due with this assignment.
+The two parser halves and the [written problems]({{ site.baseurl }}/Assignments/ParserProblems) are 100 in all: 38 + 37 + 25. The problems are six paper questions, due with this assignment.
 
 ---
 

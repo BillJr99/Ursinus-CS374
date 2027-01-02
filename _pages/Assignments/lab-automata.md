@@ -129,7 +129,7 @@ cd cs374-automata
 | `machines/*.json` | one file per machine (provided, broken, and designed) |
 | `writeup.md` | Part 0 work, test strings, state annotations, reflection |
 
-> **Time budget.** About 4 to 5 hours: Part 0 about 0.5, Parts 1 and 2 about 3, Part 3 about 1.  See the course schedule for the dates.
+> **Time budget.** About 3 hours: Part 0 about 0.5 and Part 1 about 2.5.  See the course schedule for the dates.
 
 ---
 

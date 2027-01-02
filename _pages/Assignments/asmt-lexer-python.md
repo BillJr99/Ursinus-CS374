@@ -355,7 +355,7 @@ python3 -c "from lexer import tokenize, load_spec; src = 'let total = x1 <= 42; 
 
 > **Expected:** `37 COMMENT`, then `37 COMMENT Pattern`, then `True`.  Then change a pattern in a copy of the file to `"("` and confirm `load_spec` raises a `LexError` naming that pattern.
 
-Create `token_spec_alt.json`: the same rules with `//` as the comment marker and `:=` as the assignment operator.  Rule order is still the priority, so the `EQ` rule (`:=`) sits above `COLON` or `:=` lexes as `COLON` plus an unmatched `=`.
+Create `token_spec_alt.json`: the same rules with `//` as the comment marker and `:=` as the assignment operator.  Rule order is still the priority, so the `EQ` rule (`:=`) sits above `COLON`; without that order, `:=` would lex as `COLON` plus an unmatched `=`.
 
 ```python
 from lexer import Lexer

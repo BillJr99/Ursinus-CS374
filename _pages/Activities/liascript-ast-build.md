@@ -16,15 +16,15 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 This deck goes with the in-class [Abstract Syntax Trees](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-ast.md) slides.  Work through it after class, at your own pace: the typed, one-step-at-a-time build of `ast_nodes.py`, `pretty`, and the test suite, followed by the Stage 1 blanks, questions and answers.  Attempt the steps before the Recursive Descent and Parsing Expressions activities, which import `ast_nodes.py`.
 
-# Part VI: Build It, Stage 1 (at home)
+# Part V: Build It, Stage 1 (at home)
 
 ## The Build: Your Own Parser, Typed One Step at a Time
 
-Part VI starts a build that runs across three activities.  When it ends, your `cs374-parser/` folder holds a complete parser, AST, pretty-printer, and unparser that you typed yourself.  The build continues the models you have already run: each step takes one idea from a model and turns it into a few lines of a permanent file.
+Part V starts a build that runs across three activities.  When it ends, your `cs374-parser/` folder holds a complete parser, AST, pretty-printer, and unparser that you typed yourself.  The build continues the models you have already run: each step takes one idea from a model and turns it into a few lines of a permanent file.
 
 | Stage | Activity | Build Steps | What you have at the end |
 |---|---|---|---|
-| 1 | *Abstract Syntax Trees*, Part VI (here) | 1 to 9 | every node class and `pretty` in `ast_nodes.py` |
+| 1 | *Abstract Syntax Trees*, Part V (here) | 1 to 9 | every node class and `pretty` in `ast_nodes.py` |
 | 2 | [Recursive Descent](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-recursivedescent.md), Part IV | 10 to 22 | `ParseError`, `expect`, and every statement in `parser.py`, plus `test_parser.py` |
 | 3 | [Parsing Expressions](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-parsingexpressions.md), Part III | 23 to 32 | the whole expression ladder |
 | 4 | [*Abstract Syntax Trees*, Stage 4 unparse](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-ast-unparse.md) | 33 to 40 | `unparse`, the round-trip tests, and a finished suite |
