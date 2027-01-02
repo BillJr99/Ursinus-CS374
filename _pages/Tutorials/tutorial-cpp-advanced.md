@@ -25,6 +25,8 @@ tags:
 
 [Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain&tour=walkthrough#cs374-tutorial-cpp-advanced-1) <!-- code-viz walkthrough link -->
 
+More Python-to-C/C++ examples (libc calls, struct layout, callbacks, symbol lookup and safe call validation) are on [Calling C and C++ from Python: More Examples](https://www.billmongan.com/Ursinus-CS374/Tutorials/PythonCtypesMore).
+
 By the end of this tutorial, you will have:
 
 - Identified and fixed the three classic memory bugs (double-free, use-after-free, memory leak) using `valgrind` or AddressSanitizer

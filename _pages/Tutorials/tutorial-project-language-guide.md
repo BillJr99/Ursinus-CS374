@@ -25,6 +25,8 @@ tags:
 
 [Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS374/viz/?mode=explain&tour=walkthrough#cs374-tutorial-project-language-guide-1) <!-- code-viz walkthrough link -->
 
+Worked templates for each phase, runnable as-is, are on [Project Language Guide: Worked Templates](https://www.billmongan.com/Ursinus-CS374/Tutorials/ProjectLanguageTemplates).
+
 By the end of this tutorial, you will have:
 
 - Designed example programs in the Mini language before writing a single line of interpreter code, establishing syntax and semantics by example
