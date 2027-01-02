@@ -1159,7 +1159,7 @@ print("meaning * is evaluated first -- this is how precedence is encoded in the 
 
 ---
 
-> **Build your own parser at home.**  Part IV at the end of this page is Stage 2 of a step-by-step build that starts in Part VI of the *Abstract Syntax Trees* activity.  It turns the models above into your own `parser.py`, one statement form at a time.
+> **Build your own parser at home.**  Part IV at the end of this page is Stage 2 of a step-by-step build that starts in the *Abstract Syntax Trees* [Stage 1 build](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-ast-build.md) deck.  It turns the models above into your own `parser.py`, one statement form at a time.
 
 
 ## 4.  Further Reading
@@ -1182,7 +1182,7 @@ In your notebook: recursive descent works because the code's shape *is* the gram
 
 ## Build Stage 2: From Models to `parser.py`
 
-This part continues the build that started in Part VI of [Abstract Syntax Trees](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-ast.md).  Finish Build Steps 1 to 9 there first, because `parser.py` imports your `ast_nodes.py`.  When you finish Build Step 22 here, go on to Part III of [Parsing Expressions](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-parsingexpressions.md) (Build Stage 3).
+This part continues the build that started in the [Stage 1 Abstract Syntax Trees build](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-ast-build.md).  Finish Build Steps 1 to 9 there first, because `parser.py` imports your `ast_nodes.py`.  When you finish Build Step 22 here, go on to Part III of [Parsing Expressions](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-parsingexpressions.md) (Build Stage 3).
 
 As in Stage 1, each step is one slide, you type the fragment, `____R1____` is a blank answered in the **Answer Key** at the end of this page, and you run each check from inside `cs374-parser/`.
 

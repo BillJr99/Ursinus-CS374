@@ -168,7 +168,45 @@ Expected output: `aba` and `bbabab` accepted; `abba`, `aab` and the empty string
 
 ### Reading an NFA's Transitions
 
-The simulator stores arrows as `"q0,a": ["q0", "q1"]`; a missing key means no arrow.
+The NFA Simulator lab stores an NFA's moves differently from a DFA's, because a DFA row gives one next state per symbol and an NFA can have several arrows with the same label.  Here is one entry from the "ends in `ab`" NFA:
+
+```json
+"q0,a": ["q0", "q1"]
+```
+
+Read it as "from state `q0`, reading `a`, the machine can go to `q0` or to `q1`."  The key holds the state and the symbol in one string, separated by a comma.  The value lists every arrow with that label:
+
+```text
+          a
+    q0 ------> q0     stay here and keep looking
+    q0 ------> q1     guess that this a starts the final ab
+          a
+```
+
+The list is the nondeterminism: one state and one symbol, with two arrows.  A pair with no arrow has no key at all, so there is no `"q1,a"`, and reading with `delta.get(key, [])` turns a missing key into "no arrows" rather than a `KeyError`.  An ε-arrow uses the same kind of key, with `eps` as the symbol, as in `"q1,eps"`.
+
+<!-- run: id=cs374-liascript-automata-day2-4 viz=env -->
+```python
+delta = {"q0,a": ["q0", "q1"], "q0,b": ["q0"], "q1,b": ["q2"]}
+
+# Read every arrow.  split cuts "q0,a" into "q0" and "a".
+for key, targets in delta.items():
+    state, symbol = key.split(",")
+    print(f"{state} on {symbol} goes to {targets}")
+
+# Ask about one pair.  A missing key means "no arrows."
+print(delta.get("q0,a", []))
+print(delta.get("q1,a", []))
+
+# A program builds the key from whatever the state and symbol are.
+state = "q1"
+symbol = "b"
+print(delta.get(f"{state},{symbol}", []))
+```
+@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
+[Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-automata-day2-4) <!-- code-viz link -->
+
+No line of the output mentions `q2`, because no arrow leaves it.
 
 ### Python's `set` and `frozenset`
 
@@ -204,7 +242,39 @@ print(frozenset({"q1", "q0"}) in seen)
 
 ### One Step of an NFA, Worked: Move, Then Close
 
-From active set $S$ on symbol $a$, the next set is $\text{next}(S, a) = E\Big(\bigcup_{q \in S} \delta(q, a)\Big)$: move everywhere at once, then close.
+You do not have to guess which choice is right.  Follow every choice at once, and keep track of the set of states the NFA could be in right now.  We call that set the *active set*.  If the active set is $S$ and the next symbol is $a$, the next active set is
+
+$$
+\text{next}(S, a) \;=\; E\Big(\bigcup_{q \in S} \delta(q, a)\Big).
+$$
+
+The rule has two parts.  First move, by taking a union: for every state in $S$, look up where it goes on $a$, and collect all of the results.  Then close: take the ε-closure of that union, because after reading $a$ the machine may also slide along free moves.  The first active set is $E(\{\text{start}\})$, not $\{\text{start}\}$.  If the union is empty, the NFA is stuck and rejects.
+
+*Example 1, with no ε-moves: "ends in `ab`."*
+
+![NFA for strings that end in ab. States q0, q1, and q2; q0 is the start state and q2 is the only accepting state. q0 loops to itself on a or b, q0 goes to q1 on a, and q1 goes to q2 on b.](../../files/dotty/example_nfa_ends_in_ab.svg)
+
+| Step | Union of the moves | Active set |
+|---|---|---|
+| start | (nothing read yet) | {q0} |
+| read `a` | q0 → {q0, q1} | {q0, q1} |
+| read `a` | q0 → {q0, q1} ∪ q1 → ∅ | {q0, q1} |
+| read `b` | q0 → {q0} ∪ q1 → {q2} | {q0, q2} |
+| end | {q0, q2} contains the accepting state q2 | accept |
+
+In the last step, each state in the set contributes its own targets, and the union collects them.
+
+*Example 2, with an ε-move: `ab?`.*  This NFA accepts an `a`, optionally followed by a `b`.  The ε-arrow from `q1` to `q2` makes the `b` optional.
+
+![Epsilon-NFA for a followed by an optional b. States q0, q1, and q2; q0 is the start state and q2 is the only accepting state. q0 goes to q1 on a, q1 goes to q2 on b, and q1 also goes to q2 on an epsilon move, drawn dashed.](../../files/dotty/example_epsnfa_ab_optional.svg)
+
+| Step | Move | Close | Active set |
+|---|---|---|---|
+| start | (nothing read yet) | E({q0}) = {q0} | {q0} |
+| read `a` | q0 → {q1} | E({q1}) = {q1, q2} | {q1, q2} |
+| end | | {q1, q2} contains q2 | accept |
+
+Skip the closure after the move and the active set is `{q1}`, so `a` is wrongly rejected.
 
 ### The ε-Closure, in One Sentence
 
@@ -286,7 +356,31 @@ print("matches the hand table")
 
 ### Your Turn: Trace `bab`
 
-Trace `bab` through the same machine, writing each move set and closure.
+Trace `bab` through the same machine.  Fill the table; the move set is the union of the arrows on that symbol, and the state set is its closure.
+
+| Step | Symbol | Move set | Closure | State set |
+|---|---|---|---|---|
+| start | (none) | | | |
+| 1 | `b` | | | |
+| 2 | `a` | | | |
+| 3 | `b` | | | |
+| end | | | | |
+
+> **Do this.**  Fill the table, then say which row first reaches `q4`, or say that none does.
+
+***********************************************************************
+
+| Step | Symbol | Move set | Closure | State set |
+|---|---|---|---|---|
+| start | (none) | (none) | $E(\{q0\}) = \{q0, q1\}$ | {q0, q1} |
+| 1 | `b` | {q1, q2} | $E(\{q1, q2\}) = \{q1, q2, q3\}$ | {q1, q2, q3} |
+| 2 | `a` | {q1} | $E(\{q1\}) = \{q1\}$ | {q1} |
+| 3 | `b` | {q1, q2} | $E(\{q1, q2\}) = \{q1, q2, q3\}$ | {q1, q2, q3} |
+| end | | | no `q4` in the set | reject |
+
+The machine never reaches `q4`: after the second `b` it is back in `{q1, q2, q3}`, and `q4` needs a `b` from `q3`.
+
+***********************************************************************
 
 ## The Conversion Chain: ε-NFA → NFA → DFA → Regular Expression
 
@@ -322,7 +416,7 @@ The cell computes every row, then checks that the new NFA agrees with the origin
 ```python
 import traceback
 
-# Thompson NFA for (a|b)*abb, states 0-10; the Thompson construction below builds it.
+# Thompson NFA for (a|b)*abb, states 0-10, from the worked example above.
 STATES = range(11)
 EPS  = {0: {1, 7}, 1: {2, 4}, 3: {6}, 5: {6}, 6: {1, 7}}
 MOVE = {(2, "a"): {3}, (4, "b"): {5}, (7, "a"): {8}, (8, "b"): {9}, (9, "b"): {10}}
@@ -421,7 +515,7 @@ The same construction on the Thompson ε-NFA for `(a|b)*abb`.  The two `closure(
 ```python
 import traceback
 
-# Thompson NFA for (a|b)*abb, states 0-10; the Thompson construction below builds it.
+# Thompson NFA for (a|b)*abb, states 0-10, from the worked example above.
 EPS  = {0: {1, 7}, 1: {2, 4}, 3: {6}, 5: {6}, 6: {1, 7}}
 MOVE = {(2, "a"): {3}, (4, "b"): {5}, (7, "a"): {8}, (8, "b"): {9}, (9, "b"): {10}}
 ACCEPT = {10}
@@ -648,3 +742,10 @@ State elimination on a DFA always produces:
 [( )] The same regex no matter which order the states are eliminated in
 [( )] A regex only when the DFA has no cycles
 
+## After Class (self-paced)
+
+The in-class deck stops at the conversion chain.  Three practice decks carry the rest, at your own pace:
+
+- [Subset Construction Practice](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2-practice.md): role cards, the NFA to DFA rationale and algorithm, worked subset traces with ε-closure, and removing ε-moves first.
+- [DFA to Regular Expression](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2-dfa-regex.md): state elimination on a GNFA, three worked examples, the quick exam checklist and exercises.
+- [Applications and Answers](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-automata-day2-applications.md): three adapted Allison models, the Allison readings, and the worked answer key for the conversion chain.

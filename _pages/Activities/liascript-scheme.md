@@ -1013,3 +1013,6 @@ Scheme paid for its uniformity.  Name one thing about today that was genuinely h
 
 Up next: *Functional Programming and Higher-Order Functions*, where the ideas you just met in Scheme show up in Python, and where a program turns out to be a list you can take apart and rewrite.
 
+## After Class (self-paced)
+
+The code-reading notes for every model, from definitions and recursion through closures, message passing and memoization, are in the [Scheme Code Reading](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-scheme-practice.md) deck.  Work through them after class, beside the models they explain.

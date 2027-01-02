@@ -605,7 +605,7 @@ the error names a stray character, not an unterminated string.
 
 ---
 
-**In-class work stops here.**  Parts I and II are the class.  The at-home build that feeds the Lexer assignment is the [PLY, Lexer and Parser](https://www.billmongan.com/Ursinus-CS374/Tutorials/PLYLexerAndParser) tutorial.
+**In-class work stops here.**  Parts I and II are the class.  The at-home build that feeds the Lexer assignment is now the [Build the Lexer](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-tokensscanning-build.md) and [Specs, Tests and the Contract](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-tokensscanning-spec.md) practice decks, with the [PLY, Lexer and Parser](https://www.billmongan.com/Ursinus-CS374/Tutorials/PLYLexerAndParser) tutorial beside them.
 
 # Going Further (at home)
 

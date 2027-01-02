@@ -1171,4 +1171,4 @@ Compute the average word length of a paragraph using **exactly one expression**:
 
 # Going Further (self-paced)
 
-Declarative Python and more Scheme are covered in [Python for Language Work](https://www.billmongan.com/Ursinus-CS374/Tutorials/PythonForLanguageWork) and [Scheme Essentials](https://www.billmongan.com/Ursinus-CS374/Tutorials/SchemeEssentials); continuations live in [Environments and Extensions](https://www.billmongan.com/Ursinus-CS374/Tutorials/EnvironmentsExtensions).
+Declarative Python and more Scheme are in the [Pythonic and Scheme Practice](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-functional-practice.md) deck, then the tutorials: [Python for Language Work](https://www.billmongan.com/Ursinus-CS374/Tutorials/PythonForLanguageWork) and [Scheme Essentials](https://www.billmongan.com/Ursinus-CS374/Tutorials/SchemeEssentials); continuations live in [Environments and Extensions](https://www.billmongan.com/Ursinus-CS374/Tutorials/EnvironmentsExtensions).

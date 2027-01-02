@@ -665,6 +665,8 @@ print("  one bottom-up pass already reaches a fixed point here.")
 @LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-liascript-ast-6) <!-- code-viz link -->
 
+> **Watch out!**  It is tempting to add algebraic rules like `x * 0 -> 0` or `x + 0 -> x`.  Be careful: `x * 0` is only `0` if evaluating `x` has no side effects and cannot raise.  In a language where `x` might be a function call, that rewrite changes what the program does.  The safe fold above only touches subtrees that are already literal numbers.
+
 ### Critical Thinking Questions
 
 > **CTQ 3.3** In the first example, folding removed four of the nine nodes and the variable `x` prevented more.  What property of a subtree makes it foldable, stated in one sentence?
@@ -802,7 +804,7 @@ print(f"5-(3-1) unparse: {unparse(t4)}")
 
 ---
 
-**In-class work stops here.**  The check questions and the adapted examples below are practice; the parser build itself lives in the related assignments.
+**In-class work stops here.**  The typed build and the code-reading notes live in the practice decks: [Stage 1 build](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-ast-build.md), [Stage 4 unparse](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-ast-unparse.md) and [Practice and Going Further](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-ast-practice.md).  The Recursive Descent and Parsing Expressions activities pick up Build Steps 10 to 32.
 
 # Check Your Understanding
 
