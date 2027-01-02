@@ -2186,3 +2186,8 @@ print(describe(("+", ("num", 2), ("neg", ("num", 3)))))
 3.  Ownership and garbage collection are both answers to "when may memory be reclaimed?"  Place C, Java/Python, and Rust on a binding-time axis for that decision, and state each position's billion-dollar risk.
 4.  Which of the four features could a *tree-walking interpreter team* plausibly implement a slice of in three weeks, and which are out of reach?  Justify with reference to the pipeline stage each feature lives in (parser? evaluator? a checker between them?).
 
+---
+
+## Restored code
+
+Code examples cut from this page are restored on the [restored code practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-restored-code-practice.md).

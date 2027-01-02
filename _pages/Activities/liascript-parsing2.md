@@ -576,7 +576,7 @@ Eight states, nine edges.  Now fill the table: a dot before a token means shift;
 | 6 | | r2 | | | |
 | 7 | | | r1 | | |
 
-Every cell holds at most one action, so the grammar is LR(1).
+Every cell holds at most one action, so the grammar is LR(1). Interactive tracer: [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-parsing2-practice.md).
 
 <!-- run: id=cs374-liascript-parsing2-lr1-states viz=env -->
 ```python

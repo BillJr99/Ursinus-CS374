@@ -1595,3 +1595,9 @@ Write 2-3 paragraphs addressing the following:
 3.  **Design tradeoff.**  Every C++ feature has a cost.  Does your chosen feature introduce runtime overhead?  Compile-time overhead?  Code complexity?  How does the C++ design philosophy of **zero-cost abstractions** justify or limit the feature's design?
 
 ---
+
+---
+
+## Restored code
+
+Code examples cut from this page are restored on the [restored code practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-restored-code-practice.md).

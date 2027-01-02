@@ -218,3 +218,9 @@ Submit a ZIP with the files below.
 - Which direction did you choose, and what did that choice make easier or harder than you expected?  If you took the generator toolchain: what did Flex or PLY do for you that you would otherwise have written by hand, and what did it hide that you had to recover?
 - What about your lexer would you change if your language used significant indentation like Python?
 - The `expect` method was designed for the parser's benefit.  Explain why the parser needs `expect` rather than just calling `advance` and checking the type afterward.
+
+---
+
+## Restored code
+
+Code examples cut from this page are restored on the [restored code practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-restored-code-practice.md).

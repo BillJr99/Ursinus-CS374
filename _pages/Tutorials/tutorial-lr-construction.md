@@ -709,3 +709,9 @@ It finds the same productions in the opposite order (3, 2, 1, a rightmost deriva
 The language is regular, but the parser needs the stack to report which productions built the string; for real nesting it is needed even to say yes or no.
 
 ---
+
+---
+
+## Restored code
+
+Code examples cut from this page are restored on the [restored code practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-restored-code-practice.md).

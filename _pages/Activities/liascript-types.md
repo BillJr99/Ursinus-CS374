@@ -958,3 +958,9 @@ Then: in Model 3, the checker deduced `c : Bool` from context alone, with no ann
 ---
 
 Up next: *Memory Management: Ownership and Smart Pointers*, then your team's language and Demo Day.  A team that adds static checks builds directly on Model 2.
+
+---
+
+## Restored code
+
+Code examples cut from this page are restored on the [restored code practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-restored-code-practice.md).

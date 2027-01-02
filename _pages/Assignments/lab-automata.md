@@ -475,3 +475,8 @@ Submit a ZIP that contains the files below.  List your Python version in the wri
 - Your simulator treats machines as data loaded from JSON.  Name one way this helped your testing that hard-coded machines would not have.
 - If you worked in a pair, who did what?  Name one thing your partner caught that you would have missed.  If you worked alone, say so.
 
+---
+
+## Restored code
+
+Code examples cut from this page are restored on the [restored code practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS374/gh-pages/_pages/Activities/liascript-restored-code-practice.md).
