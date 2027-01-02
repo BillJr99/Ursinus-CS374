@@ -15,13 +15,13 @@ info:
     - To construct leftmost derivations and parse trees that verify the grammar against concrete programs
     - To explain how grammar structure (the expression ladder) enforces precedence and associativity and eliminates ambiguity
   rubric:
-    - weight: 9.5
+    - weight: 10
       description: "Part 0: Before You Start - Derivations, Ambiguity, and Precedence"
       preemerging: No parse trees are drawn
       beginning: One parse tree is drawn, so the ambiguity is asserted rather than shown
       progressing: Two distinct parse trees are drawn for one string, but the grammar is not rewritten to remove the ambiguity, or the associativity trees are missing
       proficient: Two distinct parse trees are drawn for one string of an ambiguous grammar; the grammar is rewritten so only one survives, with the place marked where encoding precedence made a rule harder to read; and both the left- and right-associative trees for 2 - 3 - 4 are drawn, with your language's actual choice confirmed in a REPL
-    - weight: 42.5
+    - weight: 42
       description: "EBNF Grammar (Goal 1)"
       preemerging: The grammar is missing most constructs or does not use EBNF notation
       beginning: The grammar covers expressions or statements but not both, or several productions reference undefined nonterminals
@@ -73,7 +73,7 @@ You write the EBNF grammar for the class language, then prove it by deriving two
 - **Build:** a complete EBNF grammar, a disambiguation of a flat grammar, and derivations with trees for two programs.
 - **Hand in:** `grammar.md`.  See [Deliverables](#deliverables).
 - **Run:** `python3 --version` in `cs374-grammar`, and the [BNF/EBNF Tester]({{ site.baseurl }}/Tools/BNFTester) for your grammar.
-- **Graded on:** the rubric on this page: Part 0 (9.5 points), the grammar (42.5), derivations and trees (22), and the precedence analysis (21).
+- **Graded on:** the rubric on this page: Part 0 (10 points), the grammar (42), derivations and trees (22), and the precedence analysis (21).
 
 Budget about three hours.  See the course schedule for the assigned and due dates.
 

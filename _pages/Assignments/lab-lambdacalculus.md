@@ -14,19 +14,19 @@ info:
     - To show how Church booleans compute AND, OR and XOR by picking one of their two arguments
     - To follow reductions of SUCC and ADD on Church numerals and explain why they count correctly
   rubric:
-    - weight: 11.5
+    - weight: 12
       description: "Part 1: AND table (Goal 1)"
       preemerging: "The AND table is blank or has only the worked row."
       beginning: "Two or more rows give the wrong result, or rows give a result with no term after substitution."
       progressing: "All four rows are filled in, with one wrong entry, or the picked-argument column is missing on some rows."
       proficient: "All four rows show the term after substitution, name which argument the first boolean picks, and give the correct result."
-    - weight: 11.5
+    - weight: 12
       description: "Part 1: OR table (Goal 1)"
       preemerging: "The OR table is blank or has only the worked row."
       beginning: "Two or more rows give the wrong result, or rows give a result with no term after substitution."
       progressing: "All four rows are filled in, with one wrong entry, or the picked-argument column is missing on some rows."
       proficient: "All four rows show the term after substitution, name which argument the first boolean picks, and give the correct result."
-    - weight: 11.5
+    - weight: 11
       description: "Part 2: XOR formula (Goal 1)"
       preemerging: "No formula is written."
       beginning: "A formula is written, but it fails two or more rows of the truth table."
@@ -50,7 +50,7 @@ info:
       beginning: "An answer is given with no steps, or the steps stop before a numeral."
       progressing: "Each step is shown, with one substitution error, or the final numeral is not named."
       proficient: "SUCC ZERO is reduced one line at a time to λf.λx. f x, and the result is named as ONE."
-    - weight: 9.5
+    - weight: 9
       description: "Part 3: ADD questions 4 and 6 (Goal 2)"
       preemerging: "Neither question is answered."
       beginning: "One question is answered, or the answers do not refer to what the numerals do to f."

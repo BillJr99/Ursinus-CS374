@@ -18,13 +18,13 @@ info:
     - To reflect on your language background as a baseline for the course
     - To run the provided starter script that exercises the libraries used throughout the semester
   rubric:
-    - weight: 9.5
+    - weight: 10
       description: "Part 0: Evaluating Languages and Paradigms"
       preemerging: Neither the language comparison nor the paradigm translation is attempted
       beginning: Two languages are named and a snippet is classified, but the claims are asserted without a design choice pointed to in either language
       progressing: Each language is tied to a specific design choice and the snippet is translated, but the write-up does not say what the translation cost, or does not commit to which criterion you value more
       proficient: Each of the two languages is tied to a named design choice that makes it more readable or more writable; the paradigm of the snippet is classified and it is translated (or the write-up argues concretely why it cannot be); the translation cost is named; and you say which criterion you would give up and why
-    - weight: 34.5
+    - weight: 34
       description: Environment Setup and Verification
       preemerging: Little or no evidence that the environment was attempted
       beginning: Some components verified, but the transcript is missing or incomplete, or only one or two of the three verification steps are completed

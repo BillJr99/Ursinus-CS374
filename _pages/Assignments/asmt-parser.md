@@ -14,13 +14,13 @@ info:
     - To implement LR(1) items, FIRST sets, closure, goto, and tables for a given grammar
     - To drive a shift-reduce parse from those tables, computing a value on each reduction
   rubric:
-    - weight: 47.5
+    - weight: 48
       description: "Items, FIRST, Closure, and Goto (Goal 1)"
       preemerging: closure and goto are missing or do not run
       beginning: Items carry no lookaheads, or closure makes a single pass
       progressing: closure reaches a fixed point, but lookaheads are wrong in some case, or goto does not close its result
       proficient: The hand trace is complete; FIRST is computed by a fixed point; closure adds each item with the lookaheads that can follow its non-terminal and yields the thirty-five-item start state; and goto advances the dot and closes the result
-    - weight: 47.5
+    - weight: 47
       description: "Tables and the Driver (Goal 2)"
       preemerging: No state construction, table, or driver is produced
       beginning: States are built, but tables or the driver are missing, or the state count is wrong
@@ -56,7 +56,7 @@ You can start here without completing an earlier assignment. Both calculators co
 
 - **Build:** `python/calculator.py` and `notes.md` inside `cs374-parser`.
 - **Hand in:** a ZIP of those two files (see Deliverables).
-- **Graded on:** items, FIRST, closure, and goto, and the tables and driver (weights 47.5/47.5).
+- **Graded on:** items, FIRST, closure, and goto, and the tables and driver (weights 48/47).
 
 **This is individual work.** Talk to each other about ideas and error messages as much as you like; the code and the write-up are yours.
 

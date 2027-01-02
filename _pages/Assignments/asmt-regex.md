@@ -15,7 +15,7 @@ info:
     - To write and test a library of regular expressions for real-world data patterns against positive and negative cases
     - To apply regular expressions to realistic log-parsing and data-extraction tasks
   rubric:
-    - weight: 22.5
+    - weight: 23
       description: "The re API and Backtracking (Goal 1)"
       preemerging: The cells were not run, or the written answers restate the documentation without evidence from output
       beginning: The cells were run but the findall shape experiment is unanswered, or the answers do not distinguish group(0) from group(1)
@@ -27,7 +27,7 @@ info:
       beginning: The harness runs but several patterns fail on edge cases, such as missing anchors that allow partial matches, or character classes that are too broad or too narrow
       progressing: All ten patterns pass the provided positive and negative test cases, but two or more would fail on hidden inputs, for example by permitting leading zeros in an integer or by leaving a pattern unanchored that should be anchored
       proficient: All ten patterns pass all provided and hidden test cases; every pattern is a raw string; each is named, carries a one-sentence explanation of each non-trivial construct, and is tested with at least three positive and two negative cases through the check() harness
-    - weight: 31.5
+    - weight: 31
       description: "Text Transformer and Log Parser (Goals 2, 3)"
       preemerging: Neither the transformer nor the log parser is implemented, or both produce clearly wrong output
       beginning: One of the two is implemented but produces incorrect output on several provided inputs, for example a date conversion using the wrong group references, or a log parser that drops records

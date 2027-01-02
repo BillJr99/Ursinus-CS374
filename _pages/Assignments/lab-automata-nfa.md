@@ -15,13 +15,13 @@ info:
     - To design one NFA for a specified language and encode it as data
     - To build a Thompson's construction NFA by hand
   rubric:
-    - weight: 63.5
+    - weight: 64
       description: "NFA Simulation and Design (Goals 1, 2)"
       preemerging: The NFA simulator is missing, or fails to compute epsilon-closures correctly
       beginning: The NFA simulator runs but produces incorrect results on several machines because of epsilon-closure errors or incorrect powerset tracking
       progressing: The NFA simulator passes the provided test cases but would fail on machines with epsilon cycles, or the designed NFA does not actually use nondeterminism
       proficient: A correct NFA simulator computes epsilon-closures with cycle detection, tracks the set of active states, and passes all provided test machines plus the designed NFA with traced execution paths
-    - weight: 31.5
+    - weight: 31
       description: "By-Hand Construction (Goal 3)"
       preemerging: The Thompson construction is not attempted, or is fundamentally incorrect
       beginning: The NFA for a(b|c)* is attempted but contains significant errors, such as a wrong or missing operator rule
@@ -55,7 +55,7 @@ This lab continues the DFA lab: you extend the simulator you built there to NFAs
 - **Build:** `nfa_move`, `run_nfa`, and `eps_closure` in your DFA lab `simulator.py`, plus one designed machine file.
 - **Hand in:** a ZIP with the Python files, the machine files, and `writeup.md` (see Deliverables).
 - **Run and test:** `python3 simulator.py <machine.json> <string> [--trace]`, plus one-line checks.  Every run below is a test your code must pass.
-- **Graded on:** the Part 2 NFA simulator and design and the Part 3 Thompson NFA (weights 63.5/31.5 on this page).
+- **Graded on:** the Part 2 NFA simulator and design and the Part 3 Thompson NFA (weights 64/31 on this page).
 
 > **Time budget.** About 2 to 3 hours: Part 2 about 1.5 to 2, and the Part 3 Thompson construction and write-up about 1.  It needs the DFA lab simulator running first.
 

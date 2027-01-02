@@ -14,13 +14,13 @@ info:
     - To implement a scope table with parent chaining that supports nested scopes and shadowing
     - To distinguish definition (creating a name in the current scope) from assignment (updating the nearest enclosing binding)
   rubric:
-    - weight: 66.5
+    - weight: 67
       description: "The Scope Table (Goals 1, 2)"
       preemerging: define, lookup, and assign are missing, or lookup never consults an enclosing scope
       beginning: lookup walks the chain, but define and assign are conflated, so an inner assignment creates a new binding instead of updating the outer one
       progressing: define and assign are distinguished and shadowing works, but assigning to an undefined name does not raise LangNameError, or a test among 1 through 6 still fails
       proficient: define writes only into the current scope, lookup walks the chain to any depth, assign updates the nearest enclosing binding and raises LangNameError naming the variable when no binding exists, and tests 1 through 6 all pass
-    - weight: 28.5
+    - weight: 28
       description: "Predicting the Scope Trace (Goal 2)"
       preemerging: No predictions are written, or they were written after the run
       beginning: Predictions are written, but more than two of the six are wrong and no miss is explained

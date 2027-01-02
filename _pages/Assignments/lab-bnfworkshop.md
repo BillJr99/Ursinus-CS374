@@ -15,7 +15,7 @@ info:
     - To construct a right-linear grammar for a regular language, starting from the finite memory its recognizer needs
     - To classify languages by Chomsky hierarchy level and justify each classification from the shape of the grammar that generates it
   rubric:
-    - weight: 9.5
+    - weight: 10
       description: "Part 0: Before You Start - Writing the Number and Symbol Rules"
       preemerging: Neither a number production nor a symbol production is written
       beginning: One of the two is written, or both are described in prose rather than as EBNF productions
@@ -27,7 +27,7 @@ info:
       beginning: The EBNF rewrite or the quote and boolean productions are present, but the special forms are not written, or the productions are prose rather than EBNF
       progressing: The grammar covers the special forms, but one production references an undefined nonterminal or does not derive the example it was written from, or the derivation is missing or skips steps
       proficient: The list production is rewritten with EBNF repetition; quote and the booleans are added; the define, lambda, and if productions are correct EBNF and each one derives the example beside it, with the parameter list of lambda parenthesized and the third expression of if optional; every nonterminal appearing on a right-hand side has its own production; the arithmetic expression is derived one cited production per line; and the verification names the blocking production for each rejected string
-    - weight: 42.5
+    - weight: 42
       description: "Grammar Construction and Chomsky Classification (Goals 2, 3)"
       preemerging: The warm-up grammar is not attempted and no classifications are given
       beginning: The warm-up grammar is attempted but generates strings with an odd number of ones, or classifications are assigned without reasons

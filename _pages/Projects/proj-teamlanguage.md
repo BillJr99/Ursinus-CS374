@@ -19,13 +19,13 @@ info:
     - To present the language at a public Demo Day with a candid account of its limitations
     - To work in sustained team sprints with rotating roles and structured peer review
   rubric:
-    - weight: 26.5
+    - weight: 27
       description: Proposal
       preemerging: The proposal is missing or gives neither a team roster nor a plan
       beginning: The proposal names the team and an idea, but leaves out the direction, the distinctive feature, or the team's plan for sharing and checking the work
       progressing: The proposal names the team, states the niche and direction, and gives a workable plan, but leaves a responsibility or a check for success unclear
       proficient: The proposal names all three teammates, explains the niche and why the chosen direction fits, and gives a realistic plan for building and testing one distinctive feature, including who will start each major task and how the team will tell whether the feature works
-    - weight: 13.5
+    - weight: 14
       description: Language Design and Documentation
       preemerging: The language has no documented grammar or semantics, or the design is the starter language unchanged
       beginning: A grammar exists but diverges from the implementation, and semantics documentation is generic or incomplete
@@ -43,13 +43,13 @@ info:
       beginning: A minimal test suite exists without coverage of the distinctive feature or error cases
       progressing: The test suite covers the core language, the distinctive feature, and error cases, with results tracked across sprints
       proficient: The test suite covers the core language, the distinctive feature, error cases, and programs that check the implementation against SEMANTICS.md, results are tracked across sprints with the failing-test-as-specification discipline visible in the history, and at least three fixed bugs are documented with their regression tests
-    - weight: 9.5
+    - weight: 9
       description: Documentation and Reproducibility
       preemerging: The repository cannot be run by a stranger
       beginning: Setup works but documentation is thin or stale
       progressing: A stranger can run the REPL and samples from the readme, with minor gaps, and the ShipIt self-check was attempted with gaps remaining (e.g., a private repo, a missing license, or no portfolio link)
       proficient: A fresh clone runs the REPL, file-runner, and all samples in under three minutes following the readme, the language reference document teaches the language to a newcomer with examples, dependencies and versions are pinned, and setup was tested by the teammate who did not write it; and the repository passes the ShipIt self-check; public, with a license, a recruiter-legible readme (what, install, first program in thirty seconds) crediting each member's contribution, and either packaged for installation (pip, npm, or Docker) or linked with a project story from each member's portfolio or GitHub profile
-    - weight: 9.5
+    - weight: 9
       description: "Demo Day Presentation. If you present virtually, your overall project grade cannot exceed a B. If you do not present, it cannot exceed a C."
       preemerging: The presentation is missing or no demonstration occurs
       beginning: The presentation shows the happy path only, with uneven team participation

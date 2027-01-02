@@ -14,13 +14,13 @@ info:
     - To write the same calculator in Flex and Bison
     - To add variable assignment and lookup with a symbol table, in both versions
   rubric:
-    - weight: 47.5
+    - weight: 48
       description: "Flex and Bison Calculator (Goal 1)"
       preemerging: The calculator does not build
       beginning: It builds, but most operators are missing or compute wrong answers
       progressing: Most operators work, but one rule is wrong, such as parentheses or subtraction
       proficient: The calculator builds with the Makefile and no conflict warnings, and it computes correct answers for all four operators and parentheses, with each action computing its value directly
-    - weight: 47.5
+    - weight: 47
       description: "Variables in Both (Goal 2)"
       preemerging: No variables are added
       beginning: Variables work in only one version, or assignment or lookup is missing
@@ -51,7 +51,7 @@ Part 2 gets the same calculator from Flex and Bison, so Bison builds the tables 
 
 - **Build:** `flexbison/calc.l` and `flexbison/calc.y`, plus the Part 3 edits to `python/calculator.py`.
 - **Hand in:** a ZIP of those three files (see Deliverables).
-- **Graded on:** the Flex and Bison calculator, and variables in both versions (weights 47.5/47.5).
+- **Graded on:** the Flex and Bison calculator, and variables in both versions (weights 48/47).
 - **With this half:** the [written problems]({{ site.baseurl }}/Assignments/ParserProblems) (25 points), due the same day.
 
 **This is individual work.** Talk to each other about ideas and error messages as much as you like; the code and the write-up are yours.
