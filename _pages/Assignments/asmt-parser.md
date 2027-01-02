@@ -193,9 +193,8 @@ def lookaheads(beta, a, first):
 
 def closure(items):
     """Return a frozenset of the items plus every item the closure rule adds."""
-    # TODO 1.4.2: Compute FIRST before the loop. For each item whose dot is
-    # before a non-terminal, collect its new (production, dot, lookahead) items
-    # separately. Stop when the set gains no items, and return a frozenset.
+    # TODO 1.4.2: the starter is in Step 1.4; the LR construction lesson walks
+    # the same fixed point on a smaller grammar.
     raise NotImplementedError("closure")
 
 
@@ -354,7 +353,7 @@ python3 -c "from calculator import first_sets; f = first_sets(); print(sorted(f[
 
 ### Step 1.4: Closure
 
-Open `lookaheads` and `closure` in [`calculator.py`]({{ site.baseurl }}/files/starters/parser/python/calculator.py). Work on one state at a time. When the dot is before a nonterminal, closure adds the productions that could match there. The suffix after that nonterminal determines which lookaheads the new items carry.
+Open `lookaheads` and `closure` in [`calculator.py`]({{ site.baseurl }}/files/starters/parser/python/calculator.py). Work on one state at a time. When the dot is before a nonterminal, closure adds the productions that could match there. The suffix after that nonterminal determines which lookaheads the new items carry. The [LR construction lesson]({{ site.baseurl }}/Tutorials/LRConstruction) walks the same closure fixed point on a smaller grammar, with a step-by-step walkthrough.
 
 ```python
 def lookaheads(beta, a, first):
