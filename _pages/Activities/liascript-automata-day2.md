@@ -674,7 +674,7 @@ Apply this to **every** pair $(i, j)$ with an arrow into $k$ and out of $k$, inc
 
 ### Critical Thinking Questions
 
-15.  When eliminating $k$, why is the loop contribution $(R_{kk})^*$ and not $(R_{kk})^+$?  Give a string that `$(R_{kk})^+$` would lose.
+15.  When eliminating $k$, why is the loop contribution $(R_{kk})^*$ and not $(R_{kk})^+$?  Give a string that $(R_{kk})^+$ would lose.
 16.  Each conversion in the chain removes one kind of structure.  For DFA → regex, what is removed, and where does that information go?
 
 ---
