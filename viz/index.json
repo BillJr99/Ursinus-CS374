@@ -1,7 +1,7 @@
 {
  "course": "cs374",
  "site": "https://billjr99.github.io/Ursinus-CS374",
- "built": "2027-01-02 08:48",
+ "built": "2027-01-02 09:28",
  "examples": [
   {
    "id": "cs374-liascript-ast-1",
@@ -4267,7 +4267,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-ci-tdd-for-interpreters.md",
-   "line": 1382,
+   "line": 1381,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/CITDDForInterpreters",
    "error": null,
    "steps": 63,
@@ -4281,7 +4281,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-ci-tdd-for-interpreters.md",
-   "line": 1452,
+   "line": 1450,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/CITDDForInterpreters",
    "error": null,
    "steps": 94,
@@ -4669,7 +4669,7 @@
    "line": 857,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/CoroutinesAndGenerators",
    "error": null,
-   "steps": 697,
+   "steps": 800,
    "modes": [
     "run",
     "explain"
@@ -8462,7 +8462,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tutorial-scope-chains.md",
-   "line": 980,
+   "line": 996,
    "page_url": "https://billjr99.github.io/Ursinus-CS374/Tutorials/ScopeChains",
    "error": null,
    "steps": 37,
