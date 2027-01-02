@@ -938,10 +938,18 @@ print("fix1 closures:", [f.__closure__ for f in fix1])   # [None, None, None]
 
 `fns = [lambda: i for i in range(3)]` yields functions that all return 2, and `fns[0].__closure__[0] is fns[1].__closure__[0]` prints `True`.  Together these show:
 
-[( )] The lambdas were compiled to the same code object, which forces one result
-[(X)] All three closures captured the very same binding (cell) for `i`, whose final value is 2
-[( )] Python evaluates lambda bodies eagerly at definition time
-[( )] The list comprehension copied the last lambda three times
+a) The lambdas were compiled to the same code object, which forces one result
+b) All three closures captured the very same binding (cell) for `i`, whose final value is 2
+c) Python evaluates lambda bodies eagerly at definition time
+d) The list comprehension copied the last lambda three times
+
+<details markdown="1">
+<summary>Answer</summary>
+
+**b)** All three closures captured the very same binding (cell) for `i`, whose final value is 2.
+
+The output shows `fns[0].__closure__[0] is fns[1].__closure__[0]` printing `True`: the three lambdas close over one shared cell, and that cell holds the loop variable's final value, 2, when they are called later.
+</details>
 
 Remember two things from this part.  Closures made in one scope share one binding, so they all see its final value.  A factory call makes a fresh scope, so each closure gets its own binding.
 
@@ -957,10 +965,18 @@ Remember two things from this part.  Closures made in one scope share one bindin
 
 Two closures created by separate calls to `make_adder(5)` and `make_adder(3)` return different results for the same input because:
 
-[( )] The function body's code differs between them
-[(X)] Each closure captured a different defining environment in which `n` is bound to a different value
-[( )] Python caches the most recent return value
-[( )] Closures copy the global environment at call time
+a) The function body's code differs between them
+b) Each closure captured a different defining environment in which `n` is bound to a different value
+c) Python caches the most recent return value
+d) Closures copy the global environment at call time
+
+<details markdown="1">
+<summary>Answer</summary>
+
+**b)** Each closure captured a different defining environment in which `n` is bound to a different value.
+
+Each call to `make_adder` builds a new environment for its parameter `n`; the returned closure keeps that environment, so `make_adder(5)` and `make_adder(3)` close over different bindings and return different results.
+</details>
 
 ---
 
