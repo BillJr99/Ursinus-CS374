@@ -18,12 +18,18 @@ info:
     - To trace one program under static and dynamic scope, with environment drawings
     - To remove left recursion and left-factor a grammar, and keep its operators left-associative
   rubric:
-    - weight: 100
+    - weight: 95
       description: "Written Problems: The Parser (Goals 1 to 6)"
       preemerging: Fewer than four problems are attempted, or the answers are results with no steps shown
       beginning: The FIRST sets are incomplete, the closure is a single pass, or the scope trace uses one environment for both rules
       progressing: All six problems are answered with steps, but one or two reasons are missing or restate the question
       proficient: Every problem shows its steps and a one-sentence reason for one named step; the closure is closed under the prediction rule; the conflict is named by its two items and its token; the two scope traces differ, with a drawing for each; and the repaired grammar has no left recursion, needs one token of lookahead, and still groups subtraction to the left
+    - weight: 5
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
+      proficient: "Submitted on or before the due date and time."
   readings:
     - rtitle: "Parsing, Part 2 Activity: shift-reduce parsing and a table built by hand"
       rlink: Activities/liascript-parsing2.md

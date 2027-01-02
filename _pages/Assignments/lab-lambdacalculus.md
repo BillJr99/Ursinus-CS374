@@ -26,7 +26,7 @@ info:
       beginning: "Two or more rows give the wrong result, or rows give a result with no term after substitution."
       progressing: "All four rows are filled in, with one wrong entry, or the picked-argument column is missing on some rows."
       proficient: "All four rows show the term after substitution, name which argument the first boolean picks, and give the correct result."
-    - weight: 12
+    - weight: 11
       description: "Part 2: XOR formula (Goal 1)"
       preemerging: "No formula is written."
       beginning: "A formula is written, but it fails two or more rows of the truth table."
@@ -50,7 +50,7 @@ info:
       beginning: "An answer is given with no steps, or the steps stop before a numeral."
       progressing: "Each step is shown, with one substitution error, or the final numeral is not named."
       proficient: "SUCC ZERO is reduced one line at a time to λf.λx. f x, and the result is named as ONE."
-    - weight: 10
+    - weight: 9
       description: "Part 3: ADD questions 4 and 6 (Goal 2)"
       preemerging: "Neither question is answered."
       beginning: "One question is answered, or the answers do not refer to what the numerals do to f."
@@ -68,12 +68,6 @@ info:
       beginning: "One or two answers name a line."
       progressing: "Most answers name a line, but one names a line that does not show the claim."
       proficient: "Every answer in Part 3 names the walkthrough line that shows it."
-    - weight: 3
-      description: "On time"
-      preemerging: "Not submitted before the lab locks (10 days after the due date)."
-      beginning: "Submitted two or more days late, before the lab locks."
-      progressing: "Submitted up to one day late."
-      proficient: "Submitted on Canvas by 11:59 PM Eastern on the due date."
     - weight: 3
       description: "Documented"
       preemerging: "No names appear on the submission."
@@ -110,6 +104,12 @@ info:
       beginning: "The reflection is a single word or does not answer either question."
       progressing: "The reflection answers one of the two questions."
       proficient: "One or two sentences say which surprised you more and what AI tools you used and how."
+    - weight: 5
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
+      proficient: "Submitted on or before the due date and time."
   readings:
     - rtitle: "Lambda Calculus I Activity"
       rlink: "Activities/liascript-lambdacalculus1.md"

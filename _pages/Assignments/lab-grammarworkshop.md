@@ -21,24 +21,30 @@ info:
       beginning: One parse tree is drawn, so the ambiguity is asserted rather than shown
       progressing: Two distinct parse trees are drawn for one string, but the grammar is not rewritten to remove the ambiguity, or the associativity trees are missing
       proficient: Two distinct parse trees are drawn for one string of an ambiguous grammar; the grammar is rewritten so only one survives, with the place marked where encoding precedence made a rule harder to read; and both the left- and right-associative trees for 2 - 3 - 4 are drawn, with your language's actual choice confirmed in a REPL
-    - weight: 45
+    - weight: 42
       description: "EBNF Grammar (Goal 1)"
       preemerging: The grammar is missing most constructs or does not use EBNF notation
       beginning: The grammar covers expressions or statements but not both, or several productions reference undefined nonterminals
       progressing: The grammar is complete but flat, with no precedence levels, so it is ambiguous for arithmetic
       proficient: The grammar covers every expression and statement form of the class language in correct EBNF, with a tiered expression ladder (one production per precedence level) and no undefined nonterminals
-    - weight: 23
+    - weight: 22
       description: "Derivations and Parse Trees (Goal 2)"
       preemerging: No derivation is attempted, or the derivations do not follow the submitted grammar
       beginning: One program is derived but with skipped steps, or the parse tree does not match the derivation
       progressing: Both programs are derived with matching trees, but one derivation has a misapplied production
       proficient: Both worked programs have complete leftmost derivations, every step citing the production applied, with parse trees that match the derivations exactly
-    - weight: 22
+    - weight: 21
       description: "Precedence and Ambiguity Analysis (Goal 3)"
       preemerging: No analysis, or the analysis restates notes without using the submitted grammar
       beginning: The analysis asserts precedence works but shows no derivation-level evidence
       progressing: The analysis shows the correct tree for the precedence example but does not explain which grammar feature forces it
       proficient: The analysis derives the precedence example, names the exact productions that force multiplication to bind tighter than addition and subtraction to associate left, and shows what a flat one-level grammar would have permitted instead
+    - weight: 5
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
+      proficient: "Submitted on or before the due date and time."
   readings:
     - rtitle: "Recursive Descent Parsing Activity"
       rlink: "Activities/liascript-recursivedescent.md"
@@ -67,7 +73,7 @@ You write the EBNF grammar for the class language, then prove it by deriving two
 - **Build:** a complete EBNF grammar, a disambiguation of a flat grammar, and derivations with trees for two programs.
 - **Hand in:** `grammar.md`.  See [Deliverables](#deliverables).
 - **Run:** `python3 --version` in `cs374-grammar`, and the [BNF/EBNF Tester]({{ site.baseurl }}/Tools/BNFTester) for your grammar.
-- **Graded on:** the rubric on this page: Part 0 (10 points), the grammar (45), derivations and trees (23), and the precedence analysis (22).
+- **Graded on:** the rubric on this page: Part 0 (10 points), the grammar (42), derivations and trees (22), and the precedence analysis (21).
 
 Budget about three hours.  See the course schedule for the assigned and due dates.
 

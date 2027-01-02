@@ -9,7 +9,7 @@ info:
   tilt:
     task: "In rotating-role team sprints, choose your language's direction, grow the starter language into your own, add a distinctive feature (going deeper via the Extensions Menu if you choose), and ship a REPL, file-runner, samples, tests, and SEMANTICS.md, then present the language at Demo Day."
     criteria: "I assess your work on the proposal, the first draft, language design and documentation, implementation correctness and integration, testing, reproducibility, and the Demo Day presentation.  You submit the proposal and the first draft; the rest is earned with the final submission, due on the last class day, and the presentation at Demo Day.  See the course schedule for the dates, and the rubric below for the full breakdown."
-  points: 100
+  points: 90
   goals:
     - To design a programming language with a niche, a documented grammar, and exhaustive semantics
     - To choose and commit to a direction (a general-purpose or domain language of the team's design, a music/live-coding language, or an extension of the provided Interpreter) and defend that choice against the design scorecard
@@ -19,48 +19,77 @@ info:
     - To present the language at a public Demo Day with a candid account of its limitations
     - To work in sustained team sprints with rotating roles and structured peer review
   rubric:
-    - weight: 28
+    - weight: 27
       description: Proposal
       preemerging: The proposal is missing or gives neither a team roster nor a plan
       beginning: The proposal names the team and an idea, but leaves out the direction, the distinctive feature, or the team's plan for sharing and checking the work
       progressing: The proposal names the team, states the niche and direction, and gives a workable plan, but leaves a responsibility or a check for success unclear
       proficient: The proposal names all three teammates, explains the niche and why the chosen direction fits, and gives a realistic plan for building and testing one distinctive feature, including who will start each major task and how the team will tell whether the feature works
-    - weight: 10
-      description: First Draft
-      preemerging: No draft is handed in, or it does not run from a fresh clone
-      beginning: The draft runs the core of the language on one sample program, but the README or SEMANTICS.md is missing, or the list of what is missing is absent
-      progressing: The draft runs from a fresh clone on one sample program, with the README and SEMANTICS.md started and a list of what is missing, but one of the three is thin
-      proficient: The draft runs from a fresh clone, shows the core of the language on one sample program, starts the README and SEMANTICS.md, and lists what is missing
     - weight: 14
       description: Language Design and Documentation
       preemerging: The language has no documented grammar or semantics, or the design is the starter language unchanged
       beginning: A grammar exists but diverges from the implementation, and semantics documentation is generic or incomplete
       progressing: The grammar and SEMANTICS.md are complete and largely match the implementation, with a stated niche and scorecard, and minor gaps
       proficient: The niche, scorecard, EBNF grammar, node inventory, and exhaustive SEMANTICS.md are complete, current, and verified against the implementation, with a decision log recording contested choices and their rationales
-    - weight: 14
+    - weight: 13
       description: Implementation Correctness and Integration
       preemerging: The implementation fails to run the sample programs
       beginning: The implementation runs but fails on several sample or test programs due to one or more minor issues
       progressing: The implementation passes its test suite and sample programs, with a fragile area such as error recovery or a semantics corner that diverges from the documentation
       proficient: The pipeline passes a substantive test suite and all sample programs, the distinctive feature works end to end, error messages identify their stage and position, and behavior matches SEMANTICS.md throughout
-    - weight: 14
+    - weight: 13
       description: Evaluation and Testing
       preemerging: No systematic testing exists
       beginning: A minimal test suite exists without coverage of the distinctive feature or error cases
       progressing: The test suite covers the core language, the distinctive feature, and error cases, with results tracked across sprints
       proficient: The test suite covers the core language, the distinctive feature, error cases, and programs that check the implementation against SEMANTICS.md, results are tracked across sprints with the failing-test-as-specification discipline visible in the history, and at least three fixed bugs are documented with their regression tests
-    - weight: 10
+    - weight: 9
       description: Documentation and Reproducibility
       preemerging: The repository cannot be run by a stranger
       beginning: Setup works but documentation is thin or stale
       progressing: A stranger can run the REPL and samples from the readme, with minor gaps, and the ShipIt self-check was attempted with gaps remaining (e.g., a private repo, a missing license, or no portfolio link)
       proficient: A fresh clone runs the REPL, file-runner, and all samples in under three minutes following the readme, the language reference document teaches the language to a newcomer with examples, dependencies and versions are pinned, and setup was tested by the teammate who did not write it; and the repository passes the ShipIt self-check; public, with a license, a recruiter-legible readme (what, install, first program in thirty seconds) crediting each member's contribution, and either packaged for installation (pip, npm, or Docker) or linked with a project story from each member's portfolio or GitHub profile
-    - weight: 10
+    - weight: 9
       description: "Demo Day Presentation. If you present virtually, your overall project grade cannot exceed a B. If you do not present, it cannot exceed a C."
       preemerging: The presentation is missing or no demonstration occurs
       beginning: The presentation shows the happy path only, with uneven team participation
       progressing: The presentation includes a live demonstration and acknowledges limitations, with most teammates participating
       proficient: The presentation includes a live REPL demonstration, a sample program that shows off the niche, the distinctive feature explained by its non-author, a rehearsed disclosure of one known limitation, and every teammate presenting
+    - weight: 10
+      description: "Use of First-Draft Feedback"
+      preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
+      beginning: "The feedback is mentioned, but the revision changes little."
+      progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
+      proficient: "The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why."
+    - weight: 5
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
+      proficient: "Submitted on or before the due date and time."
+  first_draft:
+    description: "A complete attempt at the first draft, scored 1 to 3 in each category. I return written feedback; use it in the final submission."
+    rubric:
+      - description: "Plan"
+        one: "No plan yet."
+        two: "A plan with gaps: the direction, the starter, or the first sprint is unclear."
+        three: "A clear plan: the direction, the starter, the first sprint's tasks, and how the team will check the distinctive feature."
+      - description: "Working start"
+        one: "The repository does not run from a fresh clone."
+        two: "The repository runs the starter, but the core of the team's language is not yet visible on a sample program."
+        three: "A fresh clone runs the core of the language on one sample program."
+      - description: "Documentation"
+        one: "No README or SEMANTICS.md, and no list of what is missing."
+        two: "The README or SEMANTICS.md is started, but one is thin or the list of what is missing is absent."
+        three: "The README and SEMANTICS.md are started, and a list of what is missing is included."
+      - description: "Questions for feedback"
+        one: "No questions or notes."
+        two: "A question or blocker is described, but not what the team tried."
+        three: "Specific questions about what is hard, with what the team already tried."
+      - description: "Submitted on time"
+        one: "Submitted two or more days late, or not at all."
+        two: "Submitted up to one day late."
+        three: "Submitted on or before the due date and time."
   readings:
     - rtitle: "The Project Language Guide, including the Grammar v0 starter and the feature menu"
       rlink: "../Tutorials/ProjectLanguageGuide"
@@ -92,13 +121,13 @@ Your team designs, builds, documents, and presents a programming language of you
 
 ## Milestone Timeline
 
-The project is worth **100 points**, earned at three graded milestones: the proposal (28 points), the first draft (10 points), and the Demo Day Presentations deliverable (62 points), which you submit on the last class day and present at Demo Day.  Your peer review and release work goes in with the final submission.  The course schedule is the source of truth for every date below.
+The final submission is worth **90 points**, earned at the proposal (28 points) and the Demo Day Presentations deliverable (62 points), which you submit on the last class day and present at Demo Day.  The first draft is a separate 15-point deliverable, scored 1 to 3 in each category.  Your peer review and release work goes in with the final submission.  The course schedule is the source of truth for every date below.
 
 | Milestone (see the course schedule for dates) | What is due | Points |
 |---|---|---|
 | Project hand-out | Nothing is submitted. Form a team of three and discuss possible niches. | - |
 | **Proposal** | **One plan per team: name your partners, describe what you will build, and say how you will divide and check the work. No prototype.** | **28** |
-| **First Draft** | **A fresh clone of the team repository that runs the core of the language on one sample program, with the README and SEMANTICS.md started and a list of what is missing.** | **10** |
+| **First Draft** | **A fresh clone of the team repository that runs the core of the language on one sample program, with the README and SEMANTICS.md started and a list of what is missing.** | **15** |
 | **Demo Day Presentations: submitted on the last class day, then presented at Demo Day (final exam period)** | **The final submission, due on the last class day, including your peer review cards and triage and the ShipIt Release Checklist, and the presentation at Demo Day** | **62** |
 
 Demo Day runs in the final exam period; the final submission is due earlier, on the last class day.  There is no written final exam, and no work is accepted after Demo Day.
@@ -230,9 +259,9 @@ Roles, rotated each sprint so everyone holds each one: **Coordinator** (sprint p
 
 Signed: ____________________  Date: ____________________
 
-### The First Draft (10 points)
+### The First Draft (15 points)
 
-The first draft is due about two weeks before the final submission (see the schedule).  I grade completeness, not polish.  Hand in the repository link; from a fresh clone it must run the core on one sample program, start the README and `SEMANTICS.md`, and list what is missing.  You get written feedback; the final report says in half a page what changed because of it.
+The first draft is due about two weeks before the final submission (see the schedule).  It is scored 1 to 3 in each category on the first-draft rubric on this page, not on polish.  Hand in the repository link; from a fresh clone it must run the core on one sample program, start the README and `SEMANTICS.md`, and list what is missing.  You get written feedback; the final report says in half a page what changed because of it.
 
 ---
 

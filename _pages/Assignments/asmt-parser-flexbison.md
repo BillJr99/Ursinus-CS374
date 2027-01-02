@@ -14,18 +14,24 @@ info:
     - To write the same calculator in Flex and Bison
     - To add variable assignment and lookup with a symbol table, in both versions
   rubric:
-    - weight: 50
+    - weight: 48
       description: "Flex and Bison Calculator (Goal 1)"
       preemerging: The calculator does not build
       beginning: It builds, but most operators are missing or compute wrong answers
       progressing: Most operators work, but one rule is wrong, such as parentheses or subtraction
       proficient: The calculator builds with the Makefile and no conflict warnings, and it computes correct answers for all four operators and parentheses, with each action computing its value directly
-    - weight: 50
+    - weight: 47
       description: "Variables in Both (Goal 2)"
       preemerging: No variables are added
       beginning: Variables work in only one version, or assignment or lookup is missing
       progressing: Both versions work, but reassignment or chained assignment is wrong, or an undefined name does not report an error
       proficient: In both versions, assignment stores and updates a value, lookup finds it, chained assignment works, the grammar has no conflicts, and an undefined name reports an error with its name
+    - weight: 5
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
+      proficient: "Submitted on or before the due date and time."
   readings:
     - rtitle: "Flex and Bison"
       rlink: ../Tutorials/FlexAndBison
@@ -45,7 +51,7 @@ Part 2 gets the same calculator from Flex and Bison, so Bison builds the tables 
 
 - **Build:** `flexbison/calc.l` and `flexbison/calc.y`, plus the Part 3 edits to `python/calculator.py`.
 - **Hand in:** a ZIP of those three files (see Deliverables).
-- **Graded on:** the Flex and Bison calculator, and variables in both versions (weights 50/50).
+- **Graded on:** the Flex and Bison calculator, and variables in both versions (weights 48/47).
 - **With this half:** the [written problems]({{ site.baseurl }}/Assignments/ParserProblems) (25 points), due the same day.
 
 **This is individual work.** Talk to each other about ideas and error messages as much as you like; the code and the write-up are yours.

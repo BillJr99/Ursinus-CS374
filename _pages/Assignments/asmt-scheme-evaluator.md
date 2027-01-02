@@ -16,18 +16,24 @@ info:
     - To read and write let, association lists, and assq before you need them in the evaluator
     - To write a recursive evaluator over a nested-list expression tree, the same structure the parser you write later in this course produces
   rubric:
-    - weight: 45
+    - weight: 43
       description: "Functions as Values (Goals 1, 2)"
       preemerging: "No function takes or returns another function"
       beginning: "The operator fold works for addition only, or the counter is written with a global rather than a captured binding"
       progressing: "The fold works for several operators and the counter increments, but two counters share state or the write-up does not say what was captured"
       proficient: "The fold takes its operator as a parameter and is demonstrated on at least three operators including one you define yourself; two independently created counters count independently; and the write-up names exactly what each closure captured and where it lives"
-    - weight: 55
+    - weight: 52
       description: "The Expression Evaluator (Goal 3)"
       preemerging: "No evaluator is submitted, or it does not run"
       beginning: "The evaluator handles a flat expression such as (+ 1 2) but fails on a nested one, or the operator symbol is never resolved to a procedure"
       progressing: "The evaluator is correct on all the required test cases but does not detect an unknown operator, or the required extension is missing"
       proficient: "The evaluator is correct on every required test case including the three-deep nesting and the division case; an unknown operator is reported rather than crashing; one of the two extensions works; and the write-up answers all three questions, including where the recursion bottoms out and why it terminates"
+    - weight: 5
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
+      proficient: "Submitted on or before the due date and time."
   readings:
     - rtitle: "Functional Programming and Higher-Order Functions Activity"
       rlink: Activities/liascript-functional.md
@@ -52,7 +58,7 @@ Work it in order. Part 3 is the higher-order exercises, then the primer introduc
 
 - **Build:** `higher_order.scm`, then `evaluate.scm`.
 - **Hand in:** a ZIP with those two files and a `writeup.md` (see Deliverables).
-- **Graded on:** the functions as values and the expression evaluator (weights 45/55).
+- **Graded on:** the functions as values and the expression evaluator (weights 43/52).
 - **With this half:** the [written problems]({{ site.baseurl }}/Assignments/SchemeProblems) (25 points), due the same day.
 
 **This is individual work.** Talk to each other about ideas and error messages as much as you like; the code and the write-up are yours.
