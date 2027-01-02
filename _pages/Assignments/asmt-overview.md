@@ -93,7 +93,7 @@ This assignment is nine stages; each ends with a command whose output you paste 
 ### Three things to know before you begin
 
 - **Do the stages in order.** Stage 0 needs no computer, Stages 1 to 3 are the environment, Stages 4 to 7 use it, and Stage 8 needs no tools.
-- **If a stage fails, document it and move on.** Quote the error, state a hypothesis, and say what you tried; a documented failure earns full credit. Work down the Troubleshooting table before posting.
+- **If a stage fails, document it and move on.**  A documented failure earns full credit for that stage: quote the error verbatim, state your hypothesis about the cause, and say what you tried to fix it.  Work down the Troubleshooting table at the end of this page before you post in the course channel.
 - **You need** a laptop you can install software on, a GitHub account, and a few gigabytes of free disk; if any is a problem, say so this week.
 
 ---
@@ -110,7 +110,7 @@ Pick two.  Write **one sentence each** naming a concrete *design choice* making 
 
 ### 2. A snippet across paradigms
 
-Take five lines in any language, classify their paradigm, rewrite them in a different paradigm, and name the cost. An unfinished translation with where it broke earns full credit; paste both parts under `Part 0`.
+Take five lines in any language, classify their paradigm (imperative, OO, functional, declarative), rewrite them in a different paradigm, and name what the translation cost.  An unfinished translation with a precise statement of where it broke earns full credit.  Bring the sticking point to class.  Paste both parts under `Part 0`.
 
 ---
 
@@ -147,7 +147,10 @@ python3 --version
 
 **You should see.**  `Python 3.10.x` or later.  Inside the course container, `Python 3.11.x`.
 
-**If it goes wrong.** On Windows, `command not found` means PowerShell wants `python`. Below 3.10 means an older Python is first on your PATH; install 3.11 or later. `command not found` right after an install means the terminal predates it.
+**If it goes wrong.**
+- `command not found` on Windows usually means you typed `python3` where PowerShell wants `python`.
+- A version earlier than 3.10 means an older Python is first on your PATH.  Install 3.11 or later as below and open a new terminal.
+- Right after an install, `command not found` again means the terminal predates the install.  Open a new one.
 
 **Paste into your submission.**  The version line, and the `python3 -m pip --version` line as well if you installed Python below.
 
@@ -245,7 +248,11 @@ Run it from that directory:
 
 **You should see.** Five `[OK]` lines and the banner `CS374 environment verified. OK`.
 
-**If it goes wrong.** `can't open file` means you are in the wrong directory. A `[FAIL]` on the version line means Step 1 needs another pass. A `SyntaxError` at `match x:` means the Python that ran is older than 3.10. Odd check-mark characters are a Windows encoding problem; use `PYTHONIOENCODING=utf-8`.
+**If it goes wrong.**
+- `can't open file ... No such file or directory` means you are running from a different directory than the one you saved into.  `ls` (or `dir`) shows which directory you are in.
+- A `[FAIL]` on the Python version line means Step 1 needs another pass.
+- A `SyntaxError` at `match x:` means the Python that actually ran is older than 3.10, whatever `python3 --version` said in a different window.
+- Check marks printing as odd characters is a Windows console encoding problem.  Run with `PYTHONIOENCODING=utf-8`, or read the `OK` and `FAIL` words instead.
 
 **Paste:** the prompt (including the container prompt on Route A), `python3 --version`, and the script's output.
 
@@ -381,7 +388,10 @@ git push -u origin main
 
 **You should see.** `git commit` prints a line beginning `[main`, and `git push` ends with `main -> main` without prompting for a password.
 
-**If it goes wrong.** `git commit` without `-m` opens an editor (`:q!` leaves `vim`). A wrong branch name is fixed by `git branch -M main`. A password prompt means the HTTPS remote; `git remote set-url origin git@github.com:YOURUSERNAME/REPO.git`.
+**If it goes wrong.**
+- `git commit` without `-m` drops you into an editor, and `:q!` leaves it if that editor turns out to be `vim`.
+- `git push` complains if your default branch is not named `main`, which `git branch -M main` fixes.
+- A `git clone` that asks for a password means you copied the HTTPS address rather than the SSH one, so `git remote set-url origin git@github.com:YOURUSERNAME/REPO.git` puts it right without re-cloning.
 
 **Paste:** the output of `git log --oneline` after the push.
 
@@ -431,7 +441,9 @@ uv add pytest
 
 **You should see.** `uv run python --version` prints a version, and `uv add pytest` prints `Installed` lines including `pytest`.
 
-**If it goes wrong.** `uv: command not found` means open a new terminal. Without uv, fall back to `python3 -m venv .venv`, `source .venv/bin/activate`, and `python3 -m pip install pytest` (PowerShell: `python -m venv .venv`, `.\.venv\Scripts\Activate.ps1`, `python -m pip install pytest`), and note the fallback.
+**If it goes wrong.**  What is being checked here is that the tools are installed and on your `PATH`, so the output that fails this step is `uv: command not found`, not a complaint about a missing project.
+- `uv: command not found` right after the installer means the terminal predates it; open a new one, or run `source $HOME/.local/bin/env`.  On a Mac, if `brew install uv` says your macOS version is unsupported, run `brew update` and retry.
+- If you cannot install uv at all, fall back to `python3 -m venv .venv`, `source .venv/bin/activate`, and `python3 -m pip install pytest` (PowerShell: `python -m venv .venv`, `.\.venv\Scripts\Activate.ps1`, `python -m pip install pytest`), and note the fallback in your submission.
 
 **Paste:** the output of all four commands.
 

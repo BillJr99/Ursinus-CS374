@@ -428,7 +428,7 @@ def goto(state, symbol):
     raise NotImplementedError("goto")
 ```
 
-For **1.5**, keep items whose `rhs[dot]` matches `symbol`, increment their dot, carry lookaheads unchanged, and pass the moved set to `closure`. In state 0, `num` moves `[F -> . num, $]` to `[F -> num ., $]`, and `F` moves `[T -> . F, $]` to `[T -> F ., $]`. A terminal edge shifts a token; an `F` edge follows a reduction.
+For **1.5**, keep items whose `rhs[dot]` matches `symbol`, increment their dot, carry lookaheads unchanged, and pass the moved set to `closure` (an empty result means no edge). In state 0, `num` moves `[F -> . num, $]` to `[F -> num ., $]`, and `F` moves `[T -> . F, $]` to `[T -> F ., $]`. A terminal edge shifts a token; an `F` edge follows a reduction.
 
 For `)`: `(7, 1, '$')`, or `[F -> ( . E ), $]`, expects `E` with suffix `[')']`, so closure predicts the `E` productions on `)`; a completed `num` reduces on `)` instead of `$`.
 
@@ -477,7 +477,7 @@ Those are edges from state 0: `E` to 1, `num` to 4, `(` to 5.
 
 `5` takes `0 --num--> 4`; `(5)` takes `0 --(--> 5 --num--> 13`. Each edge advances the dot in matching items, then closes them.
 
-In state 4, `[F -> num ., a]` allows `$` and the operators; state 13 allows `)`. ACTION uses that lookahead to **reduce**.
+In states 4 and 13, `[F -> num ., a]` is complete. State 4 allows `$`, `+`, `-`, `*`, `/`; state 13 allows `)` instead of `$`, because after `(5` the closing parenthesis must still come. ACTION uses that lookahead to **reduce** and leaves `)` unread until the inner expression is recognized.
 
 ### Step 1.7: Build the tables
 
@@ -492,7 +492,7 @@ def build_tables(states, transitions):
     raise NotImplementedError("build_tables")
 ```
 
-For **1.7**, for each `(p, dot, a)` in state `i`: a dot before terminal `t` writes `("s", transitions[(i, t)])` under `t`; a completed production `p != 0` writes `("r", p)` under `a`; production 0 writes `("acc",)` under `$`. Keep the first action on conflict and log `(i, token, old, new)`.
+For **1.7**, for each `(p, dot, a)` in state `i`: a dot before terminal `t` writes `("s", transitions[(i, t)])` under `t`; a completed production `p != 0` writes `("r", p)` under `a`; production 0 writes `("acc",)` under `$`. Keep the first action on conflict and log `(i, token, old, new)`. Non-terminal edges go in `goto_table`.
 
 | Selected entry | What it says | Where it came from |
 | --- | --- | --- |
@@ -574,7 +574,10 @@ python3 calculator.py "1 + ) 2"
 
 > **You should see.** `7`, `9`, `3`, and `2.0`.  The last command raises `ParseError` with the message `ParseError at col 5: unexpected )`.
 
-> **If it fails.** A `KeyError` from `goto_table` means you read the top state before popping. A `KeyError` on `action` instead of a `ParseError` means you did not use `.get`. `5` for `8 - 3 - 2` means the order of `v` or production 8 is wrong.
+> **If it fails.**
+> - A `KeyError` from `goto_table`: you read the top state before you popped.
+> - A `KeyError` on `action` instead of a `ParseError`: use `.get`, because an empty cell is how a syntax error shows up.
+> - `5` for `8 - 3 - 2` or a string where a number belongs: check the order of `v`, and check that production 8 is what turns a token's text into a number.
 
 ---
 

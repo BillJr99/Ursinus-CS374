@@ -113,7 +113,7 @@ Run it, then draw (on paper, and describe in your write-up) how `a` and `b` bind
 
 Run it with two counters interleaved, then answer: what exactly did each returned function capture, and where does it live after `make-counter` returns? Compare a closure with an object in two or three sentences.
 
-The `let` gives the counter a private variable; the primer below covers it.
+The `(let ((count 0)) ...)` gives the counter a private variable; the primer below covers `let`.  Read it first if you have not used `let`.
 
 ## Tools You'll Need First
 

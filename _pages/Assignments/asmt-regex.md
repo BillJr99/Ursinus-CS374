@@ -89,9 +89,9 @@ You learn Python's regex library by running it, then build a tested pattern libr
 
 **Three hand-ins.** The first draft is a complete attempt at Parts 1 through 3, due on the draft date; it is scored 1 to 3 and worth 15 points. The final code is 75 points and carries a row for using the draft feedback, and the [written problems]({{ site.baseurl }}/Assignments/RegexProblems) are 25.
 
-> **Time budget.** About 5 to 6 hours, plus 90 minutes for the written problems.
+> **Time budget.** About 5 to 6 hours, plus 90 minutes for the written problems: Part 1 about 1.5, Part 2 about 2 to 2.5, Part 3 about 1.5, and the write-up about 0.5.
 
-**Pair policy.** Parts 1 and 2 may be done in pairs; Part 3 is individual.
+**Pair policy.** Parts 1 and 2 may be done in pairs; each partner submits the same files and names the other in the readme.  Part 3 is individual.
 
 ---
 
@@ -103,7 +103,7 @@ This assignment uses dictionaries, f-strings, and files as well as `re`; [Python
 
 Confirm your version (`python3 --version`; use `python` if `python3` is not found):
 
-> **Do this.** Make `cs374-regex` and the six files below; every command runs from inside it.
+> **Do this.** Make a project folder, move into it, and create the six files below: `writeups.md` (Part 1 and the reflection), `patterns.py` (Part 2), `transformer.py` (Part 3), `log_parser.py` and `config.json` (Part 3), and `readme.md`.  Every command on this page runs from inside this folder.  `touch` works in the macOS and Linux shells and in Git Bash on Windows; you can also save each new empty file from your editor into `cs374-regex/`.
 >
 > ```bash
 > mkdir cs374-regex
@@ -152,7 +152,7 @@ The first three functions differ only in where the pattern must match; the next 
 | `re.sub(p, repl, s)` | All non-overlapping matches | A new string with each match replaced by `repl` (which may use `\1` or `\g<name>`) | You want to rewrite or redact text |
 | `re.compile(p)` | (none yet) | A compiled pattern with the same methods: `pat.search(s)`, `pat.finditer(s)`, and so on | You reuse one pattern many times, or want to name it once at the top of a file |
 
-Each function takes `flags=`; this assignment uses `re.IGNORECASE` and `re.MULTILINE`.
+Each function also takes `flags=`: this assignment uses `re.IGNORECASE` (either case) and `re.MULTILINE` (`^` and `$` match at every line break).
 
 ### Step 1.1: Two walkthroughs, and the `findall` shape experiment
 
@@ -443,7 +443,16 @@ PASS IPV4_ADDRESS (4 positive, 3 negative)
 PASS MARKDOWN_LINK (3 positive, 3 negative)
 ```
 
-> **If it fails.** `Should NOT match but DID` means the pattern is too permissive; `SHOULD match but did NOT` means an unescaped literal or a missing `?`. A `re.error` names the unbalanced bracket. Still stuck? Paste the pattern and string into [pythex](https://pythex.org/) or [regex101](https://regex101.com/). Hidden tests include leading zeros, and `check()` uses `fullmatch`, so Part 3 reuses P5 and P6 without anchors.
+> **If it fails.**
+> - `Should NOT match but DID`: the pattern is too permissive; narrow the class, quantifier, or optional piece that let the string through.
+> - `SHOULD match but did NOT`: escape the literal (`.`, `(`, `[`) or add the missing `?`.
+> - `re.error` before any `PASS` or `FAIL` line: the message reports the unbalanced bracket's position.
+> - Still stuck?  Paste the pattern and string into [pythex](https://pythex.org/) or [regex101](https://regex101.com/) (Flavor: Python).
+>
+> **Watch out.**
+> - P6 lists only two positive cases; add your own wherever the count falls short.
+> - Hidden tests include leading zeros where the description forbids them.
+> - `check()` uses `fullmatch`, so Part 3 reuses P5 and P6 without anchors.
 
 ---
 
@@ -511,7 +520,14 @@ The registration deadline was 2026-09-01.
 A second contact: [EMAIL], deadline 2026-12-15.
 ```
 
-> **If it fails.** Nothing replaced means the `^` and `$` came over from Part 2. Wrong date order means the group references are out of order. `\x01` in the output means the replacement lacks its `r` prefix. `13/01/2026` rewritten means the month range or `\b` is missing. A surviving phone number means an unescaped parenthesis.
+> **If it fails.**
+> - Nothing is replaced: strip the `^` and `$` carried over from Part 2.
+> - Wrong date order: the group references do not run month, day, year left to right.
+> - `\x01` in the output: the replacement string is missing its `r` prefix.
+> - Partial changes or `--` slots: wrap the alternation in parentheses so `|` does not split the whole pattern.
+> - `re.error: invalid group reference`: the replacement names a group the pattern does not have (`(?:...)` does not count).
+> - `13/01/2026` or `109/01/20265` gets rewritten: the month range or `\b` boundaries are missing (see the contract above).
+> - Phone number survives: escape its parentheses so `(` matches a literal `(`.
 
 ### Step 3.3: Log Parser
 
@@ -564,9 +580,12 @@ Max WARN percentage: 91%
 ERROR lines written to errors.txt
 ```
 
-> **If it fails.** `FileNotFoundError` means the log is not in `cs374-regex/`. All counts zero means the pattern matches nothing; over the whole file, add `re.MULTILINE`. `KeyError: 'date'` means a misspelled or plain group.
-
-> **Watch out.** Malformed lines need their line number, the configuration lives in `config.json`, and `errors.txt` is generated by the program; `enumerate(lines, start=1)` keeps the number.
+> **If it fails.**
+> - `FileNotFoundError: server.log`: the log is not in `cs374-regex/`, or you ran the command from a different folder.
+> - Every count is zero: the pattern matches nothing.  If you anchored it with `^` and `$` and run `finditer` over the whole file, add the `re.MULTILINE` flag so the anchors match at each line, not only at the ends of the file.
+> - `KeyError: 'date'`: a named group is misspelled, or the pattern uses a plain group `(...)` where a named group `(?P<date>...)` is required.
+>
+> **Watch out.** The rubric asks for more than the five items above: malformed lines must be reported with their line number, the configuration must live in `config.json`, and `errors.txt` must be generated by the program.  `enumerate(lines, start=1)` keeps a line number next to each line.
 
 ---
 
