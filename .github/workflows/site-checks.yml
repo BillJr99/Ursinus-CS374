@@ -50,6 +50,12 @@ jobs:
       - name: Audit pages
         run: python3 .github/scripts/audit_pages.py
 
+      # Liquid in a deck is never filled in (decks are read raw), and quiz markup
+      # on a page Jekyll renders prints as text and shows the answer. The built
+      # site cannot show either fault, so this checks the _pages source.
+      - name: Check the page source for raw markup faults
+        run: python3 code/course/a11y_check.py --pages
+
       - name: Check scope chains deck and tutorial
         run: python3 .github/scripts/test_scope_chains_content.py
 

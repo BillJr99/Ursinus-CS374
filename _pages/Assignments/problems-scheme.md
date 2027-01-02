@@ -17,12 +17,18 @@ info:
     - To state the type of a higher-order function in words
     - To decide whether a function is pure and prove the answer by replacement
   rubric:
-    - weight: 100
+    - weight: 95
       description: "Written Problems: Scheme (Goals 1 to 5)"
       preemerging: Fewer than four problems are attempted, or the answers are results with no steps shown
       beginning: The substitutions are incomplete, the trace loses the base case, or the fold still carries an index variable
       progressing: All six problems are answered with steps, but one or two reasons are missing or restate the question
       proficient: Every problem shows its steps and a one-sentence reason for one named step; the fold has no loop variable, the purity proof uses replacement rather than assertion, and the higher-order type is stated in words
+    - weight: 5
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
+      proficient: "Submitted on or before the due date and time."
   readings:
     - rtitle: "Functional Programming in Scheme, Part 2 Activity"
       rlink: Activities/liascript-scheme.md

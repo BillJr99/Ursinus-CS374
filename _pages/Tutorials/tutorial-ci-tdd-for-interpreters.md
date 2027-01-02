@@ -1365,7 +1365,6 @@ print(f"  Totals: {len(buckets['FIX'])} fix / {len(buckets['DISCLOSE'])} disclos
 print()
 print("  Scribe: fill in the blanks above and commit BACKLOG.md before end of day.")
 ```
-@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-ci-tdd-for-interpreters-3) <!-- code-viz link -->
 
 ### Reading the Code
@@ -1427,7 +1426,6 @@ if buckets["UNCLASSIFIED"]:
 # TODO 3: every FIX item needs an owner and a date, today, in the room.
 #         Print them as assignable lines and paste into your issue tracker.
 ```
-@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-ci-tdd-for-interpreters-4) <!-- code-viz link -->
 
 Expected: three FIX, one DISCLOSE, one FUTURE and no UNCLASSIFIED.  Anything left unclassified is the session's real work.
@@ -1526,7 +1524,6 @@ elif passed >= total - 1:
 else:
     print(f"  -> {total - passed} items remaining. Triage them now.")
 ```
-@LIA.eval(`["main.py"]`, `none`, `python3 main.py`)
 [Visualize this example](https://billjr99.github.io/Ursinus-CS374/viz/#cs374-tutorial-ci-tdd-for-interpreters-5) <!-- code-viz link -->
 
 ## Terminal Walkthrough
